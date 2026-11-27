@@ -1,0 +1,28 @@
+# Segurança e privacidade
+
+## Versões cobertas
+
+| Versão | Correções de segurança |
+|---|---|
+| 3.x | Sim |
+| 2.0 (TCB) | Não |
+
+## Como relatar
+
+Envie um e-mail para **neto.antonio@aluno.unb.br** com o assunto “Segurança — Painel PMDF”, descrevendo o problema, como reproduzi-lo e o impacto. **Não abra registro público** para falhas que possam expor dados de participantes. A resposta inicial será dada em até 10 dias úteis.
+
+Exemplos do que relatar: qualquer forma de reidentificar participantes a partir do painel ou da planilha pública; dados pessoais publicados indevidamente; execução de código não previsto na página.
+
+## Modelo de segurança
+
+- **Página estática**: não há servidor, banco de dados, contas ou formulários. Nada é gravado no navegador (sem *cookies*, `localStorage` ou rastreadores).
+- **Leitura por JSONP**: a página executa o JavaScript devolvido pelo endpoint de planilhas do Google (`docs.google.com`). Isso exige confiança nesse domínio. A política de segurança de conteúdo da página (`Content-Security-Policy` em `index.html`) permite scripts só da própria origem e de `docs.google.com`, e conexões só com a própria origem, `docs.google.com` e `*.googleusercontent.com` (CSV). A fonte `file:` aparece na política apenas para que o modo de demonstração funcione ao abrir o arquivo direto do disco; páginas servidas por HTTP(S) nunca carregam arquivos locais.
+- **Conteúdo da planilha tratado como dado**: valores lidos da planilha são inseridos na página com `textContent` e desenhados em `canvas`; nunca são interpretados como HTML.
+- **Sem dependências remotas**: bibliotecas e fontes ficam no repositório, com versões fixas; não há CDN.
+- **Privacidade**: a proteção de dados depende de o painel ler a planilha pública gerada pelo *script* de publicação, nunca a planilha do formulário. Ver [`docs/privacidade-e-etica.md`](docs/privacidade-e-etica.md).
+
+## Recomendações para quem hospeda
+
+- Servir o site por HTTPS (o GitHub Pages já faz isso).
+- Num servidor próprio, enviar também os cabeçalhos `Content-Security-Policy` (com `frame-ancestors 'self'`, que não funciona por `<meta>`), `X-Content-Type-Options: nosniff` e `Referrer-Policy: strict-origin-when-cross-origin`.
+- Manter a planilha de respostas restrita à equipe de pesquisa e revisar periodicamente quem tem acesso a ela.

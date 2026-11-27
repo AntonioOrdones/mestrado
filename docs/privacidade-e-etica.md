@@ -1,0 +1,99 @@
+# Privacidade, ética em pesquisa e proteção de dados
+
+Este documento explica que dados o painel usa, como o anonimato dos participantes é protegido, quais são os riscos que permanecem e o que precisa ser resolvido junto ao Comitê de Ética e à PMDF antes da publicação com dados reais. Não é parecer jurídico: é a fundamentação técnica das escolhas do produto, para apoiar a decisão do pesquisador responsável e das instituições.
+
+## 1. Contexto
+
+- **Pesquisa**: survey com participantes voluntários (policiais militares da ativa), que respondem a 25 itens em escala de 1 a 5 e a quatro perguntas de perfil (faixa etária, gênero, escolaridade e tempo na instituição).
+- **Base normativa**: Resolução CNS nº 510/2016 (pesquisas em Ciências Humanas e Sociais); Norma Operacional CNS nº 001/2013 (tramitação de protocolos e emendas); Lei nº 13.709/2018 (LGPD).
+- **Por que o cuidado é maior aqui**: numa instituição militar, hierarquizada, a possibilidade de um superior descobrir a opinião de um subordinado sobre chefia, avaliação de desempenho ou condições de trabalho é um dano real. O desenho do painel parte desse risco.
+
+## 2. Que dados circulam
+
+| Onde | Conteúdo | Quem acessa |
+|---|---|---|
+| Planilha de respostas do Google Forms | Carimbo de data e hora, consentimento, 25 respostas, perfil e, se o formulário coletar, e-mail | Só a equipe de pesquisa (planilha privada) |
+| Planilha pública (gerada pelo *script*) | Consentimento, 25 respostas e perfil generalizado, **sem e-mail, sem data, sem texto livre, em ordem embaralhada e com k-anonimato**; contagem diária e médias por bloco em abas separadas | Qualquer pessoa com o identificador |
+| Painel (navegador de quem acessa) | Os dados da planilha pública, só em memória, durante a visita | Quem abre o painel |
+
+O painel **não usa *cookies*, não armazena nada no navegador, não tem ferramentas de rastreamento ou estatística de acesso** e só se comunica com o endpoint de planilhas do Google (ou, no modo intranet, com o próprio servidor). A política de segurança de conteúdo (`Content-Security-Policy`) da página bloqueia qualquer outro destino.
+
+## 3. Fundamentos legais e éticos
+
+### 3.1 Resolução CNS nº 510/2016
+
+- Art. 2º, IV (confidencialidade) e XIX (privacidade): o participante tem direito ao resguardo das informações dadas em confiança e ao controle sobre suas informações pessoais, inclusive contra “a reprovação social a partir das características ou dos resultados da pesquisa”.
+- Art. 3º, VII: princípio da “garantia da confidencialidade das informações, da privacidade dos participantes e da proteção de sua identidade”.
+- Art. 9º, III a V: direitos de ter a privacidade respeitada, de ter garantida a confidencialidade das informações pessoais e de “decidir se sua identidade será divulgada e quais são, dentre as informações que forneceu, as que podem ser tratadas de forma pública”.
+- Art. 17, IV e VI: o registro do consentimento deve garantir sigilo e privacidade em todas as fases e acesso aos resultados.
+
+**Consequência para o painel**: a publicação das respostas anonimizadas numa planilha aberta só é compatível com a Resolução se o TCLE informar essa forma de divulgação. Se o termo prever apenas “resultados consolidados”, publique o painel em ambiente restrito (modo intranet, em [`configurar-planilha.md`](configurar-planilha.md)).
+
+### 3.2 Norma Operacional CNS nº 001/2013
+
+- Item 2.1, H: “Emenda é toda proposta de modificação ao projeto original, apresentada com a justificativa que a motivou”, a ser apresentada ao CEP de forma clara, identificando a parte modificada.
+- Item 3.4.2, c, ii: protocolos com centros coparticipantes devem elencá-los.
+
+**Consequência**: o CAAE e o parecer que constam em `assets/js/config.js` referem-se ao protocolo aprovado no CEP/CHS-UnB. A coleta na PMDF exige **emenda aprovada** que inclua a corporação como instituição coparticipante, com o termo de anuência institucional da PMDF (e as autorizações internas que a corporação exigir). Após a aprovação, o número do parecer da emenda deve substituir o atual em `pesquisa.parecer`.
+
+### 3.3 Lei Geral de Proteção de Dados (Lei nº 13.709/2018)
+
+- Art. 5º, III e XI: dado anonimizado é o relativo a titular que não possa ser identificado, “considerando a utilização de meios técnicos razoáveis e disponíveis na ocasião de seu tratamento”; anonimização é a utilização desses meios para que o dado perca a possibilidade de associação a um indivíduo.
+- Art. 5º, XVIII: a Universidade de Brasília enquadra-se como órgão de pesquisa.
+- Art. 6º, III (necessidade): tratamento limitado ao mínimo necessário — base da seleção de colunas.
+- Art. 7º, IV: hipótese de tratamento “para a realização de estudos por órgão de pesquisa, garantida, sempre que possível, a anonimização dos dados pessoais”.
+- Art. 12: dados anonimizados não são dados pessoais, salvo quando a anonimização puder ser revertida “com esforços razoáveis”, considerados custo, tempo e tecnologia disponível (§ 1º).
+- Art. 46: dever de adotar medidas de segurança técnicas e administrativas.
+
+As respostas da pesquisa (percepções sobre práticas de gestão e identificação com a organização) não se enquadram como dados pessoais sensíveis (art. 5º, II). A Autoridade Nacional de Proteção de Dados publicou, em 2023, um guia orientativo sobre o tratamento de dados pessoais para fins acadêmicos e para estudos por órgão de pesquisa, útil como referência complementar.
+
+## 4. Modelo de ameaça
+
+A pergunta que orienta o desenho: **alguém que conhece um colega (sua idade, gênero, escolaridade, tempo de serviço e quando ele respondeu) consegue descobrir as respostas dele?**
+
+| Via de ataque | Proteção |
+|---|---|
+| Baixar a planilha pública e procurar a combinação de perfil do colega | k-anonimato (k = 5): toda combinação publicada tem ao menos 5 pessoas; valores raros ficam em branco |
+| Usar a data ou a ordem da linha | Aba “respostas” sem data e em ordem embaralhada; contagem diária só em agregado |
+| Comparar duas versões da planilha publicada | Liberação em lotes de 5, nada antes de 20 respostas e supressão monotônica |
+| Ler texto livre (“Outro: …”) | Texto livre nunca é publicado |
+| Filtrar o painel até isolar uma pessoa | Recortes com menos de 5 respostas não são exibidos |
+| Ler pontos individuais em gráficos | Dispersão, extremos do *box plot*, Venn e evolução só com 10 ou mais respostas no recorte |
+| Diferença entre pontos da evolução das médias | Médias calculadas só a cada bloco de 5 respostas |
+| E-mail na planilha | A coluna AF nunca é lida; a planilha do formulário nunca é compartilhada |
+
+## 5. Riscos residuais (o que as proteções não eliminam)
+
+1. **Atributos dos grupos.** Se todas as pessoas de uma combinação de perfil derem a mesma resposta, saber que alguém pertence ao grupo revela a resposta (homogeneidade). Com escala de 5 pontos e 25 itens, o risco é pequeno, mas existe.
+2. **Subtração entre recortes.** Comparar o total com recortes complementares pode revelar a média das pessoas que ficaram com determinado campo em branco. Esse grupo é sempre uma união de combinações de perfil com ao menos 5 pessoas e de registros sem nenhuma característica de perfil publicada; por isso o resultado não se associa a uma pessoa identificável.
+3. **Conhecimento externo forte.** Quem souber de antemão várias respostas de um colega pode reconhecer a linha dele pelo padrão de respostas. Nenhuma técnica de anonimização de microdados elimina esse cenário; ele é mitigado pela ausência de data e ordem.
+4. **Amostras pequenas.** No início da coleta, a proteção apaga muitos campos de perfil e os filtros ficam pouco úteis. É o comportamento esperado.
+5. **Configuração indevida.** Todas as proteções dependem de o painel ler a planilha gerada pelo *script*. Apontar o painel para a planilha do formulário, ou compartilhá-la, anula as garantias.
+
+## 6. Decisões de publicação que cabem ao pesquisador
+
+- [ ] O TCLE autoriza a divulgação pública das respostas anonimizadas? Se não, modo intranet.
+- [ ] A emenda ao protocolo (PMDF como coparticipante) foi aprovada? O parecer em `config.js` foi atualizado?
+- [ ] A PMDF concedeu anuência à pesquisa e ao uso de sua marca no painel?
+- [ ] A planilha pública é a gerada pelo *script* e só ela está compartilhada?
+- [ ] O valor de k (padrão 5) foi mantido igual no *script* (`CONFIG.K`) e no painel (`privacidade.minimoGrupo`)?
+
+## 7. Direitos dos participantes e contato
+
+Pedidos de participantes (acesso, retirada do consentimento, dúvidas) devem ser dirigidos ao pesquisador responsável, cujo contato está no rodapé do painel, e ao Comitê de Ética indicado no TCLE. A retirada do consentimento é atendida excluindo-se a resposta na planilha privada; a planilha pública é refeita na execução seguinte do *script*.
+
+## Referências
+
+AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS (Brasil). **Tratamento de dados pessoais para fins acadêmicos e para a realização de estudos por órgão de pesquisa**: guia orientativo. Brasília: ANPD, 2023.
+
+BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). **Diário Oficial da União**, Brasília, 15 ago. 2018.
+
+CONSELHO NACIONAL DE SAÚDE (Brasil). Resolução nº 510, de 7 de abril de 2016. Dispõe sobre as normas aplicáveis a pesquisas em Ciências Humanas e Sociais. **Diário Oficial da União**, Brasília, 24 maio 2016.
+
+CONSELHO NACIONAL DE SAÚDE (Brasil). **Norma Operacional nº 001/2013**. Dispõe sobre a organização e funcionamento do Sistema CEP/CONEP e sobre os procedimentos para submissão, avaliação e acompanhamento da pesquisa envolvendo seres humanos no Brasil. Brasília: CNS, 2013.
+
+HUNDEPOOL, Anco et al. **Statistical disclosure control**. Chichester: Wiley, 2012.
+
+SAMARATI, Pierangela; SWEENEY, Latanya. **Protecting privacy when disclosing information**: k-anonymity and its enforcement through generalization and suppression. Menlo Park: SRI International, 1998. (Technical Report SRI-CSL-98-04).
+
+SWEENEY, Latanya. k-anonymity: a model for protecting privacy. **International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems**, v. 10, n. 5, p. 557-570, 2002.

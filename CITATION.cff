@@ -1,0 +1,60 @@
+# Metadados de citação (Citation File Format 1.2.0). O GitHub usa este arquivo
+# para o botão "Cite this repository". Atualize version e date-released a cada versão.
+cff-version: 1.2.0
+message: "Se você usar este painel, cite-o como indicado abaixo."
+type: software
+title: "Painel People Analytics PMDF: práticas de gestão de pessoas e identidade organizacional"
+abstract: >-
+  Painel interativo, em página estática, que lê as respostas de uma pesquisa
+  sobre práticas de gestão de pessoas (public HRMPS) e identidade organizacional
+  (EIO) na Polícia Militar do Distrito Federal e calcula, no navegador, notas,
+  distribuições, confiabilidade, correlações e uma matriz de prioridades, com
+  proteção do anonimato (k-anonimato na publicação dos dados). Produto
+  técnico-tecnológico do Mestrado Profissional em Administração Pública da
+  Universidade de Brasília.
+authors:
+  - family-names: "Ordones Neto"
+    given-names: "Antonio"
+    email: "neto.antonio@aluno.unb.br"
+    affiliation: "Universidade de Brasília, Programa de Pós-Graduação em Administração Pública"
+contact:
+  - family-names: "Ordones Neto"
+    given-names: "Antonio"
+    email: "neto.antonio@aluno.unb.br"
+version: "3.0.0"
+date-released: "2026-11-27"
+license: CC-BY-NC-SA-4.0
+keywords:
+  - people analytics
+  - gestão de pessoas
+  - identidade organizacional
+  - administração pública
+  - polícia militar
+  - painel de indicadores
+  - k-anonimato
+references:
+  - type: article
+    title: "HRM practices in the public service: a measurement model"
+    authors:
+      - family-names: "Demo"
+        given-names: "Gisela"
+      - family-names: "Costa"
+        given-names: "Ana Carolina Rezende"
+      - family-names: "Coura"
+        given-names: "Karla Veloso"
+    journal: "RAUSP Management Journal"
+    volume: 59
+    issue: 1
+    start: 50
+    end: 66
+    year: 2024
+    doi: "10.1108/RAUSP-01-2023-0005"
+  - type: thesis
+    title: "Desempenho profissional: relações com valores, práticas e identidade no serviço policial"
+    authors:
+      - family-names: "Nascimento"
+        given-names: "Thiago Gomes"
+    thesis-type: "Tese de doutorado em Administração (cotutela)"
+    institution:
+      name: "Universidade de Brasília; Université d'Aix-Marseille"
+    year: 2014

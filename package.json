@@ -1,0 +1,16 @@
+{
+  "name": "painel-people-analytics-pmdf",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Painel People Analytics da PMDF: práticas de gestão de pessoas e identidade organizacional, calculadas ao vivo a partir de uma planilha anonimizada.",
+  "license": "CC-BY-NC-SA-4.0",
+  "author": "Antonio Ordones Neto <neto.antonio@aluno.unb.br>",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validar": "npx --yes html-validate@11.23.0 index.html",
+    "servir": "python3 -m http.server 8000"
+  }
+}

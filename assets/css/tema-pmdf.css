@@ -1,0 +1,137 @@
+/*
+ * CAMADA 2 — TEMA PMDF sobre os tokens do gov.br DS v4.
+ *
+ * 1) Tokens institucionais da PMDF: cromia do Regulamento de Identidade Visual
+ *    (RIV 2022, Portaria PMDF nº 1.299/2022, itens 1.7 e 1.8) e tintas/inks
+ *    definidos pelo PMDF Design System v1.1.0 para cumprir contraste WCAG.
+ * 2) Mapeamento para os tokens semânticos do gov.br DS v4, conforme o padrão
+ *    "Tema" do gov.br (temas personalizam cor e estado).
+ * 3) Desvios de identidade, justificados em docs/adr/ADR-0002: tipografia
+ *    (RIV 1.15) e raios de canto ("cantos retos" do PMDF Design System).
+ *
+ * Regra de uso: componentes do painel usam os tokens --br-* (estrutura) e
+ * --pmdf-* (marca). Nenhuma cor literal fora deste arquivo.
+ */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* ---- 1. Cromia institucional (RIV 1.7) ---------------------------------- */
+  --pmdf-azul: #071d49;          /* Pantone 2768 C · RGB 7 29 73 — cor primária; única que aparece sozinha */
+  --pmdf-azul-apoio: #1f3460;    /* hover da ação primária, sobretítulos */
+  --pmdf-azul-escuro: #050f2b;   /* superfícies escuras (rodapé institucional) */
+  --pmdf-azul-80: #394a6d;       /* fundo do numeral da faixa */
+  --pmdf-azul-60: #6b7893;       /* referência em gráficos; texto terciário (4,6:1) */
+  --pmdf-azul-40: #9da6b8;       /* marcadores secundários */
+  --pmdf-azul-20: #ced3dd;       /* neutro em gráficos; bordas de destaque */
+  --pmdf-azul-10: #e6e9ef;       /* chip neutro, item ativo (limite de 10 % do RIV 1.8) */
+  --pmdf-azul-05: #f3f5f8;       /* fundo da página e painéis de leitura */
+  --pmdf-amarelo: #ffcd05;       /* Pantone 2035 C — só acompanhando o azul; texto sobre ele é azul */
+  --pmdf-amarelo-10: #fffae6;
+  --pmdf-amarelo-ink: #7a5a00;   /* amarelo escurecido para texto (≥ 4,5:1) */
+  --pmdf-vermelho: #ef3b39;      /* Pantone 7408 C — borda, ícone, marca gráfica; nunca texto pequeno */
+  --pmdf-vermelho-10: #fdebeb;
+  --pmdf-vermelho-ink: #c62828;  /* vermelho escurecido para texto (5,6:1) */
+  --pmdf-verde: #009966;         /* Pantone 7482 C — somente "concluído"/"meta atingida" */
+  --pmdf-verde-10: #e6f5f0;
+  --pmdf-verde-ink: #016e4a;     /* verde escurecido para texto (≥ 4,5:1) */
+  --pmdf-branco: #ffffff;
+  --pmdf-texto: #1c2230;         /* preto azulado de texto (14:1); #000 só em impressão */
+  --pmdf-texto-secundario: #5b6472;
+  --pmdf-borda: #dde1e8;
+  --pmdf-borda-campo: #7c8aa0;   /* borda de campo: 3:1 obrigatório */
+  --pmdf-texto-sobre-azul: #ced3dd;
+
+  /* ---- Tipografia (RIV 1.15) ---------------------------------------------- */
+  --pmdf-fonte: "Myriad Pro", "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --pmdf-fonte-condensada: "Myriad Pro Condensed", "PT Sans Narrow", "Arial Narrow", sans-serif;
+  --pmdf-fonte-mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --pmdf-rastreio-faixa: 0.08em;
+  --pmdf-rastreio-sobretitulo: 0.3em;
+  --pmdf-rastreio-rotulo: 0.06em;
+  --pmdf-rastreio-chip: 0.04em;
+
+  /* ---- Faixa quadriculada (RIV 1.19) -------------------------------------- */
+  --pmdf-quadriculado: conic-gradient(var(--pmdf-azul) 25%, transparent 0 50%, var(--pmdf-azul) 0 75%, transparent 0);
+  --pmdf-quadriculado-passo: 12px;
+
+  /* ---- Raios ("cantos retos", PMDF DS ADR-0003) --------------------------- */
+  --pmdf-raio-marca: 4px;     /* faixa de seção, chip, numeral */
+  --pmdf-raio-controle: 6px;  /* botão, campo, tabela, corpo da seção */
+  --pmdf-raio-cartao: 8px;    /* cartão de conteúdo e KPI */
+
+  /* ---- Paleta de gráficos (PMDF DS, "Gráficos e mapas") ------------------- */
+  --pmdf-grafico-referencia: var(--pmdf-azul-60);
+
+  /* ---- 2. Tema gov.br DS v4: função Primeiro Plano / Fundo / Estado ------- */
+  --br-color-foreground-main-primary: var(--pmdf-texto);
+  --br-color-foreground-main-secondary: var(--pmdf-texto-secundario);
+  --br-color-foreground-contrast-primary: var(--pmdf-branco);
+  --br-color-foreground-contrast-secondary: var(--pmdf-texto-sobre-azul);
+  --br-color-background-main-primary: var(--pmdf-branco);
+  --br-color-background-main-secondary: var(--pmdf-azul-05);
+  --br-color-background-contrast-primary: var(--pmdf-azul);
+  --br-color-background-contrast-secondary: var(--pmdf-azul-escuro);
+  --br-color-border-primary: var(--pmdf-borda);
+  --br-color-border-secondary: var(--pmdf-borda-campo);
+
+  --br-state-interactive-color-main: var(--pmdf-azul);
+  --br-state-interactive-color-contrast: var(--pmdf-amarelo);
+  --br-state-interactive-color-foreground-main: var(--pmdf-branco);
+  --br-state-interactive-color-foreground-contrast: var(--pmdf-azul);
+  --br-state-active-color-main: var(--pmdf-azul-apoio);
+  --br-state-selected-color-main: var(--pmdf-azul);
+  --br-state-visited-color-main: var(--pmdf-azul-apoio);
+  --br-state-hover-color-interactive-fg-main: rgba(7, 29, 73, 0.08);
+  --br-state-hover-color-interactive-fg-contrast: rgba(255, 255, 255, 0.12);
+  --br-state-cta-color-main: var(--pmdf-azul);
+  --br-state-error-color-default: var(--pmdf-vermelho-ink);
+  --br-state-alert-color-default: var(--pmdf-amarelo);
+  --br-state-alert-color-foreground: var(--pmdf-azul);
+  --br-state-success-color-default: var(--pmdf-verde);
+
+  /* Foco: anel único da PMDF — 2 px azul sobre claro, amarelo sobre azul, afastamento 2 px */
+  --br-state-focus-color-main: var(--pmdf-azul);
+  --br-state-focus-color-contrast: var(--pmdf-amarelo);
+  --br-state-focus-padding: 2px;
+  --br-state-focus-border-style-main-high: 2px solid var(--pmdf-azul);
+  --br-state-focus-border-style-main-low: 2px solid var(--pmdf-azul);
+  --br-state-focus-border-style-contrast-high: 2px solid var(--pmdf-amarelo);
+  --br-state-focus-border-style-contrast-low: 2px solid var(--pmdf-amarelo);
+  --br-state-focus-easing-in: cubic-bezier(0.2, 0, 0, 1); /* sem efeito elástico (PMDF DS, Movimento) */
+
+  /* ---- 3. Desvios de identidade (ADR-0002) -------------------------------- */
+  /* Tipografia: família da PMDF no lugar da Noto (gov.br v4) */
+  --br-typography-font-family-primary: "Myriad Pro", "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --br-typography-font-family-secondary: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --br-typography-font-style-default: 1rem/1.5 var(--pmdf-fonte);
+  --br-typography-font-style-paragraph: 400 1rem/1.5 var(--pmdf-fonte);
+  --br-typography-font-style-label: 600 0.8889rem/1.5 var(--pmdf-fonte);
+  --br-typography-font-style-legend: 600 1.125rem/1.5 var(--pmdf-fonte);
+  --br-typography-font-style-input: 400 1rem/1.5 var(--pmdf-fonte);
+  --br-header-font-style-subtitle: 400 0.8889rem/1.3 var(--pmdf-fonte);
+  --br-institutional-bar-font-style-secondary: 400 0.8125rem/1.2 var(--pmdf-fonte);
+  --br-footer-font-style-identification: 400 0.8889rem/1.5 var(--pmdf-fonte);
+  --br-tooltip-font-style: 400 0.8125rem/1.3 var(--pmdf-fonte);
+
+  /* Raios: botões sem pílula, cartões até 8 px */
+  --br-button-rounder: var(--pmdf-raio-controle);
+  --br-form-rounder-primary: var(--pmdf-raio-controle);
+  --br-card-rounder-default: var(--pmdf-raio-cartao);
+  --br-tag-rounder-default: var(--pmdf-raio-marca);
+  --br-tag-status-rounder-default: var(--pmdf-raio-marca);
+  --br-message-contextual-rounder: var(--pmdf-raio-controle);
+  --br-footer-rounder-default: var(--pmdf-raio-marca);
+
+  /* Sombras discretas, sem cor (PMDF DS: sem sombra colorida) */
+  --br-card-shadow-style-default: 0 1px 2px rgba(7, 29, 73, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] {
+    --br-state-hover-duration-in-default: 0ms;
+    --br-state-hover-duration-out: 0ms;
+    --br-state-focus-duration-in: 0ms;
+    --br-state-focus-duration-out: 0ms;
+  }
+}
