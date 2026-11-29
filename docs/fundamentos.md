@@ -94,7 +94,23 @@ O gov.br v4 trata áreas de fundo escuro com o **Modo Contraste**: o atributo `d
 - **Valores de contraste da PMDF**: texto branco; texto secundário `#CED3DD`; links brancos sublinhados; anel de foco amarelo; *hover* com véu branco de 10 % (o mesmo da navegação lateral da PMDF).
 - **Complemento**: o Modo Contraste do gov.br não troca as bordas; o tema acrescenta a divisória translúcida (`--pmdf-borda-contraste`).
 - **Cuidado técnico**: *tokens* de componente do gov.br declarados em `:root` (por exemplo, `--br-button-color-*`) são resolvidos na raiz e não acompanham o Modo Contraste; por isso, nas áreas de contraste, os componentes usam a variante de contraste do *token* de componente num bloco explícito ou os *tokens* de função no lugar ([`componentes.md`](componentes.md#modo-contraste-nos-componentes)).
-- **Não confundir** com o alto contraste do eMAG (seções 4.2 e 4.3), que é uma escolha do usuário para a página inteira e continua pendente (ver [`acessibilidade.md`](acessibilidade.md)).
+- **Não confundir** com o alto contraste do eMAG (seções 4.2 e 4.3), que é uma escolha do usuário para a página inteira (abaixo).
+
+### Alto contraste (eMAG 3.1, seção 4.2)
+
+Escolha do usuário na barra de acessibilidade, para todas as páginas: um bloco do tema, `:root[data-theme="light"][data-alto-contraste]`, só na tela, troca os papéis semânticos pelos valores da primeira folha de contraste do eMAG ([ADR-0010](adr/0010-barra-de-acessibilidade-alto-contraste-e-movimento.md)). O gov.br DS v4 prevê um tema de alto contraste que os *tokens* 4.0.0-next.39 ainda não trazem, e a PMDF não define um: vale o eMAG, como regra de acessibilidade.
+
+| Papel | Valor no alto contraste |
+| --- | --- |
+| Fundos (principal, secundário e de contraste) | Preto `#000000` |
+| Texto, ícones, bordas e contornos | Branco `#FFFFFF` |
+| *Links*, botões, item ativo e anel de foco | Amarelo `#FFF333` (*links* sublinhados), com texto preto sobre o amarelo |
+| Estados (traço e marca) | Erro `#FF7A7A`, alerta `#FFF333`, sucesso `#3DDC84`, informação branco; o texto dos estados continua branco |
+| Gráficos | O matiz de cada papel em tons com 7:1 ou mais sobre o preto; escala sequencial do preto (sempre com contorno) ao branco; escala divergente com os extremos saturados (vermelho e azul) |
+| Elevação | Sem sombra; a separação vem das bordas e do contorno de separação (`--pmdf-contorno-separacao`, 0 no tema claro) |
+| Marca da PMDF | Sobre placa branca (RIV 1.1) |
+
+Na impressão, vale o tema claro: o painel tira o alto contraste e redesenha os gráficos nas cores do papel.
 
 ### Pares de contraste verificados
 
@@ -192,6 +208,8 @@ O **menu de seções** fica plano enquanto está no fluxo da página e sobe para
 
 A saída continua mais curta que a entrada (100 ms, do gov.br). As atenuações elásticas do gov.br (no foco e no *hover* especial) foram substituídas: a PMDF não admite salto nem mola. Com movimento reduzido no sistema, as durações viram zero e os gráficos não animam.
 
+**Controle na página** (gov.br DS 3.7.0, Movimento): o botão “Sem animações”, na barra de acessibilidade, aplica o mesmo bloco de durações zeradas que a preferência de movimento reduzido do sistema e desliga a animação dos gráficos; a escolha fica no endereço (`?movimento=reduzido`).
+
 **Nada se move ou se atualiza sozinho sem controle** (WCAG 2.2.2; gov.br DS 3.7.0, Movimento). A única animação que se repete é o pulso do indicador “carregando”, limitado a três ciclos (3,6 s), abaixo dos 5 s a partir dos quais um movimento automático precisa de pausa; depois o ponto para, e o texto continua dizendo que o painel está conectando. A leitura ao vivo, que se repete a cada 5 minutos e redesenha o painel quando a planilha muda, tem o botão “Pausar atualização automática” no cabeçalho; com a pausa, o status passa a “Atualização pausada”, e o botão “Atualizar dados” continua lendo a planilha a pedido.
 
 ## Estado
@@ -212,12 +230,13 @@ A saída continua mais curta que a entrada (100 ms, do gov.br). As atenuações 
 ## Iconografia
 
 - **Conjunto**: Lucide (licença ISC), decisão da PMDF (ADR-0002 do PMDF DS), no lugar do Font Awesome 6 do gov.br. Os ícones ficam numa folha de símbolos SVG no próprio HTML.
-- **Tamanhos** da grade da PMDF: 16 px (no texto e no chip, traço 1,75), 20 px (botão e campo, inclusive a seta da seleção) e 24 px (mensagem), traço 2. O ícone do chip passou de 14 para 16 px e o de “Ver dados em tabela”, de 18 para 20 px.
+- **Tamanhos** da grade da PMDF: 16 px (no texto e no chip, traço 1,75), 20 px (botão e campo, inclusive a seta da seleção), 24 px (mensagem e símbolo de acessibilidade) e 32 px (estado sem dados; 24 px no celular), traço 2. O ícone do chip passou de 14 para 16 px e o de “Ver dados em tabela”, de 18 para 20 px.
+- **Ilustração**: o painel não usa as ilustrações do gov.br (pacote 1.0.0, licença CC0), que trazem a paleta do governo federal; o Estado da PMDF usa ícone, e a página de erro, a marca da PMDF ([ADR-0012](adr/0012-templates-e-dashboard.md)).
 - **Regras do gov.br**: ícone decorativo com `aria-hidden="true"`; ícone acompanha texto; controle só com ícone tem `aria-label` (conferido pelo teste).
 
 ## Tema
 
-O painel oferece o tema claro e o modo de impressão (preto sobre branco, sem sombras). O tema escuro, opcional para sistemas administrativos segundo a PMDF, não é oferecido. Como os componentes usam só papéis semânticos, um tema escuro passa a ser um bloco de valores no tema, sem mudança nos componentes.
+O painel oferece o tema claro, o alto contraste do eMAG (escolha do usuário, acima) e o modo de impressão (preto sobre branco, sem sombras). O tema escuro, opcional para sistemas administrativos segundo a PMDF, não é oferecido. Como os componentes usam só papéis semânticos, um tema escuro passa a ser um bloco de valores no tema, sem mudança nos componentes.
 
 ## Correspondência de nomes
 
@@ -260,7 +279,7 @@ Em 29/11/2026, o autor enviou as páginas de fundamentos visuais (Cores, Espaça
 | Elevação | Itens da mesma camada não ocupam o mesmo espaço | Menu (topo) e botão flutuante (canto inferior) na camada fixa, sem se sobrepor; o rodapé reserva a folga do botão | Conforme |
 | Movimento | Durações de 0,1 a 1 s; animações de interface “muito rápidas” ou “rápidas”; saída mais curta que a entrada | 120, 200 e 300 ms; saída de 100 ms | Valor da PMDF |
 | Movimento | Controle de pausa para movimento automático por mais de 5 s, “como conteúdos dinâmicos com atualizações automáticas” | Botão “Pausar atualização automática” na leitura ao vivo; pulso do carregamento parado em 3,6 s | **Corrigido na 3.4.0** (WCAG 2.2.2) |
-| Movimento | Opção explícita para ativar ou desativar as animações | Preferência de movimento reduzido do sistema | Parcial: controle na página na etapa de padrões |
+| Movimento | Opção explícita para ativar ou desativar as animações | Botão “Sem animações” na barra de acessibilidade, além da preferência de movimento reduzido do sistema | **Atendido na 3.5.0** |
 | Movimento | Animação nunca como única fonte de informação | Status sempre em texto, além do pulso | Conforme |
 | Tipografia | Rawline, base de 14 px, escala Minor Third (1,2), entrelinhas 1,15 e 1,45 | Família, escala e estilos da PMDF; base de 16 px | Valor da PMDF (RIV 1.15) e acessibilidade |
 | Tipografia | Unidades relativas, para o usuário mudar o tamanho do texto | Escala da PMDF em `rem` | Conforme |
@@ -269,12 +288,12 @@ Em 29/11/2026, o autor enviou as páginas de fundamentos visuais (Cores, Espaça
 ## Verificação
 
 - [`tests/fundamentos.test.mjs`](../tests/fundamentos.test.mjs): primitivos fora dos componentes e do `graficos.js`; 42 pares de contraste; Modo Contraste (arquivo, posição e áreas marcadas, e valor da PMDF para todo *token* que o painel usa e o modo troca); estilos tipográficos (escala, pesos, caixa-alta, uso); espaçamento, bordas, raios, opacidades, camadas, sombras e transições só por *token*; níveis de elevação; movimento reduzido; estados; ícones.
-- `npm run test:a11y`: axe-core sem violações em quatro estados da página (demonstração em tela larga e no celular, planilha não configurada e leitura ao vivo), com a pausa da atualização automática acionada.
+- `npm run test:a11y`: axe-core sem violações na demonstração (tela larga e celular), no alto contraste e sem animações, com a planilha não configurada, na leitura ao vivo (com a pausa acionada) e nas páginas de acessibilidade e de erro, nos dois temas.
+- Alto contraste: valores do eMAG e 7:1 ou mais em 20 pares de texto e em todas as marcas de foco, estado e gráfico, com as escalas sem degraus repetidos (`fundamentos.test.mjs`).
 - Comparação visual com a versão 3.1.0 em seis estados da página, em componentes isolados e nos estados de foco, *hover* e pressionado. As diferenças encontradas são as intencionais descritas aqui e no [CHANGELOG](../CHANGELOG.md).
 
 ## Limitações
 
 - O gov.br DS v4 está em pré-lançamento (*tokens* 4.0.0-next.39); as diretrizes de fundamentos do sítio da v4 são uma aplicação de página única, consultadas pelos documentos do monorrepositório e pelos próprios *tokens*. As páginas de fundamentos da 3.7.0 foram conferidas na versão 3.4.0 (seção anterior).
-- Não há, na página, um controle próprio para desligar as animações (a 3.7.0 o recomenda): vale a preferência de movimento reduzido do sistema. O controle fica para a barra de acessibilidade, na etapa de padrões.
 - Os valores da PMDF vêm da versão de referência do PMDF Design System; a Myriad Pro não é distribuída.
 - O *hover* dos componentes preenchidos é instantâneo (a sobreposição por imagem de fundo não tem transição); o dos links de texto tem a transição de 120 ms.

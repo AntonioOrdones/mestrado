@@ -18,6 +18,8 @@ Este documento explica que dados o painel usa, como o anonimato dos participante
 
 O painel **não usa *cookies*, não armazena nada no navegador, não tem ferramentas de rastreamento ou estatística de acesso** e só se comunica com o endpoint de planilhas do Google (ou, no modo intranet, com o próprio servidor). A política de segurança de conteúdo (`Content-Security-Policy`) da página bloqueia qualquer outro destino.
 
+As escolhas da barra de acessibilidade (alto contraste e sem animações) ficam só no endereço da página (`?contraste=alto`, `?movimento=reduzido`), que o próprio navegador mostra e que vai junto nos *links* entre as páginas do painel; nada é gravado no computador, e o endereço não identifica ninguém. Pelo mesmo motivo, o tradutor de Libras (VLibras) não é embutido: o *widget* carregaria código de terceiros com coleta de métricas de uso a cada visita ([ADR-0011](adr/0011-vlibras.md)).
+
 ## 3. Fundamentos legais e éticos
 
 ### 3.1 Resolução CNS nº 510/2016

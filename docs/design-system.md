@@ -30,11 +30,13 @@ govbr-ds-tokens.css       tokens oficiais da v4, sem alteração (MIT, SERPRO), 
 assets/scss/  ──(npm run build:css)──►  assets/css/painel.min.css
   configuracoes/          prefixo das classes, pontos de quebra da v4, cromia da PMDF ($pmdf-cores)
                           e estilos tipográficos compostos ($estilos-tipograficos)
-  ferramentas/            mixins e funções: a-partir-de, impressao, tipografia, estado-hover,
-                          estado-pressionado, estado-desabilitado, foco-interno, cor-pmdf
+  ferramentas/            mixins e funções: a-partir-de, impressao, alto-contraste,
+                          movimento-reduzido, tipografia, estado-hover, estado-pressionado,
+                          estado-desabilitado, foco-interno, cor-pmdf
   tema/                   fontes e tema da PMDF, um bloco por fundamento: primitivos --pmdf-*,
                           papéis semânticos e valores da PMDF nos --br-* (fundamentos e
-                          componentes)
+                          componentes); bloco do alto contraste do eMAG (só na tela) e bloco
+                          de movimento reduzido (sistema ou "Sem animações")
   base/                   reset mínimo, elementos HTML e estados dos elementos nativos
   templates/              leiaute: contêiner e grade do gov.br, blocos de texto
   atomos/ moleculas/      componentes do painel (classes painel-*, tokens --painel-*), que
@@ -44,6 +46,8 @@ assets/scss/  ──(npm run build:css)──►  assets/css/painel.min.css
         ▼
 govbr-ds-contraste.css    Modo Contraste oficial do tema claro (data-contrast="enabled"), por último
 ```
+
+As três páginas (painel, recursos de acessibilidade e erro) usam a mesma folha e as mesmas partes: barra institucional com a barra de acessibilidade, cabeçalho e rodapé idênticos ([`padroes.md`](padroes.md)). O alto contraste e o movimento reduzido são atributos no elemento raiz (`data-alto-contraste`, `data-movimento="reduzido"`), postos pelo *script* de preferências antes da primeira pintura; o tema troca os *tokens*, e os componentes não mudam.
 
 Testes automáticos garantem que as cores literais fiquem só na cromia (`configuracoes/_marca.scss`) e no tema, que os componentes usem só papéis semânticos (nunca a cromia), que fontes, espaçamentos, bordas, raios, sombras, camadas e transições venham de *tokens*, que os pares de cor tenham o contraste exigido, que as *media queries* sejam *mobile first* e que toda classe usada na página exista no CSS compilado. Convenções de nomes e de componentes em [`boas-praticas.md`](boas-praticas.md#construção-de-componentes).
 

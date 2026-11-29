@@ -115,13 +115,13 @@ O gov.br DS v4 usa pnpm e Jest; aqui são usados npm e `node:test`, por serem na
 | Regra do guia | Como o painel cumpre |
 | --- | --- |
 | ES6 | `const` e `let`, *arrow functions*, classes, *template literals*, `for…of`, `Map`. As vírgulas finais em chamadas de função, que o formatador da v4 acrescenta, são sintaxe ES2017; por isso o teste aceita até ES2017 e recusa o que vier depois |
-| Classe por componente, com `constructor(name, component)` | [`componentes.js`](../assets/js/componentes.js): `PainelStatus`, `PainelMenuSecoes` e `PainelFiltros`. O prefixo `BR` é dos componentes do gov.br; o painel usa `Painel` |
+| Classe por componente, com `constructor(name, component)` | [`componentes.js`](../assets/js/componentes.js): `PainelStatus`, `PainelMenuSecoes`, `PainelAtualizacaoAutomatica`, `PainelFiltros`, `PainelPreferencia` (botões da barra de acessibilidade), `PainelRolagem` (sombra das rolagens internas) e `PainelDica` (dica do botão só com ícone). O prefixo `BR` é dos componentes do gov.br; o painel usa `Painel`. As partes comuns às três páginas ficam em [`pagina.js`](../assets/js/pagina.js), e as preferências de alto contraste e de movimento, em [`preferencias.js`](../assets/js/preferencias.js), carregado no `<head>` |
 | `_setBehavior()` para ações e estados | Nos componentes que têm comportamento (menu e filtros) |
 | Instanciação em laço sobre a página, guardando as referências | Função `iniciar()` de `componentes.js` |
 | Métodos privados com `_` | `_setBehavior`, `_marcarVisivel`, `_mostrarLink`, `_avisar` |
 | Regras do ESLint | A v4 usa Biome, com a mesma configuração aqui. Regras do guia v3 com equivalente no Biome foram ligadas: `noConsole` (exceto `warn` e `error`), `noAlert`, `noDebugger`, `noParameterAssign`, `useConst`, `useTemplate`, `useDefaultSwitchClause`, `noUselessElse` |
 | Divergências entre v3 e v4 | `comma-dangle: never` e `object-curly-spacing: never` (v3) contra `trailingCommas: all` e `bracketSpacing: true` (v4): vale a v4. `sort-keys` (v3) não foi adotada: a v4 não a usa e ela reordenaria as configurações dos gráficos sem ganho de leitura |
-| Complexidade | Aviso do Biome (`noExcessiveCognitiveComplexity`), como na v4. Treze funções de gráficos e de análise passam do limite; ficam registradas como dívida técnica, porque desmembrá-las exige refazer a validação estatística |
+| Complexidade | Aviso do Biome (`noExcessiveCognitiveComplexity`), como na v4: nenhuma função acima do limite. As treze funções que passavam (análise, leitura de CSV e de carimbo, beta incompleta, KPIs, tabelas, padrões dos gráficos) foram divididas em funções menores na 3.5.0, com os resultados conferidos bit a bit antes e depois (todos os recortes da demonstração, casos de borda e a grade da beta incompleta) e a interface conferida em 13 estados |
 | JSDoc | Funções públicas documentadas; `npm run docs:js` gera a documentação em `jsdoc/` |
 | Módulos | *Scripts* clássicos, sem `import`/`export`, para a página abrir direto do disco (`file://`), conforme o [ADR-0001](adr/0001-pagina-estatica-sem-compilacao.md) |
 
@@ -180,5 +180,6 @@ Não se aplica: o painel nunca usou o gov.br DS 2.x.
 - **Fundamentos visuais**: concluídos na versão 3.2.0 ([`fundamentos.md`](fundamentos.md)).
 - **Componentes**: concluídos na versão 3.3.0 ([`componentes.md`](componentes.md)): diretriz e *tokens* de componente da v4, com os valores da PMDF. A troca pelo código oficial será avaliada quando a v4 publicar os componentes (critérios no [ADR-0008](adr/0008-componentes-do-govbr.md)).
 - **Conferência com a 3.7.0**: fundamentos visuais e utilitários conferidos na versão 3.4.0 ([`fundamentos.md`](fundamentos.md#conferência-com-o-govbr-ds-370), [`utilitarios.md`](utilitarios.md)).
-- **Padrões**: barra de acessibilidade com alto contraste (eMAG 4.2–4.3) e controle para desligar as animações (gov.br DS 3.7.0, Movimento), e avaliação do VLibras, que exige *script* externo e mudança na política de segurança.
-- **Dívida técnica**: reduzir a complexidade das treze funções sinalizadas pelo Biome.
+- **Padrões, *templates* e escrita**: concluídos na versão 3.5.0 ([`padroes.md`](padroes.md)): barra de acessibilidade com alto contraste (eMAG 4.2–4.3), controle para desligar as animações, página de recursos de acessibilidade, página de erro, estados sem dados, sombra das rolagens internas e conferência com o *template* de *dashboard*; o VLibras fica com o usuário, sem o *widget* na página ([ADR-0011](adr/0011-vlibras.md)).
+- **Próximo passo recomendado**: teste com pessoas com deficiência e com leitores de tela (NVDA, JAWS, VoiceOver e TalkBack).
+- **Dívida técnica**: resolvida na 3.5.0 (nenhuma função acima do limite de complexidade do Biome).

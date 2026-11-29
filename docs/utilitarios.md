@@ -43,7 +43,7 @@ O único utilitário próprio é `painel-sem-caixa`, que tira da caixa-alta as l
 | Checkgroup | Caixa de seleção que marca e desmarca as filhas | Não se aplica: os filtros são de escolha única |
 | Dropdown | Lista suspensa ligada a um acionador | Não se aplica: os filtros usam o `<select>` nativo (variante “nativo” do Select da PMDF) |
 | Scrim | Véu de foco com semântica de diálogo, tecla Esc e foco preso | Véu dos atalhos de teclado, só em CSS, enquanto um atalho tem o foco. Não é diálogo (o véu some quando o foco sai), por isso não leva `role="dialog"` nem prende o foco |
-| Tooltip | Dica que aparece no acionador ao passar o mouse e ao receber o foco, posicionada pelo Popper | Dicas dos gráficos desenhadas pelo Chart.js, sempre com os mesmos números na tabela de dados. Nas células da matriz de correlações, o `title` é só conveniência para o mouse: r, número de respostas e valor-p de cada par ficam em “Ver dados em tabela” desde a versão 3.4.0. O Popper não é carregado |
+| Tooltip | Dica que aparece no acionador ao passar o mouse e ao receber o foco, posicionada pelo Popper | Dicas dos gráficos desenhadas pelo Chart.js, sempre com os mesmos números na tabela de dados. Nas células da matriz de correlações, o `title` é só conveniência para o mouse: r, número de respostas e valor-p de cada par ficam em “Ver dados em tabela” desde a versão 3.4.0. O botão só com ícone (“voltar ao início”) tem dica própria no *hover* e no foco, dispensável com Esc (`painel-dica`, desde a 3.5.0). O Popper não é carregado |
 
 ## Comportamentos de interface do painel
 
