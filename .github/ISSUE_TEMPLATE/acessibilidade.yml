@@ -1,0 +1,20 @@
+name: Problema de acessibilidade
+description: Uma barreira de uso com teclado, leitor de tela, ampliação ou contraste.
+labels: [acessibilidade]
+body:
+  - type: textarea
+    id: barreira
+    attributes:
+      label: Qual é a barreira?
+    validations:
+      required: true
+  - type: input
+    id: tecnologia
+    attributes:
+      label: Navegador e tecnologia assistiva
+      placeholder: "Firefox 133 com NVDA 2024.4"
+  - type: input
+    id: secao
+    attributes:
+      label: Seção do painel
+      placeholder: "06 · Notas por pergunta"

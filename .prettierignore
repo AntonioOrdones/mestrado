@@ -1,0 +1,12 @@
+# Mesmos ignorados do gov.br DS v4, mais as pastas deste repositório
+**/node_modules
+**/_site
+**/package-lock.json
+**/*.png
+**/*.svg
+**/*.woff2
+**/*.md
+**/LICENSE
+assets/vendor
+assets/css
+dados

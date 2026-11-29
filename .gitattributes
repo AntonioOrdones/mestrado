@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+*.pdf binary
+*.gs linguist-language=JavaScript
+assets/vendor/** linguist-vendored
+dados/demonstracao.js linguist-generated
+
+# Arquivos gerados: recolhidos nas revisões do GitHub (o CSS é compilado de assets/scss/)
+assets/css/painel.css linguist-generated=true
+assets/css/painel.min.css linguist-generated=true
+package-lock.json linguist-generated=true

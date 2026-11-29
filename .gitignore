@@ -1,0 +1,29 @@
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Node e Python
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Saídas temporárias e documentação gerada (npm run docs:sass / docs:js)
+_site/
+sassdoc/
+jsdoc/
+*.log
+
+# NUNCA versionar dados reais da pesquisa
+respostas*.csv
+respostas*.xlsx
+*Respostas*.csv
+*Respostas*.xlsx
+*(Respostas)*
+export*.csv
+dados/privado/
+dados/*.xlsx

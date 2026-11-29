@@ -137,7 +137,7 @@ O teste calcula, a partir do tema, a razão de contraste (WCAG 2.x) de 30 pares 
 | `subtitulo-grande`, `subtitulo`, `subtitulo-pequeno` | 18, 16 e 15 px, 600, 1,25 | `heading4` a `heading6`, `legend` | reservados (sem uso direto) |
 | `apoio`, `meta`, `meta-forte`, `numeral`, `numeral-pequeno`, `selo` | 14 e 13 px; numerais condensados; selo de 11 px | subtítulo do cabeçalho, barra institucional, dica | textos de apoio, numerais e selos da licença |
 
-**Caixa-alta** só em faixa, sobretítulo, rótulo de dado e chip, sempre com o rastreio do estilo (regra da PMDF, conferida pelo teste).
+**Caixa-alta** só em faixa, sobretítulo, rótulo de dado e chip, sempre com o rastreio do estilo (regra da PMDF, conferida pelo teste). No cabeçalho das tabelas, que segue a tabela da PMDF, letras gregas e símbolos estatísticos (r, n, p) ficam fora da caixa-alta, porque a caixa muda o sentido: N é o efetivo; n, as respostas.
 
 **Base de 16 px também no celular.** O gov.br v4 usa 14 px até 991 px; a PMDF exige 16 px no celular (evita o *zoom* automático do iOS nos campos e melhora a leitura). Vale a orientação mais acessível.
 
@@ -165,12 +165,14 @@ A largura útil máxima é a da PMDF (1440 px). A densidade segue a PMDF (median
 | Nível (gov.br) | Valor do gov.br | Valor no painel (PMDF) | Onde |
 | --- | --- | --- | --- |
 | 0 | sem sombra | sem sombra | superfícies planas; tudo no papel |
-| 1 | `0 1px 1px` + `0 0 4px`, preto a 20 % | `0 1px 2px` azul a 6 % (cartão em repouso) | cartões, menu de seções fixo |
+| 1 | `0 1px 1px` + `0 0 4px`, preto a 20 % | `0 1px 2px` azul a 6 % (cartão em repouso) | cartões; mensagens globais (`--br-message-global-shadow-style`) |
 | 2 | `0 4px 4px` + `0 0 8px` | `0 4px 16px` azul a 14 % (flutuante) | botão “voltar ao início” |
-| 3 | `0 8px 8px` + `0 0 12px` | `-8px 0 32px` azul a 20 % (gaveta) | sem uso |
+| 3 | `0 8px 8px` + `0 0 12px` | `-8px 0 32px` azul a 20 % (gaveta); `0 8px 32px` no que fica preso ao topo | menu de seções enquanto está preso ao topo (`--br-header-shadow-style-fixed`) |
 | 4 | `0 12px 12px` + `0 0 16px` | `0 24px 64px` azul a 35 % (modal) | atalhos de teclado, só quando visíveis |
 
 As camadas (`z-index`) são as da PMDF, porque o gov.br não as define: fixa (10), suspensa (20), gaveta (30), modal (40), aviso (50) e dica (60).
+
+O **menu de seções** fica plano enquanto está no fluxo da página e sobe para o nível 3 só quando fica preso ao topo, cobrindo o conteúdo (o *script* põe a classe `fixo`). É o *sticky header* e o comportamento *content overflow* da Elevação do gov.br DS 3.7.0 (camada 3, só enquanto oculta o conteúdo) e o modo fixo do Header da v4 (nível 3). Como a sombra de nível 3 da PMDF é a da gaveta, projetada para a lateral, no elemento preso ao topo ela vai para baixo (`--pmdf-sombra-fixa-topo`): a 3.7.0 manda a direção da sombra acompanhar a borda da tela em que o elemento está.
 
 ## Superfície
 
@@ -183,12 +185,14 @@ As camadas (`z-index`) são as da PMDF, porque o gov.br não as define: fixa (10
 | *Token* (PMDF) | Valor | Papel do gov.br que recebe o valor |
 | --- | --- | --- |
 | `--pmdf-duracao-rapida` | 120 ms | entrada do *hover* e do foco |
-| `--pmdf-duracao-base` | 200 ms | (menu, dica, aba; sem uso) |
+| `--pmdf-duracao-base` | 200 ms | giro do identificador dos blocos recolhíveis; sombra do menu de seções ao ficar preso |
 | `--pmdf-duracao-lenta` | 300 ms | desenho dos gráficos |
 | `--pmdf-atenuacao-padrao` | `cubic-bezier(0.2, 0, 0, 1)` | entrada do *hover* e do foco, inclusive o *hover* especial |
 | `--pmdf-atenuacao-saida` | `cubic-bezier(0.4, 0, 1, 1)` | saída do *hover* e do foco |
 
-A saída continua mais curta que a entrada (100 ms, do gov.br). As atenuações elásticas do gov.br (no foco e no *hover* especial) foram substituídas: a PMDF não admite salto nem mola. Com movimento reduzido no sistema, as durações viram zero e os gráficos não animam; a única animação contínua é o pulso do indicador “carregando”, que também some.
+A saída continua mais curta que a entrada (100 ms, do gov.br). As atenuações elásticas do gov.br (no foco e no *hover* especial) foram substituídas: a PMDF não admite salto nem mola. Com movimento reduzido no sistema, as durações viram zero e os gráficos não animam.
+
+**Nada se move ou se atualiza sozinho sem controle** (WCAG 2.2.2; gov.br DS 3.7.0, Movimento). A única animação que se repete é o pulso do indicador “carregando”, limitado a três ciclos (3,6 s), abaixo dos 5 s a partir dos quais um movimento automático precisa de pausa; depois o ponto para, e o texto continua dizendo que o painel está conectando. A leitura ao vivo, que se repete a cada 5 minutos e redesenha o painel quando a planilha muda, tem o botão “Pausar atualização automática” no cabeçalho; com a pausa, o status passa a “Atualização pausada”, e o botão “Atualizar dados” continua lendo a planilha a pedido.
 
 ## Estado
 
@@ -230,14 +234,47 @@ O painel oferece o tema claro e o modo de impressão (preto sobre branco, sem so
 | `--pmdf-estilo-<nome>` | `text-<nome>` | `--br-typography-font-style-*` |
 | `--pmdf-raio-marca`, `-controle`, `-cartao`, `-pilula` | `radius-sm`, `-md`, `-lg`, `-pill` | `--br-surface-rounder-*` |
 
+## Conferência com o gov.br DS 3.7.0
+
+Em 29/11/2026, o autor enviou as páginas de fundamentos visuais (Cores, Espaçamento, *Grid*, Superfície, Elevação, Movimento e Tipografia) e de utilitários (CSS e JavaScript) do gov.br DS 3.7.0, a versão publicada no sítio `gov.br/ds`. Pela precedência do [ADR-0002](adr/0002-precedencia-dos-padroes-visuais.md), a v4 vale onde orienta; a 3.7.0 vale onde a v4 é silente; e a PMDF continua dando os valores ([ADR-0007](adr/0007-fundamentos-visuais.md)). A conferência, regra a regra, está abaixo; a decisão, no [ADR-0009](adr/0009-conferencia-govbr-3-7-e-utilitarios.md); os utilitários, em [`utilitarios.md`](utilitarios.md).
+
+| Fundamento (3.7.0) | Regra | No painel | Situação |
+| --- | --- | --- | --- |
+| Cores | Funções de superfície, leitura, interação e *feedback*, com cor principal e alternativa | Funções do gov.br v4 com a cromia da PMDF (seção [Cor](#cor)) | Valor da PMDF |
+| Cores | Contraste AA: 4,5:1 no texto; 3:1 em texto grande, ícones e bordas | 30 pares de texto e 12 não textuais, calculados pelo teste | Conforme |
+| Cores | Texto `#333333` no fundo claro e branco no escuro; interação `#1351B4` e `#C5D4EB` | Texto `#1C2230`, interação no azul `#071D49` e branco no Modo Contraste | Valor da PMDF |
+| Espaçamento | Escalas Layout (8 px) e Ajuste (4 px); espaçamento padrão 0 | As mesmas escalas (`--br-spacing-layout-*`, `--br-spacing-adjust-*`); reset a 0 | Conforme |
+| Espaçamento | “Apenas textos e ícones podem utilizar a escala Ajuste” | A v4 usa o Ajuste também em densidades de componentes (`--br-header-density-spacious`, `--br-divider-density-regular`); o painel o usa em espaços finos (texto, ícone, recuo de controles e células) e o Layout entre blocos | v4 prevalece |
+| Espaçamento | Margens adjacentes não se somam; prevalece a maior; `box-sizing: border-box` | Colapso de margens do CSS, vãos (`gap`) e `border-box` na base | Conforme |
+| *Grid* | Pontos de quebra 576, 992, 1280 e 1600 px; 4, 8 e 12 colunas | Os mesmos pontos de quebra (v4); grades de 1 a 3 colunas por componente | Conforme |
+| *Grid* | Margens de 8 e 40 px; medianizes de 16, 24 e 40 px | Margens e medianizes da v4, na densidade da PMDF (16 e 24 px); largura útil de 1440 px | v4 e PMDF prevalecem |
+| *Grid* | Sangria só para elementos visuais; flutuantes fora da *grid* | Fundos das faixas e do rodapé de borda a borda, conteúdo no contêiner; botão “voltar ao início” fora da grade | Conforme |
+| Superfície | Espessuras 0, 1, 2 e 4 px; cantos 0, 4, 8, 16 px e pílula | Espessuras do gov.br; cantos da PMDF (4, 6 e 8 px) | Valor da PMDF |
+| Superfície | Opacidades de 0,16 a 0,85 | *Tokens* de opacidade da v4 | Conforme |
+| Superfície | Véu (*scrim*) preto a 45 %; cautela com véu colorido, que cria matizes | Véu dos atalhos no azul a 55 %, o *overlay* que a própria PMDF define para modal e gaveta | Valor da PMDF |
+| Elevação | Camada 0 sem sombra (formulário, botões, *tags*, tabela, mensagem, rodapé) | Sem sombra, exceto a mensagem global, a que a v4 dá o nível 1 | v4 prevalece |
+| Elevação | Camada 1: cabeçalho, menu fixo, cartão | Cartões no nível 1; cabeçalho no nível 0, como define a v4 (`--br-header-shadow-style-default`) | v4 prevalece |
+| Elevação | Camada 3: *sticky header*; *content overflow*: sobe de camada só enquanto oculta o conteúdo | Menu de seções plano no fluxo e no nível 3 quando preso ao topo | **Corrigido na 3.4.0** (era nível 1 o tempo todo) |
+| Elevação | A direção da sombra acompanha a borda da tela | No que fica preso ao topo, a sombra vai para baixo | **Corrigido na 3.4.0** |
+| Elevação | Camada 4: dica, modal | Atalhos de teclado no nível 4; a dica dos gráficos é desenhada no *canvas* pelo Chart.js, sem sombra (a superfície escura já a separa do fundo) | Desvio documentado |
+| Elevação | Itens da mesma camada não ocupam o mesmo espaço | Menu (topo) e botão flutuante (canto inferior) na camada fixa, sem se sobrepor; o rodapé reserva a folga do botão | Conforme |
+| Movimento | Durações de 0,1 a 1 s; animações de interface “muito rápidas” ou “rápidas”; saída mais curta que a entrada | 120, 200 e 300 ms; saída de 100 ms | Valor da PMDF |
+| Movimento | Controle de pausa para movimento automático por mais de 5 s, “como conteúdos dinâmicos com atualizações automáticas” | Botão “Pausar atualização automática” na leitura ao vivo; pulso do carregamento parado em 3,6 s | **Corrigido na 3.4.0** (WCAG 2.2.2) |
+| Movimento | Opção explícita para ativar ou desativar as animações | Preferência de movimento reduzido do sistema | Parcial: controle na página na etapa de padrões |
+| Movimento | Animação nunca como única fonte de informação | Status sempre em texto, além do pulso | Conforme |
+| Tipografia | Rawline, base de 14 px, escala Minor Third (1,2), entrelinhas 1,15 e 1,45 | Família, escala e estilos da PMDF; base de 16 px | Valor da PMDF (RIV 1.15) e acessibilidade |
+| Tipografia | Unidades relativas, para o usuário mudar o tamanho do texto | Escala da PMDF em `rem` | Conforme |
+| Tipografia | Semântica dos elementos de texto | Títulos h1 a h3; siglas dos temas na matriz de correlações como `abbr`, com o nome por extenso (eMAG 3.1, recomendação 3.12) | **Corrigido na 3.4.0** (siglas) |
+
 ## Verificação
 
 - [`tests/fundamentos.test.mjs`](../tests/fundamentos.test.mjs): primitivos fora dos componentes e do `graficos.js`; 42 pares de contraste; Modo Contraste (arquivo, posição e áreas marcadas, e valor da PMDF para todo *token* que o painel usa e o modo troca); estilos tipográficos (escala, pesos, caixa-alta, uso); espaçamento, bordas, raios, opacidades, camadas, sombras e transições só por *token*; níveis de elevação; movimento reduzido; estados; ícones.
-- `npm run test:a11y`: axe-core sem violações nos três estados da página.
+- `npm run test:a11y`: axe-core sem violações em quatro estados da página (demonstração em tela larga e no celular, planilha não configurada e leitura ao vivo), com a pausa da atualização automática acionada.
 - Comparação visual com a versão 3.1.0 em seis estados da página, em componentes isolados e nos estados de foco, *hover* e pressionado. As diferenças encontradas são as intencionais descritas aqui e no [CHANGELOG](../CHANGELOG.md).
 
 ## Limitações
 
-- O gov.br DS v4 está em pré-lançamento (*tokens* 4.0.0-next.39); as diretrizes de fundamentos do sítio da v4 são uma aplicação de página única, consultadas pelos documentos do monorrepositório e pelos próprios *tokens*.
+- O gov.br DS v4 está em pré-lançamento (*tokens* 4.0.0-next.39); as diretrizes de fundamentos do sítio da v4 são uma aplicação de página única, consultadas pelos documentos do monorrepositório e pelos próprios *tokens*. As páginas de fundamentos da 3.7.0 foram conferidas na versão 3.4.0 (seção anterior).
+- Não há, na página, um controle próprio para desligar as animações (a 3.7.0 o recomenda): vale a preferência de movimento reduzido do sistema. O controle fica para a barra de acessibilidade, na etapa de padrões.
 - Os valores da PMDF vêm da versão de referência do PMDF Design System; a Myriad Pro não é distribuída.
 - O *hover* dos componentes preenchidos é instantâneo (a sobreposição por imagem de fundo não tem transição); o dos links de texto tem a transição de 120 ms.

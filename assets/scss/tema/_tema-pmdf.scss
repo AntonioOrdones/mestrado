@@ -59,6 +59,10 @@
   --pmdf-sombra-gaveta: -8px 0 32px rgba(7, 29, 73, 0.2);
   --pmdf-sombra-modal: 0 24px 64px rgba(7, 29, 73, 0.35);
 
+  // Sombra da gaveta voltada para baixo, para o que fica preso ao topo da tela (gov.br DS
+  // 3.7.0, Elevação: a direção da sombra acompanha a borda da tela em que o elemento está)
+  --pmdf-sombra-fixa-topo: 0 8px 32px rgba(7, 29, 73, 0.2);
+
   // Véu atrás de modal, gaveta e atalhos (PMDF DS: azul a 55 %)
   --pmdf-veu: rgba(7, 29, 73, 0.55);
 
@@ -328,6 +332,11 @@
 
   // Tag (chip da PMDF): recuo horizontal de 8 px; a altura de 22 px vem do estilo "chip"
   --br-tag-padding-default: var(--br-spacing-layout-1);
+
+  // Cabeçalho fixo (v4, Header, modo fixo: nível 3), usado pelo menu de seções quando fica
+  // preso ao topo: a sombra de nível 3 da PMDF é a da gaveta, que vai para a lateral; aqui
+  // ela vai para baixo
+  --br-header-shadow-style-fixed: var(--pmdf-sombra-fixa-topo);
 
   // Status do cabeçalho: o status de ambiente da PMDF (demonstração, não configurado) é o
   // amarelo com texto azul, como o chip de atenção

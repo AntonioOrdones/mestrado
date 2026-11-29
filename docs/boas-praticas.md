@@ -14,6 +14,7 @@ npm run verificar # lint, compilação do CSS, testes e acessibilidade
 | Fonte | Versão | O que dela se aplica |
 | --- | --- | --- |
 | gov.br DS, seção “Guias e Boas Práticas” (`gov.br/ds`) | 3.7.0 | Boas práticas de HTML, de CSS, acessibilidade no código HTML, codificação JavaScript e Sass, WAI-ARIA, navegadores suportados, construção de componentes |
+| gov.br DS, “Fundamentos Visuais” e “Utilitários” (`gov.br/ds`) | 3.7.0 | Conferência dos fundamentos e dos utilitários CSS e JavaScript onde a v4 não orienta ([`fundamentos.md`](fundamentos.md#conferência-com-o-govbr-ds-370), [`utilitarios.md`](utilitarios.md)) |
 | gov.br DS v4, monorrepositório (`govbr-ds`, projeto `design`) | 4.0.0-next.39 | Biome, Prettier, stylelint, markdownlint, cspell, commitlint, lint-staged, PostCSS, Sass, testes de acessibilidade com axe-core e pontos de quebra |
 | gov.br DS v4, pacote `core` | 4.0.0-next.11 | Regras de cor do stylelint, presets do html-validate e lista de navegadores do autoprefixer |
 | Manuais orientadores do gov.br (SECOM, 2020) | 1.0 | Diretrizes (linguagem, infográficos, tagueamento), SEO; Publicação e Migração não se aplicam (ver adiante) |
@@ -178,5 +179,6 @@ Não se aplica: o painel nunca usou o gov.br DS 2.x.
 
 - **Fundamentos visuais**: concluídos na versão 3.2.0 ([`fundamentos.md`](fundamentos.md)).
 - **Componentes**: concluídos na versão 3.3.0 ([`componentes.md`](componentes.md)): diretriz e *tokens* de componente da v4, com os valores da PMDF. A troca pelo código oficial será avaliada quando a v4 publicar os componentes (critérios no [ADR-0008](adr/0008-componentes-do-govbr.md)).
-- **Padrões**: barra de acessibilidade com alto contraste (eMAG 4.2–4.3) e avaliação do VLibras, que exige *script* externo e mudança na política de segurança.
+- **Conferência com a 3.7.0**: fundamentos visuais e utilitários conferidos na versão 3.4.0 ([`fundamentos.md`](fundamentos.md#conferência-com-o-govbr-ds-370), [`utilitarios.md`](utilitarios.md)).
+- **Padrões**: barra de acessibilidade com alto contraste (eMAG 4.2–4.3) e controle para desligar as animações (gov.br DS 3.7.0, Movimento), e avaliação do VLibras, que exige *script* externo e mudança na política de segurança.
 - **Dívida técnica**: reduzir a complexidade das treze funções sinalizadas pelo Biome.

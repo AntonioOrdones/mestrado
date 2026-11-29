@@ -1,0 +1,8 @@
+# SassDoc (gov.br DS, "Codificação Sass"): npm run docs:sass gera a documentação em sassdoc/.
+dest: ./sassdoc
+groups:
+  "01": Configurações globais
+  "02": Uso genérico
+  "03": Utilitários
+  "04": Uso específico
+  "05": Obsoleto

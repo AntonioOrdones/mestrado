@@ -100,6 +100,7 @@
   --pmdf-sombra-flutuante: 0 4px 16px rgba(7, 29, 73, 0.14);
   --pmdf-sombra-gaveta: -8px 0 32px rgba(7, 29, 73, 0.2);
   --pmdf-sombra-modal: 0 24px 64px rgba(7, 29, 73, 0.35);
+  --pmdf-sombra-fixa-topo: 0 8px 32px rgba(7, 29, 73, 0.2);
   --pmdf-veu: rgba(7, 29, 73, 0.55);
   --pmdf-contorno-sobre-azul: rgba(255, 255, 255, 0.35);
   --pmdf-duracao-rapida: 120ms;
@@ -291,6 +292,7 @@
   --br-button-border-style-contrast-secondary: var(--br-surface-border-width-sm) solid var(--pmdf-contorno-sobre-azul);
   --br-button-color-foreground-main-tertiary: var(--br-color-foreground-main-primary);
   --br-tag-padding-default: var(--br-spacing-layout-1);
+  --br-header-shadow-style-fixed: var(--pmdf-sombra-fixa-topo);
   --br-header-color-background-status: var(--br-state-alert-color-default);
   --br-header-color-foreground-status: var(--br-state-alert-color-foreground);
   --br-skip-link-color-scrim: var(--pmdf-veu);
@@ -361,6 +363,13 @@ em {
 strong,
 b {
   font-weight: var(--br-typography-font-weight-bold);
+}
+
+abbr[title] {
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted;
+  text-underline-offset: 0.15em;
+  cursor: help;
 }
 
 ul,
@@ -728,7 +737,7 @@ button:disabled {
   animation: var(--painel-status-ponto-animacao);
 }
 .painel-status.carregando {
-  --painel-status-ponto-animacao: painel-pulso 1.2s var(--pmdf-atenuacao-padrao) infinite;
+  --painel-status-ponto-animacao: painel-pulso 1.2s var(--pmdf-atenuacao-padrao) 3;
 }
 .painel-status.ao-vivo {
   --painel-status-ponto: var(--pmdf-estado-informacao-traco);
@@ -1673,7 +1682,14 @@ button:disabled {
   z-index: var(--pmdf-camada-fixa);
   background: var(--br-color-background-main-primary);
   border-bottom: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
-  box-shadow: var(--br-elevation-shadow-style-level1);
+  box-shadow: var(--br-header-shadow-style-default);
+  transition: box-shadow var(--pmdf-duracao-base) var(--pmdf-atenuacao-padrao);
+}
+.painel-menu-secoes.fixo {
+  box-shadow: var(--br-header-shadow-style-fixed);
+}
+.painel-menu-secoes-marca {
+  block-size: 0;
 }
 .painel-menu-secoes-interno {
   display: flex;

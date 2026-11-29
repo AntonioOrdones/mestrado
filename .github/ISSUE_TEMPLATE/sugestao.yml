@@ -1,0 +1,14 @@
+name: Sugestão
+description: Uma ideia para melhorar o painel ou a documentação.
+labels: [sugestão]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: O que você sugere?
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Que problema isso resolve?

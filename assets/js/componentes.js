@@ -43,8 +43,10 @@
   }
 
   /**
-   * Menu de seções: marca com aria-current a seção visível na tela e mantém o link ativo
-   * à vista quando a lista rola na horizontal (celular).
+   * Menu de seções: marca com aria-current a seção visível na tela, mantém o link ativo
+   * à vista quando a lista rola na horizontal (celular) e recebe a classe "fixo" enquanto
+   * está preso ao topo, por cima do conteúdo (gov.br DS 3.7.0, Elevação: a navegação
+   * presa ao topo sobe de camada só enquanto cobre o conteúdo).
    */
   class PainelMenuSecoes {
     /**
@@ -62,7 +64,10 @@
       this._setBehavior();
     }
 
-    /** Observa as seções ligadas ao menu (sem IntersectionObserver, o menu só não destaca). */
+    /**
+     * Observa as seções ligadas ao menu e a posição do próprio menu (sem IntersectionObserver,
+     * o menu só não destaca a seção nem muda de elevação).
+     */
     _setBehavior() {
       if (!('IntersectionObserver' in window)) return;
       const observador = new IntersectionObserver(
@@ -75,6 +80,24 @@
         const secao = document.getElementById(id);
         if (secao) observador.observe(secao);
       }
+      this._observarFixacao();
+    }
+
+    /**
+     * Uma marca sem altura, logo antes do menu, sai da tela pelo topo quando o menu fica
+     * preso: nesse momento ele recebe a classe "fixo" (e a sombra correspondente).
+     */
+    _observarFixacao() {
+      const marca = document.createElement('div');
+      marca.className = 'painel-menu-secoes-marca';
+      marca.setAttribute('aria-hidden', 'true');
+      this.component.before(marca);
+      const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+          this.component.classList.toggle('fixo', !entrada.isIntersecting && entrada.boundingClientRect.top < 0);
+        });
+      });
+      observador.observe(marca);
     }
 
     /**
@@ -102,6 +125,55 @@
       if (lista && lista.scrollWidth > lista.clientWidth) {
         lista.scrollTo({ left: link.offsetLeft - lista.clientWidth / 2 + link.offsetWidth / 2, behavior: 'auto' });
       }
+    }
+  }
+
+  /**
+   * Pausa e retomada da atualização automática (WCAG 2.2.2; gov.br DS 3.7.0, Movimento:
+   * conteúdo que se atualiza sozinho precisa de controle de pausa). O botão só aparece
+   * quando há atualização automática (leitura ao vivo); o rótulo e o ícone mudam com o
+   * estado, e o painel é avisado pelo evento painel:atualizacao-automatica.
+   */
+  class PainelAtualizacaoAutomatica {
+    /**
+     * @param {string} name - Nome do componente
+     * @param {HTMLButtonElement} component - Botão com data-acao="pausar-atualizacao"
+     */
+    constructor(name, component) {
+      this.name = name;
+      this.component = component;
+      this.rotulo = component.querySelector('[data-rotulo]');
+      this.icone = component.querySelector('use');
+      this.pausada = false;
+      this._setBehavior();
+    }
+
+    _setBehavior() {
+      this.component.addEventListener('click', () => {
+        this.definir(!this.pausada);
+        document.dispatchEvent(new CustomEvent('painel:atualizacao-automatica', { detail: { pausada: this.pausada } }));
+      });
+    }
+
+    /**
+     * Mostra o botão quando o painel se atualiza sozinho e o esconde nos demais modos.
+     * @param {boolean} disponivel
+     */
+    disponibilizar(disponivel) {
+      this.component.hidden = !disponivel;
+    }
+
+    /**
+     * Troca o estado, o rótulo e o ícone (o rótulo diz a ação que o botão fará).
+     * @param {boolean} pausada
+     */
+    definir(pausada) {
+      this.pausada = pausada;
+      if (this.rotulo) {
+        this.rotulo.textContent = pausada ? 'Retomar atualização automática' : 'Pausar atualização automática';
+        this.rotulo.setAttribute('data-rotulo', pausada ? 'retomar' : 'pausar');
+      }
+      if (this.icone) this.icone.setAttribute('href', pausada ? '#i-retomar' : '#i-pausar');
     }
   }
 
@@ -183,7 +255,8 @@
   /**
    * Procura os componentes na página e cria uma instância para cada um (gov.br DS,
    * "Instanciação"), guardando as referências.
-   * @returns {{status: PainelStatus[], menuSecoes: PainelMenuSecoes[], filtros: PainelFiltros[]}}
+   * @returns {{status: PainelStatus[], menuSecoes: PainelMenuSecoes[], filtros: PainelFiltros[],
+   *   atualizacao: PainelAtualizacaoAutomatica[]}}
    */
   function iniciar() {
     const statusList = [];
@@ -198,8 +271,12 @@
     for (const painelFiltros of window.document.querySelectorAll('.painel-filtros')) {
       filtrosList.push(new PainelFiltros('painel-filtros', painelFiltros));
     }
-    return { status: statusList, menuSecoes: menuSecoesList, filtros: filtrosList };
+    const atualizacaoList = [];
+    for (const botao of window.document.querySelectorAll('[data-acao="pausar-atualizacao"]')) {
+      atualizacaoList.push(new PainelAtualizacaoAutomatica('painel-atualizacao-automatica', botao));
+    }
+    return { status: statusList, menuSecoes: menuSecoesList, filtros: filtrosList, atualizacao: atualizacaoList };
   }
 
-  window.PainelComponentes = { PainelStatus, PainelMenuSecoes, PainelFiltros, iniciar };
+  window.PainelComponentes = { PainelStatus, PainelMenuSecoes, PainelFiltros, PainelAtualizacaoAutomatica, iniciar };
 })();

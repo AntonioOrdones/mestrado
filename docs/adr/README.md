@@ -12,5 +12,6 @@ Cada registro descreve uma decisão relevante, o contexto em que foi tomada, as 
 | [0006](0006-ferramental-e-boas-praticas-do-govbr.md) | Ferramental e boas práticas de código do gov.br DS (Sass, Biome, stylelint, classes e componentes) | Aceita (alternativa revista pela 0008) |
 | [0007](0007-fundamentos-visuais.md) | Fundamentos visuais: papéis do gov.br DS, valores da PMDF, componentes só com *tokens* semânticos e Modo Contraste | Aceita |
 | [0008](0008-componentes-do-govbr.md) | Componentes: diretriz e *tokens* de componente do gov.br DS v4 no código do painel, com os valores da PMDF; nada do código da v3 | Aceita |
+| [0009](0009-conferencia-govbr-3-7-e-utilitarios.md) | Conferência com os fundamentos e utilitários do gov.br DS 3.7.0: pausa da atualização automática, pulso finito, matriz sem depender do mouse, elevação do menu preso; utilitários não carregados | Aceita |
 
 Para propor uma nova decisão, copie um registro existente, use o próximo número e abra um *pull request*.

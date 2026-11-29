@@ -1,0 +1,51 @@
+# Publica o painel no GitHub Pages a cada envio para main.
+# Ative em Settings > Pages > Build and deployment > Source: GitHub Actions.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      HUSKY: "0"
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Compilar o CSS e testar antes de publicar
+        run: |
+          npm run build:css
+          npm test
+      - name: Montar o site (só os arquivos públicos)
+        run: |
+          mkdir -p _site
+          cp -r index.html assets dados docs LICENSE README.md AVISOS-DE-TERCEIROS.md _site/
+          rm -rf _site/assets/scss
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

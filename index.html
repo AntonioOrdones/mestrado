@@ -83,6 +83,15 @@
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
       </symbol>
       <symbol id="i-abrir" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-pausar" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="10" x2="10" y1="15" y2="9" />
+        <line x1="14" x2="14" y1="15" y2="9" />
+      </symbol>
+      <symbol id="i-retomar" viewBox="0 0 24 24">
+        <path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" />
+        <circle cx="12" cy="12" r="10" />
+      </symbol>
       <symbol id="i-topo" viewBox="0 0 24 24">
         <path d="m5 12 7-7 7 7" />
         <path d="M12 19V5" />
@@ -168,6 +177,10 @@
           <span class="painel-status-texto">Conectando à planilha…</span>
         </p>
         <div class="painel-cabecalho-acoes">
+          <button type="button" class="painel-botao terciario" data-acao="pausar-atualizacao" hidden>
+            <svg class="painel-icone" aria-hidden="true"><use href="#i-pausar" /></svg>
+            <span data-rotulo="pausar">Pausar atualização automática</span>
+          </button>
           <button type="button" class="painel-botao secundario" data-acao="atualizar">
             <svg class="painel-icone" aria-hidden="true"><use href="#i-atualizar" /></svg>
             Atualizar dados
@@ -786,9 +799,15 @@
                   </li>
                 </ul>
                 <p class="painel-grafico-nota">
-                  Faixas de leitura de Hinkle, Wiersma e Jurs (2003). Passe o mouse sobre uma célula para ver o número
-                  de respostas e o valor-p.
+                  Faixas de leitura de Hinkle, Wiersma e Jurs (2003). O número de respostas e o valor-p de cada par
+                  estão em “Ver dados em tabela” (com o mouse, aparecem também sobre a célula).
                 </p>
+                <details class="painel-tabela-dados">
+                  <summary>
+                    <svg class="painel-icone" aria-hidden="true"><use href="#i-tabela" /></svg>Ver dados em tabela
+                  </summary>
+                  <div class="painel-tabela-rolagem" id="t-correlacoes-pares"></div>
+                </details>
               </div>
               <div class="painel-destaques" id="destaques-correlacao"></div>
             </div>
@@ -1153,7 +1172,7 @@
               </p>
               <p>
                 Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
-                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.3.0</span>
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.4.0</span>
               </p>
               <p class="painel-rodape-aviso">
                 A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de

@@ -5,7 +5,7 @@
 // Requer o Chrome do Puppeteer (npm ci baixa) ou PUPPETEER_EXECUTABLE_PATH apontando para
 // um Chromium instalado.
 import assert from 'node:assert/strict';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
@@ -79,4 +79,34 @@ test('demonstração no celular (390 px): nenhuma violação', async () => {
 
 test('planilha não configurada: nenhuma violação', async () => {
   assert.deepEqual(await avaliar('', 1440, false), []);
+});
+
+// Leitura ao vivo simulada pelo modo intranet: config.js passa a apontar para o CSV
+// sintético do próprio servidor (dados/demonstracao.csv), sem rede externa.
+test('leitura ao vivo (CSV do próprio servidor): nenhuma violação, e a atualização automática pode ser pausada', async () => {
+  const pagina = await navegador.newPage();
+  await pagina.setBypassCSP(true);
+  await pagina.setViewport({ width: 1440, height: 900 });
+  await pagina.setRequestInterception(true);
+  pagina.on('request', (pedido) => {
+    if (new URL(pedido.url()).pathname === '/assets/js/config.js') {
+      const config = readFileSync(path.join(RAIZ, 'assets/js/config.js'), 'utf8')
+        .replace("urlPublicadaCsv: ''", "urlPublicadaCsv: 'dados/demonstracao.csv'")
+        .replace(/\bid: '[^']*'/, "id: ''");
+      pedido.respond({ status: 200, contentType: TIPOS['.js'], body: config });
+    } else pedido.continue();
+  });
+  await pagina.goto(base, { waitUntil: 'networkidle0' });
+  await pagina.waitForFunction(() => document.querySelector('.painel-status.ao-vivo'));
+  const botao = '[data-acao="pausar-atualizacao"]';
+  assert.equal(await pagina.$eval(botao, (b) => b.hidden), false, 'o botão de pausa aparece na leitura ao vivo');
+  await pagina.click(botao);
+  assert.match(await pagina.$eval('#status', (s) => s.textContent), /Atualização pausada/);
+  assert.match(await pagina.$eval(botao, (b) => b.textContent), /Retomar atualização automática/);
+  const resultado = await new AxePuppeteer(pagina).withTags(REGRAS).analyze();
+  await pagina.close();
+  assert.deepEqual(
+    resultado.violations.map((v) => `${v.id}: ${v.help}`),
+    [],
+  );
 });

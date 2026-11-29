@@ -331,6 +331,28 @@ test('Movimento: durações e atenuações da PMDF nos tokens do gov.br, sem el�
   assert.match(graficos, /token\('--pmdf-duracao-lenta'\)/, 'animação dos gráficos com a duração da PMDF');
 });
 
+test('Movimento: nenhuma animação se repete por 5 s ou mais (WCAG 2.2.2; gov.br DS 3.7.0, Movimento)', () => {
+  const css = ler('assets/css/painel.css');
+  const animacoes = [...css.matchAll(/(?:animation|--painel-[a-z-]+-animacao)\s*:\s*([^;}]+)/g)]
+    .map((m) => m[1].trim())
+    .filter((v) => v !== 'none' && !v.startsWith('var(') && !/^[a-z-]+$/.test(v));
+  assert.ok(animacoes.length >= 1, 'o pulso do carregamento existe');
+  for (const a of animacoes) {
+    assert.doesNotMatch(a, /\binfinite\b/, `animação sem fim: ${a}`);
+    const duracao = Number.parseFloat(a.match(/(\d+(?:\.\d+)?)s\b/)[1]);
+    const ciclos = Number.parseFloat(a.trim().split(/\s+/).pop()) || 1;
+    assert.ok(duracao * ciclos < 5, `${a}: ${duracao * ciclos} s (precisa ficar abaixo de 5 s)`);
+  }
+});
+
+test('Elevação: o que fica preso ao topo projeta a sombra para baixo (gov.br DS 3.7.0, Elevação)', () => {
+  assert.match(blocoTema, /--br-header-shadow-style-fixed: var\(--pmdf-sombra-fixa-topo\)/);
+  const sombra = TOKENS_TEMA['pmdf-sombra-fixa-topo'].match(/^(-?\d+)(?:px)? (-?\d+)px (\d+)px/);
+  assert.ok(sombra, 'sombra fixa no topo');
+  assert.equal(Number(sombra[1]), 0, 'sem deslocamento lateral');
+  assert.ok(Number(sombra[2]) > 0, 'deslocamento para baixo');
+});
+
 test('Estado: hover por sobreposição, pressionado por sombra e desabilitado com a opacidade da PMDF', () => {
   assert.equal(TOKENS_TEMA['br-state-disabled-opacity'], '0.5');
   for (const papel of ['fg-main', 'bg-main', 'fg-contrast', 'bg-contrast'])

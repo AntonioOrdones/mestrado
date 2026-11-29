@@ -58,6 +58,13 @@ b {
   font-weight: var(--br-typography-font-weight-bold);
 }
 
+// Siglas com o nome por extenso (eMAG 3.1, recomendação 3.12): sublinhado pontilhado
+abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.15em;
+  cursor: help;
+}
+
 ul,
 ol {
   margin: 0;

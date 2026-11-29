@@ -1,0 +1,8 @@
+# Navegadores-alvo do autoprefixer. Parte do mesmo critério do gov.br DS v4
+# (> 0.2% in BR, last 2 versions, not dead, not op_mini all), sem os pisos
+# antigos (Chrome 26, Safari 7...), porque o painel depende do Chart.js 4,
+# que exige campos de classe (ES2022). Ver docs/boas-praticas.md, "Navegadores".
+> 0.2% in BR
+last 2 versions
+not dead
+not op_mini all

@@ -2,6 +2,27 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [3.4.0] — 2026-11-29
+
+### Mudou
+
+- **Conferência com o gov.br DS 3.7.0**: os fundamentos visuais (cores, espaçamento, *grid*, superfície, elevação, movimento e tipografia) e os utilitários CSS e JavaScript da versão 3.7.0 foram conferidos regra a regra com o painel, com a v4 prevalecendo onde orienta e os valores da PMDF ([`docs/fundamentos.md`](docs/fundamentos.md#conferência-com-o-govbr-ds-370), [`docs/utilitarios.md`](docs/utilitarios.md), [ADR-0009](docs/adr/0009-conferencia-govbr-3-7-e-utilitarios.md)). Os utilitários do gov.br não são carregados: a marcação usa só classes de componente, que leem os mesmos *tokens*.
+- **Menu de seções**: fica plano enquanto está no fluxo da página e ganha sombra só quando fica preso ao topo, por cima do conteúdo (gov.br DS 3.7.0, Elevação: *sticky header* na camada 3 e *content overflow*; v4: Header fixo no nível 3). A sombra é a da gaveta da PMDF voltada para baixo (antes, uma sombra de cartão quase invisível o tempo todo).
+- **Matriz de correlações**: as siglas dos temas são abreviaturas com o nome por extenso (`abbr`, eMAG 3.1, recomendação 3.12), e a nota explica onde ver o número de respostas e o valor-p.
+
+### Acrescentou
+
+- **Pausa da atualização automática** (WCAG 2.2.2; gov.br DS 3.7.0, Movimento): na leitura ao vivo, o botão “Pausar atualização automática” interrompe a leitura a cada 5 minutos; o status passa a “Atualização pausada”, e “Atualizar dados” continua disponível. Na demonstração, que não se atualiza sozinha, o botão não aparece.
+- “Ver dados em tabela” na matriz de correlações, com r, número de respostas, valor-p e leitura de cada par de temas.
+- Teste de acessibilidade da leitura ao vivo (CSV sintético do próprio servidor, sem rede externa), com a pausa acionada; testes de movimento (nenhuma animação repetida por 5 s ou mais), da sombra do que fica preso ao topo, do controle de pausa, do menu preso e da matriz.
+- Documentação: [`docs/utilitarios.md`](docs/utilitarios.md), seção de conferência com a 3.7.0 em [`docs/fundamentos.md`](docs/fundamentos.md) e o [ADR-0009](docs/adr/0009-conferencia-govbr-3-7-e-utilitarios.md).
+
+### Corrigiu
+
+- O pulso do indicador “carregando” se repetia sem fim enquanto a planilha não respondia (até 15 s); agora para em três ciclos (3,6 s), abaixo dos 5 s a partir dos quais um movimento automático precisa de pausa.
+- O número de respostas e o valor-p de cada par da matriz de correlações, e os nomes dos temas por trás das siglas, só apareciam ao passar o mouse (atributo `title`), fora do alcance do teclado, do toque e de muitos leitores de tela.
+- Nos cabeçalhos das tabelas, os símbolos estatísticos apareciam em maiúsculas (R, N, VALOR-P), o que muda o sentido (N é o efetivo; n, as respostas); agora mantêm a caixa, como as letras gregas, e “Valor-p” não quebra no hífen.
+
 ## [3.3.0] — 2026-11-28
 
 ### Mudou

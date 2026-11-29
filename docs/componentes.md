@@ -44,7 +44,7 @@ Todos os componentes do painel (pasta em `assets/scss/`, classe `painel-<nome>`)
 | `painel-destaques` | Coluna de mensagens (Message) geradas pelo *script* | — | Os da mensagem |
 | `painel-chip` | Tag de texto, com rótulo e ícone representativo | *Chip*: 22 px de altura, caixa-alta, recuo de 8 px, raio de 4 px | `--br-tag-padding-default`, `--br-tag-rounder-default` |
 | `painel-status` | Header, elemento Status | Status de ambiente em amarelo com texto azul; texto de 13 px | `--br-header-padding-status`, `--br-header-rounder-status`, `--br-header-color-background-status`, `--br-header-color-foreground-status` |
-| `painel-cabecalho` | Header: identificador (nome do produto), subtítulo, ações e status; densidade regular; sem os modos fixo e compacto | — | 7 `--br-header-*`: fundo, densidade, vãos da identificação e das ações, fonte e cor do subtítulo, sombra |
+| `painel-cabecalho` | Header: identificador (nome do produto), subtítulo, ações e status; densidade regular; sem os modos fixo e compacto | Ações: pausar a atualização automática (só na leitura ao vivo), atualizar e imprimir | 7 `--br-header-*`: fundo, densidade, vãos da identificação e das ações, fonte e cor do subtítulo, sombra |
 | `painel-barra-institucional` | Institutional Bar, formato texto, densidade regular | Nome da corporação em texto (a marca ficaria abaixo do mínimo digital, RIV 1.4) | 6 `--br-institutional-bar-*`: fundo, cor, densidade, vão, fonte, sombra |
 | `painel-rodape` | Footer: minimapa, suporte institucional (*links*, licença, identificação) e separador, em superfície de contraste | Sem o elemento “assinatura” (a marca está no cabeçalho de página); identificação em 13 px | 7 `--br-footer-*`: fundos de contraste, densidades espaçosas, recuo de item, largura mínima das colunas, fonte da identificação |
 | `painel-licenca` | Footer, licença no suporte institucional | Selos Creative Commons no traço da cor do texto | — (dentro do rodapé) |
@@ -53,17 +53,17 @@ Todos os componentes do painel (pasta em `assets/scss/`, classe `painel-<nome>`)
 | `painel-campo` | Form Label (rótulo) e Select | Select na variante “nativo” (seleção do sistema) | `--br-form-label-gap`, `--br-form-rounder-primary` |
 | `painel-como-ler` | Collapse: acionador, identificador e conteúdo persistente, aberto por padrão | Seta do Lucide (`chevron-down`, que gira para `chevron-up` ao abrir, os mesmos ícones do Collapse) | — (os *tokens* do Collapse são nomes de ícone) |
 | `painel-tabela-dados` | Collapse com ícone de apoio (tabela) | Alvo de 44 px no celular | — |
-| Dica dos gráficos (`graficos.js`) | Tooltip em superfície de contraste, densidade regular | Raio de controle; estilo “meta” | `--br-tooltip-color-background-contrast-primary`, `--br-tooltip-color-foreground-contrast`, `--br-tooltip-density-regular`, `--br-tooltip-rounder` |
+| Dica dos gráficos (`graficos.js`) | Tooltip em superfície de contraste, densidade regular | Raio de controle; estilo “meta”; os mesmos números ficam sempre na tabela de dados | `--br-tooltip-color-background-contrast-primary`, `--br-tooltip-color-foreground-contrast`, `--br-tooltip-density-regular`, `--br-tooltip-rounder` |
 
 ### Sem equivalente na v4
 
 | Componente | Referência | Observação |
 | --- | --- | --- |
-| `painel-tabela` | gov.br DS v3, Table (a v4 ainda não define o componente); PMDF DS, Tabela | Cabeçalho em caixa-alta, números alinhados à direita |
+| `painel-tabela` | gov.br DS v3, Table (a v4 ainda não define o componente); PMDF DS, Tabela | Cabeçalho em caixa-alta (letras gregas e símbolos estatísticos fora dela), números alinhados à direita; na matriz de correlações, siglas em `abbr` e tabela par a par com n e valor-p |
 | `painel-secao` | PMDF DS, Seção (variante faixa) | Faixa azul com numeral e título; área de Modo Contraste |
 | `painel-hero` | PMDF DS, Cabeçalho de página (variante *hero*) | Marca oficial (RIV 1.1) |
 | `painel-titulos` | PMDF DS, Cabeçalho de página | Sobretítulo em caixa-alta |
-| `painel-menu-secoes` | Navegação por âncoras na página, com o estado “Ativo” do gov.br | Não corresponde ao Menu lateral nem às Abas do gov.br; filete azul de 4 px na seção visível |
+| `painel-menu-secoes` | Navegação por âncoras na página, com o estado “Ativo” do gov.br; elevação do *sticky header* (gov.br DS 3.7.0) | Não corresponde ao Menu lateral nem às Abas do gov.br; filete azul de 4 px na seção visível; plano no fluxo e com a sombra do Header fixo (`--br-header-shadow-style-fixed`) quando preso ao topo |
 | `painel-filtros` | PMDF DS, Filtros (variante compacta) | Campos `painel-campo` e contagem de respostas |
 | `painel-kpi` | PMDF DS, KPI | Situação também em texto, no *chip* |
 | `painel-progresso` | PMDF DS, Progresso | Largura calculada pelo *script* |

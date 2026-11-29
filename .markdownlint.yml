@@ -1,0 +1,3 @@
+# Regras de Markdown do gov.br DS (@govbr-ds/markdownlint-config).
+extends: "./node_modules/@govbr-ds/markdownlint-config/src/markdownlint.yml"
+MD041: false

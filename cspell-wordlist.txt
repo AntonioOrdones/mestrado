@@ -6,6 +6,8 @@ anpd
 artanh
 atencao
 atomos
+atualizacao
+automatica
 barbetta
 bigl
 bigr
@@ -15,6 +17,7 @@ boxplot
 caae
 cabecalho
 chartjs
+checkgroup
 comentarios
 conep
 configuracao
@@ -25,6 +28,7 @@ datavisyn
 demonstracao
 deque
 diario
+disponivel
 evolucao
 focável
 fontsource
@@ -75,6 +79,7 @@ populacao
 primario
 psychometrika
 rausp
+rawline
 recolhíveis
 recolhível
 reidentificar
