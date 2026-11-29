@@ -20,11 +20,14 @@
 
 /// @group 04
 @mixin barra-institucional-elementos {
+  // Mobile first: no celular, a barra de acessibilidade desce para uma segunda linha,
+  // alinhada à esquerda; quando cabe, fica na mesma linha, à direita.
   &-interno {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--br-institutional-bar-gap-default);
+    gap: 0 var(--br-institutional-bar-gap-default);
     min-height: 36px;
     padding-block: var(--br-institutional-bar-density-regular);
   }
@@ -49,29 +52,11 @@
     font-weight: var(--br-typography-font-weight-regular);
     color: var(--br-color-foreground-main-secondary);
   }
-
-  // Mobile first: os links só aparecem a partir de telas pequenas.
-  &-links {
-    display: none;
-    gap: var(--br-spacing-layout-2);
-
-    a {
-      color: var(--br-color-foreground-main-secondary);
-    }
-
-    @include a-partir-de("sm") {
-      display: flex;
-    }
-  }
 }
 
 /// @group 04
 @mixin barra-institucional-impressao {
   @include impressao {
     border: 0;
-
-    &-links {
-      display: none !important;
-    }
   }
 }
