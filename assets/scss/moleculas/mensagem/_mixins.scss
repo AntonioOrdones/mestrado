@@ -31,6 +31,7 @@
   font: var(--br-message-font-style-description);
   color: var(--br-message-color-foreground-description);
   background: var(--painel-mensagem-fundo);
+  border: var(--pmdf-contorno-separacao) solid var(--painel-mensagem-borda);
   border-left: var(--br-surface-border-width-lg) solid var(--painel-mensagem-borda);
   border-radius: var(--br-message-global-rounder);
   box-shadow: var(--br-message-global-shadow-style);
