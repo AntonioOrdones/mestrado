@@ -33,11 +33,13 @@
     padding-block: var(--br-spacing-layout-3);
   }
 
-  // Área de proteção da marca (RIV 1.5)
+  // Área de proteção da marca (RIV 1.5), sempre sobre fundo branco (RIV 1.1), também no
+  // alto contraste
   &-marca {
     flex: none;
     padding: var(--br-spacing-layout-2);
-    background: var(--br-color-background-main-primary);
+    background: var(--pmdf-marca-fundo);
+    border-radius: var(--pmdf-raio-cartao);
 
     img {
       width: auto;
