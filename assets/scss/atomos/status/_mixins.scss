@@ -16,7 +16,7 @@
 @mixin status-tokens {
   --painel-status-fundo: var(--pmdf-estado-informacao-fundo);
   --painel-status-texto: var(--pmdf-estado-informacao-texto);
-  --painel-status-contorno: none;
+  --painel-status-contorno: inset 0 0 0 var(--pmdf-contorno-separacao) var(--br-color-border-primary);
   --painel-status-ponto: var(--pmdf-cor-terciaria);
   --painel-status-ponto-animacao: none;
 }
