@@ -71,6 +71,21 @@ ol {
   padding: 0;
 }
 
+// Código e tecla do teclado (página de acessibilidade): fonte de código da PMDF; a tecla
+// ganha o contorno de campo
+code {
+  @include tipografia("codigo");
+}
+
+kbd {
+  @include tipografia("codigo");
+
+  padding: 0 var(--br-spacing-adjust-1);
+  white-space: nowrap;
+  border: var(--br-surface-border-width-sm) solid var(--br-color-border-secondary);
+  border-radius: var(--pmdf-raio-marca);
+}
+
 h1,
 h2,
 h3 {
@@ -134,15 +149,32 @@ button {
   display: none !important;
 }
 
-// Movimento reduzido: respeita a preferência do sistema (WCAG 2.3.3).
+// Alto contraste (eMAG 3.1, seção 4.2): todo link, inclusive os de navegação, fica amarelo e
+// sublinhado no estado normal, no hover e no ativo. Botões com aparência de link (classe
+// painel-botao) seguem o próprio componente.
+a:not(.painel-botao) {
+  @include alto-contraste {
+    color: var(--br-state-interactive-color-main);
+    text-decoration-line: underline;
+  }
+}
+
+// Movimento reduzido: respeita a preferência do sistema e a escolha "Sem animações" da
+// barra de acessibilidade (WCAG 2.3.3; gov.br DS 3.7.0, Movimento).
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+}
 
-  *,
-  *::before,
-  *::after {
+:root[data-movimento="reduzido"] {
+  scroll-behavior: auto;
+}
+
+*,
+*::before,
+*::after {
+  @include movimento-reduzido {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -150,9 +182,17 @@ button {
 }
 
 @include impressao {
+  // Número da página no canto inferior direito, como no template de relatórios do gov.br DS
+  // (onde o navegador já desenha as margens da página: Chrome e Edge 131 ou mais recentes)
   @page {
     size: a4;
     margin: 15mm 12mm;
+
+    @bottom-right {
+      content: "Página " counter(page) " de " counter(pages);
+      font-size: var(--pmdf-fonte-tamanho-xs);
+      color: var(--pmdf-impressao-tinta);
+    }
   }
 
   body {
