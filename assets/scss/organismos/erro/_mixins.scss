@@ -1,0 +1,30 @@
+@use "../../ferramentas" as *;
+
+/// Bloco da página de erro (gov.br DS 3.7.0, Template de erro; PMDF DS, Estado de página
+/// inteira): o que aconteceu, o próximo passo e as ações, sem ilustração (a marca da PMDF, no
+/// cabeçalho de página, faz o papel da imagem do template, com a identidade da instituição).
+/// @group 04
+@mixin erro-configs {
+  @include erro-default;
+  @include erro-acoes;
+}
+
+/// @group 04
+@mixin erro-default {
+  max-width: var(--pmdf-medida-mensagem);
+
+  p {
+    max-width: var(--pmdf-medida-texto);
+  }
+}
+
+/// Ações lado a lado; no celular, uma por linha, com o alvo de toque do botão.
+/// @group 04
+@mixin erro-acoes {
+  &-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--br-spacing-layout-2);
+    margin-top: var(--br-spacing-layout-3);
+  }
+}
