@@ -1,0 +1,3 @@
+#!/bin/sh
+# Verificações nos arquivos alterados (lint-staged.config.mjs).
+npm exec -- lint-staged
