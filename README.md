@@ -5,7 +5,7 @@
 Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as notas de quatro práticas de gestão de pessoas e da identidade organizacional, com explicações para gestores não especialistas. É o Produto Técnico-Tecnológico da pesquisa de Mestrado Profissional em Administração Pública da Universidade de Brasília (PGAP/UnB).
 
 [![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
-![Versão 3.3.0](https://img.shields.io/badge/vers%C3%A3o-3.3.0-071d49.svg)
+![Versão 3.4.0](https://img.shields.io/badge/vers%C3%A3o-3.4.0-071d49.svg)
 ![WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-009966.svg)
 
 > **Antes de publicar com dados reais, leia a seção [Antes de publicar](#antes-de-publicar-lista-de-verificação).** Há pendências éticas e jurídicas que só o pesquisador responsável pode resolver.
@@ -85,6 +85,7 @@ Google Forms ──► planilha PRIVADA de respostas (com e-mail; nunca é publi
 - **Boas práticas do gov.br DS**: código no padrão dos guias do Padrão Digital de Governo, conferido pelo mesmo ferramental da versão 4 (Biome, Prettier, stylelint, html-validate, markdownlint, cspell e axe-core). Ver [`docs/boas-praticas.md`](docs/boas-praticas.md).
 - **Fundamentos visuais do gov.br DS v4 com os valores da PMDF**: componentes só com *tokens* semânticos, Modo Contraste nas áreas escuras, estilos tipográficos, estados, elevação e movimento do gov.br com os valores da PMDF. Ver [`docs/fundamentos.md`](docs/fundamentos.md).
 - **Componentes no padrão do gov.br DS v4**: botão, mensagem, *tag*, cabeçalho, barra institucional, rodapé, atalhos, cartão, rótulo de campo e dica dos gráficos seguem as diretrizes da v4 e leem os *tokens* de componente oficiais, com os valores dos componentes da PMDF. Ver [`docs/componentes.md`](docs/componentes.md).
+- **Conferido com o gov.br DS 3.7.0**: fundamentos visuais e utilitários conferidos regra a regra; a leitura ao vivo pode ser pausada (WCAG 2.2.2), nenhuma animação se repete por 5 s ou mais e nenhuma informação depende do mouse. Ver [`docs/fundamentos.md`](docs/fundamentos.md#conferência-com-o-govbr-ds-370) e [`docs/utilitarios.md`](docs/utilitarios.md).
 - **Módulos testáveis** (`assets/js/`): os mesmos arquivos rodam no navegador e no Node.js, onde são conferidos contra NumPy e SciPy.
 - **Sem dependências externas em tempo de execução**: Chart.js, fontes e *tokens* do gov.br DS estão no próprio repositório, com versões fixas.
 - **Sem *cookies*, sem rastreamento e sem armazenamento local.** A única comunicação externa é a leitura da planilha pública.
@@ -193,7 +194,7 @@ Ordem de precedência: (1) exigências legais e de acessibilidade; (2) Padrão D
 
 ## Reprodutibilidade e testes
 
-- **Testes**: `npm test` (equivale a `node --test tests/*.test.mjs`) confere estatística, leitura da planilha, análise completa, formatação, integridade do HTML, o *script* de publicação, as regras de boas práticas do gov.br DS que dá para verificar por programa, os fundamentos visuais (inclusive o contraste de 42 pares de cor, calculado a partir do tema) e os componentes (*tokens* de componente oficiais, valores da PMDF no tema e inventário). `npm run test:a11y` audita a página com axe-core em três estados.
+- **Testes**: `npm test` (equivale a `node --test tests/*.test.mjs`) confere estatística, leitura da planilha, análise completa, formatação, integridade do HTML, o *script* de publicação, as regras de boas práticas do gov.br DS que dá para verificar por programa, os fundamentos visuais (inclusive o contraste de 42 pares de cor, calculado a partir do tema) e os componentes (*tokens* de componente oficiais, valores da PMDF no tema e inventário). `npm run test:a11y` audita a página com axe-core em quatro estados, inclusive a leitura ao vivo com a atualização automática pausada.
 - **Referências independentes**: `python3 ferramentas/gerar_referencias.py` recalcula com NumPy e SciPy os valores esperados (`tests/referencias.json`). As médias, os desvios, os quartis, o α, as correlações, os valores-p e os intervalos coincidem com tolerância entre 10⁻¹² e 10⁻⁹.
 - **Dados sintéticos**: `python3 ferramentas/gerar_dados_sinteticos.py` regera `dados/` com semente fixa (2026).
 - **Versões fixas**: bibliotecas de terceiros copiadas para `assets/vendor/` com a versão no nome da pasta; nada é baixado de CDN.
@@ -207,11 +208,11 @@ O painel foi desenvolvido com apoio de inteligência artificial generativa. A de
 
 ### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.3.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: ENDEREÇO-DO-REPOSITÓRIO. Acesso em: dia mês ano.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.4.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: ENDEREÇO-DO-REPOSITÓRIO. Acesso em: dia mês ano.
 
 ### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.3.0) [Software]. Universidade de Brasília. ENDEREÇO-DO-REPOSITÓRIO
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.4.0) [Software]. Universidade de Brasília. ENDEREÇO-DO-REPOSITÓRIO
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 

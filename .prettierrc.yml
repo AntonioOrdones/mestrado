@@ -1,0 +1,19 @@
+# Prettier: mesma configuração da raiz do gov.br DS v4 (v4.0.0-next.39).
+# O JavaScript é formatado pelo Biome (biome.json); o Prettier cuida de HTML, SCSS e YAML.
+---
+bracketSpacing: true
+endOfLine: auto
+printWidth: 120
+semi: false
+singleQuote: true
+trailingComma: es5
+tabWidth: 2
+overrides:
+  - files:
+      - "**/*.yml"
+      - "**/*.yaml"
+      - "**/*.css"
+      - "**/*.scss"
+      - "**/*.html"
+    options:
+      singleQuote: false

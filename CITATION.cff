@@ -21,8 +21,8 @@ contact:
   - family-names: "Ordones Neto"
     given-names: "Antonio"
     email: "neto.antonio@aluno.unb.br"
-version: "3.3.0"
-date-released: "2026-11-28"
+version: "3.4.0"
+date-released: "2026-11-29"
 license: CC-BY-NC-SA-4.0
 keywords:
   - people analytics
