@@ -16,7 +16,7 @@
 @mixin chip-tokens {
   --painel-chip-fundo: transparent;
   --painel-chip-texto: currentcolor;
-  --painel-chip-contorno: none;
+  --painel-chip-contorno: inset 0 0 0 var(--pmdf-contorno-separacao) currentcolor;
   --painel-chip-altura: 22px;
 }
 
@@ -58,6 +58,7 @@
   &.meta {
     --painel-chip-fundo: var(--pmdf-estado-sucesso-fundo);
     --painel-chip-texto: var(--pmdf-estado-sucesso-texto);
+    --painel-chip-contorno: inset 0 0 0 var(--pmdf-contorno-separacao) var(--pmdf-estado-sucesso-traco);
   }
 
   &.atencao {
