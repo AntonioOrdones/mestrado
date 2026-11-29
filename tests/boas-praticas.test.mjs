@@ -82,11 +82,14 @@ test('classes: toda classe painel-* usada no HTML e no JavaScript existe no CSS 
   for (const m of html.matchAll(/class="([^"]+)"/g)) for (const c of m[1].split(/\s+/)) usadas.add(c);
   for (const f of JS_NAVEGADOR) for (const m of ler(f).matchAll(/painel-[a-z0-9-]*[a-z0-9]/g)) usadas.add(m[0]);
   // ganchos de script, nomes de evento e nome de componente sem classe própria (o botão de pausa usa painel-botao)
+  // e contêiner das tabelas, que vira moldura de rolagem (painel-rolagem) quando recebe a tabela
   const ganchos = new Set([
     'painel-status-texto',
     'painel-filtrar',
     'painel-atualizar',
     'painel-atualizacao-automatica',
+    'painel-preferencia',
+    'painel-tabela-rolagem',
   ]);
   for (const c of usadas) {
     if (!c.startsWith('painel-') || ganchos.has(c)) continue;
@@ -155,7 +158,15 @@ test('JavaScript do navegador: sintaxe até ES2017 (ES6 do guia v3 + vírgulas f
 test('JavaScript: componentes no modelo do gov.br DS (constructor(name, component))', () => {
   const fonte = ler('assets/js/componentes.js');
   const classes = [...fonte.matchAll(/class (Painel\w+) \{/g)].map((m) => m[1]);
-  assert.deepEqual(classes, ['PainelStatus', 'PainelMenuSecoes', 'PainelAtualizacaoAutomatica', 'PainelFiltros']);
+  assert.deepEqual(classes, [
+    'PainelStatus',
+    'PainelMenuSecoes',
+    'PainelAtualizacaoAutomatica',
+    'PainelFiltros',
+    'PainelPreferencia',
+    'PainelRolagem',
+    'PainelDica',
+  ]);
   assert.equal((fonte.match(/constructor\(name, component\) \{/g) || []).length, classes.length);
   assert.ok((fonte.match(/_setBehavior\(\) \{/g) || []).length >= 2, '_setBehavior nos componentes com comportamento');
 });

@@ -32,15 +32,82 @@ test('escape de HTML e itálico para termos em inglês', () => {
   assert.equal(F.italicoIngles('O feedback é dado'), 'O <i lang="en">feedback</i> é dado');
 });
 
-test('index.html: idioma, um único h1 e arquivos locais existentes', () => {
-  const html = ler('index.html');
-  assert.match(html, /<html lang="pt-BR"/);
-  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
-  const refs = [...html.matchAll(/(?:src|href)="([^"#?][^"]*)"/g)]
+const PAGINAS = ['index.html', 'acessibilidade.html', '404.html'];
+
+test('páginas: idioma, um único h1, título próprio e arquivos locais existentes', () => {
+  const titulos = new Set();
+  for (const pagina of PAGINAS) {
+    const html = ler(pagina);
+    assert.match(html, /<html lang="pt-BR" data-theme="light">/, pagina);
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${pagina}: um h1`);
+    titulos.add(html.match(/<title>([^<]+)<\/title>/)[1]);
+    const refs = [...html.matchAll(/(?:src|href)="([^"#?][^"]*)"/g)]
+      .map((m) => m[1])
+      .filter((u) => !/^(https?:|mailto:|tel:)/.test(u));
+    assert.ok(refs.length > 10, pagina);
+    for (const u of refs) assert.ok(existsSync(path.join(RAIZ, u)), `${pagina}: arquivo ausente: ${u}`);
+  }
+  assert.equal(titulos.size, PAGINAS.length, 'cada página com o próprio título');
+});
+
+/** Bloco de uma página entre um início e um fim (inclusive). */
+function bloco(html, inicio, fim) {
+  const i = html.indexOf(inicio);
+  return i === -1 ? null : html.slice(i, html.indexOf(fim, i) + fim.length);
+}
+
+test('páginas: barra institucional com a de acessibilidade, cabeça e rodapé idênticos nas três', () => {
+  const [painel, ...auxiliares] = PAGINAS.map(ler);
+  const partes = [
+    ['barra', '<section class="painel-barra-institucional"', '</section>'],
+    ['rodapé', '<footer class="painel-rodape"', '</footer>'],
+    ['folhas de estilo e preferências', '<!-- Camada 1', '<script src="assets/js/preferencias.js"></script>'],
+  ];
+  for (const [nome, inicio, fim] of partes) {
+    const referencia = bloco(painel, inicio, fim);
+    assert.ok(referencia, `${nome} no painel`);
+    for (const [i, html] of auxiliares.entries())
+      assert.equal(bloco(html, inicio, fim), referencia, `${nome} em ${PAGINAS[i + 1]}`);
+  }
+  for (const html of auxiliares) {
+    assert.match(html, /<body data-pagina="auxiliar">/);
+    assert.match(html, /<nav class="painel-trilha" aria-label="Trilha de navegação">[\s\S]*?<li aria-current="page">/);
+    for (const js of ['config.js', 'formato.js', 'componentes.js', 'pagina.js'])
+      assert.match(html, new RegExp(`<script src="assets/js/${js.replace('.', '\\.')}"></script>`));
+    assert.doesNotMatch(html, /chart\.umd\.js|graficos\.js|app\.js/, 'páginas auxiliares sem os gráficos');
+  }
+  assert.doesNotMatch(painel, /painel-trilha/, 'a página inicial não tem trilha (PMDF DS, Breadcrumb)');
+});
+
+test('página de erro: só caminhos que a publicação reescreve a partir da raiz do site', () => {
+  const html = ler('404.html');
+  assert.doesNotMatch(html, /srcset=/, 'sem srcset (a reescrita trata src e href)');
+  const locais = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
     .map((m) => m[1])
-    .filter((u) => !/^(https?:|mailto:|tel:)/.test(u));
-  assert.ok(refs.length > 10);
-  for (const u of refs) assert.ok(existsSync(path.join(RAIZ, u)), `arquivo ausente: ${u}`);
+    .filter((u) => !/^(https?:|mailto:|tel:|#)/.test(u));
+  for (const u of locais) assert.match(u, /^(assets\/|index\.html|acessibilidade\.html|docs\/|LICENSE$)/, u);
+  const fluxo = ler('.github/workflows/pages.yml');
+  assert.match(fluxo, /cp -r index\.html acessibilidade\.html 404\.html/);
+  assert.match(
+    fluxo,
+    /sed -i -E "s#\(href\|src\)=\\"\(assets\/\|index\\\.html\|acessibilidade\\\.html\|docs\/\|LICENSE\)#/,
+  );
+});
+
+test('escrita: sem exclamação, sem "clique aqui" e sem "você" nos títulos (PMDF DS, Conteúdo e voz)', () => {
+  for (const pagina of PAGINAS) {
+    const texto = ler(pagina)
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<(script|style)[\s\S]*?<\/\1>/g, '')
+      .replace(/<!doctype[^>]*>/i, '');
+    const visivel = texto.replace(/<[^>]+>/g, ' ');
+    assert.doesNotMatch(visivel, /!/, `${pagina}: exclamação`);
+    assert.doesNotMatch(visivel, /clique aqui|por favor/i, pagina);
+    for (const m of texto.matchAll(/<(h[1-3]|figcaption|summary|button)\b[^>]*>([\s\S]*?)<\/\1>/g))
+      assert.doesNotMatch(m[2].replace(/<[^>]+>/g, ''), /\bvocê\b/i, `${pagina}: "você" em ${m[1]}`);
+  }
+  for (const js of ['interface.js', 'graficos.js', 'app.js', 'pagina.js'])
+    assert.doesNotMatch(ler(`assets/js/${js}`), /'[^'\n]*![^'\n=]*'|`[^`\n]*![^`\n=]*`/, `${js}: exclamação em texto`);
 });
 
 test('todo canvas tem papel de imagem e rótulo acessível', () => {
@@ -138,7 +205,8 @@ test('versão consistente entre config.js, package.json, CITATION.cff e CHANGELO
   assert.equal(JSON.parse(ler('package.json')).version, versao);
   assert.match(ler('CITATION.cff'), new RegExp(`version: "${versao.replace(/\./g, '\\.')}"`));
   assert.match(ler('CHANGELOG.md'), new RegExp(`## \\[${versao.replace(/\./g, '\\.')}\\]`));
-  assert.match(ler('index.html'), new RegExp(`<span id="versao">Versão ${versao.replace(/\./g, '\\.')}</span>`));
+  for (const pagina of PAGINAS)
+    assert.match(ler(pagina), new RegExp(`<span id="versao">Versão ${versao.replace(/\./g, '\\.')}</span>`), pagina);
   const lock = JSON.parse(ler('package-lock.json'));
   assert.equal(lock.version, versao, 'package-lock.json');
 });

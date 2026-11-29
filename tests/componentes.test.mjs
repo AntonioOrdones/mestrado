@@ -25,7 +25,8 @@ const definidos = new Set([...`${tokensGov}\n${css}`.matchAll(/(--[a-z0-9-]+)\s*
 
 test('todo token usado no CSS compilado e nos scripts tem definição (sem nome digitado errado)', () => {
   const usados = new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]));
-  for (const fonte of JS) for (const m of fonte.matchAll(/token\('(--[a-z0-9-]+)'\)/g)) usados.add(m[1]);
+  for (const fonte of JS)
+    for (const m of fonte.matchAll(/(?:token|duracaoDoToken)\('(--[a-z0-9-]+)'/g)) usados.add(m[1]);
   assert.ok(usados.size > 200, `${usados.size} tokens usados`);
   const faltando = [...usados].filter((t) => !definidos.has(t)).sort();
   assert.deepEqual(faltando, [], 'tokens usados sem definição');
