@@ -2,8 +2,12 @@
 @use "../../ferramentas" as *;
 
 /// Menu de seções (navegação por âncoras na página), fixo no topo durante a rolagem, na
-/// camada fixa e no nível 1 de elevação. Mobile first: no celular a lista rola na
-/// horizontal; em telas médias quebra em linhas e todas as âncoras ficam visíveis.
+/// camada fixa. Elevação: plano enquanto está no fluxo da página; quando fica preso ao
+/// topo, cobrindo o conteúdo (classe "fixo", posta pelo script), recebe a sombra do
+/// cabeçalho fixo do gov.br (v4, Header, modo fixo, nível 3; gov.br DS 3.7.0, Elevação:
+/// sticky header na camada 3, só enquanto oculta o conteúdo). Mobile first: no celular a
+/// lista rola na horizontal; em telas médias quebra em linhas e todas as âncoras ficam
+/// visíveis.
 /// @group 04
 @mixin menu-secoes-configs {
   @include menu-secoes-default;
@@ -19,7 +23,17 @@
   z-index: var(--pmdf-camada-fixa);
   background: var(--br-color-background-main-primary);
   border-bottom: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
-  box-shadow: var(--br-elevation-shadow-style-level1);
+  box-shadow: var(--br-header-shadow-style-default);
+  transition: box-shadow var(--pmdf-duracao-base) var(--pmdf-atenuacao-padrao);
+
+  &.fixo {
+    box-shadow: var(--br-header-shadow-style-fixed);
+  }
+
+  // Marca sem altura logo antes do menu, criada pelo script para saber quando ele está preso
+  &-marca {
+    block-size: 0;
+  }
 
   &-interno {
     display: flex;
