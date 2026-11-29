@@ -5,7 +5,7 @@
  * 2. Busca a planilha ao vivo (ou os dados sintéticos, com ?demo=1).
  * 3. Interpreta, aplica os filtros, analisa e desenha tudo.
  * 4. Repete a leitura a cada N minutos (só com a aba visível) e sem redesenhar
- *    quando a planilha não mudou.
+ *    quando a planilha não mudou. A repetição pode ser pausada pelo usuário (WCAG 2.2.2).
  */
 (() => {
   'use strict';
@@ -28,7 +28,21 @@
     dims: null,
     carregando: false,
     ultimaLeitura: 0,
+    ultimaHora: null,
+    status: 'carregando',
+    pausada: false,
   };
+
+  /** Minutos entre as leituras automáticas (config.js; 5 por padrão). */
+  function intervaloMs() {
+    return Math.max(1, Number(CFG.planilha.atualizarACadaMinutos) || 5) * 60000;
+  }
+
+  /** Atualiza o status lembrando o estado atual, a hora da leitura e a pausa. */
+  function status(modo, info) {
+    estado.status = modo;
+    UI.definirStatus(modo, Object.assign({ pausada: estado.pausada }, info));
+  }
 
   const demonstracao = /[?&]demo(=1|=true)?(&|$)/.test(window.location.search);
 
@@ -80,9 +94,10 @@
   function receber(linhas, modo) {
     const agora = new Date();
     estado.ultimaLeitura = agora.getTime();
+    estado.ultimaHora = agora;
     const assinatura = Dados.assinatura(linhas);
     if (assinatura === estado.assinatura) {
-      UI.definirStatus(modo, { n: estado.respostas.length, hora: agora });
+      status(modo, { n: estado.respostas.length, hora: agora });
       return;
     }
     estado.assinatura = assinatura;
@@ -93,7 +108,7 @@
     if (modo !== 'demonstracao') UI.limparMensagens();
     UI.mostrarAvisos(r.avisos);
     UI.atualizarOpcoesFiltros(estado.respostas);
-    UI.definirStatus(modo, { n: estado.respostas.length, hora: agora });
+    status(modo, { n: estado.respostas.length, hora: agora });
     renderizar();
   }
 
@@ -101,7 +116,7 @@
     if (estado.carregando || demonstracao || !fonteConfigurada()) return;
     estado.carregando = true;
     estado.diagnostico = [];
-    UI.definirStatus('carregando');
+    status('carregando');
     const registrar = (d) => {
       estado.diagnostico.push(d);
     };
@@ -128,14 +143,14 @@
       })
       .catch(() => {
         estado.carregando = false;
-        UI.definirStatus('erro');
+        status('erro');
         UI.mostrarErro(estado.diagnostico);
         if (!estado.respostas.length) renderizar();
       });
   }
 
   function carregarDemonstracao() {
-    UI.definirStatus('carregando');
+    status('carregando');
     const s = document.createElement('script');
     s.src = 'dados/demonstracao.js';
     s.onload = () => {
@@ -152,7 +167,7 @@
   }
 
   function falhaDemonstracao() {
-    UI.definirStatus('erro');
+    status('erro');
     UI.mostrarErro([
       { via: 'demonstração', ok: false, mensagem: 'o arquivo dados/demonstracao.js não foi encontrado' },
     ]);
@@ -169,6 +184,16 @@
       });
     }
     document.addEventListener('painel:atualizar', carregar);
+
+    // Pausa da atualização automática (componente PainelAtualizacaoAutomatica). Ao retomar,
+    // uma leitura que já passou do intervalo é refeita na hora.
+    document.addEventListener('painel:atualizacao-automatica', (evento) => {
+      estado.pausada = Boolean(evento.detail && evento.detail.pausada);
+      if (estado.status === 'ao-vivo' || estado.status === 'erro') {
+        status(estado.status, { n: estado.respostas.length, hora: estado.ultimaHora });
+      }
+      if (!estado.pausada && Date.now() - estado.ultimaLeitura > intervaloMs()) carregar();
+    });
 
     // Impressão: abre os blocos recolhidos e ajusta os gráficos à página.
     let abertos = [];
@@ -193,17 +218,16 @@
       });
     });
 
-    // Volta a ler quando a aba fica visível e a leitura anterior está velha.
+    // Volta a ler quando a aba fica visível e a leitura anterior está velha (exceto em pausa).
     document.addEventListener('visibilitychange', () => {
-      const intervalo = (Number(CFG.planilha.atualizarACadaMinutos) || 5) * 60000;
-      if (!document.hidden && Date.now() - estado.ultimaLeitura > intervalo) carregar();
+      if (!document.hidden && !estado.pausada && Date.now() - estado.ultimaLeitura > intervaloMs()) carregar();
     });
   }
 
   function iniciar() {
     UI.iniciar();
     if (typeof window.Chart === 'undefined') {
-      UI.definirStatus('erro');
+      status('erro');
       UI.mostrarErro([
         {
           via: 'biblioteca de gráficos',
@@ -224,16 +248,17 @@
       return;
     }
     if (!fonteConfigurada()) {
-      UI.definirStatus('nao-configurada');
+      status('nao-configurada');
       UI.mostrarNaoConfigurada(CFG);
       renderizar();
       return;
     }
     carregar();
-    const minutos = Math.max(1, Number(CFG.planilha.atualizarACadaMinutos) || 5);
+    // Atualização automática, com controle de pausa (WCAG 2.2.2; gov.br DS 3.7.0, Movimento)
+    UI.disponibilizarPausa(true);
     setInterval(() => {
-      if (!document.hidden) carregar();
-    }, minutos * 60000);
+      if (!document.hidden && !estado.pausada) carregar();
+    }, intervaloMs());
   }
 
   // Espera as fontes (os gráficos são desenhados em canvas com a fonte da PMDF).

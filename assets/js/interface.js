@@ -17,8 +17,25 @@
   const NOMES_QUADRANTE = { agir: 'Agir agora', forte: 'Ponto forte', observar: 'Observar', manter: 'Manter' };
   const FILTROS = ['idade', 'genero', 'escolaridade', 'tempo'];
 
+  /** Letra grega ou símbolo estatístico isolado (r, n, p) num cabeçalho de tabela. */
+  const SIMBOLOS_CAIXA = /([α-ω])|(^|[\s(\u2011-])([rnp])(?=$|[\s)])/g;
+
+  /**
+   * O cabeçalho das tabelas vai em caixa-alta (PMDF DS · Tabela). Letras gregas e símbolos
+   * estatísticos (r, n, p) mantêm a caixa, que muda o sentido: N é o efetivo; n, as respostas.
+   * @param {string} texto
+   * @returns {string} HTML escapado
+   */
+  function protegerCaixa(texto) {
+    return F.escapar(texto).replace(SIMBOLOS_CAIXA, (_trecho, grega, antes, simbolo) =>
+      grega
+        ? `<span class="painel-sem-caixa">${grega}</span>`
+        : `${antes}<span class="painel-sem-caixa">${simbolo}</span>`,
+    );
+  }
+
   /** Instâncias dos componentes da página (assets/js/componentes.js), criadas em iniciar(). */
-  let componentes = { status: [], menuSecoes: [], filtros: [] };
+  let componentes = { status: [], menuSecoes: [], filtros: [], atualizacao: [] };
 
   function $(id) {
     return document.getElementById(id);
@@ -118,12 +135,14 @@
    */
   function definirStatus(estado, info) {
     const i = info || {};
+    // Com a atualização automática pausada (WCAG 2.2.2), os dados deixam de ser "ao vivo"
+    // e o status diz isso (texto curto, para o cabeçalho não mudar de leiaute)
     const mapa = {
       carregando: 'Conectando à planilha…',
-      'ao-vivo': `Dados ao vivo · ${F.plural(i.n || 0, 'resposta válida', 'respostas válidas')} · atualizado às ${F.hora(i.hora)}`,
+      'ao-vivo': `${i.pausada ? 'Atualização pausada' : 'Dados ao vivo'} · ${F.plural(i.n || 0, 'resposta válida', 'respostas válidas')} · atualizado às ${F.hora(i.hora)}`,
       demonstracao: `Demonstração · dados sintéticos · ${F.plural(i.n || 0, 'resposta', 'respostas')}`,
       'nao-configurada': 'Planilha não configurada',
-      erro: 'Sem conexão com a planilha',
+      erro: `Sem conexão com a planilha${i.pausada ? ' · atualização pausada' : ''}`,
     };
     componentes.status.forEach((s) => {
       s.definir(estado, mapa[estado] || '');
@@ -322,9 +341,20 @@
 
   /* ---------- Componentes ------------------------------------------------- */
 
-  /** Cria as instâncias dos componentes da página (status, menu de seções e filtros). */
+  /** Cria as instâncias dos componentes da página (status, menu de seções, filtros e pausa). */
   function iniciar() {
     componentes = window.PainelComponentes.iniciar();
+  }
+
+  /**
+   * Mostra o controle de pausa da atualização automática (só na leitura ao vivo, a única
+   * que se atualiza sozinha).
+   * @param {boolean} disponivel
+   */
+  function disponibilizarPausa(disponivel) {
+    componentes.atualizacao.forEach((c) => {
+      c.disponibilizar(disponivel);
+    });
   }
 
   /* ---------- Tabelas acessíveis ----------------------------------------- */
@@ -347,8 +377,7 @@
     const tr = criar('tr');
     t.cabecalho.forEach((c, i) => {
       const th = criar('th', (t.numericas || []).includes(i) ? 'numerico' : null);
-      // O cabeçalho vai em caixa-alta (PMDF DS · Tabela); letras gregas ficam protegidas.
-      th.innerHTML = F.escapar(c).replace(/([α-ω])/g, '<span class="painel-sem-caixa">$1</span>');
+      th.innerHTML = protegerCaixa(c);
       th.scope = 'col';
       tr.appendChild(th);
     });
@@ -816,9 +845,9 @@
     canto.scope = 'col';
     tr.appendChild(canto);
     ctx.ordemDimensoes.forEach((k) => {
-      const th = criar('th', null, ctx.dimensoes[k].sigla);
+      const th = criar('th');
       th.scope = 'col';
-      th.title = ctx.dimensoes[k].nome;
+      th.appendChild(sigla(ctx.dimensoes[k]));
       tr.appendChild(th);
     });
     thead.appendChild(tr);
@@ -826,9 +855,9 @@
     const tbody = criar('tbody');
     ctx.ordemDimensoes.forEach((a) => {
       const linha = criar('tr');
-      const th = criar('th', null, ctx.dimensoes[a].sigla);
+      const th = criar('th');
       th.scope = 'row';
-      th.title = ctx.dimensoes[a].nome;
+      th.appendChild(sigla(ctx.dimensoes[a]));
       linha.appendChild(th);
       ctx.ordemDimensoes.forEach((b) => {
         const c = ctx.correlacoes[a][b];
@@ -850,6 +879,50 @@
     tab.appendChild(tbody);
     alvo.appendChild(tab);
     rolagemAcessivel(alvo, 'Matriz de correlações');
+    tabelaCorrelacoesPares(ctx, lim);
+  }
+
+  /** Sigla do tema como abreviatura, com o nome por extenso (eMAG 3.1, recomendação 3.12). */
+  function sigla(dimensao) {
+    const abreviatura = criar('abbr', null, dimensao.sigla);
+    abreviatura.title = dimensao.nome;
+    return abreviatura;
+  }
+
+  const LEITURA_CORRELACAO = {
+    forte: 'Forte',
+    moderada: 'Moderada',
+    fraca: 'Fraca',
+    nula: 'Desprezível',
+    negativa: 'Negativa',
+  };
+
+  /**
+   * A mesma matriz, par a par: r, número de respostas e valor-p de cada par de temas, para
+   * quem não usa o mouse (antes, n e valor-p só apareciam sobre a célula).
+   */
+  function tabelaCorrelacoesPares(ctx, lim) {
+    const linhas = [];
+    ctx.ordemDimensoes.forEach((a, i) => {
+      ctx.ordemDimensoes.slice(i + 1).forEach((b) => {
+        const c = ctx.correlacoes[a][b];
+        const par = `${ctx.dimensoes[a].nome} × ${ctx.dimensoes[b].nome}`;
+        if (!c) {
+          linhas.push([par, null, null, null, 'Respostas insuficientes']);
+          return;
+        }
+        const sig = c.p != null && c.p < lim.significancia;
+        const leitura = `${LEITURA_CORRELACAO[classeCorrelacao(c.r)]}, ${sig ? 'significativa' : 'não significativa'}`;
+        linhas.push([par, F.correlacao(c.r), F.inteiro(c.n), F.valorP(c.p), leitura]);
+      });
+    });
+    tabela('t-correlacoes-pares', {
+      legenda: `Correlação de Pearson entre os temas, par a par · significativa: p < ${F.numero(lim.significancia, 2)}`,
+      cabecalho: ['Par de temas', 'r', 'Respostas', 'Valor‑p', 'Leitura'],
+      linhas,
+      numericas: [1, 2, 3],
+      cabecalhoLinha: true,
+    });
   }
 
   function destaquesCorrelacao(ctx, lim) {
@@ -896,7 +969,7 @@
   function tabelaForest(ctx) {
     tabela('t-forest', {
       legenda: 'Correlação de cada prática com a Identidade Organizacional (IC 95 % pela transformação z de Fisher)',
-      cabecalho: ['Prática', 'r', 'IC inferior', 'IC superior', 'n', 'Valor-p'],
+      cabecalho: ['Prática', 'r', 'IC inferior', 'IC superior', 'n', 'Valor‑p'],
       linhas: ctx.comIdentidade.map((x) => [
         x.curto,
         F.correlacao(x.r),
@@ -1078,6 +1151,7 @@
   window.PainelInterface = {
     preencherTextos,
     definirStatus,
+    disponibilizarPausa,
     limparMensagens,
     mostrarNaoConfigurada,
     mostrarDemonstracao,
