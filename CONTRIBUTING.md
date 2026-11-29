@@ -23,6 +23,7 @@ Obrigado pelo interesse. Este é um produto acadêmico ligado a uma pesquisa com
 - `npm ci` instala as ferramentas de desenvolvimento nas versões travadas em `package-lock.json` e ativa os *hooks* do husky (verificação dos arquivos alterados e da mensagem de cada *commit*).
 - Servidor local: `npm run servir` (ou `python3 -m http.server 8000`) e acesse `http://localhost:8000/?demo=1`.
 - Quem só muda textos em `index.html` ou em `assets/js/config.js` não precisa de Node: a página abre direto.
+- A barra institucional (com a barra de acessibilidade), a cabeça e o rodapé são iguais em `index.html`, `acessibilidade.html` e `404.html`: mudou um, mude os três (um teste confere). A página de erro só usa caminhos que começam por `assets/`, `index.html`, `acessibilidade.html`, `docs/` ou `LICENSE`, porque a publicação os reescreve a partir da raiz do *site*.
 
 ## Convenções de código
 

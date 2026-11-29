@@ -39,13 +39,14 @@ Todos os componentes do painel (pasta em `assets/scss/`, classe `painel-<nome>`)
 | Componente | gov.br DS v4 | Valores da PMDF | *Tokens* de componente consumidos |
 | --- | --- | --- | --- |
 | `painel-botao` | Button: tipos textual e icônico; ênfases primária, secundária e terciária; densidade regular; estados e versão de contraste | Botão: raio de 6 px, rótulo 14/600, alturas de 40 px (44 px no celular); ênfase secundária na variante “contorno” (fundo transparente, borda de campo de 3:1, texto principal) e terciária na variante “fantasma” (sem fundo nem borda, texto principal) | 27 `--br-button-*`: cores principal e de contraste de cada ênfase, borda da secundária, densidade, recuo, vão, raio, véus de *hover*, sombra do pressionado, opacidade de desabilitado, anel e afastamento do foco |
-| `painel-voltar-topo` | Button icônico de ênfase primária (classes `painel-botao primario icone`) | Alvo de 44 px também no computador; nível 2 de elevação; anel de foco por dentro | Os do botão |
+| `painel-voltar-topo` | Button icônico de ênfase primária (classes `painel-botao primario icone`), com dica (`painel-dica`) | Alvo de 44 px também no computador; nível 2 de elevação; anel de foco por dentro (no alto contraste, por fora) | Os do botão |
+| `painel-dica` | Tooltip em superfície de contraste, no botão só com ícone (*template* de *dashboard* do gov.br DS 3.7.0, “uso de tooltip”) | Estilo “meta”; aparece no *hover* e no foco, à esquerda do botão; Esc esconde (componente `PainelDica`) | `--br-tooltip-color-background-contrast-primary`, `--br-tooltip-color-foreground-contrast`, `--br-tooltip-density-compact`, `--br-tooltip-density-regular`, `--br-tooltip-font-style`, `--br-tooltip-rounder`, `--br-tooltip-shadow-style` |
 | `painel-mensagem` | Message, tipo Global: ícone, título, descrição e ações; estados sucesso, alerta e erro, mais informação | Alerta: tons de cada estado, filete de 4 px, ícone de 20 px, raio de controle | `--br-message-global-padding`, `-gap`, `-rounder`, `-shadow-style`; `--br-message-font-style-description`; `--br-message-color-foreground-description` |
 | `painel-destaques` | Coluna de mensagens (Message) geradas pelo *script* | — | Os da mensagem |
 | `painel-chip` | Tag de texto, com rótulo e ícone representativo | *Chip*: 22 px de altura, caixa-alta, recuo de 8 px, raio de 4 px | `--br-tag-padding-default`, `--br-tag-rounder-default` |
 | `painel-status` | Header, elemento Status | Status de ambiente em amarelo com texto azul; texto de 13 px | `--br-header-padding-status`, `--br-header-rounder-status`, `--br-header-color-background-status`, `--br-header-color-foreground-status` |
 | `painel-cabecalho` | Header: identificador (nome do produto), subtítulo, ações e status; densidade regular; sem os modos fixo e compacto | Ações: pausar a atualização automática (só na leitura ao vivo), atualizar e imprimir | 7 `--br-header-*`: fundo, densidade, vãos da identificação e das ações, fonte e cor do subtítulo, sombra |
-| `painel-barra-institucional` | Institutional Bar, formato texto, densidade regular | Nome da corporação em texto (a marca ficaria abaixo do mínimo digital, RIV 1.4) | 6 `--br-institutional-bar-*`: fundo, cor, densidade, vão, fonte, sombra |
+| `painel-barra-institucional` | Institutional Bar, formato texto, densidade regular | Nome da corporação em texto (a marca ficaria abaixo do mínimo digital, RIV 1.4); abriga a barra de acessibilidade, que desce para a segunda linha no celular | 6 `--br-institutional-bar-*`: fundo, cor, densidade, vão, fonte, sombra |
 | `painel-rodape` | Footer: minimapa, suporte institucional (*links*, licença, identificação) e separador, em superfície de contraste | Sem o elemento “assinatura” (a marca está no cabeçalho de página); identificação em 13 px | 7 `--br-footer-*`: fundos de contraste, densidades espaçosas, recuo de item, largura mínima das colunas, fonte da identificação |
 | `painel-licenca` | Footer, licença no suporte institucional | Selos Creative Commons no traço da cor do texto | — (dentro do rodapé) |
 | `painel-atalhos` | Skip Link: fora da tela até receber o foco, nível 4 de elevação, véu atrás | Véu azul da PMDF a 55 %; anel de foco por dentro; tecla de acesso numerada (eMAG) | `--br-skip-link-margin-default`, `--br-skip-link-shadow-style-default`, `--br-skip-link-color-scrim` |
@@ -59,7 +60,11 @@ Todos os componentes do painel (pasta em `assets/scss/`, classe `painel-<nome>`)
 
 | Componente | Referência | Observação |
 | --- | --- | --- |
-| `painel-tabela` | gov.br DS v3, Table (a v4 ainda não define o componente); PMDF DS, Tabela | Cabeçalho em caixa-alta (letras gregas e símbolos estatísticos fora dela), números alinhados à direita; na matriz de correlações, siglas em `abbr` e tabela par a par com n e valor-p |
+| `painel-tabela` | gov.br DS v3, Table (a v4 ainda não define o componente); PMDF DS, Tabela | Cabeçalho em caixa-alta (letras gregas e símbolos estatísticos fora dela), números alinhados à direita; na matriz de correlações, siglas em `abbr` e tabela par a par com n e valor-p; dentro de uma moldura de rolagem (`painel-rolagem`) |
+| `painel-rolagem` | gov.br DS 3.7.0, *Content overflow* (“rolagem interna”) | Moldura que não rola, com a área de rolagem dentro; sombra de elevação na borda que esconde conteúdo (filete branco no alto contraste), pelo componente `PainelRolagem`; usada nas tabelas e no menu de seções no celular |
+| `painel-barra-acessibilidade` | eMAG 3.1, seção 4.3 (barra de acessibilidade); Lei 13.146/2015, art. 63 (símbolo em destaque) | *Link* para a página de recursos e botões de alternância “Alto contraste” e “Sem animações” (componente `PainelPreferencia`); 44 px no celular, 36 px a partir de telas pequenas; estado “Ativo” do gov.br quando ligado ([ADR-0010](adr/0010-barra-de-acessibilidade-alto-contraste-e-movimento.md)) |
+| `painel-trilha` | gov.br DS 3.7.0, Breadcrumb (a v4 não publica o componente nem os *tokens*); PMDF DS, Breadcrumb | Só nas páginas auxiliares; estilo “meta”, separador `chevron-right` de 16 px, último item com `aria-current="page"`; no celular, só o nível anterior com a seta para a esquerda |
+| `painel-erro` | gov.br DS 3.7.0, *Template* de erro; PMDF DS, Estado de página inteira | Fato, próximo passo e três ações, sem ilustração ([ADR-0012](adr/0012-templates-e-dashboard.md)) |
 | `painel-secao` | PMDF DS, Seção (variante faixa) | Faixa azul com numeral e título; área de Modo Contraste |
 | `painel-hero` | PMDF DS, Cabeçalho de página (variante *hero*) | Marca oficial (RIV 1.1) |
 | `painel-titulos` | PMDF DS, Cabeçalho de página | Sobretítulo em caixa-alta |
@@ -69,7 +74,7 @@ Todos os componentes do painel (pasta em `assets/scss/`, classe `painel-<nome>`)
 | `painel-progresso` | PMDF DS, Progresso | Largura calculada pelo *script* |
 | `painel-lista-situacao` | Padrão de situação da PMDF | Nome, nota, *chip* e barra de cada tema |
 | `painel-regua` | Gráfico de bala (padrões de gráficos da PMDF) | Zonas e marcador calculados a partir dos limiares |
-| `painel-grafico` | Figura de gráfico; estado vazio (“dados ausentes”) do gov.br v4 | Chart.js, com título, nota e tabela de dados |
+| `painel-grafico` | gov.br DS 3.7.0, Gráfico (cabeçalho, área principal e rodapé com descrição e fonte); estado sem dados do PMDF DS (Estado) | Chart.js, com título, nota, fonte dos dados com a hora da leitura e tabela; estados carregando, sem respostas, sem resultado, oculto, erro e fonte não configurada ([`padroes.md`](padroes.md#estados-sem-dados)) |
 | `painel-legenda` | Padrões de gráficos da PMDF | Amostra de cor sempre com texto |
 | `painel-amostra` | Paleta de gráficos da PMDF | Os mesmos *tokens* que `graficos.js` lê |
 | `painel-multiplos` | Pequenos múltiplos (padrões de gráficos da PMDF) | Um minigráfico por tema |
@@ -97,6 +102,9 @@ Todos os componentes do painel (pasta em `assets/scss/`, classe `painel-<nome>`)
 | Véu dos atalhos | Preto a 60 % | Azul da PMDF a 55 % | Cromia da PMDF |
 | Raio do cartão | 12 px | 8 px | PMDF DS (“cantos retos”) |
 | Transição do *hover* | Transição de entrada e de saída (no tema, 120 ms e 100 ms) | Troca imediata nos componentes preenchidos | O véu do *hover* é uma imagem de fundo (gradiente), que o CSS não interpola nos navegadores suportados |
+| Estado sem dados sem região viva | PMDF DS, Estado: `role="status"` ou `role="alert"` | Sem papel de região viva | Com 18 gráficos, o leitor de tela anunciaria a mesma situação 18 vezes; o anúncio único fica no status do cabeçalho e na mensagem do topo |
+| Alinhamento do estado sem dados | gov.br DS 3.7.0, *Empty states*: à esquerda em espaços pequenos | Centralizado | PMDF DS, Estado (valor da PMDF) |
+| Ênfases secundária e terciária no alto contraste | Texto na cor interativa | Amarelo do eMAG (#FFF333) | eMAG 3.1, seção 4.2: tudo o que se aciona fica amarelo |
 
 ## Verificação
 
@@ -115,4 +123,5 @@ A regressão visual, a auditoria automática de acessibilidade (axe) e as verifi
 
 - Quando a v4 publicar o código dos componentes, a troca será avaliada pelos critérios do ADR-0008 (*tokens* da v4, Modo Contraste, funcionamento sem servidor, tamanho, sem fonte de ícones). Como os componentes já falam a língua dos *tokens* da v4, a troca mudaria a marcação e removeria CSS do painel, sem tocar no tema.
 - As densidades compacta e espaçosa do botão e os componentes da v4 sem uso na página (Loading, Select com lista própria, Divider como componente) ficam de fora até haver necessidade.
-- A sombra de rolagem do gov.br (*content overflow*) é candidata para o menu de seções no celular e para tabelas largas.
+- A sombra de rolagem do gov.br (*content overflow*) foi adotada na 3.5.0, nas tabelas e no menu de seções no celular.
+- Quando a v4 publicar o Breadcrumb e o tema de alto contraste, a trilha e a camada de alto contraste podem passar a ler os *tokens* oficiais.

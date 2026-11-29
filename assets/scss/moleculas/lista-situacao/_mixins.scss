@@ -37,6 +37,7 @@
     height: var(--painel-lista-situacao-barra-altura);
     overflow: hidden;
     background: var(--pmdf-superficie-destaque);
+    border: var(--pmdf-contorno-separacao) solid var(--br-color-border-primary);
     border-radius: var(--pmdf-raio-pilula);
 
     > span {

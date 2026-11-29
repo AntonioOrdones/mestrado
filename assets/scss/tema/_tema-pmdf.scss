@@ -8,7 +8,7 @@
 // Organização: 1) primitivos da PMDF; 2) um bloco por fundamento do gov.br DS v4 (Cor,
 // Tipografia, Espaçamento e grid, Elevação, Superfície, Movimento, Estado, Iconografia);
 // 3) ajustes de tokens de componentes do gov.br; 4) complemento do Modo Contraste;
-// 5) movimento reduzido. Matriz completa em docs/fundamentos.md.
+// 5) alto contraste do eMAG; 6) movimento reduzido. Matriz completa em docs/fundamentos.md.
 
 // Regra de uso: os componentes usam só tokens semânticos — as funções do gov.br (--br-*) e os
 // papéis complementares da PMDF definidos aqui (--pmdf-* sem nome de cor). Os primitivos de
@@ -63,6 +63,11 @@
   // 3.7.0, Elevação: a direção da sombra acompanha a borda da tela em que o elemento está)
   --pmdf-sombra-fixa-topo: 0 8px 32px rgba(7, 29, 73, 0.2);
 
+  // Sombra da borda de uma rolagem interna (gov.br DS 3.7.0, Content Overflow), na cor das
+  // sombras da PMDF, como gradiente que sai da borda com conteúdo escondido
+  --pmdf-rolagem-sombra-inicio: linear-gradient(to right, rgba(7, 29, 73, 0.18), rgba(7, 29, 73, 0));
+  --pmdf-rolagem-sombra-fim: linear-gradient(to left, rgba(7, 29, 73, 0.18), rgba(7, 29, 73, 0));
+
   // Véu atrás de modal, gaveta e atalhos (PMDF DS: azul a 55 %)
   --pmdf-veu: rgba(7, 29, 73, 0.55);
 
@@ -103,6 +108,7 @@
   --pmdf-numeral-fundo: var(--pmdf-azul-80); // numeral da faixa de seção e das etapas (PMDF DS, Cor)
   --pmdf-borda-destaque: var(--pmdf-azul-20); // borda de destaque e marcador neutro
   --pmdf-borda-contraste: rgba(255, 255, 255, 0.15); // divisória sobre fundo escuro
+  --pmdf-marca-fundo: var(--br-color-background-main-primary); // marca da PMDF: sempre sobre branco (RIV 1.1)
 
   // Estado (função "Estado" do gov.br: erro, alerta, sucesso) com os tons da PMDF. Cada
   // estado tem fundo suave, traço (borda, ícone e marca, na cor pura do RIV, com 3:1 — exceto
@@ -142,6 +148,15 @@
   --pmdf-grafico-sequencial-4: var(--pmdf-azul-60);
   --pmdf-grafico-sequencial-5: var(--pmdf-azul-80);
   --pmdf-grafico-sequencial-6: var(--pmdf-azul);
+
+  // Escala divergente das respostas de 1 a 5 (discordância → concordância), na ordem da
+  // escala: a discordância nos tons do vermelho, o ponto neutro no azul-20 e a concordância
+  // nos tons do azul (PMDF DS: "Divergente: azul ↔ azul-10 ↔ vermelho")
+  --pmdf-grafico-divergente-1: var(--pmdf-vermelho-ink);
+  --pmdf-grafico-divergente-2: var(--pmdf-vermelho);
+  --pmdf-grafico-divergente-3: var(--pmdf-azul-20);
+  --pmdf-grafico-divergente-4: var(--pmdf-azul-60);
+  --pmdf-grafico-divergente-5: var(--pmdf-azul);
 
   // Impressão (PMDF, modo "print"): papel branco e tinta preta
   --pmdf-impressao-papel: #ffffff;
@@ -200,6 +215,7 @@
   --br-elevation-shadow-style-level2: var(--pmdf-sombra-flutuante);
   --br-elevation-shadow-style-level3: var(--pmdf-sombra-gaveta);
   --br-elevation-shadow-style-level4: var(--pmdf-sombra-modal);
+  --pmdf-rolagem-sombra-largura: var(--br-spacing-layout-2); // 16 px de sombra na borda da rolagem
 
   // Camadas (z-index) da PMDF; o gov.br não define camadas
   --pmdf-camada-fixa: 10; // menu de seções fixo, botão flutuante
@@ -217,6 +233,11 @@
   --pmdf-raio-controle: 6px; // botão, campo, tabela, corpo da seção
   --pmdf-raio-cartao: var(--br-surface-rounder-md); // 8 px: cartão de conteúdo e KPI
   --pmdf-raio-pilula: var(--br-surface-rounder-full); // ponto de estado, marcador
+
+  // Contorno de separação: no tema claro, chips, trilhos, avisos e marcadores se separam do
+  // fundo pela cor (0); no alto contraste, onde todo fundo é preto, por um contorno branco
+  // ou na cor do estado (eMAG 3.1, seção 4.2: "contornos brancos")
+  --pmdf-contorno-separacao: 0px;
 
   // Faixa quadriculada (RIV 1.19)
   --pmdf-quadriculado: conic-gradient(var(--pmdf-azul) 25%, transparent 0 50%, var(--pmdf-azul) 0 75%, transparent 0);
@@ -294,6 +315,7 @@
   --pmdf-icone-p: 16px; // dentro do texto e do chip (traço 1,75)
   --pmdf-icone-m: 20px; // botão e campo (traço 2)
   --pmdf-icone-g: 24px; // navegação e mensagem (traço 2)
+  --pmdf-icone-estado: 32px; // estado sem dados (PMDF DS, Estado; 24 px no celular)
   --pmdf-icone-traco: 2;
   --pmdf-icone-traco-pequeno: 1.75;
   --pmdf-controle-altura-media: 36px; // PMDF control-md: controle secundário no computador
@@ -345,6 +367,10 @@
 
   // Atalhos: véu azul da PMDF atrás do atalho em foco
   --br-skip-link-color-scrim: var(--pmdf-veu);
+
+  // Dica dos gráficos: a borda tem a cor do fundo da dica (invisível); no alto contraste,
+  // vira o contorno branco que separa a dica do fundo preto
+  --pmdf-dica-borda: var(--br-tooltip-color-background-contrast-primary);
 }
 
 // ==== COMPLEMENTO DO MODO CONTRASTE ======================================================
@@ -356,15 +382,187 @@
   --br-color-border-primary: var(--pmdf-borda-contraste);
 }
 
+// ==== ALTO CONTRASTE (eMAG 3.1, seção 4.2, "primeira folha de contraste") ================
+// Escolha do usuário para a página inteira, na barra de acessibilidade (eMAG, seção 4.3):
+// fundo preto (#000000), texto branco (#FFFFFF), links amarelos (#FFF333) e sublinhados,
+// ícones, linhas e contornos brancos, e contraste mínimo de 7:1. O gov.br DS v4 prevê um
+// tema de alto contraste que os tokens 4.0.0-next.39 ainda não trazem, e a PMDF não define
+// um (PMDF DS, Temas): vale o eMAG, como regra de acessibilidade, que endurece os valores.
+// As marcas de dados (gráficos, faixas de situação) mantêm o matiz do papel — verde = meta,
+// amarelo = atenção, vermelho = crítico, azul-claro = referência — em tons com 7:1 ou mais
+// sobre o preto; os fundos suaves viram preto, e a forma passa a vir do contorno. Só na
+// tela: no papel vale o tema claro (o painel desliga o alto contraste para imprimir).
+@media screen {
+  :root[data-theme="light"][data-alto-contraste] {
+    color-scheme: dark;
+
+    // Primitivos do alto contraste: valores do eMAG e tons das marcas de dados
+    --pmdf-ac-fundo: #000000;
+    --pmdf-ac-texto: #ffffff;
+    --pmdf-ac-link: #fff333; // 18,1:1 sobre o preto
+    --pmdf-ac-meta: #3ddc84; // 11,8:1
+    --pmdf-ac-critico: #ff7a7a; // 8,3:1
+    --pmdf-ac-critico-forte: #ff6b6b; // 7,6:1: nota 1 da escala
+    --pmdf-ac-critico-claro: #ffb3b3; // 12,4:1: nota 2 da escala
+    --pmdf-ac-referencia: #8cc8ff; // 11,8:1
+    --pmdf-ac-referencia-media: #5aa0e6; // 7,6:1: degrau da escala entre o cinza e o azul-claro
+    --pmdf-ac-referencia-clara: #d0e4ff; // 16,2:1
+    --pmdf-ac-neutro: #a6a6a6; // 8,6:1
+    --pmdf-ac-veu: rgba(0, 0, 0, 0.8);
+    --pmdf-ac-sobreposicao-texto: rgba(255, 243, 51, 0.16);
+    --pmdf-ac-sobreposicao-preenchimento: rgba(0, 0, 0, 0.16);
+
+    // Cor: fundos pretos, texto branco e bordas brancas, também nas áreas de Modo Contraste
+    // (faixas e rodapé), cujos tokens de contraste recebem os mesmos valores
+    --br-color-foreground-main-primary: var(--pmdf-ac-texto);
+    --br-color-foreground-main-secondary: var(--pmdf-ac-texto);
+    --br-color-foreground-contrast-primary: var(--pmdf-ac-texto);
+    --br-color-foreground-contrast-secondary: var(--pmdf-ac-texto);
+    --br-color-background-main-primary: var(--pmdf-ac-fundo);
+    --br-color-background-main-secondary: var(--pmdf-ac-fundo);
+    --br-color-background-contrast-primary: var(--pmdf-ac-fundo);
+    --br-color-background-contrast-secondary: var(--pmdf-ac-fundo);
+    --br-color-border-primary: var(--pmdf-ac-texto);
+    --br-color-border-secondary: var(--pmdf-ac-texto);
+    --pmdf-cor-titulo: var(--pmdf-ac-texto);
+    --pmdf-cor-apoio: var(--pmdf-ac-texto);
+    --pmdf-cor-terciaria: var(--pmdf-ac-texto);
+    --pmdf-superficie-destaque: var(--pmdf-ac-fundo);
+    --pmdf-destaque: var(--pmdf-ac-texto);
+    --pmdf-destaque-texto: var(--pmdf-ac-fundo);
+    --pmdf-numeral-fundo: var(--pmdf-ac-fundo);
+    --pmdf-borda-destaque: var(--pmdf-ac-texto);
+    --pmdf-borda-contraste: var(--pmdf-ac-texto);
+    --pmdf-contorno-sobre-azul: var(--pmdf-ac-texto);
+    --pmdf-marca-fundo: var(--pmdf-ac-texto); // a marca continua sobre o branco (RIV 1.1)
+    --pmdf-veu: var(--pmdf-ac-veu);
+    --pmdf-quadriculado: conic-gradient(
+      var(--pmdf-ac-texto) 25%,
+      transparent 0 50%,
+      var(--pmdf-ac-texto) 0 75%,
+      transparent 0
+    );
+
+    // Estado: texto sempre branco; o traço (borda, ícone e marca) no tom do estado
+    --br-state-error-color-default: var(--pmdf-ac-critico);
+    --br-state-error-color-foreground: var(--pmdf-ac-fundo);
+    --br-state-alert-color-default: var(--pmdf-ac-link);
+    --br-state-alert-color-foreground: var(--pmdf-ac-fundo);
+    --br-state-success-color-default: var(--pmdf-ac-meta);
+    --br-state-success-color-foreground: var(--pmdf-ac-fundo);
+    --pmdf-estado-erro-fundo: var(--pmdf-ac-fundo);
+    --pmdf-estado-erro-traco: var(--pmdf-ac-critico);
+    --pmdf-estado-erro-texto: var(--pmdf-ac-texto);
+    --pmdf-estado-alerta-fundo: var(--pmdf-ac-fundo);
+    --pmdf-estado-alerta-traco: var(--pmdf-ac-link);
+    --pmdf-estado-alerta-texto: var(--pmdf-ac-texto);
+    --pmdf-estado-sucesso-fundo: var(--pmdf-ac-fundo);
+    --pmdf-estado-sucesso-traco: var(--pmdf-ac-meta);
+    --pmdf-estado-sucesso-texto: var(--pmdf-ac-texto);
+    --pmdf-estado-informacao-fundo: var(--pmdf-ac-fundo);
+    --pmdf-estado-informacao-traco: var(--pmdf-ac-texto);
+    --pmdf-estado-informacao-texto: var(--pmdf-ac-texto);
+
+    // Gráficos: mesma semântica, tons com 7:1 ou mais sobre o preto. Na escala sequencial, o
+    // degrau mais fraco é o próprio fundo (sempre com contorno) e a intensidade cresce até o
+    // branco; na divergente, os dois extremos são os tons mais saturados (vermelho e azul) e
+    // os degraus perto do neutro, os mais pálidos, como no tema claro
+    --pmdf-grafico-1: var(--pmdf-ac-texto);
+    --pmdf-grafico-2: var(--pmdf-ac-meta);
+    --pmdf-grafico-3: var(--pmdf-ac-link);
+    --pmdf-grafico-4: var(--pmdf-ac-critico);
+    --pmdf-grafico-5: var(--pmdf-ac-referencia);
+    --pmdf-grafico-6: var(--pmdf-ac-neutro);
+    --pmdf-grafico-sequencial-1: var(--pmdf-ac-fundo);
+    --pmdf-grafico-sequencial-2: var(--pmdf-ac-neutro);
+    --pmdf-grafico-sequencial-3: var(--pmdf-ac-referencia-media);
+    --pmdf-grafico-sequencial-4: var(--pmdf-ac-referencia);
+    --pmdf-grafico-sequencial-5: var(--pmdf-ac-referencia-clara);
+    --pmdf-grafico-sequencial-6: var(--pmdf-ac-texto);
+    --pmdf-grafico-divergente-1: var(--pmdf-ac-critico-forte);
+    --pmdf-grafico-divergente-2: var(--pmdf-ac-critico-claro);
+    --pmdf-grafico-divergente-3: var(--pmdf-ac-neutro);
+    --pmdf-grafico-divergente-4: var(--pmdf-ac-referencia-clara);
+    --pmdf-grafico-divergente-5: var(--pmdf-ac-referencia);
+
+    // Estados de interação: tudo o que se aciona fica amarelo (eMAG: links em #FFF333);
+    // sobre o amarelo, texto preto; o anel de foco também é amarelo
+    --br-state-interactive-color-main: var(--pmdf-ac-link);
+    --br-state-interactive-color-foreground-main: var(--pmdf-ac-fundo);
+    --br-state-interactive-color-contrast: var(--pmdf-ac-link);
+    --br-state-interactive-color-foreground-contrast: var(--pmdf-ac-fundo);
+    --br-state-cta-color-main: var(--pmdf-ac-link);
+    --br-state-cta-color-foreground-main: var(--pmdf-ac-fundo);
+    --br-state-cta-color-contrast: var(--pmdf-ac-link);
+    --br-state-cta-color-foreground-contrast: var(--pmdf-ac-fundo);
+    --br-state-visited-color-main: var(--pmdf-ac-link);
+    --br-state-visited-color-contrast: var(--pmdf-ac-link);
+    --br-state-selected-color-main: var(--pmdf-ac-link);
+    --br-state-selected-color-foreground-main: var(--pmdf-ac-fundo);
+    --br-state-selected-color-contrast: var(--pmdf-ac-link);
+    --br-state-selected-color-foreground-contrast: var(--pmdf-ac-fundo);
+    --br-state-active-color-main: var(--pmdf-ac-link);
+    --br-state-active-color-foreground-main: var(--pmdf-ac-fundo);
+    --br-state-active-color-contrast: var(--pmdf-ac-link);
+    --br-state-active-color-foreground-contrast: var(--pmdf-ac-fundo);
+    --br-state-hover-color-interactive-fg-main: var(--pmdf-ac-sobreposicao-texto);
+    --br-state-hover-color-interactive-bg-main: var(--pmdf-ac-sobreposicao-preenchimento);
+    --br-state-hover-color-interactive-fg-contrast: var(--pmdf-ac-sobreposicao-texto);
+    --br-state-hover-color-interactive-bg-contrast: var(--pmdf-ac-sobreposicao-preenchimento);
+    --br-state-disabled-color-main: var(--pmdf-ac-texto);
+    --br-state-disabled-color-contrast: var(--pmdf-ac-texto);
+    --br-state-focus-color-main: var(--pmdf-ac-link);
+    --br-state-focus-color-contrast: var(--pmdf-ac-link);
+
+    // Elevação: sombra não se vê sobre o preto; a separação vem das bordas brancas
+    --br-elevation-shadow-style-level1: none;
+    --br-elevation-shadow-style-level2: none;
+    --br-elevation-shadow-style-level3: none;
+    --br-elevation-shadow-style-level4: none;
+    --pmdf-sombra-fixa-topo: none;
+    --pmdf-contorno-separacao: var(--br-surface-border-width-sm);
+    --pmdf-rolagem-sombra-inicio: linear-gradient(
+      to right,
+      var(--pmdf-ac-texto) var(--br-surface-border-width-md),
+      transparent var(--br-surface-border-width-md)
+    );
+    --pmdf-rolagem-sombra-fim: linear-gradient(
+      to left,
+      var(--pmdf-ac-texto) var(--br-surface-border-width-md),
+      transparent var(--br-surface-border-width-md)
+    );
+
+    // Componentes: botões de contorno e fantasma em amarelo (tudo o que se aciona), status
+    // do cabeçalho e dica dos gráficos
+    --br-button-color-foreground-main-secondary: var(--pmdf-ac-link);
+    --br-button-color-foreground-main-tertiary: var(--pmdf-ac-link);
+    --br-button-border-style-main-secondary: var(--br-surface-border-width-sm) solid var(--pmdf-ac-link);
+    --br-button-border-style-contrast-secondary: var(--br-surface-border-width-sm) solid var(--pmdf-ac-link);
+    --br-header-color-background-status: var(--pmdf-ac-fundo);
+    --br-header-color-foreground-status: var(--pmdf-ac-texto);
+    --pmdf-dica-borda: var(--pmdf-ac-texto);
+  }
+}
+
 // ==== MOVIMENTO REDUZIDO (WCAG 2.3.3; PMDF: os tokens zeram as durações) ================
+// Vale com a preferência do sistema e com a escolha "Sem animações" da barra de
+// acessibilidade (gov.br DS 3.7.0, Movimento: opção explícita para desativar as animações).
+@mixin tokens-movimento-reduzido {
+  --pmdf-duracao-rapida: 0ms;
+  --pmdf-duracao-base: 0ms;
+  --pmdf-duracao-lenta: 0ms;
+  --br-state-hover-duration-out: 0ms;
+  --br-state-focus-duration-out: 0ms;
+  --br-state-pressed-duration-in: 0ms;
+  --br-state-pressed-duration-out: 0ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root[data-theme="light"] {
-    --pmdf-duracao-rapida: 0ms;
-    --pmdf-duracao-base: 0ms;
-    --pmdf-duracao-lenta: 0ms;
-    --br-state-hover-duration-out: 0ms;
-    --br-state-focus-duration-out: 0ms;
-    --br-state-pressed-duration-in: 0ms;
-    --br-state-pressed-duration-out: 0ms;
+    @include tokens-movimento-reduzido;
   }
+}
+
+:root[data-theme="light"][data-movimento="reduzido"] {
+  @include tokens-movimento-reduzido;
 }

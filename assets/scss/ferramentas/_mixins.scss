@@ -48,6 +48,46 @@
   }
 }
 
+/// Regras só com o alto contraste ligado (eMAG 3.1, seção 4.2, "primeira folha de
+/// contraste"), escolhido pelo usuário na barra de acessibilidade: o atributo
+/// data-alto-contraste fica no elemento raiz. Os tokens do tema já trocam as cores; este
+/// mixin cobre o que um token não alcança (borda que só existe no alto contraste, imagem).
+/// Só na tela: no papel vale o tema claro.
+/// @group 02
+/// @example scss - Borda que separa do fundo preto um controle preenchido
+///  .atalho {
+///    @include alto-contraste {
+///      border: 2px solid var(--br-color-border-primary);
+///    }
+///  }
+@mixin alto-contraste {
+  @media screen {
+    :root[data-alto-contraste] & {
+      @content;
+    }
+  }
+}
+
+/// Regras de movimento reduzido: valem com a preferência do sistema (prefers-reduced-motion)
+/// e com a escolha "Sem animações" da barra de acessibilidade (data-movimento="reduzido" no
+/// elemento raiz), que a 3.7.0 do gov.br DS recomenda oferecer na própria página.
+/// @group 02
+/// @example scss - Indicador que deixa de pulsar
+///  .ponto {
+///    @include movimento-reduzido {
+///      animation: none;
+///    }
+///  }
+@mixin movimento-reduzido {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+
+  :root[data-movimento="reduzido"] & {
+    @content;
+  }
+}
+
 /// Aplica um estilo tipográfico composto ($estilos-tipograficos): a fonte pelo token
 /// --pmdf-estilo-<nome> e, quando o estilo pede, a caixa-alta com o rastreio próprio e os
 /// algarismos tabulares. Use antes de qualquer propriedade font-* do mesmo bloco, porque a

@@ -51,6 +51,19 @@
   @return icone-lucide("m6 9 6 6 6-6", "black");
 }
 
+/// Máscara das setas laterais (ícones Lucide chevron-right e chevron-left), para a trilha de
+/// navegação: o desenho só recorta a forma, e a cor vem de background-color.
+/// @group 02
+/// @param {String} $lado - direita ou esquerda
+/// @return {String} url() pronta para mask-image
+@function mascara-seta-lateral($lado) {
+  @if $lado == "direita" {
+    @return icone-lucide("m9 18 6-6-6-6", "black");
+  }
+
+  @return icone-lucide("m15 18-6-6 6-6", "black");
+}
+
 /// Retorna a definição de um estilo tipográfico ($estilos-tipograficos), com erro para nome
 /// desconhecido: nenhum texto do painel usa estilo fora da lista.
 /// @group 02

@@ -128,15 +128,24 @@
       background: var(--br-color-background-main-primary);
     }
 
+    // Alto contraste: as células fortes, moderadas e fracas ficam claras (branco, azul-claro
+    // e cinza) com o número em preto (de 8,6:1 a 21:1); a negativa mantém o vermelho no número
+    @include alto-contraste {
+      .forte,
+      .moderada,
+      .fraca {
+        color: var(--pmdf-ac-fundo);
+      }
+
+      .negativa {
+        color: var(--pmdf-estado-erro-traco);
+        box-shadow: inset 0 0 0 var(--br-surface-border-width-sm) var(--pmdf-estado-erro-traco);
+      }
+    }
+
     @include a-partir-de("sm") {
       --painel-tabela-fonte-tamanho: var(--pmdf-fonte-tamanho-base);
       --painel-tabela-celula-espaco: var(--br-spacing-adjust-2) var(--br-spacing-adjust-2);
     }
   }
-}
-
-/// Área de rolagem horizontal da tabela (o script a torna focável pelo teclado, WCAG 2.1.1).
-/// @group 04
-@mixin tabela-rolagem-default {
-  overflow-x: auto;
 }

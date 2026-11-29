@@ -31,7 +31,8 @@
 
 /// Seleção sem a aparência nativa, com seta da PMDF e borda de 3:1 (WCAG 1.4.11). A seta é
 /// um SVG embutido (data URI), que não aceita custom property: por isso a cor vem da
-/// cromia em tempo de compilação, pela função cor-pmdf().
+/// cromia em tempo de compilação, pela função cor-pmdf(), e o alto contraste troca a
+/// imagem pela seta branca (eMAG 3.1, seção 4.2: ícones brancos).
 /// @group 04
 @mixin campo-select {
   &-select {
@@ -44,6 +45,10 @@
     border-radius: var(--br-form-rounder-primary);
     cursor: pointer;
     appearance: none;
+
+    @include alto-contraste {
+      background-image: seta-para-baixo(cor-pmdf("branco"));
+    }
 
     // Foco (PMDF DS, Campo): borda na cor primária e o anel de foco
     &:focus-visible {

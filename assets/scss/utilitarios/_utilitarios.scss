@@ -6,3 +6,17 @@
   letter-spacing: 0;
   text-transform: none;
 }
+
+/// Texto só para leitor de tela (gov.br DS 3.7.0, utilitário de acessibilidade sr-only): some
+/// da tela e continua no nome acessível, como o aviso de link para outro site.
+/// @group 03
+.#{$prefixo}visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
+}

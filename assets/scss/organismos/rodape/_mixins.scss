@@ -19,6 +19,7 @@
 @mixin rodape-default {
   margin-top: var(--br-spacing-layout-6);
   font-size: var(--pmdf-fonte-tamanho-base);
+  border-top: var(--pmdf-contorno-separacao) solid var(--br-color-border-primary);
 }
 
 /// Minimapa: organização, apoio e equipe, em colunas que se ajustam à largura.

@@ -23,6 +23,13 @@
 
   &:focus-visible {
     @include foco-interno;
+
+    // No alto contraste o botão é amarelo e o fundo, sempre preto: o anel volta para fora,
+    // separado do botão por uma faixa preta
+    @include alto-contraste {
+      outline: var(--br-state-focus-border-style-main-high);
+      outline-offset: var(--br-state-focus-padding);
+    }
   }
 }
 

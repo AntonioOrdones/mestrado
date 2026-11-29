@@ -38,6 +38,14 @@
     font-size: var(--pmdf-fonte-tamanho-md);
     color: var(--br-color-foreground-main-secondary);
   }
+
+  // Rodapé do gráfico (gov.br DS 3.7.0, Gráfico): a fonte dos dados, no estilo meta
+  &-fonte {
+    @include tipografia("meta");
+
+    margin: var(--br-spacing-adjust-2) 0 0;
+    color: var(--br-color-foreground-main-secondary);
+  }
 }
 
 /// @group 04
@@ -67,22 +75,59 @@
 /// Estado vazio: mensagem no lugar do gráfico e da tabela.
 /// @group 04
 @mixin grafico-vazio {
+  // Estado sem dados (PMDF DS, Estado): ícone, título e texto centralizados na moldura do
+  // gráfico; o ícone fica na cor terciária (no erro, no traço do estado de erro)
   &-vazio {
+    --painel-grafico-vazio-icone: var(--pmdf-cor-terciaria);
+
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: var(--br-spacing-adjust-1);
     min-height: var(--painel-grafico-vazio-altura);
     margin: 0;
-    padding: var(--br-spacing-layout-2);
+    padding: var(--br-spacing-layout-3) var(--br-spacing-layout-2);
     color: var(--br-color-foreground-main-secondary);
     text-align: center;
     background: var(--br-color-background-main-secondary);
     border: var(--br-surface-border-width-sm) dashed var(--pmdf-borda-destaque);
     border-radius: var(--pmdf-raio-controle);
+
+    .#{$prefixo}icone {
+      --painel-icone-tamanho: var(--pmdf-icone-g);
+
+      margin-bottom: var(--br-spacing-adjust-1);
+      color: var(--painel-grafico-vazio-icone);
+
+      @include a-partir-de("sm") {
+        --painel-icone-tamanho: var(--pmdf-icone-estado);
+      }
+    }
+
+    &.erro {
+      --painel-grafico-vazio-icone: var(--pmdf-estado-erro-traco);
+    }
   }
 
+  &-vazio-titulo {
+    @include tipografia("rotulo-campo");
+
+    color: var(--br-color-foreground-main-primary);
+  }
+
+  &-vazio-texto {
+    @include tipografia("meta");
+
+    max-width: var(--pmdf-medida-texto);
+  }
+
+  // O estado substitui toda a estrutura do gráfico (gov.br DS 3.7.0, Empty States)
   &.vazio {
     .#{$prefixo}grafico-area,
+    .#{$prefixo}grafico-nota,
+    .#{$prefixo}grafico-fonte,
+    .#{$prefixo}legenda,
     .#{$prefixo}tabela-dados,
     .#{$prefixo}multiplos {
       display: none;

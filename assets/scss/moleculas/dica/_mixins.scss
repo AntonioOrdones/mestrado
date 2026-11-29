@@ -1,0 +1,65 @@
+@use "../../ferramentas" as *;
+
+/// Dica de botão só com ícone (gov.br DS v4, Tooltip, versão de contraste; PMDF DS, Tooltip
+/// "escuro"; template Dashboard do gov.br DS 3.7.0, prancheta "uso de tooltip"). O texto vem
+/// do atributo data-dica e aparece à esquerda do botão no hover e no foco pelo teclado; o
+/// nome acessível continua no aria-label. O componente PainelDica esconde a dica com Esc
+/// (WCAG 1.4.13), e o balão faz parte do botão, para o ponteiro passar sobre ele. O elemento
+/// precisa ser posicionado (o botão flutuante já é fixo).
+/// @group 04
+@mixin dica-configs {
+  @include dica-balao;
+  @include dica-estados;
+  @include dica-impressao;
+}
+
+/// @group 04
+@mixin dica-balao {
+  &::after {
+    content: attr(data-dica);
+    position: absolute;
+    top: 50%;
+    right: calc(100% + var(--br-spacing-layout-1));
+    z-index: var(--pmdf-camada-dica);
+    padding: var(--br-tooltip-density-compact) var(--br-tooltip-density-regular);
+    font: var(--br-tooltip-font-style);
+    color: var(--br-tooltip-color-foreground-contrast);
+    white-space: nowrap;
+    visibility: hidden;
+    background: var(--br-tooltip-color-background-contrast-primary);
+    border: var(--br-surface-border-width-sm) solid var(--pmdf-dica-borda);
+    border-radius: var(--br-tooltip-rounder);
+    box-shadow: var(--br-tooltip-shadow-style);
+    opacity: var(--br-surface-opacity-none);
+    transform: translateY(-50%);
+    transition:
+      opacity var(--pmdf-duracao-rapida) var(--pmdf-atenuacao-padrao),
+      visibility var(--pmdf-duracao-rapida) var(--pmdf-atenuacao-padrao);
+    pointer-events: none;
+  }
+}
+
+/// @group 04
+@mixin dica-estados {
+  &:hover::after,
+  &:focus-visible::after {
+    visibility: visible;
+    opacity: var(--br-surface-opacity-full);
+    pointer-events: auto;
+  }
+
+  &.dica-oculta::after {
+    visibility: hidden;
+    opacity: var(--br-surface-opacity-none);
+    pointer-events: none;
+  }
+}
+
+/// @group 04
+@mixin dica-impressao {
+  @include impressao {
+    &::after {
+      display: none;
+    }
+  }
+}

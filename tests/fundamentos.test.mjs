@@ -161,6 +161,93 @@ test('Cor: bordas de campo, anéis de foco e marcas de estado com 3:1 (WCAG 1.4.
   assert.notEqual(cor('br-state-active-color-main'), cor('pmdf-amarelo'));
 });
 
+// ---- Alto contraste (eMAG 3.1, seção 4.2) -------------------------------------------
+
+const blocoAltoContraste = semComentarios(
+  tema.slice(tema.indexOf('ALTO CONTRASTE (eMAG'), tema.indexOf('MOVIMENTO REDUZIDO')),
+);
+const TOKENS_AC = Object.fromEntries(
+  [...blocoAltoContraste.matchAll(/^\s*--([a-z0-9-]+):\s*([^;]+);/gm)].map((m) => [
+    m[1],
+    m[2].trim().replace(/\s+/g, ' '),
+  ]),
+);
+
+/** Resolve um token com o alto contraste ligado (o bloco do eMAG sobrepõe o tema claro). */
+function corAc(nome, vistos = new Set()) {
+  if (vistos.has(nome)) throw new Error(`ciclo em --${nome}`);
+  vistos.add(nome);
+  const valor = TOKENS_AC[nome] ?? TOKENS_TEMA[nome];
+  if (valor === undefined) throw new Error(`token sem valor: --${nome}`);
+  if (/^#[0-9a-f]{6}$/i.test(valor)) return valor.toLowerCase();
+  const ref = valor.match(/^var\(--([a-z0-9-]+)\)$/);
+  return ref ? corAc(ref[1], vistos) : null;
+}
+
+test('Alto contraste: valores do eMAG (fundo preto, texto branco, links amarelos) e 7:1 nos textos', () => {
+  assert.match(tema, /@media screen \{\s*:root\[data-theme="light"\]\[data-alto-contraste\] \{/, 'só na tela');
+  assert.equal(corAc('br-color-background-main-primary'), '#000000');
+  assert.equal(corAc('br-color-foreground-main-primary'), '#ffffff');
+  assert.equal(corAc('br-state-interactive-color-main'), '#fff333');
+  const pares = [
+    ['br-color-foreground-main-primary', 'br-color-background-main-primary'],
+    ['br-color-foreground-main-secondary', 'br-color-background-main-secondary'],
+    ['br-color-foreground-contrast-primary', 'br-color-background-contrast-primary'],
+    ['br-state-interactive-color-main', 'br-color-background-main-primary'],
+    ['br-state-interactive-color-foreground-main', 'br-state-interactive-color-main'],
+    ['br-state-active-color-foreground-main', 'br-state-active-color-main'],
+    ['br-state-alert-color-foreground', 'br-state-alert-color-default'],
+    ['br-button-color-foreground-main-secondary', 'br-color-background-main-primary'],
+    ['br-button-color-foreground-main-tertiary', 'br-color-background-main-primary'],
+    ['pmdf-cor-titulo', 'br-color-background-main-primary'],
+    ['pmdf-cor-apoio', 'br-color-background-main-primary'],
+    ['pmdf-destaque-texto', 'pmdf-destaque'],
+    ['pmdf-estado-erro-texto', 'pmdf-estado-erro-fundo'],
+    ['pmdf-estado-alerta-texto', 'pmdf-estado-alerta-fundo'],
+    ['pmdf-estado-sucesso-texto', 'pmdf-estado-sucesso-fundo'],
+    ['pmdf-estado-informacao-texto', 'pmdf-estado-informacao-fundo'],
+    ['br-header-color-foreground-status', 'br-header-color-background-status'],
+    // células claras da matriz de correlações, com o número em preto
+    ['br-color-background-main-primary', 'pmdf-grafico-sequencial-6'],
+    ['br-color-background-main-primary', 'pmdf-grafico-sequencial-5'],
+    ['br-color-background-main-primary', 'pmdf-grafico-sequencial-2'],
+  ];
+  for (const [texto, fundo] of pares) {
+    const r = razao(corAc(texto), corAc(fundo));
+    assert.ok(r >= 7, `alto contraste: --${texto} sobre --${fundo}: ${r.toFixed(2)}:1`);
+  }
+});
+
+test('Alto contraste: foco, contornos, estados e marcas dos gráficos com 7:1 sobre o preto', () => {
+  const fundo = corAc('br-color-background-main-primary');
+  const marcas = [
+    'br-state-focus-color-main',
+    'br-state-focus-color-contrast',
+    'br-color-border-primary',
+    'br-color-border-secondary',
+    'pmdf-estado-erro-traco',
+    'pmdf-estado-alerta-traco',
+    'pmdf-estado-sucesso-traco',
+    'pmdf-estado-informacao-traco',
+    'pmdf-cor-terciaria',
+    ...[1, 2, 3, 4, 5, 6].map((n) => `pmdf-grafico-${n}`),
+    ...[2, 3, 4, 5, 6].map((n) => `pmdf-grafico-sequencial-${n}`),
+    ...[1, 2, 3, 4, 5].map((n) => `pmdf-grafico-divergente-${n}`),
+  ];
+  for (const m of marcas) {
+    const r = razao(corAc(m), fundo);
+    assert.ok(r >= 7, `alto contraste: --${m}: ${r.toFixed(2)}:1`);
+  }
+  // Degraus vizinhos das escalas distintos entre si; sombras desligadas; contorno de separação
+  const seq = [2, 3, 4, 5, 6].map((n) => corAc(`pmdf-grafico-sequencial-${n}`));
+  assert.equal(new Set(seq).size, seq.length, 'escala sequencial sem degraus repetidos');
+  const div = [1, 2, 3, 4, 5].map((n) => corAc(`pmdf-grafico-divergente-${n}`));
+  assert.equal(new Set(div).size, div.length, 'escala divergente sem degraus repetidos');
+  for (const n of [1, 2, 3, 4]) assert.equal(TOKENS_AC[`br-elevation-shadow-style-level${n}`], 'none');
+  assert.equal(TOKENS_TEMA['pmdf-contorno-separacao'], '0px');
+  assert.equal(TOKENS_AC['pmdf-contorno-separacao'], 'var(--br-surface-border-width-sm)');
+});
+
 // ---- Modo Contraste ----------------------------------------------------------------
 
 test('Modo Contraste: arquivo do gov.br carregado por último e áreas escuras marcadas', () => {
@@ -318,8 +405,18 @@ test('Movimento: durações e atenuações da PMDF nos tokens do gov.br, sem el�
   ])
     assert.match(TOKENS_TEMA[token], /^var\(--pmdf-(duracao|atenuacao)-[a-z]+\)$/, `--${token}`);
   assert.doesNotMatch(blocoTema, /cubic-bezier\([^)]*\b[2-9]\.\d/, 'nenhuma atenuação elástica (PMDF: sem salto)');
-  const reduzido = tema.slice(tema.indexOf('prefers-reduced-motion'));
+  // As durações zeradas ficam num mixin aplicado pela preferência do sistema e pela escolha
+  // "Sem animações" da barra de acessibilidade
+  const reduzido = tema.slice(tema.indexOf('@mixin tokens-movimento-reduzido'));
   for (const d of ['rapida', 'base', 'lenta']) assert.match(reduzido, new RegExp(`--pmdf-duracao-${d}: 0ms`));
+  assert.match(
+    tema,
+    /@media \(prefers-reduced-motion: reduce\) \{\s*:root\[data-theme="light"\] \{\s*@include tokens-movimento-reduzido;/,
+  );
+  assert.match(
+    tema,
+    /:root\[data-theme="light"\]\[data-movimento="reduzido"\] \{\s*@include tokens-movimento-reduzido;/,
+  );
   // Transições só com durações e atenuações por token (nada de "200ms" nem cubic-bezier soltos)
   for (const [f, fonte] of fontesComponentes)
     for (const d of declaracoes(fonte))
@@ -328,7 +425,11 @@ test('Movimento: durações e atenuações da PMDF nos tokens do gov.br, sem el�
         if (/^transition$/.test(d.prop))
           assert.match(d.valor, /var\(--(pmdf-duracao|br-[a-z-]*duration)/, `${f}:${d.linha}`);
       }
-  assert.match(graficos, /token\('--pmdf-duracao-lenta'\)/, 'animação dos gráficos com a duração da PMDF');
+  assert.match(
+    graficos,
+    /(token|duracaoDoToken)\('--pmdf-duracao-lenta'/,
+    'animação dos gráficos com a duração da PMDF',
+  );
 });
 
 test('Movimento: nenhuma animação se repete por 5 s ou mais (WCAG 2.2.2; gov.br DS 3.7.0, Movimento)', () => {
@@ -369,7 +470,7 @@ test('Estado: hover por sobreposição, pressionado por sombra e desabilitado co
     for (const e of estados)
       assert.match(ler(`assets/scss/${componente}/_mixins.scss`), new RegExp(`@include ${e}`), `${componente}: ${e}`);
   // O "voltar ao início" é um Botão icônico primário: hover e pressionado vêm do botão
-  const voltar = html.match(/<a\b[^>]*class="painel-botao primario icone painel-voltar-topo"[^>]*>/);
+  const voltar = html.match(/<a\b[^>]*class="painel-botao primario icone painel-voltar-topo[^"]*"[^>]*>/);
   assert.ok(voltar, 'botão "voltar ao início" composto do Botão icônico primário');
   assert.match(voltar[0], /aria-label="[^"]+"/, 'botão só-ícone com rótulo');
   const base = ler('assets/scss/base/_base.scss');
@@ -392,8 +493,8 @@ test('Iconografia: ícones decorativos ocultos do leitor de tela e controles só
       if (d.prop === '--painel-icone-tamanho')
         assert.match(
           d.valor,
-          /^var\(--pmdf-icone-(p|m|g)\)$|^var\(--painel-/,
-          `${f}:${d.linha}: tamanho fora da grade 16/20/24`,
+          /^var\(--pmdf-icone-(p|m|g|estado)\)$|^var\(--painel-/,
+          `${f}:${d.linha}: tamanho fora da grade 16/20/24/32 (PMDF DS, Ícones)`,
         );
   assert.match(blocoTema, /--pmdf-icone-traco-pequeno: 1\.75/, 'traço de 1,75 no ícone de 16 px (PMDF)');
 });

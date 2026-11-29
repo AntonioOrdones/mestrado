@@ -97,6 +97,7 @@
   padding: var(--br-spacing-layout-1) var(--br-spacing-adjust-2);
   color: var(--painel-quadrante-texto);
   background: var(--painel-quadrante-fundo);
+  border: var(--pmdf-contorno-separacao) solid var(--painel-quadrante-borda);
   border-left: var(--br-surface-border-width-lg) solid var(--painel-quadrante-borda);
   border-radius: var(--pmdf-raio-controle);
 }

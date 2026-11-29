@@ -20,6 +20,7 @@ Exemplos do que relatar: qualquer forma de reidentificar participantes a partir 
 - **Conteúdo da planilha tratado como dado**: valores lidos da planilha são inseridos na página com `textContent` e desenhados em `canvas`; nunca são interpretados como HTML.
 - **Sem dependências remotas**: bibliotecas e fontes ficam no repositório, com versões fixas; não há CDN.
 - **Ferramentas de desenvolvimento**: instaladas por `npm ci`, nas versões de `package-lock.json`, e nunca publicadas com o site. Seguem as versões do gov.br DS v4; a exceção é o Puppeteer (25.19.0 no lugar de 25.6.0), atualizado para eliminar um alerta de gravidade alta numa dependência indireta. Em 28/11/2026, `npm audit` ainda aponta alertas de gravidade baixa e moderada na cadeia do markdownlint (negação de serviço ao processar arquivos locais), mantida na versão do gov.br DS até a próxima atualização do padrão.
+- **Mesma política nas três páginas**: `index.html`, `acessibilidade.html` e `404.html` têm a mesma política de segurança de conteúdo (um teste confere que o bloco da cabeça é idêntico). As preferências de acessibilidade são lidas de um *script* local (`assets/js/preferencias.js`) e ficam no endereço da página; nenhum *script* de terceiros foi acrescentado (o *widget* do VLibras não é embutido, [ADR-0011](docs/adr/0011-vlibras.md)).
 - **Privacidade**: a proteção de dados depende de o painel ler a planilha pública gerada pelo *script* de publicação, nunca a planilha do formulário. Ver [`docs/privacidade-e-etica.md`](docs/privacidade-e-etica.md).
 
 ## Recomendações para quem hospeda

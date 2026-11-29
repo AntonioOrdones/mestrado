@@ -82,113 +82,117 @@
     return { passo: k, pontos, medias: series };
   }
 
-  /**
-   * @param {Array} respostas  saída de PainelDados.interpretar(...).respostas (já filtrada)
-   * @param {object} p  { dims, limiares, privacidade, populacao, amostra }
-   */
-  function analisar(respostas, p) {
-    const dims = p.dims;
-    const lim = p.limiares;
-    const n = respostas.length;
-    // Visões que mostram respostas individuais (pontos, extremos do box plot,
-    // contagens de pessoas por situação, evolução) só com recortes maiores:
-    // ver docs/adr/0004-protecao-do-anonimato.md.
-    const individual = n >= p.privacidade.minimoIndividual;
-    const r = {
-      n,
-      suprimido: n < p.privacidade.minimoGrupo,
-      individualPermitido: individual,
-      minimoIndividual: p.privacidade.minimoIndividual,
-      dimensoes: {},
-      ordemDimensoes: dims.map((d) => d.codigo),
-    };
+  /* ---------- Partes da análise (funções puras, chamadas por analisar) ---------- */
 
-    /* Amostra (Barbetta, 2007) */
+  /** Amostra planejada (Barbetta, 2007) e progresso da coleta. */
+  function resumoAmostra(n, p) {
     const alvos = p.amostra.margensErro.map((e) => ({
       margem: e,
       n: Est.tamanhoAmostra(p.populacao.N, e),
     }));
     const nMeta = Est.tamanhoAmostra(p.populacao.N, p.amostra.margemMeta);
-    r.amostra = {
+    return {
       N: p.populacao.N,
       alvos,
       nMeta,
       progresso: nMeta ? Math.min(1, n / nMeta) : null,
       atingida: nMeta ? n >= nMeta : false,
     };
+  }
 
-    /* Notas por respondente e por dimensão */
+  /** Nota de cada respondente em cada tema (null quando faltam respostas). */
+  function notasPorDimensao(respostas, dims) {
     const notas = {};
     dims.forEach((d) => {
       notas[d.codigo] = respostas.map((resp) => notaDimensao(resp, d));
     });
+    return notas;
+  }
 
-    dims.forEach((d) => {
-      const vals = notas[d.codigo];
-      const validos = vals.filter((v) => v != null);
-      const media = Est.media(validos);
-      const todosValores = [];
-      respostas.forEach((resp) => {
-        d.itens.forEach((it) => {
-          const v = resp.itens[it.codigo];
-          if (v != null) todosValores.push(v);
-        });
+  /** Todas as respostas dadas aos itens de um tema. */
+  function valoresDosItens(respostas, d) {
+    const todosValores = [];
+    respostas.forEach((resp) => {
+      d.itens.forEach((it) => {
+        const v = resp.itens[it.codigo];
+        if (v != null) todosValores.push(v);
       });
-      const dist = Est.distribuicaoLikert(todosValores);
-      const total = todosValores.length;
-      const alfa = Est.alfaCronbach(respostas.map((resp) => d.itens.map((it) => resp.itens[it.codigo])));
-      r.dimensoes[d.codigo] = {
-        codigo: d.codigo,
-        nome: d.nome,
-        curto: d.curto,
-        sigla: d.sigla,
-        descricao: d.descricao,
-        n: validos.length,
-        media,
-        desvio: Est.desvioPadrao(validos),
-        resumo: individual ? Est.resumoCincoNumeros(validos) : null,
-        boxplot: individual ? Est.estatisticasBoxplot(validos) : null,
-        situacao: Est.classificarNota(media, lim),
-        alfa: alfa && alfa.n >= p.privacidade.minimoIndividual ? alfa : null,
-        alfaBruto: alfa,
-        respostasItens: total,
-        distribuicao: dist,
-        concordancia: total
-          ? {
-              discordam: ((dist[1] + dist[2]) / total) * 100,
-              neutros: (dist[3] / total) * 100,
-              concordam: ((dist[4] + dist[5]) / total) * 100,
-            }
-          : null,
-        criticos: validos.filter((v) => v < lim.atencao).length,
-        itens: d.itens.map((it) => {
-          const v = respostas.map((resp) => resp.itens[it.codigo]).filter((x) => x != null);
-          const m = Est.media(v);
-          return {
-            codigo: it.codigo,
-            rotulo: it.rotulo,
-            texto: it.texto,
-            dimensao: d.codigo,
-            n: v.length,
-            media: m,
-            situacao: Est.classificarNota(m, lim),
-          };
-        }),
-      };
     });
+    return todosValores;
+  }
 
-    /* Melhor e pior tema; pergunta de menor nota */
-    const comMedia = dims.map((d) => r.dimensoes[d.codigo]).filter((x) => x.media != null);
-    r.melhorDimensao = comMedia.reduce((a, b) => (!a || b.media > a.media ? b : a), null);
-    r.piorDimensao = comMedia.reduce((a, b) => (!a || b.media < a.media ? b : a), null);
-    let itens = [];
-    dims.forEach((d) => {
-      itens = itens.concat(r.dimensoes[d.codigo].itens);
-    });
-    r.itens = itens;
-    r.piorItem = itens.filter((it) => it.media != null).reduce((a, b) => (!a || b.media < a.media ? b : a), null);
+  /** Percentuais de discordância, neutralidade e concordância de uma distribuição 1–5. */
+  function concordanciaDe(dist, total) {
+    if (!total) return null;
+    return {
+      discordam: ((dist[1] + dist[2]) / total) * 100,
+      neutros: (dist[3] / total) * 100,
+      concordam: ((dist[4] + dist[5]) / total) * 100,
+    };
+  }
 
-    /* Clima geral: todas as respostas de todos os itens */
+  function resumoItem(it, d, respostas, lim) {
+    const v = respostas.map((resp) => resp.itens[it.codigo]).filter((x) => x != null);
+    const m = Est.media(v);
+    return {
+      codigo: it.codigo,
+      rotulo: it.rotulo,
+      texto: it.texto,
+      dimensao: d.codigo,
+      n: v.length,
+      media: m,
+      situacao: Est.classificarNota(m, lim),
+    };
+  }
+
+  /** Todos os números de um tema: média, dispersão, confiabilidade, distribuição e itens. */
+  function resumoDimensao(d, respostas, notas, contexto) {
+    const { individual, lim, minimoIndividual } = contexto;
+    const validos = notas[d.codigo].filter((v) => v != null);
+    const media = Est.media(validos);
+    const todosValores = valoresDosItens(respostas, d);
+    const dist = Est.distribuicaoLikert(todosValores);
+    const total = todosValores.length;
+    const alfa = Est.alfaCronbach(respostas.map((resp) => d.itens.map((it) => resp.itens[it.codigo])));
+    return {
+      codigo: d.codigo,
+      nome: d.nome,
+      curto: d.curto,
+      sigla: d.sigla,
+      descricao: d.descricao,
+      n: validos.length,
+      media,
+      desvio: Est.desvioPadrao(validos),
+      resumo: individual ? Est.resumoCincoNumeros(validos) : null,
+      boxplot: individual ? Est.estatisticasBoxplot(validos) : null,
+      situacao: Est.classificarNota(media, lim),
+      alfa: alfa && alfa.n >= minimoIndividual ? alfa : null,
+      alfaBruto: alfa,
+      respostasItens: total,
+      distribuicao: dist,
+      concordancia: concordanciaDe(dist, total),
+      criticos: validos.filter((v) => v < lim.atencao).length,
+      itens: d.itens.map((it) => resumoItem(it, d, respostas, lim)),
+    };
+  }
+
+  /** Maior e menor valor de um campo numa lista (o primeiro, em caso de empate). */
+  function extremo(lista, campo, maior) {
+    return lista.reduce((a, b) => {
+      if (!a) return b;
+      return (maior ? b[campo] > a[campo] : b[campo] < a[campo]) ? b : a;
+    }, null);
+  }
+
+  /** Situação do clima geral pela concordância (meta, atenção a partir de 50 %, crítico). */
+  function situacaoClima(concordancia, lim) {
+    if (concordancia == null) return null;
+    if (concordancia >= lim.concordanciaMeta) return 'meta';
+    return concordancia >= 50 ? 'atencao' : 'critico';
+  }
+
+  /** Clima geral: todas as respostas de todos os itens. */
+  function climaGeral(respostas, lim) {
     const geral = [];
     respostas.forEach((resp) => {
       Object.keys(resp.itens).forEach((k) => {
@@ -196,119 +200,107 @@
       });
     });
     const distGeral = Est.distribuicaoLikert(geral);
-    r.clima = {
+    const clima = {
       total: geral.length,
       distribuicao: distGeral,
       concordancia: geral.length ? ((distGeral[4] + distGeral[5]) / geral.length) * 100 : null,
     };
-    r.clima.situacao =
-      r.clima.concordancia == null
-        ? null
-        : r.clima.concordancia >= lim.concordanciaMeta
-          ? 'meta'
-          : r.clima.concordancia >= 50
-            ? 'atencao'
-            : 'critico';
+    clima.situacao = situacaoClima(clima.concordancia, lim);
+    return clima;
+  }
 
-    /* Correlações entre dimensões (exclusão par a par) */
-    r.correlacoes = {};
+  /** Correlação de Pearson de um par de temas, com valor-p e intervalo (exclusão par a par). */
+  function correlacaoPar(xs, ys) {
+    const c = Est.pearson(xs, ys);
+    if (!c) return null;
+    return { r: c.r, n: c.n, p: Est.pValorPearson(c.r, c.n), ic: Est.intervaloFisher(c.r, c.n) };
+  }
+
+  function matrizCorrelacoes(dims, notas) {
+    const correlacoes = {};
     dims.forEach((a) => {
-      r.correlacoes[a.codigo] = {};
+      correlacoes[a.codigo] = {};
       dims.forEach((b) => {
-        if (a.codigo === b.codigo) {
-          r.correlacoes[a.codigo][b.codigo] = { r: 1, n: null, p: null, ic: null, diagonal: true };
-          return;
-        }
-        const c = Est.pearson(notas[a.codigo], notas[b.codigo]);
-        r.correlacoes[a.codigo][b.codigo] = c
-          ? {
-              r: c.r,
-              n: c.n,
-              p: Est.pValorPearson(c.r, c.n),
-              ic: Est.intervaloFisher(c.r, c.n),
-            }
-          : null;
+        correlacoes[a.codigo][b.codigo] =
+          a.codigo === b.codigo
+            ? { r: 1, n: null, p: null, ic: null, diagonal: true }
+            : correlacaoPar(notas[a.codigo], notas[b.codigo]);
       });
     });
+    return correlacoes;
+  }
 
-    /* Cada prática × identidade: matriz de prioridade e forest plot */
-    const resultado = Instrumento.RESULTADO;
-    r.comIdentidade = Instrumento.PRATICAS.map((codigo) => {
-      const c = r.correlacoes[codigo][resultado];
-      const d = r.dimensoes[codigo];
-      return {
-        codigo,
-        nome: d.nome,
-        curto: d.curto,
-        sigla: d.sigla,
-        media: d.media,
-        n: c ? c.n : 0,
-        r: c ? c.r : null,
-        p: c ? c.p : null,
-        ic: c ? c.ic : null,
-        significativa: c && c.p != null ? c.p < lim.significancia : false,
-        quadrante: c ? Est.quadrantePrioridade(d.media, c.r, lim) : null,
-      };
+  /** Uma prática × identidade: correlação, significância e quadrante da matriz de prioridade. */
+  function ligacaoComIdentidade(codigo, r, lim) {
+    const c = r.correlacoes[codigo][Instrumento.RESULTADO];
+    const d = r.dimensoes[codigo];
+    const base = { codigo, nome: d.nome, curto: d.curto, sigla: d.sigla, media: d.media };
+    if (!c) return Object.assign(base, { n: 0, r: null, p: null, ic: null, significativa: false, quadrante: null });
+    return Object.assign(base, {
+      n: c.n,
+      r: c.r,
+      p: c.p,
+      ic: c.ic,
+      significativa: c.p != null ? c.p < lim.significancia : false,
+      quadrante: Est.quadrantePrioridade(d.media, c.r, lim),
     });
+  }
 
-    /* Destaques de correlação */
-    const praticas = Instrumento.PRATICAS;
-    const comR = r.comIdentidade.filter((x) => x.r != null);
-    r.maisLigada = comR.reduce((a, b) => (!a || b.r > a.r ? b : a), null);
-    r.menosLigada = comR.reduce((a, b) => (!a || b.r < a.r ? b : a), null);
-    let parMaisForte = null;
+  /** O par de práticas com a correlação mais forte entre si. */
+  function parMaisForte(correlacoes, praticas) {
+    let par = null;
     for (let i = 0; i < praticas.length; i++) {
       for (let j = i + 1; j < praticas.length; j++) {
-        const c = r.correlacoes[praticas[i]][praticas[j]];
-        if (c && (!parMaisForte || c.r > parMaisForte.r))
-          parMaisForte = { a: praticas[i], b: praticas[j], r: c.r, p: c.p, n: c.n };
+        const c = correlacoes[praticas[i]][praticas[j]];
+        if (c && (!par || c.r > par.r)) par = { a: praticas[i], b: praticas[j], r: c.r, p: c.p, n: c.n };
       }
     }
-    r.parPraticasMaisForte = parMaisForte;
+    return par;
+  }
 
-    /* Sobreposição de situações críticas (Venn): as duas práticas com mais
-       participantes em situação crítica (empate: menor média). */
-    const candidatas = praticas
-      .map((k) => r.dimensoes[k])
+  /** Classe de uma pessoa no diagrama de Venn: crítica nas duas práticas, em uma ou em nenhuma. */
+  function classeVenn(criticaA, criticaB) {
+    if (criticaA && criticaB) return 'ambos';
+    if (criticaA) return 'a';
+    return criticaB ? 'b' : 'nenhum';
+  }
+
+  /** Sobreposição de situações críticas (Venn): as duas práticas com mais participantes em
+   *  situação crítica (empate: menor média). */
+  function sobreposicaoCriticos(r, respostas, notas, contexto) {
+    const candidatas = Instrumento.PRATICAS.map((k) => r.dimensoes[k])
       .filter((d) => d.media != null)
       .sort((a, b) => b.criticos - a.criticos || a.media - b.media);
-    if (individual && candidatas.length >= 2) {
-      const A = candidatas[0].codigo;
-      const B = candidatas[1].codigo;
-      const so = { a: 0, b: 0, ambos: 0, nenhum: 0, total: 0 };
-      respostas.forEach((_resp, idx) => {
-        const va = notas[A][idx];
-        const vb = notas[B][idx];
-        if (va == null || vb == null) return;
-        so.total += 1;
-        const ca = va < lim.atencao;
-        const cb = vb < lim.atencao;
-        if (ca && cb) so.ambos += 1;
-        else if (ca) so.a += 1;
-        else if (cb) so.b += 1;
-        else so.nenhum += 1;
-      });
-      r.sobreposicao = { a: A, b: B, contagens: so };
-    } else {
-      r.sobreposicao = null;
-    }
+    if (!contexto.individual || candidatas.length < 2) return null;
+    const A = candidatas[0].codigo;
+    const B = candidatas[1].codigo;
+    const so = { a: 0, b: 0, ambos: 0, nenhum: 0, total: 0 };
+    respostas.forEach((_resp, idx) => {
+      const va = notas[A][idx];
+      const vb = notas[B][idx];
+      if (va == null || vb == null) return;
+      so.total += 1;
+      so[classeVenn(va < contexto.lim.atencao, vb < contexto.lim.atencao)] += 1;
+    });
+    return { a: A, b: B, contagens: so };
+  }
 
-    /* Dispersão da relação mais forte com a identidade (ponto a ponto) */
-    if (individual && r.maisLigada) {
-      const k = r.maisLigada.codigo;
-      const pontos = [];
-      respostas.forEach((_resp, idx) => {
-        const x = notas[k][idx];
-        const y = notas[resultado][idx];
-        if (x != null && y != null) pontos.push({ x, y });
-      });
-      r.dispersao = { codigo: k, pontos, reta: Est.regressaoLinear(pontos) };
-    } else {
-      r.dispersao = null;
-    }
+  /** Dispersão, ponto a ponto, da prática mais ligada à identidade. */
+  function dispersaoMaisLigada(r, respostas, notas, individual) {
+    if (!individual || !r.maisLigada) return null;
+    const k = r.maisLigada.codigo;
+    const pontos = [];
+    respostas.forEach((_resp, idx) => {
+      const x = notas[k][idx];
+      const y = notas[Instrumento.RESULTADO][idx];
+      if (x != null && y != null) pontos.push({ x, y });
+    });
+    return { codigo: k, pontos, reta: Est.regressaoLinear(pontos) };
+  }
 
-    /* Plano de ação sugerido (regra de decisão, não resultado estatístico) */
-    const tarefas = r.comIdentidade
+  /** Plano de ação sugerido (regra de decisão, não resultado estatístico). */
+  function planoDeAcao(comIdentidade) {
+    const tarefas = comIdentidade
       .filter((x) => x.quadrante)
       .map((x) => {
         const regra = REGRAS_PLANO[x.quadrante];
@@ -334,7 +326,121 @@
       inicio: 0,
       fim: 12,
     });
-    r.plano = tarefas;
+    return tarefas;
+  }
+
+  /** Respostas na ordem de chegada (sem carimbo, no fim, na ordem das linhas). */
+  function ordemDeChegada(respostas) {
+    return respostas
+      .map((resp, idx) => ({ resp, idx }))
+      .sort((a, b) => {
+        const ta = a.resp.carimbo ? a.resp.carimbo.getTime() : Infinity;
+        const tb = b.resp.carimbo ? b.resp.carimbo.getTime() : Infinity;
+        return ta - tb || a.idx - b.idx;
+      });
+  }
+
+  /** Respostas novas e acumuladas por dia. */
+  function acumuladoPorDia(ordenadas) {
+    const porDia = {};
+    ordenadas.forEach((o) => {
+      if (o.resp.carimbo) {
+        const k2 = chaveDia(o.resp.carimbo);
+        porDia[k2] = (porDia[k2] || 0) + 1;
+      }
+    });
+    let acumulado = 0;
+    return Object.keys(porDia)
+      .sort()
+      .map((dia) => {
+        acumulado += porDia[dia];
+        return { dia, novas: porDia[dia], total: acumulado };
+      });
+  }
+
+  /**
+   * Evolução: respostas acumuladas por dia e médias acumuladas em blocos. A média acumulada é
+   * calculada só nos pontos n, n − k, n − 2k, ... (k = minimoGrupo): entre dois pontos seguidos
+   * entram sempre k pessoas, então a diferença entre eles revela no máximo a média de um grupo
+   * de k, nunca a nota de uma única pessoa. Sem nenhuma data, a ordem das linhas não é a ordem
+   * de chegada (a planilha pública do script é embaralhada) e a evolução não é calculada.
+   */
+  function evolucao(r, respostas, notas, contexto) {
+    const { dims, individual, p } = contexto;
+    const ordenadas = ordemDeChegada(respostas);
+    r.acumuladoPorDia = acumuladoPorDia(ordenadas);
+    r.semCarimbo = ordenadas.filter((o) => !o.resp.carimbo).length;
+    r.semDatas = r.n > 0 && r.semCarimbo === r.n;
+    r.evolucao = individual && !r.semDatas ? evolucaoEmBlocos(ordenadas, notas, dims, p.privacidade.minimoGrupo) : null;
+    // Com a planilha do script de publicação, as respostas não têm data: a contagem diária e a
+    // evolução vêm das abas "coleta" e "evolucao", sempre sobre todas as respostas liberadas
+    // (não mudam com os filtros).
+    r.evolucaoGeral = false;
+    const aux = p.auxiliares;
+    if (aux && aux.coleta && aux.coleta.length) {
+      r.acumuladoPorDia = aux.coleta;
+      r.semCarimbo = 0;
+      r.semDatas = false;
+      r.evolucaoGeral = true;
+    }
+    if (aux && aux.evolucao && aux.evolucao.pontos.length) {
+      r.evolucao = aux.evolucao;
+      r.evolucaoGeral = true;
+    }
+  }
+
+  /**
+   * @param {Array} respostas  saída de PainelDados.interpretar(...).respostas (já filtrada)
+   * @param {object} p  { dims, limiares, privacidade, populacao, amostra }
+   */
+  function analisar(respostas, p) {
+    const dims = p.dims;
+    const lim = p.limiares;
+    const n = respostas.length;
+    // Visões que mostram respostas individuais (pontos, extremos do box plot,
+    // contagens de pessoas por situação, evolução) só com recortes maiores:
+    // ver docs/adr/0004-protecao-do-anonimato.md.
+    const individual = n >= p.privacidade.minimoIndividual;
+    const contexto = { dims, lim, individual, minimoIndividual: p.privacidade.minimoIndividual, p };
+    const r = {
+      n,
+      suprimido: n < p.privacidade.minimoGrupo,
+      individualPermitido: individual,
+      minimoIndividual: p.privacidade.minimoIndividual,
+      dimensoes: {},
+      ordemDimensoes: dims.map((d) => d.codigo),
+    };
+    r.amostra = resumoAmostra(n, p);
+
+    const notas = notasPorDimensao(respostas, dims);
+    dims.forEach((d) => {
+      r.dimensoes[d.codigo] = resumoDimensao(d, respostas, notas, contexto);
+    });
+
+    /* Melhor e pior tema; pergunta de menor nota */
+    const comMedia = dims.map((d) => r.dimensoes[d.codigo]).filter((x) => x.media != null);
+    r.melhorDimensao = extremo(comMedia, 'media', true);
+    r.piorDimensao = extremo(comMedia, 'media', false);
+    r.itens = dims.reduce((todos, d) => todos.concat(r.dimensoes[d.codigo].itens), []);
+    r.piorItem = extremo(
+      r.itens.filter((it) => it.media != null),
+      'media',
+      false,
+    );
+
+    r.clima = climaGeral(respostas, lim);
+    r.correlacoes = matrizCorrelacoes(dims, notas);
+
+    /* Cada prática × identidade: matriz de prioridade e forest plot; destaques */
+    r.comIdentidade = Instrumento.PRATICAS.map((codigo) => ligacaoComIdentidade(codigo, r, lim));
+    const comR = r.comIdentidade.filter((x) => x.r != null);
+    r.maisLigada = extremo(comR, 'r', true);
+    r.menosLigada = extremo(comR, 'r', false);
+    r.parPraticasMaisForte = parMaisForte(r.correlacoes, Instrumento.PRATICAS);
+
+    r.sobreposicao = sobreposicaoCriticos(r, respostas, notas, contexto);
+    r.dispersao = dispersaoMaisLigada(r, respostas, notas, individual);
+    r.plano = planoDeAcao(r.comIdentidade);
     r.prioritarias = r.comIdentidade.filter((x) => x.quadrante === 'agir' || x.quadrante === 'observar');
 
     /* Perfil de quem respondeu */
@@ -345,58 +451,7 @@
       tempo: contar(respostas.map((x) => x.tempo)),
     };
 
-    /* Evolução: respostas acumuladas por dia e médias acumuladas por ordem */
-    const ordenadas = respostas
-      .map((resp, idx) => ({
-        resp,
-        idx,
-      }))
-      .sort((a, b) => {
-        const ta = a.resp.carimbo ? a.resp.carimbo.getTime() : Infinity;
-        const tb = b.resp.carimbo ? b.resp.carimbo.getTime() : Infinity;
-        return ta - tb || a.idx - b.idx;
-      });
-    const porDia = {};
-    ordenadas.forEach((o) => {
-      if (o.resp.carimbo) {
-        const k2 = chaveDia(o.resp.carimbo);
-        porDia[k2] = (porDia[k2] || 0) + 1;
-      }
-    });
-    let acumulado = 0;
-    r.acumuladoPorDia = Object.keys(porDia)
-      .sort()
-      .map((dia) => {
-        acumulado += porDia[dia];
-        return { dia, novas: porDia[dia], total: acumulado };
-      });
-    r.semCarimbo = ordenadas.filter((o) => !o.resp.carimbo).length;
-
-    /* Evolução das médias em blocos: a média acumulada é calculada só nos
-       pontos n, n − k, n − 2k, ... (k = minimoGrupo). Entre dois pontos
-       seguidos entram sempre k pessoas, então a diferença entre eles revela
-       no máximo a média de um grupo de k — nunca a nota de uma única pessoa,
-       como aconteceria com a média recalculada resposta a resposta. */
-    // Sem nenhuma data, a ordem das linhas não é a ordem de chegada (a planilha
-    // pública do script é embaralhada): a evolução não seria interpretável.
-    r.semDatas = n > 0 && r.semCarimbo === n;
-    r.evolucao = individual && !r.semDatas ? evolucaoEmBlocos(ordenadas, notas, dims, p.privacidade.minimoGrupo) : null;
-
-    /* Com a planilha do script de publicação, as respostas não têm data: a
-       contagem diária e a evolução vêm das abas "coleta" e "evolucao", sempre
-       sobre todas as respostas liberadas (não mudam com os filtros). */
-    r.evolucaoGeral = false;
-    if (p.auxiliares && p.auxiliares.coleta && p.auxiliares.coleta.length) {
-      r.acumuladoPorDia = p.auxiliares.coleta;
-      r.semCarimbo = 0;
-      r.semDatas = false;
-      r.evolucaoGeral = true;
-    }
-    if (p.auxiliares && p.auxiliares.evolucao && p.auxiliares.evolucao.pontos.length) {
-      r.evolucao = p.auxiliares.evolucao;
-      r.evolucaoGeral = true;
-    }
-
+    evolucao(r, respostas, notas, contexto);
     return r;
   }
 

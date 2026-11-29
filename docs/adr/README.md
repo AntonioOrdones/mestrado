@@ -13,5 +13,8 @@ Cada registro descreve uma decisão relevante, o contexto em que foi tomada, as 
 | [0007](0007-fundamentos-visuais.md) | Fundamentos visuais: papéis do gov.br DS, valores da PMDF, componentes só com *tokens* semânticos e Modo Contraste | Aceita |
 | [0008](0008-componentes-do-govbr.md) | Componentes: diretriz e *tokens* de componente do gov.br DS v4 no código do painel, com os valores da PMDF; nada do código da v3 | Aceita |
 | [0009](0009-conferencia-govbr-3-7-e-utilitarios.md) | Conferência com os fundamentos e utilitários do gov.br DS 3.7.0: pausa da atualização automática, pulso finito, matriz sem depender do mouse, elevação do menu preso; utilitários não carregados | Aceita |
+| [0010](0010-barra-de-acessibilidade-alto-contraste-e-movimento.md) | Barra de acessibilidade do eMAG, alto contraste como camada de *tokens* e controle de animações, com a escolha no endereço (nada gravado no navegador) | Aceita |
+| [0011](0011-vlibras.md) | Libras pelo VLibras do usuário (extensão, programa ou aplicativo), sem o *widget* na página | Aceita |
+| [0012](0012-templates-e-dashboard.md) | *Templates* Base, Erro e *dashboard* do gov.br: três páginas com as mesmas partes, página de erro, estados sem dados, rolagem com sombra e dica; sem personalização de painéis | Aceita |
 
 Para propor uma nova decisão, copie um registro existente, use o próximo número e abra um *pull request*.
