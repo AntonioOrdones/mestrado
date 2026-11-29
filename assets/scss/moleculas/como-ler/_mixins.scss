@@ -13,6 +13,7 @@
 /// @group 04
 @mixin como-ler-default {
   background: var(--br-color-background-main-secondary);
+  border: var(--pmdf-contorno-separacao) solid var(--pmdf-estado-informacao-traco);
   border-left: var(--br-surface-border-width-lg) solid var(--pmdf-estado-informacao-traco);
   border-radius: 0 var(--pmdf-raio-controle) var(--pmdf-raio-controle) 0;
 
