@@ -46,12 +46,15 @@
   }
 }
 
-/// O pulso do "carregando" é a única animação contínua do painel (PMDF: só o pulso de
-/// estado); some com o movimento reduzido.
+/// O pulso do "carregando" é a única animação do painel que se repete (PMDF: só o pulso
+/// de estado). São três ciclos (3,6 s), abaixo dos 5 s a partir dos quais um movimento
+/// automático precisa de controle de pausa (WCAG 2.2.2; gov.br DS 3.7.0, Movimento); depois
+/// o ponto fica parado e o texto continua dizendo que o painel está conectando. Some com
+/// o movimento reduzido.
 /// @group 04
 @mixin status-estados {
   &.carregando {
-    --painel-status-ponto-animacao: painel-pulso 1.2s var(--pmdf-atenuacao-padrao) infinite;
+    --painel-status-ponto-animacao: painel-pulso 1.2s var(--pmdf-atenuacao-padrao) 3;
   }
 
   &.ao-vivo {
