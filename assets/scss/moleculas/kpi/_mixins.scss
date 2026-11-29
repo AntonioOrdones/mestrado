@@ -1,0 +1,97 @@
+@use "../../ferramentas" as *;
+
+/// Cartão de indicador (PMDF Design System, KPI): rótulo, valor, situação e dica. A borda
+/// esquerda indica a situação, que também aparece em texto no chip.
+/// @group 04
+@mixin kpi-configs {
+  @include kpi-tokens;
+  @include kpi-default;
+  @include kpi-elementos;
+  @include kpi-situacoes;
+  @include kpi-impressao;
+}
+
+/// @group 04
+@mixin kpi-tokens {
+  --painel-kpi-situacao: var(--pmdf-borda-destaque);
+}
+
+/// @group 04
+@mixin kpi-default {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--br-spacing-adjust-1);
+  min-width: 0;
+  padding: var(--br-spacing-layout-2) var(--br-spacing-layout-2) var(--br-spacing-layout-2) var(--br-spacing-adjust-3);
+  background: var(--br-color-background-main-primary);
+  border: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+  border-left: var(--br-surface-border-width-lg) solid var(--painel-kpi-situacao);
+  border-radius: var(--pmdf-raio-cartao);
+}
+
+/// @group 04
+@mixin kpi-elementos {
+  &-rotulo {
+    @include tipografia("rotulo-dado");
+
+    margin: 0;
+    color: var(--br-color-foreground-main-secondary);
+  }
+
+  &-valor {
+    @include tipografia("kpi");
+
+    margin: 0;
+    color: var(--br-color-foreground-main-primary);
+
+    // Valor em texto (por exemplo, nome de tema) em vez de número
+    &.texto {
+      font-size: var(--pmdf-fonte-tamanho-xl);
+      line-height: 1.25;
+    }
+  }
+
+  &-linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--br-spacing-layout-1);
+  }
+
+  &-descricao,
+  &-dica {
+    margin: 0;
+    font-size: var(--pmdf-fonte-tamanho-md);
+    color: var(--br-color-foreground-main-secondary);
+  }
+
+  &-info {
+    margin: 0;
+    font-size: var(--pmdf-fonte-tamanho-sm);
+    color: var(--br-color-foreground-main-secondary);
+  }
+}
+
+/// @group 04
+@mixin kpi-situacoes {
+  &.meta {
+    --painel-kpi-situacao: var(--pmdf-estado-sucesso-traco);
+  }
+
+  &.atencao {
+    --painel-kpi-situacao: var(--pmdf-estado-alerta-traco);
+  }
+
+  &.critico {
+    --painel-kpi-situacao: var(--pmdf-estado-erro-traco);
+  }
+}
+
+/// @group 04
+@mixin kpi-impressao {
+  @include impressao {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

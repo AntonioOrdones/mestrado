@@ -1,0 +1,6 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}cartao {
+  @include cartao-configs;
+}

@@ -1,0 +1,10 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}leitura {
+  @include leitura-configs;
+}
+
+.#{$prefixo}nota-explicativa {
+  @include nota-explicativa-default;
+}

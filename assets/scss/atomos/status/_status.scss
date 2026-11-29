@@ -1,0 +1,12 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}status {
+  @include status-configs;
+}
+
+@keyframes painel-pulso {
+  50% {
+    opacity: var(--br-surface-opacity-30);
+  }
+}

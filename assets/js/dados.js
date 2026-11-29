@@ -13,81 +13,105 @@
  * e-mail opcional — nem chegam ao navegador. Ainda assim, a planilha pública
  * não deve conter dado pessoal: ver docs/configurar-planilha.md.
  */
-(function (raiz, fabrica) {
+((raiz, fabrica) => {
   'use strict';
   if (typeof module === 'object' && module.exports) {
     module.exports = fabrica(require('./instrumento.js'));
   } else {
     raiz.PainelDados = fabrica(raiz.PainelInstrumento);
   }
-}(typeof self !== 'undefined' ? self : this, function (Instrumento) {
+})(typeof self !== 'undefined' ? self : this, (Instrumento) => {
   'use strict';
 
-  var ORDEM = {
+  const ORDEM = {
     idade: ['De 18 a 24 anos', 'De 25 a 34 anos', 'De 35 a 44 anos', 'De 45 a 54 anos', '55 anos ou mais'],
     genero: ['Feminino', 'Masculino', 'Outro', 'Prefiro não informar'],
     escolaridade: ['Até o ensino médio', 'Ensino superior', 'Pós-graduação', 'Outra'],
-    tempo: ['Até 6 meses', 'Mais de 6 meses até 1 ano', 'Mais de 1 ano até 3 anos', 'Mais de 3 anos até 5 anos', 'Mais de 5 anos']
+    tempo: [
+      'Até 6 meses',
+      'Mais de 6 meses até 1 ano',
+      'Mais de 1 ano até 3 anos',
+      'Mais de 3 anos até 5 anos',
+      'Mais de 5 anos',
+    ],
   };
 
-  var LIKERT = {
-    'discordo totalmente': 1,
-    'discordo': 2,
-    'nem concordo nem discordo': 3,
-    'concordo': 4,
-    'concordo totalmente': 5
-  };
+  const LIKERT = new Map([
+    ['discordo totalmente', 1],
+    ['discordo', 2],
+    ['nem concordo nem discordo', 3],
+    ['concordo', 4],
+    ['concordo totalmente', 5],
+  ]);
 
   /** Minúsculas, sem acentos e com espaços simples. */
   function normalizar(valor) {
     return String(valor == null ? '' : valor)
-      .normalize('NFD').replace(/[̀-ͯ]/g, '')
-      .toLowerCase().replace(/\s+/g, ' ').trim();
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
   function limpar(valor) {
-    var s = String(valor == null ? '' : valor).replace(/\s+/g, ' ').trim();
+    const s = String(valor == null ? '' : valor)
+      .replace(/\s+/g, ' ')
+      .trim();
     return s || null;
   }
 
   /** Converte a resposta textual (ou numérica) da escala Likert em 1–5. */
   function valorLikert(valor) {
     if (typeof valor === 'number') {
-      return (valor >= 1 && valor <= 5 && Math.round(valor) === valor) ? valor : null;
+      return valor >= 1 && valor <= 5 && Math.round(valor) === valor ? valor : null;
     }
-    var s = normalizar(valor).replace(/[,.;:]/g, ' ').replace(/\s+/g, ' ').trim();
+    const s = normalizar(valor)
+      .replace(/[,.;:]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
     if (!s) return null;
-    if (Object.prototype.hasOwnProperty.call(LIKERT, s)) return LIKERT[s];
-    var m = s.match(/^([1-5])(?:\s|$|[-–—)])/);
+    if (LIKERT.has(s)) return LIKERT.get(s);
+    const m = s.match(/^([1-5])(?:\s|$|[-–—)])/);
     return m ? Number(m[1]) : null;
   }
 
   /** Aceite do TCLE: "Li e concordo em participar…" (e não "Não concordo…"). */
   function temConsentimento(valor) {
-    var s = normalizar(valor);
-    return s.indexOf('concordo em participar') !== -1 && !/^nao\b/.test(s);
+    const s = normalizar(valor);
+    return s.includes('concordo em participar') && !/^nao\b/.test(s);
   }
 
   /** Leitor de CSV (RFC 4180): aspas, aspas duplicadas, CRLF e BOM. */
   function lerCSV(texto) {
-    var t = String(texto == null ? '' : texto).replace(/^﻿/, '');
-    var linhas = [], linha = [], campo = '', aspas = false;
-    for (var i = 0; i < t.length; i++) {
-      var c = t[i];
+    const t = String(texto == null ? '' : texto).replace(/^﻿/, '');
+    const linhas = [];
+    let linha = [];
+    let campo = '';
+    let aspas = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
       if (aspas) {
         if (c === '"') {
-          if (t[i + 1] === '"') { campo += '"'; i++; } else { aspas = false; }
+          if (t[i + 1] === '"') {
+            campo += '"';
+            i++;
+          } else {
+            aspas = false;
+          }
         } else {
           campo += c;
         }
       } else if (c === '"') {
         aspas = true;
       } else if (c === ',') {
-        linha.push(campo); campo = '';
+        linha.push(campo);
+        campo = '';
       } else if (c === '\n' || c === '\r') {
         if (c === '\r' && t[i + 1] === '\n') i++;
-        linha.push(campo); campo = '';
-        if (linha.some(function (x) { return x !== ''; })) linhas.push(linha);
+        linha.push(campo);
+        campo = '';
+        if (linha.some((x) => x !== '')) linhas.push(linha);
         linha = [];
       } else {
         campo += c;
@@ -95,14 +119,14 @@
     }
     if (campo !== '' || linha.length) {
       linha.push(campo);
-      if (linha.some(function (x) { return x !== ''; })) linhas.push(linha);
+      if (linha.some((x) => x !== '')) linhas.push(linha);
     }
     return linhas;
   }
 
   function dataValida(ano, mes, dia, h, mi, s) {
-    var d = new Date(ano, mes, dia, h || 0, mi || 0, s || 0);
-    return (d.getFullYear() === ano && d.getMonth() === mes && d.getDate() === dia) ? d : null;
+    const d = new Date(ano, mes, dia, h || 0, mi || 0, s || 0);
+    return d.getFullYear() === ano && d.getMonth() === mes && d.getDate() === dia ? d : null;
   }
 
   /**
@@ -110,10 +134,10 @@
    * Date(a,m,d,h,mi,s) do gviz (mês de 0 a 11) e aaaa-mm-dd[Thh:mm[:ss]].
    */
   function lerCarimbo(valor) {
-    if (valor instanceof Date) return isNaN(valor.getTime()) ? null : valor;
-    var s = String(valor == null ? '' : valor).trim();
+    if (valor instanceof Date) return Number.isNaN(valor.getTime()) ? null : valor;
+    const s = String(valor == null ? '' : valor).trim();
     if (!s) return null;
-    var m = s.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+)(?:,(\d+))?)?\)$/);
+    let m = s.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+)(?:,(\d+))?)?\)$/);
     if (m) return dataValida(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
     m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
     if (m) return dataValida(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
@@ -124,7 +148,7 @@
 
   /** Gênero: respostas livres ("Outro: …") viram "Outro" — o texto não é exibido. */
   function normalizarGenero(valor) {
-    var s = normalizar(valor);
+    const s = normalizar(valor);
     if (!s) return null;
     if (s === 'feminino') return 'Feminino';
     if (s === 'masculino') return 'Masculino';
@@ -134,7 +158,7 @@
 
   /** Escolaridade agregada em 3 níveis (menos granular = menos risco de identificação). */
   function normalizarEscolaridade(valor) {
-    var s = normalizar(valor);
+    const s = normalizar(valor);
     if (!s) return null;
     if (/\bpos\b|pos-|especializ|mestrad|doutor|\bmba\b/.test(s)) return 'Pós-graduação';
     if (/superior|graduac|faculdade/.test(s)) return 'Ensino superior';
@@ -144,18 +168,25 @@
 
   /** Ordena categorias: primeiro as conhecidas, depois pelo primeiro número do texto. */
   function ordenarCategorias(valores, ordemConhecida) {
-    var unicos = [];
-    valores.forEach(function (v) { if (v && unicos.indexOf(v) === -1) unicos.push(v); });
-    var conhecida = ordemConhecida || [];
-    function numero(t) { var m = String(t).match(/\d+/); return m ? Number(m[0]) : Infinity; }
-    return unicos.sort(function (a, b) {
-      var ia = conhecida.indexOf(a), ib = conhecida.indexOf(b);
+    const unicos = [];
+    valores.forEach((v) => {
+      if (v && !unicos.includes(v)) unicos.push(v);
+    });
+    const conhecida = ordemConhecida || [];
+    function numero(t) {
+      const m = String(t).match(/\d+/);
+      return m ? Number(m[0]) : Infinity;
+    }
+    return unicos.sort((a, b) => {
+      const ia = conhecida.indexOf(a);
+      const ib = conhecida.indexOf(b);
       if (ia !== -1 || ib !== -1) {
         if (ia === -1) return 1;
         if (ib === -1) return -1;
         return ia - ib;
       }
-      var na = numero(a), nb = numero(b);
+      const na = numero(a);
+      const nb = numero(b);
       if (na !== nb) return na - nb;
       return a.localeCompare(b, 'pt-BR');
     });
@@ -168,31 +199,38 @@
    * @returns {{respostas:Array, funil:object, avisos:Array<string>}}
    */
   function interpretar(linhas, colunas) {
-    var codigos = Instrumento.codigosItens();
-    var nPraticas = codigos.length - 6;
-    var funil = { linhas: 0, consentimento: 0, praticasCompletas: 0, identidadeCompleta: 0 };
-    var respostas = [];
-    var avisos = [];
-    var esperadas = Math.max(colunas.tempo, colunas.escolaridade, colunas.genero, colunas.idade,
-      colunas.primeiroItem + codigos.length - 1) + 1;
-    var cabecalho = linhas[0] || [];
+    const codigos = Instrumento.codigosItens();
+    const nPraticas = codigos.length - 6;
+    const funil = { linhas: 0, consentimento: 0, praticasCompletas: 0, identidadeCompleta: 0 };
+    const respostas = [];
+    const avisos = [];
+    const esperadas =
+      Math.max(
+        colunas.tempo,
+        colunas.escolaridade,
+        colunas.genero,
+        colunas.idade,
+        colunas.primeiroItem + codigos.length - 1,
+      ) + 1;
+    const cabecalho = linhas[0] || [];
     if (cabecalho.length && cabecalho.length < esperadas) {
-      avisos.push('A planilha tem ' + cabecalho.length + ' colunas; o painel espera pelo menos ' +
-        esperadas + '. Confira o mapa de colunas em assets/js/config.js.');
+      avisos.push(
+        `A planilha tem ${cabecalho.length} colunas; o painel espera pelo menos ${esperadas}. Confira o mapa de colunas em assets/js/config.js.`,
+      );
     }
-    for (var i = 1; i < linhas.length; i++) {
-      var l = linhas[i] || [];
-      var preenchida = l.some(function (x) { return String(x == null ? '' : x).trim() !== ''; });
+    for (let i = 1; i < linhas.length; i++) {
+      const l = linhas[i] || [];
+      const preenchida = l.some((x) => String(x == null ? '' : x).trim() !== '');
       if (!preenchida) continue;
       funil.linhas += 1;
       if (!temConsentimento(l[colunas.consentimento])) continue;
       funil.consentimento += 1;
-      var itens = {};
-      codigos.forEach(function (codigo, j) {
+      const itens = {};
+      codigos.forEach((codigo, j) => {
         itens[codigo] = valorLikert(l[colunas.primeiroItem + j]);
       });
-      var praticasOk = codigos.slice(0, nPraticas).every(function (k) { return itens[k] != null; });
-      var identidadeOk = codigos.slice(nPraticas).every(function (k) { return itens[k] != null; });
+      const praticasOk = codigos.slice(0, nPraticas).every((k) => itens[k] != null);
+      const identidadeOk = codigos.slice(nPraticas).every((k) => itens[k] != null);
       if (praticasOk) {
         funil.praticasCompletas += 1;
         if (identidadeOk) funil.identidadeCompleta += 1;
@@ -203,17 +241,18 @@
         genero: normalizarGenero(l[colunas.genero]),
         escolaridade: normalizarEscolaridade(l[colunas.escolaridade]),
         tempo: limpar(l[colunas.tempo]),
-        itens: itens
+        itens,
       });
     }
-    return { respostas: respostas, funil: funil, avisos: avisos };
+    return { respostas, funil, avisos };
   }
 
   /** Letra da coluna da planilha (0 → A, 26 → AA). */
   function letraColuna(indice) {
-    var s = '', n = indice + 1;
+    let s = '';
+    let n = indice + 1;
     while (n > 0) {
-      var resto = (n - 1) % 26;
+      const resto = (n - 1) % 26;
       s = String.fromCharCode(65 + resto) + s;
       n = Math.floor((n - 1) / 26);
     }
@@ -222,35 +261,43 @@
 
   /** Cláusula `select` do gviz com as colunas da primeira até a última usada. */
   function consultaColunas(colunas) {
-    var ultima = Math.max(colunas.carimbo, colunas.consentimento, colunas.idade, colunas.genero,
-      colunas.escolaridade, colunas.tempo, colunas.primeiroItem + Instrumento.codigosItens().length - 1);
-    var letras = [];
-    for (var i = 0; i <= ultima; i++) letras.push(letraColuna(i));
-    return 'select ' + letras.join(',');
+    const ultima = Math.max(
+      colunas.carimbo,
+      colunas.consentimento,
+      colunas.idade,
+      colunas.genero,
+      colunas.escolaridade,
+      colunas.tempo,
+      colunas.primeiroItem + Instrumento.codigosItens().length - 1,
+    );
+    const letras = [];
+    for (let i = 0; i <= ultima; i++) letras.push(letraColuna(i));
+    return `select ${letras.join(',')}`;
   }
 
   /** Impressão digital simples (djb2) das linhas — evita redesenhar sem mudança. */
   function assinatura(linhas) {
-    var s = JSON.stringify(linhas), h = 5381;
-    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
-    return (h >>> 0).toString(16) + ':' + linhas.length;
+    const s = JSON.stringify(linhas);
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return `${(h >>> 0).toString(16)}:${linhas.length}`;
   }
 
   /** Data "dd/mm/aaaa" (ou Date(...) do gviz) em chave "aaaa-mm-dd". */
   function chaveDeData(valor) {
-    var d = lerCarimbo(valor);
+    const d = lerCarimbo(valor);
     if (!d) return null;
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
   function numero(valor) {
-    if (typeof valor === 'number') return isFinite(valor) ? valor : null;
-    var t = String(valor == null ? '' : valor).trim();
+    if (typeof valor === 'number') return Number.isFinite(valor) ? valor : null;
+    let t = String(valor == null ? '' : valor).trim();
     if (!t) return null;
     // Aceita 3.25 (gravado pelo script) e 3,25 (exibição em pt-BR).
     if (/^-?\d+,\d+$/.test(t)) t = t.replace(',', '.');
-    var v = Number(t);
-    return isFinite(v) ? v : null;
+    const v = Number(t);
+    return Number.isFinite(v) ? v : null;
   }
 
   /**
@@ -259,10 +306,12 @@
    */
   function interpretarColeta(linhas) {
     if (!linhas || !linhas.length || normalizar(linhas[0][0]) !== 'dia') return null;
-    var dias = [];
-    for (var i = 1; i < linhas.length; i++) {
-      var dia = chaveDeData(linhas[i][0]), novas = numero(linhas[i][1]), total = numero(linhas[i][2]);
-      if (dia && novas != null && total != null) dias.push({ dia: dia, novas: novas, total: total });
+    const dias = [];
+    for (let i = 1; i < linhas.length; i++) {
+      const dia = chaveDeData(linhas[i][0]);
+      const novas = numero(linhas[i][1]);
+      const total = numero(linhas[i][2]);
+      if (dia && novas != null && total != null) dias.push({ dia, novas, total });
     }
     return dias;
   }
@@ -273,20 +322,27 @@
    */
   function interpretarEvolucao(linhas, codigos) {
     if (!linhas || !linhas.length || normalizar(linhas[0][0]) !== 'respostas acumuladas') return null;
-    var cab = linhas[0].map(function (c) { return String(c).trim(); });
-    var pos = {};
-    codigos.forEach(function (k) { pos[k] = cab.indexOf(k); });
-    if (codigos.some(function (k) { return pos[k] < 1; })) return null;
-    var pontos = [], medias = {};
-    codigos.forEach(function (k) { medias[k] = []; });
-    for (var i = 1; i < linhas.length; i++) {
-      var n = numero(linhas[i][0]);
+    const cab = linhas[0].map((c) => String(c).trim());
+    const pos = {};
+    codigos.forEach((k) => {
+      pos[k] = cab.indexOf(k);
+    });
+    if (codigos.some((k) => pos[k] < 1)) return null;
+    const pontos = [];
+    const medias = {};
+    codigos.forEach((k) => {
+      medias[k] = [];
+    });
+    for (let i = 1; i < linhas.length; i++) {
+      const n = numero(linhas[i][0]);
       if (n == null) continue;
       pontos.push(n);
-      codigos.forEach(function (k) { medias[k].push(numero(linhas[i][pos[k]])); });
+      codigos.forEach((k) => {
+        medias[k].push(numero(linhas[i][pos[k]]));
+      });
     }
-    var passo = pontos.length > 1 ? pontos[pontos.length - 1] - pontos[pontos.length - 2] : null;
-    return { passo: passo, pontos: pontos, medias: medias };
+    const passo = pontos.length > 1 ? pontos[pontos.length - 1] - pontos[pontos.length - 2] : null;
+    return { passo, pontos, medias };
   }
 
   /* ---------------------------------------------------------------------- */
@@ -299,55 +355,72 @@
    * publicação em ferramentas/apps-script/).
    */
   function urlGviz(planilha, formato, consulta, aba) {
-    var partes = [
-      'tqx=out:' + formato,
-      aba ? 'sheet=' + encodeURIComponent(aba) : 'gid=' + encodeURIComponent(planilha.gid || '0')
+    const partes = [
+      `tqx=out:${formato}`,
+      aba ? `sheet=${encodeURIComponent(aba)}` : `gid=${encodeURIComponent(planilha.gid || '0')}`,
     ];
     if (formato === 'json') partes.push('headers=1');
-    if (consulta) partes.push('tq=' + encodeURIComponent(consulta));
-    partes.push('_=' + Date.now());
-    return 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(planilha.id) + '/gviz/tq?' + partes.join('&');
+    if (consulta) partes.push(`tq=${encodeURIComponent(consulta)}`);
+    partes.push(`_=${Date.now()}`);
+    return `https://docs.google.com/spreadsheets/d/${encodeURIComponent(planilha.id)}/gviz/tq?${partes.join('&')}`;
   }
+  /**
+   * Converte a tabela do gviz (cols/rows) em linhas de texto, como as do CSV.
+   * @param {{cols: object[], rows: object[]}} tabela
+   * @returns {string[][]}
+   */
 
   function tabelaGvizParaLinhas(tabela) {
-    var linhas = [(tabela.cols || []).map(function (c) { return c.label || c.id || ''; })];
-    (tabela.rows || []).forEach(function (r) {
-      linhas.push((r.c || []).map(function (cel) {
-        if (!cel) return '';
-        if (typeof cel.v === 'string' && cel.v.indexOf('Date(') === 0) return cel.v;
-        if (cel.f != null) return String(cel.f);
-        if (cel.v != null) return String(cel.v);
-        return '';
-      }));
+    const linhas = [(tabela.cols || []).map((c) => c.label || c.id || '')];
+    (tabela.rows || []).forEach((r) => {
+      linhas.push(
+        (r.c || []).map((cel) => {
+          if (!cel) return '';
+          if (typeof cel.v === 'string' && cel.v.indexOf('Date(') === 0) return cel.v;
+          if (cel.f != null) return String(cel.f);
+          if (cel.v != null) return String(cel.v);
+          return '';
+        }),
+      );
     });
     return linhas;
   }
 
-  var requisicaoAtiva = null;
+  let requisicaoAtiva = null;
 
   /** JSONP no endpoint gviz (resposta chama google.visualization.Query.setResponse). */
   function carregarJSONP(url, tempoLimiteMs) {
     if (requisicaoAtiva) requisicaoAtiva.cancelar();
-    return new Promise(function (resolver, rejeitar) {
-      var g = window.google = window.google || {};
+    return new Promise((resolver, rejeitar) => {
+      window.google = window.google || {};
+      const g = window.google;
       g.visualization = g.visualization || {};
       g.visualization.Query = g.visualization.Query || {};
-      var script = document.createElement('script');
-      var concluida = false;
-      var temporizador = setTimeout(function () { encerrar(new Error('a planilha não respondeu a tempo')); }, tempoLimiteMs);
+      const script = document.createElement('script');
+      let concluida = false;
+      const temporizador = setTimeout(() => {
+        encerrar(new Error('a planilha não respondeu a tempo'));
+      }, tempoLimiteMs);
       function encerrar(erro, linhas) {
         if (concluida) return;
         concluida = true;
         clearTimeout(temporizador);
         if (script.parentNode) script.parentNode.removeChild(script);
         requisicaoAtiva = null;
-        if (erro) rejeitar(erro); else resolver(linhas);
+        if (erro) rejeitar(erro);
+        else resolver(linhas);
       }
-      requisicaoAtiva = { cancelar: function () { encerrar(new Error('requisição substituída')); } };
-      g.visualization.Query.setResponse = function (resposta) {
+      requisicaoAtiva = {
+        cancelar() {
+          encerrar(new Error('requisição substituída'));
+        },
+      };
+      g.visualization.Query.setResponse = (resposta) => {
         if (!resposta || resposta.status === 'error') {
-          var detalhe = resposta && resposta.errors && resposta.errors[0];
-          var erro = new Error(detalhe ? (detalhe.detailed_message || detalhe.message || detalhe.reason) : 'resposta inválida');
+          const detalhe = resposta && resposta.errors && resposta.errors[0];
+          const erro = new Error(
+            detalhe ? detalhe.detailed_message || detalhe.message || detalhe.reason : 'resposta inválida',
+          );
           erro.codigo = detalhe ? detalhe.reason : null;
           encerrar(erro);
           return;
@@ -360,7 +433,9 @@
       };
       script.async = true;
       script.referrerPolicy = 'no-referrer';
-      script.onerror = function () { encerrar(new Error('o navegador não conseguiu carregar a planilha')); };
+      script.onerror = () => {
+        encerrar(new Error('o navegador não conseguiu carregar a planilha'));
+      };
       script.src = url;
       document.head.appendChild(script);
     });
@@ -368,25 +443,36 @@
 
   /** CSV por fetch — via reserva; costuma falhar por CORS fora de um servidor. */
   function carregarCSV(url, tempoLimiteMs) {
-    var controle = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var temporizador = setTimeout(function () { if (controle) controle.abort(); }, tempoLimiteMs);
+    const controle = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const temporizador = setTimeout(() => {
+      if (controle) controle.abort();
+    }, tempoLimiteMs);
     // credentials 'same-origin': um CSV na intranet (mesmo servidor) pode exigir
     // a sessão do usuário; endereços de terceiros nunca recebem cookies.
-    return fetch(url, { cache: 'no-store', credentials: 'same-origin', referrerPolicy: 'no-referrer', signal: controle ? controle.signal : undefined })
-      .then(function (r) {
-        if (!r.ok) throw new Error('erro HTTP ' + r.status);
+    return fetch(url, {
+      cache: 'no-store',
+      credentials: 'same-origin',
+      referrerPolicy: 'no-referrer',
+      signal: controle ? controle.signal : undefined,
+    })
+      .then((r) => {
+        if (!r.ok) throw new Error(`erro HTTP ${r.status}`);
         return r.text();
       })
-      .then(function (texto) {
-        clearTimeout(temporizador);
-        if (/^\s*<(!doctype|html)/i.test(texto)) throw new Error('a planilha devolveu uma página HTML (verifique o compartilhamento)');
-        var linhas = lerCSV(texto);
-        if (linhas.length < 1) throw new Error('resposta vazia');
-        return linhas;
-      }, function (erro) {
-        clearTimeout(temporizador);
-        throw erro;
-      });
+      .then(
+        (texto) => {
+          clearTimeout(temporizador);
+          if (/^\s*<(!doctype|html)/i.test(texto))
+            throw new Error('a planilha devolveu uma página HTML (verifique o compartilhamento)');
+          const linhas = lerCSV(texto);
+          if (linhas.length < 1) throw new Error('resposta vazia');
+          return linhas;
+        },
+        (erro) => {
+          clearTimeout(temporizador);
+          throw erro;
+        },
+      );
   }
 
   /**
@@ -396,36 +482,53 @@
    * @returns {Promise<{linhas:Array, via:string}>}
    */
   function buscarLinhas(config, registrar) {
-    var planilha = config.planilha;
-    var limite = (planilha.tempoLimiteSegundos || 15) * 1000;
-    var consulta = consultaColunas(config.colunas);
+    const planilha = config.planilha;
+    const limite = (planilha.tempoLimiteSegundos || 15) * 1000;
+    const consulta = consultaColunas(config.colunas);
     // Sem via "todas as colunas": se a seleção falhar, o painel avisa em vez de
     // baixar colunas que não usa (que podem conter dado pessoal).
-    var vias = [];
+    const vias = [];
     if (planilha.id) {
-      vias.push({ nome: 'leitura direta (JSONP)', executar: function () { return carregarJSONP(urlGviz(planilha, 'json', consulta), limite); } });
-      vias.push({ nome: 'CSV do gviz', executar: function () { return carregarCSV(urlGviz(planilha, 'csv', consulta), limite); } });
+      vias.push({
+        nome: 'leitura direta (JSONP)',
+        executar() {
+          return carregarJSONP(urlGviz(planilha, 'json', consulta), limite);
+        },
+      });
+      vias.push({
+        nome: 'CSV do gviz',
+        executar() {
+          return carregarCSV(urlGviz(planilha, 'csv', consulta), limite);
+        },
+      });
     }
     // Modo intranet: sem planilha do Google, só o CSV do próprio servidor.
     if (planilha.urlPublicadaCsv) {
-      vias.push({ nome: 'CSV publicado', executar: function () { return carregarCSV(planilha.urlPublicadaCsv, limite); } });
+      vias.push({
+        nome: 'CSV publicado',
+        executar() {
+          return carregarCSV(planilha.urlPublicadaCsv, limite);
+        },
+      });
     }
-    var i = 0;
+    let i = 0;
     function proxima() {
       if (i >= vias.length) return Promise.reject(new Error('nenhuma via de leitura funcionou'));
-      var via = vias[i++];
-      return via.executar().then(function (linhas) {
-        registrar({ via: via.nome, ok: true, mensagem: (linhas.length - 1) + ' linha(s) recebida(s)' });
-        return { linhas: linhas, via: via.nome };
-      }, function (erro) {
-        var mensagem = erro && erro.message ? erro.message : String(erro);
-        if (erro && erro.codigo === 'invalid_query') {
-          mensagem = 'a planilha não tem todas as colunas esperadas (' + consulta.replace('select ', '') +
-            '). Confira o mapa de colunas em assets/js/config.js';
-        }
-        registrar({ via: via.nome, ok: false, mensagem: mensagem });
-        return proxima();
-      });
+      const via = vias[i++];
+      return via.executar().then(
+        (linhas) => {
+          registrar({ via: via.nome, ok: true, mensagem: `${linhas.length - 1} linha(s) recebida(s)` });
+          return { linhas, via: via.nome };
+        },
+        (erro) => {
+          let mensagem = erro && erro.message ? erro.message : String(erro);
+          if (erro && erro.codigo === 'invalid_query') {
+            mensagem = `a planilha não tem todas as colunas esperadas (${consulta.replace('select ', '')}). Confira o mapa de colunas em assets/js/config.js`;
+          }
+          registrar({ via: via.nome, ok: false, mensagem });
+          return proxima();
+        },
+      );
     }
     return proxima();
   }
@@ -436,43 +539,51 @@
    * As leituras são sequenciais porque o JSONP do gviz usa um retorno global.
    */
   function buscarAbasAuxiliares(config, codigos, registrar) {
-    var planilha = config.planilha;
-    var limite = (planilha.tempoLimiteSegundos || 15) * 1000;
-    var abas = planilha.id ? (planilha.abas || {}) : {};
-    var resultado = { coleta: null, evolucao: null };
+    const planilha = config.planilha;
+    const limite = (planilha.tempoLimiteSegundos || 15) * 1000;
+    const abas = planilha.id ? planilha.abas || {} : {};
+    const resultado = { coleta: null, evolucao: null };
     function ler(nome, interpretar, chave) {
       if (!nome) return Promise.resolve();
-      return carregarJSONP(urlGviz(planilha, 'json', null, nome), limite).then(function (linhas) {
-        resultado[chave] = interpretar(linhas);
-        registrar({ via: 'aba "' + nome + '"', ok: resultado[chave] != null, mensagem: resultado[chave] != null ? 'lida' : 'formato não reconhecido; a evolução será calculada das respostas' });
-      }, function (erro) {
-        registrar({ via: 'aba "' + nome + '"', ok: false, mensagem: (erro && erro.message) || String(erro) });
-      });
+      return carregarJSONP(urlGviz(planilha, 'json', null, nome), limite).then(
+        (linhas) => {
+          resultado[chave] = interpretar(linhas);
+          registrar({
+            via: `aba "${nome}"`,
+            ok: resultado[chave] != null,
+            mensagem:
+              resultado[chave] != null ? 'lida' : 'formato não reconhecido; a evolução será calculada das respostas',
+          });
+        },
+        (erro) => {
+          registrar({ via: `aba "${nome}"`, ok: false, mensagem: (erro && erro.message) || String(erro) });
+        },
+      );
     }
     return ler(abas.coleta, interpretarColeta, 'coleta')
-      .then(function () { return ler(abas.evolucao, function (l) { return interpretarEvolucao(l, codigos); }, 'evolucao'); })
-      .then(function () { return resultado; });
+      .then(() => ler(abas.evolucao, (l) => interpretarEvolucao(l, codigos), 'evolucao'))
+      .then(() => resultado);
   }
 
   return {
-    ORDEM: ORDEM,
-    normalizar: normalizar,
-    valorLikert: valorLikert,
-    temConsentimento: temConsentimento,
-    lerCSV: lerCSV,
-    lerCarimbo: lerCarimbo,
-    normalizarGenero: normalizarGenero,
-    normalizarEscolaridade: normalizarEscolaridade,
-    ordenarCategorias: ordenarCategorias,
-    interpretar: interpretar,
-    letraColuna: letraColuna,
-    consultaColunas: consultaColunas,
-    assinatura: assinatura,
-    urlGviz: urlGviz,
-    tabelaGvizParaLinhas: tabelaGvizParaLinhas,
-    interpretarColeta: interpretarColeta,
-    interpretarEvolucao: interpretarEvolucao,
-    buscarLinhas: buscarLinhas,
-    buscarAbasAuxiliares: buscarAbasAuxiliares
+    ORDEM,
+    normalizar,
+    valorLikert,
+    temConsentimento,
+    lerCSV,
+    lerCarimbo,
+    normalizarGenero,
+    normalizarEscolaridade,
+    ordenarCategorias,
+    interpretar,
+    letraColuna,
+    consultaColunas,
+    assinatura,
+    urlGviz,
+    tabelaGvizParaLinhas,
+    interpretarColeta,
+    interpretarEvolucao,
+    buscarLinhas,
+    buscarAbasAuxiliares,
   };
-}));
+});

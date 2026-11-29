@@ -1,0 +1,49 @@
+/*!
+ * Padrão Digital de Governo (gov.br DS) — @govbr-ds/tokens 4.0.0-next.39
+ * Copyright (c) 2022 SERPRO — Licença MIT (ver LICENSE nesta pasta).
+ * Modo Contraste do tema claro: arquivo original dist/css/theme/light/contrast-mode.css,
+ * SEM alteração. Ativado por data-contrast="enabled" nas áreas de fundo escuro; deve ser
+ * o último estilo da página (gov.br DS, Guia para aplicações web).
+ * Regerar com: ferramentas/atualizar_tokens_govbr.sh
+ */
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+[data-theme="light"][data-contrast="enabled"], [data-theme="light"] [data-contrast="enabled"], :root[data-theme="light"][data-contrast="enabled"] {
+  --br-color-foreground-main-primary: var(--br-color-foreground-contrast-primary, #fcfcfc);
+  --br-color-foreground-main-secondary: var(--br-color-foreground-contrast-secondary, #cccccc);
+  --br-color-background-main-primary: var(--br-color-background-contrast-primary, #252f3e);
+  --br-color-background-main-secondary: var(--br-color-background-contrast-secondary, #2f4668);
+  --br-state-disabled-color-main: var(--br-state-disabled-color-contrast, #cccccc);
+  --br-state-hover-color-interactive-fg-main: var(--br-state-hover-color-interactive-fg-contrast, rgba(12, 50, 111, 0.6));
+  --br-state-hover-color-interactive-bg-main: var(--br-state-hover-color-interactive-bg-contrast, rgba(212, 229, 255, 0.5));
+  --br-state-hover-cta-color-interactive-fg-main: var(--br-state-hover-cta-color-interactive-fg-contrast, rgba(25, 49, 30, 0.6));
+  --br-state-hover-cta-color-interactive-bg-main: var(--br-state-hover-cta-color-interactive-bg-contrast, rgba(183, 245, 189, 0.5));
+  --br-state-focus-border-style-main-high: var(--br-state-focus-border-style-contrast-high, 4px dashed #ff8c00);
+  --br-state-focus-border-style-main-low: var(--br-state-focus-border-style-contrast-low, 2px solid #ff8c00);
+  --br-state-focus-color-main: var(--br-state-focus-color-contrast, #ff8c00);
+  --br-state-active-border-style-main: var(--br-state-active-border-style-contrast, 4px solid #81aefc);
+  --br-state-active-color-main: var(--br-state-active-color-contrast, #81aefc);
+  --br-state-active-color-foreground-main: var(--br-state-active-color-foreground-contrast, #000000);
+  --br-state-active-cta-color-main: var(--br-state-active-cta-color-contrast, #21c834);
+  --br-state-selected-color-main: var(--br-state-selected-color-contrast, #5992ed);
+  --br-state-selected-color-foreground-main: var(--br-state-selected-color-foreground-contrast, #000000);
+  --br-state-selected-cta-color-main: var(--br-state-selected-cta-color-contrast, #00a91c);
+  --br-state-dragging-shadow-style-main: var(--br-state-dragging-shadow-style-contrast, 0 12px 12px 0 rgba(173, 205, 255, 0.2), 0 0 16px 0 rgba(173, 205, 255, 0.2));
+  --br-state-dragging-border-style-main: var(--br-state-dragging-border-style-contrast, 2px solid #adcdff);
+  --br-state-dragging-color-main: var(--br-state-dragging-color-contrast, #adcdff);
+  --br-state-dropzone-border-style-main: var(--br-state-dropzone-border-style-contrast, 1px dashed #adcdff);
+  --br-state-dropzone-color-main: var(--br-state-dropzone-color-contrast, #adcdff);
+  --br-state-dropzone-active-color-main: var(--br-state-dropzone-active-color-contrast, #adcdff);
+  --br-state-on-color-main: var(--br-state-on-color-contrast, #2670e8);
+  --br-state-on-color-foreground-main: var(--br-state-on-color-foreground-contrast, #ffffff);
+  --br-state-off-color-main: var(--br-state-off-color-contrast, #757575);
+  --br-state-off-color-foreground-main: var(--br-state-off-color-foreground-contrast, #ffffff);
+  --br-state-interactive-color-main: var(--br-state-interactive-color-contrast, #adcdff);
+  --br-state-interactive-color-foreground-main: var(--br-state-interactive-color-foreground-contrast, #000000);
+  --br-state-cta-color-main: var(--br-state-cta-color-contrast, #70e17b);
+  --br-state-cta-color-foreground-main: var(--br-state-cta-color-foreground-contrast, #000000);
+  --br-state-visited-color-main: var(--br-state-visited-color-contrast, #c5d4eb);
+  --br-form-readonly-color-foreground-main: var(--br-form-readonly-color-foreground-contrast, #cccccc);
+}

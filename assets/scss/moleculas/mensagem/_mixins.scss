@@ -1,0 +1,106 @@
+@use "../../configuracoes" as *;
+@use "../../ferramentas" as *;
+
+/// Mensagem (gov.br DS v4, Message, tipo Global): ícone, conteúdo (título, descrição) e
+/// ações, sempre com ícone e título em texto (a cor não é a única pista). Recuo, vão, fonte
+/// da descrição, raio e elevação pelos tokens --br-message-*; estados sucesso, alerta e erro
+/// do gov.br, mais informação, com os tons e o filete de 4 px do Alerta da PMDF (ícone de
+/// 20 px, raio de controle, sombra de cartão no nível 1 de elevação).
+/// @group 04
+@mixin mensagem-configs {
+  @include mensagem-tokens;
+  @include mensagem-default;
+  @include mensagem-elementos;
+  @include mensagem-variacoes;
+  @include mensagem-impressao;
+}
+
+/// @group 04
+@mixin mensagem-tokens {
+  --painel-mensagem-fundo: var(--pmdf-estado-informacao-fundo);
+  --painel-mensagem-borda: var(--pmdf-estado-informacao-traco);
+  --painel-mensagem-icone-cor: var(--pmdf-estado-informacao-traco);
+  --painel-mensagem-titulo-cor: var(--pmdf-cor-titulo);
+}
+
+/// @group 04
+@mixin mensagem-default {
+  display: flex;
+  gap: var(--br-message-global-gap);
+  padding: var(--br-message-global-padding);
+  font: var(--br-message-font-style-description);
+  color: var(--br-message-color-foreground-description);
+  background: var(--painel-mensagem-fundo);
+  border-left: var(--br-surface-border-width-lg) solid var(--painel-mensagem-borda);
+  border-radius: var(--br-message-global-rounder);
+  box-shadow: var(--br-message-global-shadow-style);
+}
+
+/// @group 04
+@mixin mensagem-elementos {
+  // Ícone de 20 px (PMDF DS, Alerta), alinhado à primeira linha de 24 px
+  &-icone.#{$prefixo}icone {
+    --painel-icone-tamanho: var(--pmdf-icone-m);
+
+    margin-top: var(--pmdf-espaco-minimo);
+    color: var(--painel-mensagem-icone-cor);
+  }
+
+  &-conteudo {
+    min-width: 0;
+
+    p {
+      max-width: var(--pmdf-medida-mensagem);
+    }
+  }
+
+  &-titulo {
+    margin-bottom: var(--br-spacing-adjust-1);
+    font-weight: var(--br-typography-font-weight-bold);
+    color: var(--painel-mensagem-titulo-cor);
+  }
+
+  &-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--br-spacing-layout-1);
+    margin-top: var(--br-spacing-adjust-2);
+  }
+}
+
+/// @group 04
+@mixin mensagem-variacoes {
+  &.informacao {
+    --painel-mensagem-fundo: var(--pmdf-estado-informacao-fundo);
+    --painel-mensagem-borda: var(--pmdf-estado-informacao-traco);
+  }
+
+  &.alerta {
+    --painel-mensagem-fundo: var(--pmdf-estado-alerta-fundo);
+    --painel-mensagem-borda: var(--pmdf-estado-alerta-traco);
+    --painel-mensagem-icone-cor: var(--pmdf-estado-alerta-texto);
+  }
+
+  &.erro {
+    --painel-mensagem-fundo: var(--pmdf-estado-erro-fundo);
+    --painel-mensagem-borda: var(--pmdf-estado-erro-traco);
+    --painel-mensagem-icone-cor: var(--pmdf-estado-erro-texto);
+    --painel-mensagem-titulo-cor: var(--pmdf-estado-erro-texto);
+  }
+
+  &.sucesso {
+    --painel-mensagem-fundo: var(--pmdf-estado-sucesso-fundo);
+    --painel-mensagem-borda: var(--pmdf-estado-sucesso-traco);
+    --painel-mensagem-icone-cor: var(--pmdf-estado-sucesso-texto);
+    --painel-mensagem-titulo-cor: var(--pmdf-estado-sucesso-texto);
+  }
+}
+
+/// No papel, a descrição acompanha o corpo de texto da impressão (11 pt), em vez do
+/// tamanho de tela que a fonte do componente traz.
+/// @group 04
+@mixin mensagem-impressao {
+  @include impressao {
+    font-size: inherit;
+  }
+}

@@ -1,0 +1,10 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}icone {
+  @include icone-configs;
+}
+
+.#{$prefixo}sprite-icones {
+  @include sprite-icones-default;
+}

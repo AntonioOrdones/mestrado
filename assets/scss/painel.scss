@@ -1,0 +1,28 @@
+/// Painel People Analytics · PMDF — folha de estilo principal
+/// Componentes e leiaute do painel, sobre os tokens do gov.br DS v4 (carregados antes, em
+/// assets/vendor/govbr-ds-tokens-4.0.0-next.39/) e o tema da PMDF.
+/// Código-fonte e documentação: README.md e docs/boas-praticas.md.
+///
+/// Este arquivo só carrega os módulos, na ordem da cascata (gov.br DS, "Organize seus
+/// arquivos"). Arquitetura Atomic Design, base do gov.br DS. Compilação: npm run build:css.
+
+/// #TEMA (tokens da PMDF e mapeamento para os tokens do gov.br DS)
+@use "tema";
+
+/// #BASE (reset e elementos HTML)
+@use "base";
+
+/// #TEMPLATES (leiaute)
+@use "templates";
+
+/// #ÁTOMOS
+@use "atomos";
+
+/// #MOLÉCULAS
+@use "moleculas";
+
+/// #ORGANISMOS
+@use "organismos";
+
+/// #UTILITÁRIOS
+@use "utilitarios";

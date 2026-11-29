@@ -1,0 +1,6 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}voltar-topo {
+  @include voltar-topo-configs;
+}

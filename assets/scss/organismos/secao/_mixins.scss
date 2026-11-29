@@ -1,0 +1,122 @@
+@use "../../configuracoes" as *;
+@use "../../ferramentas" as *;
+
+/// Seção do painel (PMDF Design System, Seção, variante faixa): faixa azul com numeral e
+/// título, e corpo com os gráficos. A faixa é uma área de Modo Contraste do gov.br
+/// (data-contrast="enabled" no h2): o texto segue o primeiro plano de contraste.
+/// @group 04
+@mixin secao-configs {
+  @include secao-tokens;
+  @include secao-default;
+  @include secao-faixa;
+  @include secao-corpo;
+  @include secao-impressao;
+}
+
+/// @group 04
+@mixin secao-tokens {
+  // Distância do topo ao rolar até a seção: altura do menu fixo e uma folga
+  --painel-secao-recuo-rolagem: 104px;
+  --painel-secao-faixa-altura: 40px;
+  --painel-secao-numeral-largura: 44px;
+  --painel-secao-corpo-espaco: var(--br-spacing-layout-2);
+}
+
+/// @group 04
+@mixin secao-default {
+  margin-top: var(--br-spacing-layout-5);
+  scroll-margin-top: var(--painel-secao-recuo-rolagem);
+}
+
+/// @group 04
+@mixin secao-faixa {
+  &-faixa {
+    display: flex;
+    align-items: stretch;
+    min-height: var(--painel-secao-faixa-altura);
+    overflow: hidden;
+    background: var(--br-color-background-contrast-primary);
+    border-radius: var(--pmdf-raio-marca) var(--pmdf-raio-marca) 0 0;
+  }
+
+  &-numeral {
+    @include tipografia("numeral");
+
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--painel-secao-numeral-largura);
+    background: var(--pmdf-numeral-fundo);
+  }
+
+  &-titulo {
+    @include tipografia("faixa");
+
+    display: flex;
+    align-items: center;
+    padding: var(--br-spacing-adjust-1) var(--br-spacing-layout-2);
+  }
+}
+
+/// Corpo da seção. Mobile first: espaçamento interno menor no celular. Dentro dele, os
+/// cartões perdem a sombra e as figuras perdem a moldura (a seção já é a moldura).
+/// @group 04
+@mixin secao-corpo {
+  &-corpo {
+    display: grid;
+    gap: var(--br-spacing-layout-3);
+    padding: var(--painel-secao-corpo-espaco);
+    background: var(--br-color-background-main-primary);
+    border: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+    border-top: 0;
+    border-radius: 0 0 var(--pmdf-raio-controle) var(--pmdf-raio-controle);
+
+    @include a-partir-de("sm") {
+      --painel-secao-corpo-espaco: var(--br-spacing-layout-3);
+    }
+
+    > .#{$prefixo}grade {
+      --painel-grade-linha: var(--br-spacing-layout-4);
+      --painel-grade-medianiz: var(--br-spacing-layout-4);
+    }
+
+    .#{$prefixo}cartao {
+      --painel-cartao-sombra: none;
+    }
+
+    .#{$prefixo}grafico.#{$prefixo}cartao {
+      --painel-cartao-espaco: 0;
+      --painel-cartao-fundo: transparent;
+      --painel-cartao-borda: 0;
+    }
+  }
+}
+
+/// No papel a faixa vira um título azul sublinhado e o corpo perde a moldura.
+/// @group 04
+@mixin secao-impressao {
+  @include impressao {
+    margin-top: 8mm;
+    break-inside: avoid-page;
+
+    &-faixa {
+      color: var(--pmdf-cor-titulo);
+      background: none;
+      border-bottom: var(--br-surface-border-width-md) solid var(--pmdf-cor-titulo);
+      border-radius: 0;
+    }
+
+    &-numeral {
+      width: auto;
+      padding-right: var(--br-spacing-layout-1);
+      color: var(--pmdf-cor-titulo);
+      background: none;
+    }
+
+    &-corpo {
+      padding: 4mm 0 0;
+      border: 0;
+    }
+  }
+}

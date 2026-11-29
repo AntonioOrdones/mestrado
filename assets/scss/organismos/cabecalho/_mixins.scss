@@ -1,0 +1,69 @@
+@use "../../ferramentas" as *;
+
+/// Cabeçalho (gov.br DS v4, Header): identificador principal (nome do produto), subtítulo,
+/// grupo de ações e status, na densidade regular, pelos tokens --br-header-*. Não usa os
+/// modos fixo e compacto do gov.br: o que fica fixo na rolagem é o menu de seções.
+/// @group 04
+@mixin cabecalho-configs {
+  @include cabecalho-tokens;
+  @include cabecalho-default;
+  @include cabecalho-elementos;
+  @include cabecalho-impressao;
+}
+
+/// @group 04
+@mixin cabecalho-tokens {
+  --painel-cabecalho-identificacao-base: 260px;
+}
+
+/// @group 04
+@mixin cabecalho-default {
+  background: var(--br-header-color-background-main-primary);
+  border-bottom: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+  box-shadow: var(--br-header-shadow-style-default);
+}
+
+/// @group 04
+@mixin cabecalho-elementos {
+  &-interno {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--br-spacing-layout-2) var(--br-spacing-layout-3);
+    padding-block: var(--br-header-density-regular);
+  }
+
+  &-identificacao {
+    flex: 1 1 var(--painel-cabecalho-identificacao-base);
+  }
+
+  &-produto {
+    @include tipografia("identificador");
+
+    margin: 0;
+    color: var(--pmdf-cor-titulo);
+  }
+
+  &-subtitulo {
+    margin: var(--br-header-gap-identification) 0 0;
+    font: var(--br-header-font-style-subtitle);
+    color: var(--br-header-color-foreground-main-subtitle);
+  }
+
+  &-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--br-header-gap-default);
+  }
+}
+
+/// @group 04
+@mixin cabecalho-impressao {
+  @include impressao {
+    border: 0;
+
+    &-acoes {
+      display: none !important;
+    }
+  }
+}

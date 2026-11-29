@@ -1,0 +1,48 @@
+/// Lista da situação de cada tema (ao lado do radar): nome, nota, chip e barra.
+/// @group 04
+@mixin lista-situacao-configs {
+  @include lista-situacao-tokens;
+  @include lista-situacao-default;
+}
+
+/// @group 04
+@mixin lista-situacao-tokens {
+  --painel-lista-situacao-barra-altura: 6px;
+}
+
+/// @group 04
+@mixin lista-situacao-default {
+  display: grid;
+  gap: var(--br-spacing-adjust-2);
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--br-spacing-layout-1);
+  }
+
+  &-nome {
+    font-weight: var(--br-typography-font-weight-semi-bold);
+  }
+
+  &-nota {
+    font-weight: var(--br-typography-font-weight-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &-barra {
+    grid-column: 1 / -1;
+    height: var(--painel-lista-situacao-barra-altura);
+    overflow: hidden;
+    background: var(--pmdf-superficie-destaque);
+    border-radius: var(--pmdf-raio-pilula);
+
+    > span {
+      display: block;
+      height: 100%;
+      background: var(--pmdf-grafico-1);
+    }
+  }
+}

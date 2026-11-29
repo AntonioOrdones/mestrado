@@ -1,0 +1,6 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}barra-institucional {
+  @include barra-institucional-configs;
+}

@@ -8,8 +8,8 @@
  * Antes de publicar, leia docs/configurar-planilha.md.
  */
 window.PAINEL_CONFIG = {
-  versao: '3.0.0',
-  dataVersao: '2026-11-27',
+  versao: '3.3.0',
+  dataVersao: '2026-11-28',
 
   instituicao: {
     nome: 'Polícia Militar do Distrito Federal',
@@ -20,9 +20,9 @@ window.PAINEL_CONFIG = {
     endereco: [
       'Setor de Áreas Isoladas Sudoeste (SAISO), Área 4',
       'Asa Sul, Brasília, Distrito Federal',
-      'CEP 70610-200'
+      'CEP 70610-200',
     ],
-    subordinacao: 'Subordinada ao Governador do Distrito Federal (Constituição Federal, art. 144, § 6º)'
+    subordinacao: 'Subordinada ao Governador do Distrito Federal (Constituição Federal, art. 144, § 6º)',
   },
 
   /*
@@ -45,18 +45,18 @@ window.PAINEL_CONFIG = {
     // por exemplo, um arquivo no mesmo servidor da intranet (modo restrito).
     urlPublicadaCsv: '',
     atualizarACadaMinutos: 5,
-    tempoLimiteSegundos: 15
+    tempoLimiteSegundos: 15,
   },
 
   /* Posição (base 0) de cada coluna na planilha: A = 0, B = 1, … AE = 30. */
   colunas: {
-    carimbo: 0,        // A — carimbo de data/hora
-    consentimento: 1,  // B — aceite do TCLE
-    primeiroItem: 2,   // C a AA — 25 itens, na ordem do instrumento (TDE1 … EIO6)
-    idade: 27,         // AB
-    genero: 28,        // AC
-    escolaridade: 29,  // AD
-    tempo: 30          // AE — tempo na instituição
+    carimbo: 0, // A — carimbo de data/hora
+    consentimento: 1, // B — aceite do TCLE
+    primeiroItem: 2, // C a AA — 25 itens, na ordem do instrumento (TDE1 … EIO6)
+    idade: 27, // AB
+    genero: 28, // AC
+    escolaridade: 29, // AD
+    tempo: 30, // AE — tempo na instituição
   },
 
   /* População de referência para o cálculo amostral (Barbetta, 2007). */
@@ -64,29 +64,29 @@ window.PAINEL_CONFIG = {
     N: 11300,
     descricao: 'policiais militares da ativa',
     fonte: 'Comando-Geral da PMDF, efetivo informado no início de 2026 (Itatiaia, 18/02/2026)',
-    observacao: 'Substitua pelo efetivo oficial informado pela PMDF na data da coleta.'
+    observacao: 'Substitua pelo efetivo oficial informado pela PMDF na data da coleta.',
   },
 
   amostra: {
-    margensErro: [0.05, 0.10], // margens exibidas no Método
-    margemMeta: 0.10           // margem usada como meta no cartão de progresso
+    margensErro: [0.05, 0.1], // margens exibidas no Método
+    margemMeta: 0.1, // margem usada como meta no cartão de progresso
   },
 
   limiares: {
-    meta: 3.5,               // nota a partir da qual o tema atinge a meta
-    atencao: 2.5,            // abaixo disto o tema é crítico
-    neutro: 3,               // ponto neutro da escala
-    concordanciaMeta: 70,    // % de respostas 4 ou 5 considerada meta no termômetro
-    alfaMinimo: 0.7,         // confiabilidade mínima aceitável (Nunnally, 1978)
-    correlacaoForte: 0.5,    // r a partir do qual a ligação com a identidade é "alta" na matriz de prioridade
-    significancia: 0.05      // nível de significância do teste da correlação
+    meta: 3.5, // nota a partir da qual o tema atinge a meta
+    atencao: 2.5, // abaixo disto o tema é crítico
+    neutro: 3, // ponto neutro da escala
+    concordanciaMeta: 70, // % de respostas 4 ou 5 considerada meta no termômetro
+    alfaMinimo: 0.7, // confiabilidade mínima aceitável (Nunnally, 1978)
+    correlacaoForte: 0.5, // r a partir do qual a ligação com a identidade é "alta" na matriz de prioridade
+    significancia: 0.05, // nível de significância do teste da correlação
   },
 
   /* Proteção do anonimato (docs/adr/0004-protecao-do-anonimato.md).
      Use o mesmo valor de minimoGrupo em CONFIG.K do script de publicação. */
   privacidade: {
-    minimoGrupo: 5,       // k: recortes com menos respostas não são exibidos; evolução em blocos de k
-    minimoIndividual: 10  // visões que mostram pessoas uma a uma (pontos, extremos, contagens) exigem isto
+    minimoGrupo: 5, // k: recortes com menos respostas não são exibidos; evolução em blocos de k
+    minimoIndividual: 10, // visões que mostram pessoas uma a uma (pontos, extremos, contagens) exigem isto
   },
 
   /*
@@ -103,9 +103,9 @@ window.PAINEL_CONFIG = {
     telefoneLink: '+5562981062212',
     caae: '96439626.2.0000.5540',
     parecer: '8.456.340',
-    comite: 'Comitê de Ética em Pesquisa em Ciências Humanas e Sociais da Universidade de Brasília'
+    comite: 'Comitê de Ética em Pesquisa em Ciências Humanas e Sociais da Universidade de Brasília',
   },
 
   /* Endereço do repositório no GitHub (preencha depois de criar). */
-  repositorio: ''
+  repositorio: '',
 };

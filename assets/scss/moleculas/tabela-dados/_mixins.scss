@@ -1,0 +1,86 @@
+@use "../../configuracoes" as *;
+@use "../../ferramentas" as *;
+
+/// "Ver dados em tabela": alternativa textual de cada gráfico, recolhível (details), no
+/// padrão Collapse do gov.br DS v4: acionador com ícone de apoio, rótulo e identificador
+/// (seta do Lucide, que gira ao abrir).
+/// Variação solta: sem margem superior, fora de uma figura. Mobile first: alvo de toque de
+/// 44 px no celular (PMDF DS, Acessibilidade); 36 px a partir de telas pequenas.
+/// @group 04
+@mixin tabela-dados-configs {
+  @include tabela-dados-tokens;
+  @include tabela-dados-default;
+  @include tabela-dados-variacoes;
+  @include tabela-dados-impressao;
+}
+
+/// @group 04
+@mixin tabela-dados-tokens {
+  --painel-tabela-dados-margem: var(--br-spacing-adjust-2);
+  --painel-tabela-dados-altura: var(--pmdf-controle-altura-toque);
+}
+
+/// @group 04
+@mixin tabela-dados-default {
+  margin-top: var(--painel-tabela-dados-margem);
+
+  > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--br-spacing-adjust-1);
+    min-height: var(--painel-tabela-dados-altura);
+    font-size: var(--pmdf-fonte-tamanho-base);
+    font-weight: var(--br-typography-font-weight-semi-bold);
+    color: var(--br-state-interactive-color-main);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    @include estado-hover;
+
+    // Identificador do Collapse: seta de 16 px, girada quando aberto
+    &::after {
+      content: "";
+      flex: none;
+      width: var(--pmdf-icone-p);
+      height: var(--pmdf-icone-p);
+      background-color: currentcolor;
+      mask: mascara-seta-para-baixo() center / contain no-repeat;
+      transition: transform var(--pmdf-duracao-base) var(--pmdf-atenuacao-padrao);
+    }
+
+    @include a-partir-de("sm") {
+      --painel-tabela-dados-altura: var(--pmdf-controle-altura-media);
+    }
+  }
+
+  &[open] > summary::after {
+    transform: rotate(180deg);
+  }
+
+  &[open] > summary {
+    margin-bottom: var(--br-spacing-layout-1);
+  }
+}
+
+/// @group 04
+@mixin tabela-dados-variacoes {
+  &.solta {
+    --painel-tabela-dados-margem: 0;
+  }
+}
+
+/// No papel a tabela fica sempre aberta e o botão de abrir some.
+/// @group 04
+@mixin tabela-dados-impressao {
+  @include impressao {
+    display: block;
+
+    > summary {
+      display: none !important;
+    }
+  }
+}

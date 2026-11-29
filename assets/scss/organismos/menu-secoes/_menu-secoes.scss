@@ -1,0 +1,6 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}menu-secoes {
+  @include menu-secoes-configs;
+}

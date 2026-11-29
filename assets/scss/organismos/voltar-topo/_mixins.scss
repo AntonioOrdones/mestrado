@@ -1,0 +1,34 @@
+@use "../../ferramentas" as *;
+
+/// Botão "voltar ao início do conteúdo", fixo no canto inferior direito. É um Botão do
+/// gov.br DS v4 do tipo icônico e de ênfase primária (classes painel-botao primario icone no
+/// HTML, que trazem cores, hover e pressionado); aqui ficam só a posição, a camada fixa, o
+/// nível 2 de elevação (elemento flutuante) e o alvo de 44 px também no computador. Como
+/// passa sobre fundos claros e escuros durante a rolagem, o anel de foco fica por dentro.
+/// @group 04
+@mixin voltar-topo-configs {
+  @include voltar-topo-default;
+  @include voltar-topo-impressao;
+}
+
+/// @group 04
+@mixin voltar-topo-default {
+  --painel-botao-altura: var(--pmdf-controle-altura-toque);
+
+  position: fixed;
+  right: var(--br-spacing-layout-2);
+  bottom: var(--br-spacing-layout-2);
+  z-index: var(--pmdf-camada-fixa);
+  box-shadow: var(--br-elevation-shadow-style-level2);
+
+  &:focus-visible {
+    @include foco-interno;
+  }
+}
+
+/// @group 04
+@mixin voltar-topo-impressao {
+  @include impressao {
+    display: none !important;
+  }
+}

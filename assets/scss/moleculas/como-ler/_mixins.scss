@@ -1,0 +1,72 @@
+@use "../../ferramentas" as *;
+
+/// "Como ler": explicação recolhível de cada seção, no padrão Collapse do gov.br DS v4
+/// (acionador, identificador e conteúdo persistente), aberta por padrão. O identificador é
+/// a seta do Lucide (PMDF DS, Ícones), que gira ao abrir.
+/// @group 04
+@mixin como-ler-configs {
+  @include como-ler-default;
+  @include como-ler-resumo;
+  @include como-ler-impressao;
+}
+
+/// @group 04
+@mixin como-ler-default {
+  background: var(--br-color-background-main-secondary);
+  border-left: var(--br-surface-border-width-lg) solid var(--pmdf-estado-informacao-traco);
+  border-radius: 0 var(--pmdf-raio-controle) var(--pmdf-raio-controle) 0;
+
+  > :not(summary) {
+    max-width: var(--pmdf-medida-nota);
+    margin: 0;
+    padding: 0 var(--br-spacing-layout-2) var(--br-spacing-adjust-2);
+  }
+}
+
+/// Acionador (summary) com o identificador: a seta é uma máscara do ícone Lucide
+/// chevron-down, pintada com a cor do texto, de 20 px; gira 180° ao abrir, com a duração
+/// "base" da PMDF (zerada com movimento reduzido).
+/// @group 04
+@mixin como-ler-resumo {
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--br-spacing-layout-1);
+    min-height: var(--pmdf-controle-altura-toque);
+    padding: var(--br-spacing-layout-1) var(--br-spacing-layout-2);
+    font-weight: var(--br-typography-font-weight-bold);
+    color: var(--br-state-interactive-color-main);
+    list-style: none;
+    cursor: pointer;
+
+    @include estado-hover;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      flex: none;
+      width: var(--pmdf-icone-m);
+      height: var(--pmdf-icone-m);
+      margin-left: auto;
+      background-color: currentcolor;
+      mask: mascara-seta-para-baixo() center / contain no-repeat;
+      transition: transform var(--pmdf-duracao-base) var(--pmdf-atenuacao-padrao);
+    }
+  }
+
+  &[open] > summary::after {
+    transform: rotate(180deg);
+  }
+}
+
+/// @group 04
+@mixin como-ler-impressao {
+  @include impressao {
+    > summary::after {
+      display: none !important;
+    }
+  }
+}

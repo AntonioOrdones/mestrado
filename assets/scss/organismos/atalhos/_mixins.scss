@@ -1,0 +1,73 @@
+@use "../../ferramentas" as *;
+
+/// Atalhos de teclado (eMAG 3.1, recomendação 1.5 e seção 4.1; gov.br DS v4, Skip Link):
+/// ficam fora da tela e aparecem ao receber o foco, no canto superior esquerdo, na camada
+/// mais alta e no nível 4 de elevação, com o véu do gov.br atrás (na cor do véu da PMDF),
+/// pelos tokens --br-skip-link-*. O anel de foco fica por dentro do azul do atalho, porque
+/// o fundo atrás dele muda.
+/// @group 04
+@mixin atalhos-configs {
+  @include atalhos-veu;
+  @include atalhos-item;
+  @include atalhos-impressao;
+}
+
+/// Véu sobre a página enquanto um atalho tem o foco: destaca o atalho e mostra que a
+/// navegação por teclado começou.
+/// @group 04
+@mixin atalhos-veu {
+  &:focus-within::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: var(--pmdf-camada-modal);
+    background: var(--br-skip-link-color-scrim);
+  }
+}
+
+/// @group 04
+@mixin atalhos-item {
+  &-item {
+    position: absolute;
+    top: var(--br-skip-link-margin-default);
+    left: var(--br-skip-link-margin-default);
+    z-index: var(--pmdf-camada-dica);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--br-spacing-layout-1);
+    padding: var(--br-spacing-layout-1) var(--br-spacing-layout-2);
+    font-weight: var(--br-typography-font-weight-bold);
+    color: var(--br-color-foreground-contrast-primary);
+    background: var(--br-color-background-contrast-primary);
+    border-radius: var(--pmdf-raio-controle);
+    transform: translateY(-200%);
+
+    // A sombra só existe quando o atalho aparece: escondido acima da tela, a sombra do
+    // nível 4 (64 px de esfumado) vazaria para a barra institucional.
+    &:focus {
+      @include foco-interno;
+
+      box-shadow: var(--br-skip-link-shadow-style-default);
+      transform: none;
+    }
+  }
+
+  // Número da tecla de acesso (Alt + número, conforme o navegador)
+  &-tecla {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5em;
+    padding: 0 var(--br-spacing-adjust-1);
+    font-size: var(--pmdf-fonte-tamanho-sm);
+    color: var(--pmdf-destaque-texto);
+    background: var(--pmdf-destaque);
+    border-radius: var(--pmdf-raio-marca);
+  }
+}
+
+/// @group 04
+@mixin atalhos-impressao {
+  @include impressao {
+    display: none !important;
+  }
+}

@@ -1,0 +1,140 @@
+/// Amostra de cor das legendas. Cada variação reproduz uma marca de gráfico ou faixa de
+/// leitura, com os mesmos tokens da paleta de gráficos que assets/js/graficos.js usa; a
+/// informação nunca depende só da cor (o texto da legenda acompanha).
+/// @group 04
+@mixin amostra-configs {
+  @include amostra-tokens;
+  @include amostra-default;
+  @include amostra-correlacao;
+  @include amostra-boxplot;
+  @include amostra-venn;
+  @include amostra-prioridades;
+}
+
+/// @group 04
+@mixin amostra-tokens {
+  --painel-amostra-largura: 16px;
+  --painel-amostra-altura: 16px;
+  --painel-amostra-raio: var(--pmdf-raio-marca);
+  --painel-amostra-fundo: transparent;
+  --painel-amostra-borda: 0;
+  --painel-amostra-contorno: none;
+
+  // Traço das marcas dos gráficos (mesma espessura das linhas e contornos do Chart.js)
+  --painel-amostra-traco: 1.5px;
+}
+
+/// @group 04
+@mixin amostra-default {
+  display: inline-block;
+  flex: none;
+  width: var(--painel-amostra-largura);
+  height: var(--painel-amostra-altura);
+  background: var(--painel-amostra-fundo);
+  border: var(--painel-amostra-borda);
+  border-radius: var(--painel-amostra-raio);
+  box-shadow: var(--painel-amostra-contorno);
+}
+
+/// Faixas de correlação (Hinkle, Wiersma e Jurs, 2003), na escala sequencial do azul.
+/// @group 04
+@mixin amostra-correlacao {
+  &.forte {
+    --painel-amostra-fundo: var(--pmdf-grafico-sequencial-6);
+  }
+
+  &.moderada {
+    --painel-amostra-fundo: var(--pmdf-grafico-sequencial-5);
+  }
+
+  &.fraca {
+    --painel-amostra-fundo: var(--pmdf-grafico-sequencial-2);
+  }
+
+  &.desprezivel {
+    --painel-amostra-fundo: var(--br-color-background-main-secondary);
+    --painel-amostra-contorno: inset 0 0 0 var(--br-surface-border-width-sm) var(--pmdf-grafico-sequencial-2);
+  }
+
+  &.negativa {
+    --painel-amostra-fundo: var(--pmdf-estado-erro-fundo);
+    --painel-amostra-contorno: inset 0 0 0 var(--br-surface-border-width-sm) var(--pmdf-grafico-4);
+  }
+}
+
+/// Elementos do box plot.
+/// @group 04
+@mixin amostra-boxplot {
+  &.caixa {
+    --painel-amostra-largura: 22px;
+    --painel-amostra-fundo: var(--pmdf-grafico-sequencial-1);
+    --painel-amostra-contorno: inset 0 0 0 var(--br-surface-border-width-md) var(--pmdf-grafico-1);
+  }
+
+  &.haste {
+    --painel-amostra-largura: 22px;
+    --painel-amostra-altura: var(--br-surface-border-width-md);
+    --painel-amostra-raio: 0;
+    --painel-amostra-fundo: var(--pmdf-grafico-5);
+  }
+
+  &.ponto {
+    --painel-amostra-largura: 10px;
+    --painel-amostra-altura: 10px;
+    --painel-amostra-raio: var(--pmdf-raio-pilula);
+    --painel-amostra-fundo: var(--pmdf-grafico-5);
+  }
+
+  &.media {
+    --painel-amostra-largura: 10px;
+    --painel-amostra-altura: 10px;
+    --painel-amostra-raio: var(--pmdf-raio-pilula);
+    --painel-amostra-fundo: var(--pmdf-grafico-3);
+    --painel-amostra-contorno: 0 0 0 var(--painel-amostra-traco) var(--pmdf-grafico-1);
+  }
+}
+
+/// Círculos do diagrama de Venn.
+/// @group 04
+@mixin amostra-venn {
+  &.venn-a {
+    --painel-amostra-raio: var(--pmdf-raio-pilula);
+    --painel-amostra-fundo: var(--pmdf-grafico-sequencial-1);
+    --painel-amostra-contorno: inset 0 0 0 var(--br-surface-border-width-md) var(--pmdf-grafico-1);
+  }
+
+  &.venn-b {
+    --painel-amostra-raio: var(--pmdf-raio-pilula);
+    --painel-amostra-fundo: var(--br-color-background-main-secondary);
+    --painel-amostra-borda: var(--br-surface-border-width-md) dashed var(--pmdf-grafico-5);
+  }
+}
+
+/// Prioridades do plano de ação (mesmas cores das barras do cronograma).
+/// @group 04
+@mixin amostra-prioridades {
+  &.prioridade-maxima {
+    --painel-amostra-fundo: var(--pmdf-grafico-4);
+    --painel-amostra-contorno: inset 0 0 0 var(--painel-amostra-traco) var(--pmdf-grafico-4);
+  }
+
+  &.prioridade-alta {
+    --painel-amostra-fundo: var(--pmdf-grafico-3);
+    --painel-amostra-contorno: inset 0 0 0 var(--painel-amostra-traco) var(--pmdf-grafico-1);
+  }
+
+  &.prioridade-media {
+    --painel-amostra-fundo: var(--pmdf-grafico-5);
+    --painel-amostra-contorno: inset 0 0 0 var(--painel-amostra-traco) var(--pmdf-grafico-5);
+  }
+
+  &.consolidar {
+    --painel-amostra-fundo: var(--pmdf-grafico-6);
+    --painel-amostra-contorno: inset 0 0 0 var(--painel-amostra-traco) var(--pmdf-grafico-1);
+  }
+
+  &.continuo {
+    --painel-amostra-fundo: var(--pmdf-grafico-sequencial-3);
+    --painel-amostra-contorno: inset 0 0 0 var(--painel-amostra-traco) var(--pmdf-grafico-sequencial-3);
+  }
+}

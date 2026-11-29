@@ -1,0 +1,139 @@
+@use "../../ferramentas" as *;
+
+/// Rodapé (gov.br DS v4, Footer): superfície de contraste, lista do minimapa (organização,
+/// apoio e equipe), suporte institucional (links, licença e identificação institucional) e
+/// separador, pelos tokens --br-footer-* (densidades espaçosas, largura mínima das colunas,
+/// fonte da identificação). É uma área de Modo Contraste (data-contrast="enabled"): texto,
+/// links, hover e foco usam os tokens principais, que o Modo Contraste troca pelos de
+/// contraste (branco, véu branco e anel amarelo). Sem o elemento "assinatura": a marca da
+/// PMDF já está no cabeçalho de página.
+/// @group 04
+@mixin rodape-configs {
+  @include rodape-default;
+  @include rodape-minimapa;
+  @include rodape-suporte;
+  @include rodape-impressao;
+}
+
+/// @group 04
+@mixin rodape-default {
+  margin-top: var(--br-spacing-layout-6);
+  font-size: var(--pmdf-fonte-tamanho-base);
+}
+
+/// Minimapa: organização, apoio e equipe, em colunas que se ajustam à largura.
+/// @group 04
+@mixin rodape-minimapa {
+  &-minimapa {
+    padding-block: var(--br-footer-density-default-spacious);
+    background: var(--br-footer-color-background-contrast-primary);
+
+    p {
+      margin-bottom: var(--br-footer-padding-item);
+      color: var(--br-color-foreground-main-secondary);
+    }
+
+    strong {
+      color: var(--br-color-foreground-main-primary);
+    }
+  }
+
+  // Colunas do minimapa com a largura mínima do gov.br (200 px): uma coluna no celular,
+  // duas ou três conforme a largura, sem ponto de quebra fixo
+  &-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--br-footer-width-minimum)), 1fr));
+    gap: var(--br-spacing-layout-4);
+  }
+
+  // Título de coluna: sobretítulo no amarelo de destaque da PMDF (11:1 sobre o azul)
+  &-titulo {
+    @include tipografia("sobretitulo");
+
+    margin-bottom: var(--br-spacing-adjust-2);
+    color: var(--pmdf-destaque);
+  }
+
+  &-escalas {
+    margin-top: var(--br-spacing-layout-1);
+  }
+}
+
+/// Faixa de suporte: links institucionais, licença e créditos.
+/// @group 04
+@mixin rodape-suporte {
+  // A faixa termina com a folga do botão flutuante "voltar ao início": no fim da rolagem, ele
+  // fica abaixo da última linha dos créditos, sem cobri-la
+  &-suporte {
+    padding-block: var(--br-footer-density-support-spacious) var(--pmdf-folga-flutuante);
+    background: var(--br-footer-color-background-contrast-secondary);
+  }
+
+  &-prateleira {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--br-spacing-layout-1) var(--br-spacing-layout-3);
+    margin-bottom: var(--br-spacing-layout-2);
+    padding-bottom: var(--br-spacing-layout-2);
+
+    // Separador. A borda é declarada aqui, e não pelo token --br-footer-border-style-default:
+    // tokens de componente são resolvidos na raiz e não acompanhariam o Modo Contraste
+    border-bottom: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+  }
+
+  &-identificacao {
+    display: grid;
+    align-items: start;
+    gap: var(--br-spacing-layout-3);
+
+    @include a-partir-de("md") {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+  }
+
+  // Identificação institucional (gov.br): CAAE, comitê, versão e avisos, em 13 px (PMDF)
+  &-creditos {
+    font: var(--br-footer-font-style-identification);
+    color: var(--br-color-foreground-main-secondary);
+
+    p {
+      margin-bottom: var(--br-footer-padding-item);
+    }
+
+    @include a-partir-de("md") {
+      text-align: right;
+    }
+  }
+
+  &-aviso {
+    margin-top: var(--br-spacing-layout-1);
+    opacity: var(--br-surface-opacity-90);
+  }
+}
+
+/// No papel: fundo branco e texto preto, sem os links de navegação.
+/// @group 04
+@mixin rodape-impressao {
+  @include impressao {
+    margin-top: 10mm;
+    color: var(--pmdf-impressao-tinta);
+
+    a,
+    &-minimapa p,
+    &-minimapa strong,
+    &-titulo,
+    &-creditos {
+      color: var(--pmdf-impressao-tinta);
+    }
+
+    &-minimapa,
+    &-suporte {
+      padding-block: 4mm;
+      background: none;
+    }
+
+    &-prateleira {
+      display: none !important;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}hero {
+  @include hero-configs;
+}
+
+.#{$prefixo}quadriculado {
+  @include quadriculado-default;
+}

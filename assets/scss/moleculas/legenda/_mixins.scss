@@ -1,0 +1,129 @@
+@use "../../configuracoes" as *;
+@use "../../ferramentas" as *;
+
+/// Legenda de gráfico: lista de itens com amostra de cor e texto.
+/// Variações: situacao (faixas de leitura das notas), coluna (um item por linha) e
+/// realce (texto em negrito na cor do texto principal).
+/// @group 04
+@mixin legenda-configs {
+  @include legenda-tokens;
+  @include legenda-default;
+  @include legenda-variacoes;
+}
+
+/// @group 04
+@mixin legenda-tokens {
+  --painel-legenda-espaco: var(--br-spacing-layout-1) var(--br-spacing-layout-3);
+  --painel-legenda-margem: var(--br-spacing-adjust-2);
+  --painel-legenda-fonte-tamanho: var(--pmdf-fonte-tamanho-md);
+  --painel-legenda-cor: var(--br-color-foreground-main-secondary);
+  --painel-legenda-destaque-cor: currentcolor;
+}
+
+/// @group 04
+@mixin legenda-default {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--painel-legenda-espaco);
+  margin-top: var(--painel-legenda-margem);
+  font-size: var(--painel-legenda-fonte-tamanho);
+  color: var(--painel-legenda-cor);
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--br-spacing-layout-1);
+  }
+
+  strong {
+    color: var(--painel-legenda-destaque-cor);
+  }
+}
+
+/// @group 04
+@mixin legenda-variacoes {
+  &.situacao {
+    --painel-legenda-margem: var(--br-spacing-layout-2);
+    --painel-legenda-fonte-tamanho: var(--pmdf-fonte-tamanho-base);
+    --painel-legenda-cor: currentcolor;
+  }
+
+  &.coluna {
+    --painel-legenda-espaco: var(--br-spacing-adjust-1);
+
+    flex-direction: column;
+    margin-bottom: var(--br-spacing-adjust-2);
+  }
+
+  &.realce {
+    --painel-legenda-destaque-cor: var(--br-color-foreground-main-primary);
+  }
+}
+
+/// Legenda dos quadrantes da matriz de prioridade (mobile first: uma coluna; duas a
+/// partir de telas pequenas).
+/// @group 04
+@mixin legenda-quadrantes-default {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--br-spacing-layout-1);
+  margin-top: var(--br-spacing-adjust-2);
+  font-size: var(--pmdf-fonte-tamanho-md);
+  list-style: none;
+
+  @include a-partir-de("sm") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/// Quadrante da matriz de prioridade: agir, forte, observar, manter.
+/// @group 04
+@mixin quadrante-configs {
+  @include quadrante-tokens;
+  @include quadrante-default;
+  @include quadrante-variacoes;
+}
+
+/// @group 04
+@mixin quadrante-tokens {
+  --painel-quadrante-fundo: transparent;
+  --painel-quadrante-borda: currentcolor;
+  --painel-quadrante-texto: currentcolor;
+}
+
+/// @group 04
+@mixin quadrante-default {
+  padding: var(--br-spacing-layout-1) var(--br-spacing-adjust-2);
+  color: var(--painel-quadrante-texto);
+  background: var(--painel-quadrante-fundo);
+  border-left: var(--br-surface-border-width-lg) solid var(--painel-quadrante-borda);
+  border-radius: var(--pmdf-raio-controle);
+}
+
+/// @group 04
+@mixin quadrante-variacoes {
+  &.agir {
+    --painel-quadrante-fundo: var(--pmdf-estado-erro-fundo);
+    --painel-quadrante-borda: var(--pmdf-estado-erro-traco);
+    --painel-quadrante-texto: var(--pmdf-estado-erro-texto);
+  }
+
+  &.forte {
+    --painel-quadrante-fundo: var(--pmdf-estado-sucesso-fundo);
+    --painel-quadrante-borda: var(--pmdf-estado-sucesso-traco);
+    --painel-quadrante-texto: var(--pmdf-estado-sucesso-texto);
+  }
+
+  &.observar {
+    --painel-quadrante-fundo: var(--pmdf-estado-alerta-fundo);
+    --painel-quadrante-borda: var(--pmdf-estado-alerta-traco);
+    --painel-quadrante-texto: var(--pmdf-estado-alerta-texto);
+  }
+
+  &.manter {
+    --painel-quadrante-fundo: var(--br-color-background-main-secondary);
+    --painel-quadrante-borda: var(--pmdf-grafico-sequencial-3);
+    --painel-quadrante-texto: var(--pmdf-cor-apoio);
+  }
+}

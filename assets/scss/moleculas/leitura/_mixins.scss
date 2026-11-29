@@ -1,0 +1,35 @@
+/// Leitura do momento: frase gerada a partir dos dados, que some quando está vazia.
+/// Variação pequena: texto menor, dentro de uma figura.
+/// @group 04
+@mixin leitura-configs {
+  @include leitura-default;
+  @include leitura-variacoes;
+}
+
+/// @group 04
+@mixin leitura-default {
+  margin: 0;
+  padding: var(--br-spacing-adjust-2) var(--br-spacing-layout-2);
+  color: var(--br-color-foreground-main-primary);
+  background: var(--pmdf-estado-informacao-fundo);
+  border-radius: var(--pmdf-raio-controle);
+
+  &:empty {
+    display: none;
+  }
+}
+
+/// @group 04
+@mixin leitura-variacoes {
+  &.pequena {
+    font-size: var(--pmdf-fonte-tamanho-base);
+  }
+}
+
+/// Nota explicativa: texto de apoio em cor secundária.
+/// @group 04
+@mixin nota-explicativa-default {
+  max-width: var(--pmdf-medida-nota);
+  margin: 0;
+  color: var(--br-color-foreground-main-secondary);
+}

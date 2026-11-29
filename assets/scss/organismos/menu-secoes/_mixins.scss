@@ -1,0 +1,101 @@
+@use "../../configuracoes" as *;
+@use "../../ferramentas" as *;
+
+/// Menu de seções (navegação por âncoras na página), fixo no topo durante a rolagem, na
+/// camada fixa e no nível 1 de elevação. Mobile first: no celular a lista rola na
+/// horizontal; em telas médias quebra em linhas e todas as âncoras ficam visíveis.
+/// @group 04
+@mixin menu-secoes-configs {
+  @include menu-secoes-default;
+  @include menu-secoes-lista;
+  @include menu-secoes-contexto;
+  @include menu-secoes-impressao;
+}
+
+/// @group 04
+@mixin menu-secoes-default {
+  position: sticky;
+  top: 0;
+  z-index: var(--pmdf-camada-fixa);
+  background: var(--br-color-background-main-primary);
+  border-bottom: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+  box-shadow: var(--br-elevation-shadow-style-level1);
+
+  &-interno {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--br-spacing-layout-2);
+  }
+}
+
+/// Itens do menu: links de texto, com os estados de hover e pressionado da base. A seção
+/// visível (aria-current, marcado pelo script) recebe o estado "Ativo" do gov.br: filete
+/// de 4 px na cor ativa (azul sobre o branco).
+/// @group 04
+@mixin menu-secoes-lista {
+  &-lista {
+    display: flex;
+    flex: 1 1 100%;
+    gap: 0;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: thin;
+
+    @include a-partir-de("md") {
+      flex-wrap: wrap;
+      overflow: visible;
+    }
+
+    a {
+      @include tipografia("rotulo");
+
+      display: block;
+      padding: var(--br-spacing-adjust-2) var(--br-spacing-layout-1)
+        calc(var(--br-spacing-adjust-2) - var(--br-state-active-border-width));
+      color: var(--pmdf-cor-apoio);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: var(--br-state-active-border-width) solid transparent;
+
+      &[aria-current="true"] {
+        font-weight: var(--br-typography-font-weight-bold);
+        color: var(--pmdf-cor-titulo);
+        border-bottom-color: var(--br-state-active-color-main);
+      }
+    }
+  }
+}
+
+/// Linha de contexto: só aparece com filtro ativo, para lembrar o recorte durante a rolagem.
+/// @group 04
+@mixin menu-secoes-contexto {
+  &-contexto {
+    @include tipografia("meta-forte");
+
+    display: flex;
+    flex: 1 1 100%;
+    align-items: center;
+    gap: var(--br-spacing-adjust-1);
+    margin: 0;
+    padding: var(--br-spacing-adjust-1) 0 var(--br-spacing-layout-1);
+    color: var(--pmdf-cor-apoio);
+    border-top: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+
+    &[hidden] {
+      display: none;
+    }
+
+    .#{$prefixo}icone {
+      --painel-icone-tamanho: var(--pmdf-icone-p);
+      --painel-icone-traco: var(--pmdf-icone-traco-pequeno);
+    }
+  }
+}
+
+/// @group 04
+@mixin menu-secoes-impressao {
+  @include impressao {
+    display: none !important;
+  }
+}

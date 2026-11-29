@@ -1,0 +1,6 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}lista-situacao {
+  @include lista-situacao-configs;
+}

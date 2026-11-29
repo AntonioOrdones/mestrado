@@ -1,0 +1,142 @@
+@use "../../ferramentas" as *;
+
+/// Tabela de dados (gov.br DS v3, Table; a v4 ainda não define o componente), com
+/// cabeçalho em caixa-alta (PMDF Design System, Tabela) e números alinhados à direita.
+/// @group 04
+@mixin tabela-configs {
+  @include tabela-tokens;
+  @include tabela-default;
+  @include tabela-cabecalho;
+  @include tabela-linhas;
+  @include tabela-correlacao;
+}
+
+/// @group 04
+@mixin tabela-tokens {
+  --painel-tabela-fonte-tamanho: var(--pmdf-fonte-tamanho-base);
+  --painel-tabela-celula-espaco: var(--br-spacing-adjust-2) var(--br-spacing-adjust-2);
+  --painel-tabela-legenda-fonte-tamanho: 1em;
+  --painel-tabela-legenda-peso: var(--br-typography-font-weight-semi-bold);
+  --painel-tabela-cabecalho-rastreio: var(--pmdf-rastreio-rotulo);
+}
+
+/// @group 04
+@mixin tabela-default {
+  width: 100%;
+  font-size: var(--painel-tabela-fonte-tamanho);
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+
+  caption {
+    padding-bottom: var(--br-spacing-layout-1);
+    font-size: var(--painel-tabela-legenda-fonte-tamanho);
+    font-weight: var(--painel-tabela-legenda-peso);
+    color: var(--pmdf-cor-apoio);
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: var(--painel-tabela-celula-espaco);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+  }
+
+  // Coluna numérica: alinhada à direita, sem quebra
+  .numerico {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+/// @group 04
+@mixin tabela-cabecalho {
+  thead th {
+    @include tipografia("rotulo-dado");
+
+    letter-spacing: var(--painel-tabela-cabecalho-rastreio);
+    color: var(--br-color-foreground-main-secondary);
+    background: var(--br-color-background-main-secondary);
+
+    &.numerico {
+      white-space: normal;
+    }
+  }
+}
+
+/// Destaque da linha sob o ponteiro (fora da matriz de correlações, cujas células têm cor
+/// própria e não podem perder o contraste).
+/// @group 04
+@mixin tabela-linhas {
+  &:not(.correlacao) tbody tr:hover td {
+    background: var(--br-color-background-main-secondary);
+  }
+}
+
+/// Matriz de correlações: células coloridas pela faixa de Hinkle, Wiersma e Jurs (2003).
+/// Mobile first: mais compacta no celular.
+/// @group 04
+@mixin tabela-correlacao {
+  &.correlacao {
+    --painel-tabela-fonte-tamanho: var(--pmdf-fonte-tamanho-sm);
+    --painel-tabela-celula-espaco: var(--br-spacing-layout-1) var(--br-spacing-adjust-1);
+
+    th,
+    td {
+      text-align: center;
+    }
+
+    tbody th {
+      font-weight: var(--br-typography-font-weight-bold);
+      color: var(--pmdf-cor-titulo);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover td {
+      filter: brightness(0.97);
+    }
+
+    .forte {
+      color: var(--br-color-foreground-contrast-primary);
+      background: var(--pmdf-grafico-sequencial-6);
+    }
+
+    .moderada {
+      color: var(--br-color-foreground-contrast-primary);
+      background: var(--pmdf-grafico-sequencial-5);
+    }
+
+    .fraca {
+      color: var(--br-color-foreground-main-primary);
+      background: var(--pmdf-grafico-sequencial-2);
+    }
+
+    .nula {
+      color: var(--br-color-foreground-main-primary);
+      background: var(--br-color-background-main-secondary);
+    }
+
+    .negativa {
+      color: var(--pmdf-estado-erro-texto);
+      background: var(--pmdf-estado-erro-fundo);
+    }
+
+    .diagonal {
+      color: var(--br-color-foreground-main-secondary);
+      background: var(--br-color-background-main-primary);
+    }
+
+    @include a-partir-de("sm") {
+      --painel-tabela-fonte-tamanho: var(--pmdf-fonte-tamanho-base);
+      --painel-tabela-celula-espaco: var(--br-spacing-adjust-2) var(--br-spacing-adjust-2);
+    }
+  }
+}
+
+/// Área de rolagem horizontal da tabela (o script a torna focável pelo teclado, WCAG 2.1.1).
+/// @group 04
+@mixin tabela-rolagem-default {
+  overflow-x: auto;
+}

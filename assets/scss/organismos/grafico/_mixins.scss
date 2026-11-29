@@ -1,0 +1,117 @@
+@use "../../configuracoes" as *;
+@use "../../ferramentas" as *;
+
+/// Figura de gráfico: título (figcaption), área do canvas, estado vazio (gov.br DS v4,
+/// "dados ausentes"), nota e tabela de dados.
+/// Variações da figura: compacto e vazio (estado aplicado pelo script).
+/// Variações da área: pequena, media, grande e venn (altura pelo conteúdo).
+/// @group 04
+@mixin grafico-configs {
+  @include grafico-tokens;
+  @include grafico-default;
+  @include grafico-area;
+  @include grafico-vazio;
+  @include grafico-venn;
+  @include grafico-impressao;
+}
+
+/// @group 04
+@mixin grafico-tokens {
+  --painel-grafico-altura: 280px;
+  --painel-grafico-vazio-altura: 160px;
+}
+
+/// @group 04
+@mixin grafico-default {
+  min-width: 0;
+  margin: 0;
+
+  &-titulo {
+    @include tipografia("titulo-cartao");
+
+    margin-bottom: var(--br-spacing-adjust-2);
+    color: var(--pmdf-cor-titulo);
+  }
+
+  &-nota {
+    margin: var(--br-spacing-adjust-2) 0 0;
+    font-size: var(--pmdf-fonte-tamanho-md);
+    color: var(--br-color-foreground-main-secondary);
+  }
+}
+
+/// @group 04
+@mixin grafico-area {
+  &-area {
+    position: relative;
+    height: var(--painel-grafico-altura);
+
+    &.pequena {
+      --painel-grafico-altura: 230px;
+    }
+
+    &.media {
+      --painel-grafico-altura: 300px;
+    }
+
+    &.grande {
+      --painel-grafico-altura: 360px;
+    }
+  }
+
+  &.compacto &-area.pequena {
+    --painel-grafico-altura: 220px;
+  }
+}
+
+/// Estado vazio: mensagem no lugar do gráfico e da tabela.
+/// @group 04
+@mixin grafico-vazio {
+  &-vazio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--painel-grafico-vazio-altura);
+    margin: 0;
+    padding: var(--br-spacing-layout-2);
+    color: var(--br-color-foreground-main-secondary);
+    text-align: center;
+    background: var(--br-color-background-main-secondary);
+    border: var(--br-surface-border-width-sm) dashed var(--pmdf-borda-destaque);
+    border-radius: var(--pmdf-raio-controle);
+  }
+
+  &.vazio {
+    .#{$prefixo}grafico-area,
+    .#{$prefixo}tabela-dados,
+    .#{$prefixo}multiplos {
+      display: none;
+    }
+  }
+}
+
+/// Diagrama de Venn em SVG: altura definida pelo próprio desenho.
+/// @group 04
+@mixin grafico-venn {
+  &-area.venn {
+    height: auto;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 260px;
+    }
+
+    text {
+      font-family: var(--pmdf-fonte);
+    }
+  }
+}
+
+/// @group 04
+@mixin grafico-impressao {
+  @include impressao {
+    break-inside: avoid;
+  }
+}

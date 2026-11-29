@@ -1,0 +1,68 @@
+/// Régua de nota (gráfico de bala): três zonas de leitura e o marcador da nota atual.
+/// As larguras das zonas e a posição do marcador vêm dos limiares, calculadas pelo script.
+/// @group 04
+@mixin regua-configs {
+  @include regua-tokens;
+  @include regua-default;
+  @include regua-zonas;
+}
+
+/// @group 04
+@mixin regua-tokens {
+  --painel-regua-altura: 12px;
+  --painel-regua-raio: var(--pmdf-raio-marca);
+  --painel-regua-marcador-largura: 4px;
+  --painel-regua-marcador-altura: 20px;
+}
+
+/// @group 04
+@mixin regua-default {
+  position: relative;
+  margin-top: var(--br-spacing-layout-1);
+
+  &-zonas {
+    display: flex;
+    height: var(--painel-regua-altura);
+    overflow: hidden;
+    border-radius: var(--painel-regua-raio);
+  }
+
+  &-marcador {
+    position: absolute;
+    top: calc((var(--painel-regua-altura) - var(--painel-regua-marcador-altura)) / 2);
+    width: var(--painel-regua-marcador-largura);
+    height: var(--painel-regua-marcador-altura);
+    margin-left: calc(var(--painel-regua-marcador-largura) / -2);
+    background: var(--pmdf-grafico-1);
+    border-radius: var(--pmdf-raio-pilula);
+  }
+
+  &-escala {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--pmdf-espaco-minimo);
+    font-size: var(--pmdf-fonte-tamanho-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--br-color-foreground-main-secondary);
+  }
+}
+
+/// @group 04
+@mixin regua-zonas {
+  &-zona {
+    &.critico {
+      background: var(--pmdf-estado-erro-fundo);
+      box-shadow: inset 0 0 0 var(--br-surface-border-width-sm) var(--pmdf-estado-erro-traco);
+    }
+
+    &.atencao {
+      background: var(--pmdf-estado-alerta-fundo);
+      box-shadow: inset 0 0 0 var(--br-surface-border-width-sm) var(--pmdf-estado-alerta-traco);
+    }
+
+    &.meta {
+      background: var(--pmdf-estado-sucesso-fundo);
+      box-shadow: inset 0 0 0 var(--br-surface-border-width-sm) var(--pmdf-estado-sucesso-traco);
+    }
+  }
+}

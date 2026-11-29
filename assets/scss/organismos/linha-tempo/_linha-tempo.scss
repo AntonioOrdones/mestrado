@@ -1,0 +1,6 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}linha-tempo {
+  @include linha-tempo-configs;
+}

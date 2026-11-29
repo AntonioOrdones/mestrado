@@ -1,0 +1,131 @@
+@use "../../ferramentas" as *;
+
+/// Botão (gov.br DS v4, Button). Anatomia e comportamento do gov.br: tipos textual e icônico,
+/// ênfases primária, secundária e terciária, densidade regular, estados (hover por
+/// sobreposição, pressionado por sombra, desabilitado e foco) e versão de contraste, todos
+/// pelos tokens de componente --br-button-*. Valores da PMDF pelo tema (PMDF DS, Botão):
+/// raio de 6 px, rótulo 14/600, ênfases secundária e terciária nas variantes "contorno" e
+/// "fantasma" da PMDF, alturas de 40 px (44 px no celular).
+/// @group 04
+@mixin botao-configs {
+  @include botao-tokens;
+  @include botao-default;
+  @include botao-estados;
+  @include botao-primario;
+  @include botao-secundario;
+  @include botao-terciario;
+  @include botao-icone;
+  @include botao-contraste;
+  @include botao-responsivo;
+}
+
+/// O terciário é o padrão; as outras ênfases e o contraste trocam só estes tokens.
+/// @group 04
+@mixin botao-tokens {
+  --painel-botao-altura: var(--pmdf-controle-altura-toque);
+  --painel-botao-fundo: var(--br-button-color-background-main-tertiary);
+  --painel-botao-texto: var(--br-button-color-foreground-main-tertiary);
+  --painel-botao-borda: var(--br-surface-border-width-sm) solid transparent;
+  --painel-botao-sobreposicao: var(--br-button-hover-color-interactive-fg-main);
+  --painel-botao-foco: var(--br-button-focus-border-style-main);
+}
+
+/// @group 04
+@mixin botao-default {
+  @include tipografia("botao");
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--br-button-gap);
+  min-height: var(--painel-botao-altura);
+  padding: var(--br-button-density-regular) var(--br-button-padding);
+  color: var(--painel-botao-texto);
+  text-decoration: none;
+  background-color: var(--painel-botao-fundo);
+  border: var(--painel-botao-borda);
+  border-radius: var(--br-button-rounder);
+  cursor: pointer;
+}
+
+/// Estados de interação (gov.br DS v4, Estado), com os tokens do próprio componente.
+/// @group 04
+@mixin botao-estados {
+  @include estado-hover(var(--painel-botao-sobreposicao));
+  @include estado-pressionado(var(--br-button-pressed-shadow-style));
+  @include estado-desabilitado(var(--br-button-disabled-opacity));
+
+  &:focus-visible {
+    outline: var(--painel-botao-foco);
+    outline-offset: var(--br-button-focus-padding);
+  }
+}
+
+/// Ênfase primária: a ação principal da área, preenchida com a cor interativa.
+/// @group 04
+@mixin botao-primario {
+  &.primario {
+    --painel-botao-fundo: var(--br-button-color-background-main-primary);
+    --painel-botao-texto: var(--br-button-color-foreground-main-primary);
+    --painel-botao-sobreposicao: var(--br-button-hover-color-interactive-bg-main);
+  }
+}
+
+/// Ênfase secundária: ação de apoio, em contorno (fundo transparente e borda de campo).
+/// @group 04
+@mixin botao-secundario {
+  &.secundario {
+    --painel-botao-fundo: var(--br-button-color-background-main-secondary);
+    --painel-botao-texto: var(--br-button-color-foreground-main-secondary);
+    --painel-botao-borda: var(--br-button-border-style-main-secondary);
+  }
+}
+
+/// Ênfase terciária: sem fundo nem borda, texto principal (o padrão).
+/// @group 04
+@mixin botao-terciario {
+  &.terciario {
+    --painel-botao-fundo: var(--br-button-color-background-main-tertiary);
+  }
+}
+
+/// Tipo icônico: quadrado da mesma altura, só com o ícone. Exige aria-label no elemento.
+/// @group 04
+@mixin botao-icone {
+  &.icone {
+    width: var(--painel-botao-altura);
+    padding: 0;
+  }
+}
+
+/// Versão de contraste, dentro de uma área com data-contrast="enabled": os tokens de
+/// componente do gov.br trazem o par principal/contraste de cada cor.
+/// @group 04
+@mixin botao-contraste {
+  [data-contrast="enabled"] & {
+    --painel-botao-fundo: var(--br-button-color-background-contrast-tertiary);
+    --painel-botao-texto: var(--br-button-color-foreground-contrast-tertiary);
+    --painel-botao-sobreposicao: var(--br-button-hover-color-interactive-fg-contrast);
+    --painel-botao-foco: var(--br-button-focus-border-style-contrast);
+
+    &.primario {
+      --painel-botao-fundo: var(--br-button-color-background-contrast-primary);
+      --painel-botao-texto: var(--br-button-color-foreground-contrast-primary);
+      --painel-botao-sobreposicao: var(--br-button-hover-color-interactive-bg-contrast);
+    }
+
+    &.secundario {
+      --painel-botao-fundo: var(--br-button-color-background-contrast-secondary);
+      --painel-botao-texto: var(--br-button-color-foreground-contrast-secondary);
+      --painel-botao-borda: var(--br-button-border-style-contrast-secondary);
+    }
+  }
+}
+
+/// Mobile first: alvo de toque de 44 px no celular; 40 px a partir de telas pequenas.
+/// @group 04
+@mixin botao-responsivo {
+  @include a-partir-de("sm") {
+    --painel-botao-altura: var(--pmdf-controle-altura);
+  }
+}

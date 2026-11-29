@@ -10,30 +10,30 @@
  *
  * Funciona no navegador (expõe window.PainelInstrumento) e no Node (testes).
  */
-(function (raiz, fabrica) {
+((raiz, fabrica) => {
   'use strict';
   if (typeof module === 'object' && module.exports) {
     module.exports = fabrica();
   } else {
     raiz.PainelInstrumento = fabrica();
   }
-}(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, () => {
   'use strict';
 
   /** Escala Likert de 5 pontos usada em todos os itens. */
-  var ESCALA = [
+  const ESCALA = [
     { valor: 1, rotulo: 'Discordo totalmente' },
     { valor: 2, rotulo: 'Discordo' },
     { valor: 3, rotulo: 'Nem concordo, nem discordo' },
     { valor: 4, rotulo: 'Concordo' },
-    { valor: 5, rotulo: 'Concordo totalmente' }
+    { valor: 5, rotulo: 'Concordo totalmente' },
   ];
 
   /**
    * Dimensões na ordem do formulário. `itens` lista [código, texto integral,
    * rótulo curto]. No rótulo curto, {SIGLA} é trocado pela sigla da instituição.
    */
-  var DIMENSOES = [
+  const DIMENSOES = [
     {
       codigo: 'TDE',
       nome: 'Treinamento, Desenvolvimento e Educação',
@@ -42,12 +42,32 @@
       escala: 'public HRMPS',
       descricao: 'Cursos, capacitação e chances de aprender',
       itens: [
-        ['TDE1', 'A organização oferece treinamentos adequados para o desenvolvimento das competências necessárias ao meu trabalho.', 'Treinamentos adequados ao trabalho'],
-        ['TDE2', 'São fornecidas oportunidades de educação continuada para os colaboradores.', 'Chances de educação continuada'],
-        ['TDE3', 'Os treinamentos disponibilizados contribuem para o meu crescimento profissional.', 'Treinamentos ajudam a crescer'],
-        ['TDE4', 'As ações de capacitação promovidas pela organização melhoram a qualidade do serviço prestado.', 'Capacitação melhora o serviço'],
-        ['TDE5', 'Existem programas regulares de desenvolvimento profissional para todos os colaboradores.', 'Programas regulares de desenvolvimento']
-      ]
+        [
+          'TDE1',
+          'A organização oferece treinamentos adequados para o desenvolvimento das competências necessárias ao meu trabalho.',
+          'Treinamentos adequados ao trabalho',
+        ],
+        [
+          'TDE2',
+          'São fornecidas oportunidades de educação continuada para os colaboradores.',
+          'Chances de educação continuada',
+        ],
+        [
+          'TDE3',
+          'Os treinamentos disponibilizados contribuem para o meu crescimento profissional.',
+          'Treinamentos ajudam a crescer',
+        ],
+        [
+          'TDE4',
+          'As ações de capacitação promovidas pela organização melhoram a qualidade do serviço prestado.',
+          'Capacitação melhora o serviço',
+        ],
+        [
+          'TDE5',
+          'Existem programas regulares de desenvolvimento profissional para todos os colaboradores.',
+          'Programas regulares de desenvolvimento',
+        ],
+      ],
     },
     {
       codigo: 'REL',
@@ -57,12 +77,16 @@
       escala: 'public HRMPS',
       descricao: 'Participação, autonomia, diálogo e confiança',
       itens: [
-        ['REL1', 'A organização estimula a participação dos colaboradores nas decisões que afetam seu trabalho.', 'Participação nas decisões'],
+        [
+          'REL1',
+          'A organização estimula a participação dos colaboradores nas decisões que afetam seu trabalho.',
+          'Participação nas decisões',
+        ],
         ['REL2', 'A autonomia para execução das minhas tarefas é valorizada pela gestão.', 'Autonomia é valorizada'],
         ['REL3', 'Há incentivo à cooperação e ao trabalho em equipe.', 'Incentivo à cooperação'],
         ['REL4', 'A comunicação entre gestores e colaboradores é clara e aberta.', 'Comunicação clara com gestores'],
-        ['REL5', 'Existe confiança mútua entre liderança e equipe.', 'Confiança entre chefia e equipe']
-      ]
+        ['REL5', 'Existe confiança mútua entre liderança e equipe.', 'Confiança entre chefia e equipe'],
+      ],
     },
     {
       codigo: 'CDT',
@@ -73,10 +97,14 @@
       descricao: 'Ambiente, tecnologia, bem-estar e segurança',
       itens: [
         ['CDT1', 'A organização proporciona um ambiente físico de trabalho adequado.', 'Ambiente físico adequado'],
-        ['CDT2', 'As condições tecnológicas disponíveis são suficientes para o desempenho das atividades.', 'Tecnologia suficiente'],
+        [
+          'CDT2',
+          'As condições tecnológicas disponíveis são suficientes para o desempenho das atividades.',
+          'Tecnologia suficiente',
+        ],
         ['CDT3', 'São oferecidos recursos adequados para o bem-estar no trabalho.', 'Recursos para o bem-estar'],
-        ['CDT4', 'Existe segurança física e psicológica no ambiente laboral.', 'Segurança física e psicológica']
-      ]
+        ['CDT4', 'Existe segurança física e psicológica no ambiente laboral.', 'Segurança física e psicológica'],
+      ],
     },
     {
       codigo: 'ACD',
@@ -86,12 +114,32 @@
       escala: 'public HRMPS',
       descricao: 'Avaliação justa, retorno e critérios claros',
       itens: [
-        ['ACD1', 'O desempenho dos colaboradores é avaliado de forma justa e transparente.', 'Avaliação justa e transparente'],
-        ['ACD2', 'O feedback sobre a performance individual é fornecido regularmente.', 'Retorno regular sobre o trabalho'],
-        ['ACD3', 'As avaliações de desempenho são utilizadas para o desenvolvimento profissional.', 'Avaliação usada para desenvolvimento'],
-        ['ACD4', 'Há critérios claros para a mensuração das competências dos colaboradores.', 'Critérios claros de avaliação'],
-        ['ACD5', 'Os resultados das avaliações contribuem para melhorias nos processos de trabalho.', 'Avaliações melhoram os processos']
-      ]
+        [
+          'ACD1',
+          'O desempenho dos colaboradores é avaliado de forma justa e transparente.',
+          'Avaliação justa e transparente',
+        ],
+        [
+          'ACD2',
+          'O feedback sobre a performance individual é fornecido regularmente.',
+          'Retorno regular sobre o trabalho',
+        ],
+        [
+          'ACD3',
+          'As avaliações de desempenho são utilizadas para o desenvolvimento profissional.',
+          'Avaliação usada para desenvolvimento',
+        ],
+        [
+          'ACD4',
+          'Há critérios claros para a mensuração das competências dos colaboradores.',
+          'Critérios claros de avaliação',
+        ],
+        [
+          'ACD5',
+          'Os resultados das avaliações contribuem para melhorias nos processos de trabalho.',
+          'Avaliações melhoram os processos',
+        ],
+      ],
     },
     {
       codigo: 'EIO',
@@ -101,38 +149,52 @@
       escala: 'EIO',
       descricao: 'Orgulho, pertencimento e vínculo com {ARTIGO_SIGLA}',
       itens: [
-        ['EIO1', 'Quando alguém critica minha organização, é como se estivesse me criticando.', 'Crítica {AO_SIGLA} é como crítica a mim'],
-        ['EIO2', 'Tenho muito interesse no que os outros pensam sobre minha organização.', 'Interesse no que pensam {DA_SIGLA}'],
-        ['EIO3', 'Quando me refiro à organização, normalmente falo “nós”, ao invés de “eles”.', 'Falo “nós” ao citar {ARTIGO_SIGLA}'],
+        [
+          'EIO1',
+          'Quando alguém critica minha organização, é como se estivesse me criticando.',
+          'Crítica {AO_SIGLA} é como crítica a mim',
+        ],
+        [
+          'EIO2',
+          'Tenho muito interesse no que os outros pensam sobre minha organização.',
+          'Interesse no que pensam {DA_SIGLA}',
+        ],
+        [
+          'EIO3',
+          'Quando me refiro à organização, normalmente falo “nós”, ao invés de “eles”.',
+          'Falo “nós” ao citar {ARTIGO_SIGLA}',
+        ],
         ['EIO4', 'O sucesso da organização é motivo de orgulho pessoal para mim.', 'Sucesso {DA_SIGLA} é meu orgulho'],
         ['EIO5', 'Sinto-me fortemente ligado(a) à organização.', 'Sinto forte ligação com {ARTIGO_SIGLA}'],
-        ['EIO6', 'Pertencer a esta organização é parte importante da minha identidade.', 'Pertencer {AO_SIGLA} é parte de quem sou']
-      ]
-    }
+        [
+          'EIO6',
+          'Pertencer a esta organização é parte importante da minha identidade.',
+          'Pertencer {AO_SIGLA} é parte de quem sou',
+        ],
+      ],
+    },
   ];
 
   /** Códigos das dimensões de práticas de gestão de pessoas (preditoras). */
-  var PRATICAS = ['TDE', 'REL', 'CDT', 'ACD'];
+  const PRATICAS = ['TDE', 'REL', 'CDT', 'ACD'];
   /** Código da dimensão de resultado (identidade organizacional). */
-  var RESULTADO = 'EIO';
+  const RESULTADO = 'EIO';
 
   /**
    * Monta os textos com a sigla e o artigo da instituição.
    * artigo 'a' → "a PMDF", "à PMDF", "da PMDF"; artigo 'o' → "o TCB"... etc.
    */
   function contracoes(sigla, artigo) {
-    var a = artigo === 'o' ? 'o' : 'a';
+    const a = artigo === 'o' ? 'o' : 'a';
     return {
-      '{ARTIGO_SIGLA}': a + ' ' + sigla,
-      '{AO_SIGLA}': (a === 'o' ? 'ao' : 'à') + ' ' + sigla,
-      '{DA_SIGLA}': (a === 'o' ? 'do' : 'da') + ' ' + sigla
+      '{ARTIGO_SIGLA}': `${a} ${sigla}`,
+      '{AO_SIGLA}': `${a === 'o' ? 'ao' : 'à'} ${sigla}`,
+      '{DA_SIGLA}': `${a === 'o' ? 'do' : 'da'} ${sigla}`,
     };
   }
 
   function aplicar(texto, mapa) {
-    return Object.keys(mapa).reduce(function (t, chave) {
-      return t.split(chave).join(mapa[chave]);
-    }, texto);
+    return Object.keys(mapa).reduce((t, chave) => t.split(chave).join(mapa[chave]), texto);
   }
 
   /**
@@ -141,34 +203,33 @@
    * @param {string} artigo 'a' (feminino) ou 'o' (masculino)
    */
   function dimensoes(sigla, artigo) {
-    var mapa = contracoes(sigla || 'organização', artigo);
-    return DIMENSOES.map(function (d) {
-      return {
-        codigo: d.codigo,
-        nome: d.nome,
-        curto: d.curto,
-        sigla: d.sigla,
-        escala: d.escala,
-        descricao: aplicar(d.descricao, mapa),
-        itens: d.itens.map(function (it) {
-          return { codigo: it[0], texto: it[1], rotulo: aplicar(it[2], mapa) };
-        })
-      };
-    });
+    const mapa = contracoes(sigla || 'organização', artigo);
+    return DIMENSOES.map((d) => ({
+      codigo: d.codigo,
+      nome: d.nome,
+      curto: d.curto,
+      sigla: d.sigla,
+      escala: d.escala,
+      descricao: aplicar(d.descricao, mapa),
+
+      itens: d.itens.map((it) => ({
+        codigo: it[0],
+        texto: it[1],
+        rotulo: aplicar(it[2], mapa),
+      })),
+    }));
   }
 
   /** Lista plana dos 25 códigos de itens, na ordem das colunas do formulário. */
   function codigosItens() {
-    return DIMENSOES.reduce(function (lista, d) {
-      return lista.concat(d.itens.map(function (it) { return it[0]; }));
-    }, []);
+    return DIMENSOES.reduce((lista, d) => lista.concat(d.itens.map((it) => it[0])), []);
   }
 
   return {
-    ESCALA: ESCALA,
-    PRATICAS: PRATICAS,
-    RESULTADO: RESULTADO,
-    dimensoes: dimensoes,
-    codigosItens: codigosItens
+    ESCALA,
+    PRATICAS,
+    RESULTADO,
+    dimensoes,
+    codigosItens,
   };
-}));
+});

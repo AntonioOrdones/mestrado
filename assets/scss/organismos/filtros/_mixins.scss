@@ -1,0 +1,62 @@
+@use "../../configuracoes" as *;
+@use "../../ferramentas" as *;
+
+/// Filtros (PMDF Design System, Filtros, variante compacta): campos de recorte e contagem.
+/// @group 04
+@mixin filtros-configs {
+  @include filtros-tokens;
+  @include filtros-default;
+  @include filtros-elementos;
+  @include filtros-impressao;
+}
+
+/// @group 04
+@mixin filtros-tokens {
+  --painel-filtros-campo-minimo: 180px;
+}
+
+/// @group 04
+@mixin filtros-default {
+  margin-bottom: var(--br-spacing-layout-4);
+
+  .#{$prefixo}mensagem {
+    margin-top: var(--br-spacing-layout-2);
+  }
+}
+
+/// @group 04
+@mixin filtros-elementos {
+  &-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--br-spacing-layout-1) var(--br-spacing-layout-3);
+  }
+
+  &-contagem {
+    margin: 0;
+    font-weight: var(--br-typography-font-weight-semi-bold);
+    color: var(--pmdf-cor-apoio);
+  }
+
+  &-campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--painel-filtros-campo-minimo), 1fr));
+    align-items: end;
+    gap: var(--br-spacing-layout-2);
+  }
+
+  &-limpar {
+    justify-self: start;
+  }
+}
+
+/// @group 04
+@mixin filtros-impressao {
+  @include impressao {
+    &-campos {
+      display: none !important;
+    }
+  }
+}

@@ -1,0 +1,7 @@
+/// Coluna de mensagens de destaque (relações mais fortes e mais fracas).
+/// @group 04
+@mixin destaques-default {
+  display: grid;
+  align-content: start;
+  gap: var(--br-spacing-layout-2);
+}

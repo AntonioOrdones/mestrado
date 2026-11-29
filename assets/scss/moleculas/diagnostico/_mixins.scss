@@ -1,0 +1,17 @@
+@use "../../ferramentas" as *;
+
+/// Lista de diagnóstico da leitura da planilha (texto monoespaçado, copiável).
+/// @group 04
+@mixin diagnostico-default {
+  @include tipografia("codigo");
+
+  margin-top: var(--br-spacing-adjust-2);
+  padding: var(--br-spacing-adjust-2);
+  background: var(--br-color-background-main-primary);
+  border: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+  border-radius: var(--pmdf-raio-controle);
+
+  li {
+    list-style: none;
+  }
+}

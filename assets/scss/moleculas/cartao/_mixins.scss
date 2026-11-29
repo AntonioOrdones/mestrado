@@ -1,0 +1,37 @@
+@use "../../ferramentas" as *;
+
+/// Cartão de conteúdo (gov.br DS v4, Card), pelos tokens --br-card-*: densidade espaçosa,
+/// fundo principal, nível 1 de elevação (sombra de cartão da PMDF) e raio de cartão da PMDF.
+/// Os cartões do painel não são interativos (sem hover, pressionado nem arrasto).
+/// @group 04
+@mixin cartao-configs {
+  @include cartao-tokens;
+  @include cartao-default;
+  @include cartao-impressao;
+}
+
+/// @group 04
+@mixin cartao-tokens {
+  --painel-cartao-espaco: var(--br-card-density-spacious);
+  --painel-cartao-fundo: var(--br-card-color-background-main-primary);
+  --painel-cartao-borda: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+  --painel-cartao-sombra: var(--br-card-shadow-style-default);
+}
+
+/// @group 04
+@mixin cartao-default {
+  min-width: 0;
+  padding: var(--painel-cartao-espaco);
+  background: var(--painel-cartao-fundo);
+  border: var(--painel-cartao-borda);
+  border-radius: var(--br-card-rounder-default);
+  box-shadow: var(--painel-cartao-sombra);
+}
+
+/// @group 04
+@mixin cartao-impressao {
+  @include impressao {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

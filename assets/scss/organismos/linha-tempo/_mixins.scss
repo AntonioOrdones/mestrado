@@ -1,0 +1,69 @@
+@use "../../ferramentas" as *;
+
+/// Linha do tempo das próximas etapas (T1, T2, T3). Mobile first: uma coluna; três a
+/// partir de telas médias. A etapa atual tem borda e marco em azul.
+/// @group 04
+@mixin linha-tempo-configs {
+  @include linha-tempo-tokens;
+  @include linha-tempo-default;
+  @include linha-tempo-etapa;
+}
+
+/// @group 04
+@mixin linha-tempo-tokens {
+  --painel-linha-tempo-marco: 32px;
+}
+
+/// @group 04
+@mixin linha-tempo-default {
+  display: grid;
+  gap: var(--br-spacing-layout-3);
+  list-style: none;
+
+  @include a-partir-de("md") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &-titulo {
+    @include tipografia("titulo-cartao");
+
+    margin: var(--br-spacing-layout-1) 0 var(--br-spacing-adjust-1);
+    color: var(--pmdf-cor-titulo);
+  }
+}
+
+/// @group 04
+@mixin linha-tempo-etapa {
+  &-etapa {
+    --painel-linha-tempo-destaque: var(--pmdf-borda-destaque);
+    --painel-linha-tempo-marco-fundo: var(--pmdf-numeral-fundo);
+
+    position: relative;
+    padding: var(--br-spacing-layout-3) var(--br-spacing-layout-2) var(--br-spacing-layout-2);
+    background: var(--br-color-background-main-primary);
+    border: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+    border-top: var(--br-surface-border-width-lg) solid var(--painel-linha-tempo-destaque);
+    border-radius: var(--pmdf-raio-cartao);
+
+    // Etapa atual: estado "Ativo" do gov.br (azul sobre fundo claro)
+    &.atual {
+      --painel-linha-tempo-destaque: var(--br-state-active-color-main);
+      --painel-linha-tempo-marco-fundo: var(--br-state-active-color-main);
+    }
+  }
+
+  &-marco {
+    @include tipografia("numeral-pequeno");
+
+    position: absolute;
+    top: calc(var(--painel-linha-tempo-marco) / -2 - var(--br-surface-border-width-lg) / 2);
+    left: var(--br-spacing-layout-2);
+    display: grid;
+    place-items: center;
+    width: var(--painel-linha-tempo-marco);
+    height: var(--painel-linha-tempo-marco);
+    color: var(--br-color-foreground-contrast-primary);
+    background: var(--painel-linha-tempo-marco-fundo);
+    border-radius: var(--pmdf-raio-pilula);
+  }
+}

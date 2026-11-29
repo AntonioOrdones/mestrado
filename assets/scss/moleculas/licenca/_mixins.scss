@@ -1,0 +1,54 @@
+@use "../../ferramentas" as *;
+
+/// Licença Creative Commons do rodapé: selos e texto, dentro da área de contraste do rodapé
+/// (o texto e o traço dos selos seguem a cor do texto).
+/// @group 04
+@mixin licenca-configs {
+  @include licenca-tokens;
+  @include licenca-default;
+  @include licenca-impressao;
+}
+
+/// @group 04
+@mixin licenca-tokens {
+  --painel-licenca-selo: 30px;
+  --painel-licenca-traco: 1.5px;
+}
+
+/// @group 04
+@mixin licenca-default {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--br-spacing-layout-2);
+
+  &-selos {
+    display: flex;
+    gap: var(--br-spacing-adjust-1);
+    margin: 0;
+
+    span {
+      @include tipografia("selo");
+
+      display: grid;
+      place-items: center;
+      width: var(--painel-licenca-selo);
+      height: var(--painel-licenca-selo);
+      border: var(--painel-licenca-traco) solid currentcolor;
+      border-radius: var(--pmdf-raio-pilula);
+    }
+  }
+
+  &-texto {
+    margin: 0;
+    color: var(--br-color-foreground-main-secondary);
+  }
+}
+
+/// @group 04
+@mixin licenca-impressao {
+  @include impressao {
+    &-texto {
+      color: var(--pmdf-impressao-tinta);
+    }
+  }
+}

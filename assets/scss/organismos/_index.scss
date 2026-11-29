@@ -1,0 +1,12 @@
+// Organismos (Atomic Design): blocos completos da página.
+@use "atalhos/atalhos";
+@use "barra-institucional/barra-institucional";
+@use "cabecalho/cabecalho";
+@use "menu-secoes/menu-secoes";
+@use "hero/hero";
+@use "filtros/filtros";
+@use "secao/secao";
+@use "grafico/grafico";
+@use "linha-tempo/linha-tempo";
+@use "rodape/rodape";
+@use "voltar-topo/voltar-topo";

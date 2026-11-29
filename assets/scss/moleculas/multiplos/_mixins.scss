@@ -1,0 +1,39 @@
+@use "../../ferramentas" as *;
+
+/// Pequenos múltiplos: minigráficos lado a lado, criados pelo script (um por tema).
+/// @group 04
+@mixin multiplos-configs {
+  @include multiplos-tokens;
+  @include multiplos-default;
+}
+
+/// @group 04
+@mixin multiplos-tokens {
+  --painel-multiplos-coluna-minima: 160px;
+  --painel-multiplos-altura: 120px;
+}
+
+/// @group 04
+@mixin multiplos-default {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--painel-multiplos-coluna-minima), 1fr));
+  gap: var(--br-spacing-layout-2);
+}
+
+/// Um minigráfico: título e área do canvas.
+/// @group 04
+@mixin multiplo-default {
+  min-width: 0;
+
+  &-titulo {
+    @include tipografia("rotulo");
+
+    margin: 0 0 var(--br-spacing-adjust-1);
+    color: var(--pmdf-cor-apoio);
+  }
+
+  &-area {
+    position: relative;
+    height: var(--painel-multiplos-altura);
+  }
+}

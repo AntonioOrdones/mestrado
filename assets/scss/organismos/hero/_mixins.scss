@@ -1,0 +1,76 @@
+@use "../../configuracoes" as *;
+@use "../../ferramentas" as *;
+
+/// Cabeçalho de página (PMDF Design System, variante hero) com a marca oficial (RIV 1.1).
+/// @group 04
+@mixin hero-configs {
+  @include hero-tokens;
+  @include hero-default;
+  @include hero-elementos;
+  @include hero-impressao;
+}
+
+/// @group 04
+@mixin hero-tokens {
+  // Redução mínima digital da assinatura vertical: 120 px de altura (RIV 1.4)
+  --painel-hero-marca-altura: 120px;
+  --painel-hero-texto-base: 320px;
+}
+
+/// @group 04
+@mixin hero-default {
+  background: var(--br-color-background-main-primary);
+  border-bottom: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+}
+
+/// @group 04
+@mixin hero-elementos {
+  &-interno {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--br-spacing-layout-3) var(--br-spacing-layout-4);
+    padding-block: var(--br-spacing-layout-3);
+  }
+
+  // Área de proteção da marca (RIV 1.5)
+  &-marca {
+    flex: none;
+    padding: var(--br-spacing-layout-2);
+    background: var(--br-color-background-main-primary);
+
+    img {
+      width: auto;
+      height: var(--painel-hero-marca-altura);
+    }
+  }
+
+  &-texto {
+    flex: 1 1 var(--painel-hero-texto-base);
+  }
+
+  &-meta {
+    margin-top: var(--br-spacing-layout-1);
+    color: var(--br-color-foreground-main-secondary);
+  }
+}
+
+/// @group 04
+@mixin hero-impressao {
+  @include impressao {
+    border: 0;
+  }
+}
+
+/// Faixa quadriculada da PMDF (RIV 1.19). Mobile first: só aparece a partir de 640 px
+/// (PMDF Design System, breakpoint-sm).
+/// @group 04
+@mixin quadriculado-default {
+  display: none;
+  height: var(--pmdf-quadriculado-passo);
+  background: var(--pmdf-quadriculado) 0 0 / var(--pmdf-quadriculado-passo) var(--pmdf-quadriculado-passo);
+
+  @include a-partir-da-largura($pmdf-quebra-quadriculado) {
+    display: block;
+  }
+}

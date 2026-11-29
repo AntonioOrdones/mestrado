@@ -1,0 +1,10 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}multiplos {
+  @include multiplos-configs;
+}
+
+.#{$prefixo}multiplo {
+  @include multiplo-default;
+}

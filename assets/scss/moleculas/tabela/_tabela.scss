@@ -1,0 +1,10 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}tabela {
+  @include tabela-configs;
+}
+
+.#{$prefixo}tabela-rolagem {
+  @include tabela-rolagem-default;
+}

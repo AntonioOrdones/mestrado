@@ -1,0 +1,14 @@
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}legenda {
+  @include legenda-configs;
+}
+
+.#{$prefixo}legenda-quadrantes {
+  @include legenda-quadrantes-default;
+}
+
+.#{$prefixo}quadrante {
+  @include quadrante-configs;
+}

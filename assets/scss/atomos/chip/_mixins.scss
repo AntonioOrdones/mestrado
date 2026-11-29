@@ -1,0 +1,73 @@
+@use "../../configuracoes" as *;
+@use "../../ferramentas" as *;
+
+/// Chip de situação (gov.br DS v4, Tag): o Chip do PMDF Design System no papel da tag de
+/// texto do gov.br, com rótulo e ícone representativo. Recuo e raio pelos tokens --br-tag-*,
+/// com os valores da PMDF (8 px e 4 px); altura de 22 px e caixa-alta pelo estilo "chip".
+/// Sempre com texto (e, quando houver, ícone): a cor nunca é a única pista.
+/// @group 04
+@mixin chip-configs {
+  @include chip-tokens;
+  @include chip-default;
+  @include chip-variacoes;
+}
+
+/// @group 04
+@mixin chip-tokens {
+  --painel-chip-fundo: transparent;
+  --painel-chip-texto: currentcolor;
+  --painel-chip-contorno: none;
+  --painel-chip-altura: 22px;
+}
+
+/// @group 04
+@mixin chip-default {
+  @include tipografia("chip");
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--br-spacing-adjust-1);
+  min-height: var(--painel-chip-altura);
+  margin: 0;
+  padding: 0 var(--br-tag-padding-default);
+  color: var(--painel-chip-texto);
+  white-space: nowrap;
+  background: var(--painel-chip-fundo);
+  border-radius: var(--br-tag-rounder-default);
+  box-shadow: var(--painel-chip-contorno);
+
+  // PMDF DS, Ícones: 16 px dentro do chip
+  .#{$prefixo}icone {
+    --painel-icone-tamanho: var(--pmdf-icone-p);
+    --painel-icone-traco: var(--pmdf-icone-traco-pequeno);
+  }
+}
+
+/// @group 04
+@mixin chip-variacoes {
+  &.primario {
+    --painel-chip-fundo: var(--br-color-background-contrast-primary);
+    --painel-chip-texto: var(--br-color-foreground-contrast-primary);
+  }
+
+  &.neutro {
+    --painel-chip-fundo: var(--pmdf-estado-informacao-fundo);
+    --painel-chip-texto: var(--pmdf-estado-informacao-texto);
+  }
+
+  &.meta {
+    --painel-chip-fundo: var(--pmdf-estado-sucesso-fundo);
+    --painel-chip-texto: var(--pmdf-estado-sucesso-texto);
+  }
+
+  &.atencao {
+    --painel-chip-fundo: var(--br-state-alert-color-default);
+    --painel-chip-texto: var(--br-state-alert-color-foreground);
+  }
+
+  &.critico {
+    --painel-chip-fundo: var(--pmdf-estado-erro-fundo);
+    --painel-chip-texto: var(--pmdf-estado-erro-texto);
+    --painel-chip-contorno: inset 0 0 0 var(--br-surface-border-width-sm) var(--pmdf-estado-erro-traco);
+  }
+}

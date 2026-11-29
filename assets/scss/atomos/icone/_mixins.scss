@@ -1,0 +1,47 @@
+/// Ícone em SVG (Lucide, PMDF DS ADR-0002), na cor do texto: traço 2 nos tamanhos de
+/// 20 e 24 px e 1,75 no de 16 px (PMDF DS, Ícones).
+/// @group 04
+@mixin icone-configs {
+  @include icone-tokens;
+  @include icone-default;
+  @include icone-tamanhos;
+}
+
+/// @group 04
+@mixin icone-tokens {
+  --painel-icone-tamanho: var(--pmdf-icone-m);
+  --painel-icone-traco: var(--pmdf-icone-traco);
+}
+
+/// @group 04
+@mixin icone-default {
+  flex: none;
+  width: var(--painel-icone-tamanho);
+  height: var(--painel-icone-tamanho);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: var(--painel-icone-traco);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/// Variação pequena, alinhada ao texto corrido (por exemplo, link externo).
+/// @group 04
+@mixin icone-tamanhos {
+  &.pequeno {
+    --painel-icone-tamanho: var(--pmdf-icone-p);
+    --painel-icone-traco: var(--pmdf-icone-traco-pequeno);
+
+    display: inline-block;
+    vertical-align: -2px;
+  }
+}
+
+/// Folha de símbolos SVG (sprite): presente no documento, mas sem ocupar espaço.
+/// @group 04
+@mixin sprite-icones-default {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
