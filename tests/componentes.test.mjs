@@ -107,9 +107,44 @@ test('o botão flutuante não cobre o fim da página nem o elemento em foco (WCA
   assert.match(ler('assets/scss/organismos/voltar-topo/_mixins.scss'), /bottom:\s*var\(--br-spacing-layout-2\)/);
 });
 
-test('nenhum código de componente da v3 nem fonte de ícones é carregado', () => {
+test('atualização automática com controle de pausa (WCAG 2.2.2; gov.br DS 3.7.0, Movimento)', () => {
+  assert.match(html, /<button type="button" class="painel-botao terciario" data-acao="pausar-atualizacao" hidden>/);
+  assert.match(html, /<symbol id="i-pausar"/);
+  assert.match(html, /<symbol id="i-retomar"/);
+  const componentesJs = ler('assets/js/componentes.js');
+  assert.match(componentesJs, /class PainelAtualizacaoAutomatica \{/);
+  assert.match(componentesJs, /painel:atualizacao-automatica/);
+  const app = ler('assets/js/app.js');
+  assert.match(
+    app,
+    /setInterval\(\(\) => \{\s*if \(!document\.hidden && !estado\.pausada\) carregar\(\);/,
+    'leitura periódica respeita a pausa',
+  );
+  assert.match(app, /visibilitychange[\s\S]{0,120}!estado\.pausada/, 'leitura ao voltar à aba respeita a pausa');
+  assert.match(app, /UI\.disponibilizarPausa\(true\)/, 'o botão aparece quando há atualização automática');
+});
+
+test('menu de seções: plano no fluxo, sombra do cabeçalho fixo só quando preso ao topo', () => {
+  const fonte = semComentarios(ler('assets/scss/organismos/menu-secoes/_mixins.scss'));
+  assert.match(fonte, /box-shadow: var\(--br-header-shadow-style-default\)/);
+  assert.match(fonte, /&\.fixo \{\s*box-shadow: var\(--br-header-shadow-style-fixed\);/);
+  assert.match(ler('assets/js/componentes.js'), /classList\.toggle\('fixo'/);
+});
+
+test('matriz de correlações: siglas por extenso e n e valor-p de cada par sem depender do mouse', () => {
+  assert.match(
+    html,
+    /<details class="painel-tabela-dados">\s*<summary>[\s\S]*?<\/summary>\s*<div class="painel-tabela-rolagem" id="t-correlacoes-pares">/,
+  );
+  const interfaceJs = ler('assets/js/interface.js');
+  assert.match(interfaceJs, /function tabelaCorrelacoesPares\(/);
+  assert.match(interfaceJs, /criar\('abbr', null, dimensao\.sigla\)/, 'siglas como abreviaturas (eMAG 3.12)');
+  assert.doesNotMatch(interfaceJs, /th\.title =/, 'nome do tema não fica só no title do cabeçalho');
+});
+
+test('nenhum código de componente da v3, folha de utilitários nem fonte de ícones é carregado', () => {
   for (const m of html.matchAll(/<(link|script)\b[^>]*(href|src)="([^"]+)"/g)) {
-    assert.doesNotMatch(m[3], /core(-base)?(\.min)?\.(css|js)$|font-?awesome|webcomponents/i, m[3]);
+    assert.doesNotMatch(m[3], /core(-base)?(\.min)?\.(css|js)$|font-?awesome|webcomponents|utilities/i, m[3]);
   }
   assert.doesNotMatch(html, /class="[^"]*\bbr-/, 'nenhuma classe br- (o painel não traz o código do gov.br)');
 });
