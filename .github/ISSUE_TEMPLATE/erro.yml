@@ -1,0 +1,31 @@
+name: Erro no painel
+description: Algo não funciona ou mostra um número errado.
+labels: [erro]
+body:
+  - type: markdown
+    attributes:
+      value: "**Não cole dados reais de participantes.** Use o modo de demonstração (`?demo=1`) para reproduzir o problema sempre que possível."
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema e o que você esperava ver.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: "1. Abra index.html?demo=1\n2. Escolha o filtro…\n3. Veja…"
+    validations:
+      required: true
+  - type: input
+    id: navegador
+    attributes:
+      label: Navegador e sistema
+      placeholder: "Chrome 131 no Windows 11"
+  - type: textarea
+    id: diagnostico
+    attributes:
+      label: Diagnóstico do painel (se houver)
+      description: Texto do quadro de erro (botão “Copiar diagnóstico”).
