@@ -37,6 +37,12 @@
     overflow: hidden;
     background: var(--br-color-background-contrast-primary);
     border-radius: var(--pmdf-raio-marca) var(--pmdf-raio-marca) 0 0;
+
+    // Alto contraste: a faixa preta sobre a página preta ganha o contorno branco
+    @include alto-contraste {
+      border: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+      border-bottom: 0;
+    }
   }
 
   &-numeral {
@@ -48,6 +54,10 @@
     justify-content: center;
     width: var(--painel-secao-numeral-largura);
     background: var(--pmdf-numeral-fundo);
+
+    @include alto-contraste {
+      border-right: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+    }
   }
 
   &-titulo {
