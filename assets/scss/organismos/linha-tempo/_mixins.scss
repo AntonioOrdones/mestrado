@@ -37,6 +37,8 @@
   &-etapa {
     --painel-linha-tempo-destaque: var(--pmdf-borda-destaque);
     --painel-linha-tempo-marco-fundo: var(--pmdf-numeral-fundo);
+    --painel-linha-tempo-marco-texto: var(--br-color-foreground-contrast-primary);
+    --painel-linha-tempo-marco-contorno: 0 0 0 var(--pmdf-contorno-separacao) var(--br-color-border-primary);
 
     position: relative;
     padding: var(--br-spacing-layout-3) var(--br-spacing-layout-2) var(--br-spacing-layout-2);
@@ -45,10 +47,12 @@
     border-top: var(--br-surface-border-width-lg) solid var(--painel-linha-tempo-destaque);
     border-radius: var(--pmdf-raio-cartao);
 
-    // Etapa atual: estado "Ativo" do gov.br (azul sobre fundo claro)
+    // Etapa atual: estado "Ativo" do gov.br (azul sobre fundo claro; no alto contraste,
+    // amarelo com o numeral em preto)
     &.atual {
       --painel-linha-tempo-destaque: var(--br-state-active-color-main);
       --painel-linha-tempo-marco-fundo: var(--br-state-active-color-main);
+      --painel-linha-tempo-marco-texto: var(--br-state-active-color-foreground-main);
     }
   }
 
@@ -62,8 +66,9 @@
     place-items: center;
     width: var(--painel-linha-tempo-marco);
     height: var(--painel-linha-tempo-marco);
-    color: var(--br-color-foreground-contrast-primary);
+    color: var(--painel-linha-tempo-marco-texto);
     background: var(--painel-linha-tempo-marco-fundo);
     border-radius: var(--pmdf-raio-pilula);
+    box-shadow: var(--painel-linha-tempo-marco-contorno);
   }
 }
