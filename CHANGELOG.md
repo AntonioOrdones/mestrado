@@ -2,9 +2,85 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [3.3.0] — 2026-11-28
+
+### Mudou
+
+- **Componentes do gov.br DS v4** com os valores da PMDF ([`docs/componentes.md`](docs/componentes.md), [ADR-0008](docs/adr/0008-componentes-do-govbr.md)): a v4 publica as diretrizes e os *tokens* de componente, mas ainda não o código dos componentes; os componentes do painel seguem a diretriz da v4 e leem os *tokens* de componente oficiais (Button, Message, Tag, Header, Institutional Bar, Footer, Skip Link, Card, Form Label e Tooltip), e o tema dá a eles os valores dos componentes da PMDF. Nada do código da v3 é carregado; a previsão de trocar os componentes pelos `br-*` (ADR-0002 e ADR-0006) foi revista.
+- **Botão**: ênfases, estados, foco e versão de contraste pelos *tokens* do Button. A ênfase secundária passa à variante “contorno” da PMDF (fundo transparente, borda de campo de 3:1 e texto principal; era branca, com borda e texto azuis) e a terciária, à variante “fantasma” (texto principal). O botão “voltar ao início” passa a ser um botão icônico de ênfase primária.
+- **Mensagem** (Message, tipo Global, com os valores do Alerta da PMDF): raio de controle nos quatro cantos (eram só os da direita), sombra de cartão no nível 1 de elevação, ícone de 20 px (era 24) e vão de 8 px entre ícone e texto (era 12).
+- **Rodapé** (Footer): densidade espaçosa do gov.br no minimapa (32 px acima e abaixo, eram 40); colunas pela largura mínima de 200 px do gov.br, sem ponto de quebra fixo (três colunas já a 768 px); identificação institucional no estilo “meta” da PMDF.
+- **Recolhimento** (padrão Collapse): “Como ler” e “Ver dados em tabela” têm o identificador de seta do Lucide, que gira ao abrir. Em “Como ler”, era um triângulo desenhado com bordas; “Ver dados em tabela” não indicava se estava aberto.
+- **Atalhos de teclado** (Skip Link): véu azul da PMDF sobre a página enquanto um atalho tem o foco.
+- **Dica dos gráficos** (Tooltip): recuo de 8 px (era 10) e raio de controle de 6 px (era 4).
+- **Seleção dos filtros**: borda na cor primária ao receber o foco, além do anel (PMDF, Campo).
+- Status do cabeçalho, *chip*, cabeçalho, barra institucional e cartão passam a ler os *tokens* dos componentes correspondentes, sem mudança de aparência.
+
+### Acrescentou
+
+- Teste dos componentes (`tests/componentes.test.mjs`): todo *token* usado tem definição; cada componente com equivalente consome os *tokens* de componente oficiais e cita o componente do gov.br; botão sem *tokens* de estado diretos e com versão de contraste; valores da PMDF no tema; nada da v3 carregado; inventário completo.
+- Documentação: [`docs/componentes.md`](docs/componentes.md), com o inventário dos 33 componentes, as correspondências com o gov.br e a PMDF, o Modo Contraste e os desvios, e o [ADR-0008](docs/adr/0008-componentes-do-govbr.md).
+
+### Corrigiu
+
+- No fim da rolagem, o botão flutuante “voltar ao início” cobria o fim das últimas linhas dos créditos do rodapé, e podia cobrir um elemento em foco junto à borda inferior (WCAG 2.4.11): o rodapé termina com a folga do botão (`--pmdf-folga-flutuante`) e a rolagem até um elemento em foco a desconta (`scroll-padding-bottom`).
+
+## [3.2.0] — 2026-11-28
+
+### Mudou
+
+- **Fundamentos visuais do gov.br DS v4** aplicados com as orientações da PMDF ([`docs/fundamentos.md`](docs/fundamentos.md), [ADR-0007](docs/adr/0007-fundamentos-visuais.md)): o gov.br define os papéis (*tokens* e regras de uso de cada fundamento) e a PMDF dá os valores quando tem orientação própria; a acessibilidade pode endurecer qualquer valor.
+- **Cor**: os componentes e os gráficos passam a usar só papéis semânticos — as funções de cor do gov.br e papéis complementares da PMDF com nome de função (estados com fundo, traço e texto; paleta de gráficos; títulos; destaque) —, e a cromia da PMDF fica só no tema.
+- **Modo Contraste do gov.br** nas 16 faixas de seção e no rodapé, com os valores de contraste da PMDF (branco para o que se aciona, amarelo para o que marca). No rodapé, o *hover* dos links passa de texto amarelo para o véu branco do gov.br.
+- **Tipografia**: estilos tipográficos compostos da PMDF, gerados como *tokens* e aplicados pelo *mixin* `tipografia()`, também no papel dos estilos do gov.br (h1 a h6, rótulo, legenda, campo, código). Botões em 14 px (eram 15), como no componente Botão da PMDF; rótulos dos filtros em 14 px, na escala da PMDF (eram 14,2 px); títulos do rodapé no estilo sobretítulo (rastreio de 0,3 em).
+- **Estado**: *hover* pelas sobreposições do gov.br com as cores de *hover* da PMDF; pressionado por sombra interna; desabilitado com opacidade 0,5 (era 0,3) e cursor “não permitido”; resumo de “Como ler” e de “Ver dados em tabela” com *hover*.
+- **Elevação, superfície e movimento**: níveis de elevação do gov.br com as sombras da PMDF (o botão “voltar ao início” ganhou a sombra flutuante da PMDF); camadas, espessuras de borda, raios e opacidades só por *token*; durações e atenuações da PMDF nos estados do gov.br, sem efeito elástico, e gráficos com a duração “lenta” da PMDF (300 ms, eram 350).
+- ***Grid***: medianiz do gov.br na densidade da PMDF (16 px no celular, 24 px no computador); entre 576 e 991 px, as grades de duas colunas ficaram com 16 px entre colunas (eram 24).
+- **Iconografia**: ícones de 16 px com traço 1,75 (PMDF); ícone dos chips de 14 para 16 px e de “Ver dados em tabela” de 18 para 20 px; seta da seleção em 20 px.
+- O botão “voltar ao início” saiu do rodapé para o fim do conteúdo principal, fora da área de contraste.
+
+### Acrescentou
+
+- Arquivo oficial do Modo Contraste do tema claro (`govbr-ds-contraste.css`, sem alteração), gerado pelo mesmo *script* dos *tokens*.
+- Teste dos fundamentos (`tests/fundamentos.test.mjs`): primitivos fora dos componentes e dos gráficos, contraste de 42 pares de cor calculado a partir do tema, Modo Contraste, estilos tipográficos, espaçamento, bordas, raios, opacidades, camadas, sombras, transições, movimento reduzido, estados e ícones.
+- Documentação: [`docs/fundamentos.md`](docs/fundamentos.md), com a matriz de conformidade, os valores, a correspondência de nomes com o PMDF Design System e as limitações.
+
+### Corrigiu
+
+- Item atual do menu de seções marcado com filete amarelo, que tinha 1,5:1 sobre o branco (WCAG 1.4.11): agora é o estado “Ativo” do gov.br, em azul, com filete de 4 px.
+- Anel de foco do botão “voltar ao início” e dos atalhos de teclado: ficava por fora, em amarelo sobre a página clara (1,5:1); agora fica por dentro do controle, sobre o azul (10,9:1).
+- “Ver dados em tabela” com alvo de 36 px no celular: agora tem 44 px, o mínimo da PMDF para toque.
+- Documentação da cromia: o azul 60 tem 4,4:1 sobre o branco, e não 4,6:1; não é usado como cor de texto.
+
+## [3.1.0] — 2026-11-28
+
+### Mudou
+
+- **Padrões**: o gov.br DS passa a ser o sistema-base, adaptado pelas orientações da PMDF ([ADR-0002](docs/adr/0002-precedencia-dos-padroes-visuais.md), revisto). Em marca, vale a PMDF; em estrutura, comportamento, acessibilidade e código, vale o gov.br.
+- **Estilos**: CSS reescrito em Sass (SCSS), em Atomic Design, com cada componente em blocos de *mixins* (*tokens*, padrão e variações), *media queries mobile first* e nenhum valor fixo fora dos *tokens*. O CSS compilado (`painel.css` e `painel.min.css`) continua no repositório, e a página carrega a versão minificada ([ADR-0006](docs/adr/0006-ferramental-e-boas-praticas-do-govbr.md)).
+- **Classes**: padrão do gov.br DS, com prefixo `painel-`, *kebab-case* e variações por classe, no lugar da notação BEM. As cores da legenda do plano de ação saíram do *script* para o CSS.
+- **JavaScript**: ES6, com os componentes de interface em classes no modelo do gov.br (`componentes.js`: status, menu de seções e filtros), comportamentos ligados por `data-acao` e funções públicas documentadas com JSDoc. O *script* do Apps Script também passou para ES6.
+- **HTML**: *doctype* em minúsculas, modo de compatibilidade, formatação do Prettier e meta-descrição de até 155 caracteres.
+- **Navegadores suportados** declarados e justificados: Chrome e Edge 87+, Firefox 85+, Safari 15.4+.
+- A aparência não mudou: as capturas em seis estados (tela larga, *tablet*, celular, celular com filtro, impressão e planilha não configurada) ficaram idênticas, pixel a pixel, às da versão 3.0.0.
+
+### Acrescentou
+
+- Ferramental de qualidade do gov.br DS v4, nas mesmas versões (exceto o Puppeteer, atualizado por segurança): Biome, Prettier, stylelint, html-validate (*presets* `recommended`, `a11y` e `prettier`), markdownlint, cspell, commitlint, husky e lint-staged; `npm run verificar` reúne tudo.
+- Testes de boas práticas (`tests/boas-praticas.test.mjs`) e de acessibilidade com Puppeteer e axe-core (`npm run test:a11y`); a integração contínua também confere se o CSS compilado corresponde aos fontes.
+- Atalhos de teclado do eMAG: “Ir para o conteúdo” (1), “Ir para o menu” (2) e “Ir para o rodapé” (4).
+- Documentação: [`docs/boas-praticas.md`](docs/boas-praticas.md), com a conformidade a cada guia e manual do gov.br e os desvios justificados; geração de SassDoc e JSDoc (`npm run docs:sass` e `npm run docs:js`).
+
+### Corrigiu
+
+- Matriz de correlações: ao passar o ponteiro sobre uma linha, as células perdiam a cor e o texto branco ficava ilegível.
+- Cores com transparência nos gráficos: a função passou a aceitar hexadecimais de três dígitos, porque o CSS minificado encurta `#ffffff` para `#fff`; sem isso, o contorno branco dos rótulos da matriz de prioridade sumiria.
+- A mensagem exibida quando a biblioteca de gráficos não carrega passa a mencionar a possibilidade de navegador desatualizado.
+
 ## [3.0.0] — 2026-11-27
 
 ### Mudou
+
 - **Instituição**: o painel passa a atender a Polícia Militar do Distrito Federal (antes, Sociedade de Transportes Coletivos de Brasília — TCB). Textos institucionais, população de referência (N = 11.300) e rótulos da EIO passam a vir de `config.js`.
 - **Identidade visual**: Regulamento de Identidade Visual da PMDF (Portaria nº 1.299/2022) e PMDF Design System sobre o Padrão Digital de Governo (gov.br DS v4, com a v3 subsidiária). Marca oficial extraída do RIV.
 - **Arquitetura**: arquivo único dividido em módulos testáveis (UMD), sem etapa de compilação; bibliotecas e fontes hospedadas no repositório com versões fixas.
@@ -12,13 +88,15 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 - **Faixas de correlação**: legenda completa, com a faixa “desprezível” (Hinkle; Wiersma; Jurs, 2003); a matriz de prioridade passa a falar em ligação “alta” e “baixa”.
 
 ### Acrescentou
+
 - *Script* de publicação da planilha pública (`ferramentas/apps-script/`): minimização, sem data e sem texto livre, lotes, k-anonimato (k = 5) e supressão monotônica; abas agregadas “coleta” e “evolucao”.
 - Proteções na tela: visões individuais só com 10 ou mais respostas; evolução das médias em blocos de 5.
 - Testes automáticos contra NumPy/SciPy, validação de HTML e integração contínua; publicação pelo GitHub Pages.
 - Política de segurança de conteúdo; modo intranet (CSV no próprio servidor).
-- Documentação: metodologia, dicionário de dados, configuração, privacidade e ética, acessibilidade, design system, marca, uso de IA, publicação e registros de decisão.
+- Documentação: metodologia, dicionário de dados, configuração, privacidade e ética, acessibilidade, Design System, marca, uso de IA, publicação e registros de decisão.
 
 ### Corrigiu
+
 - Leitura de colunas: removida a via que, em caso de erro, baixava todas as colunas (inclusive e-mail).
 - Letra α exibida como “A” nos cabeçalhos em caixa-alta.
 - Rótulo “neutro” sobreposto à primeira barra; rótulos sobrepostos na matriz de prioridade e no Venn; tabela do α cortada.

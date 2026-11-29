@@ -5,7 +5,7 @@ Este documento descreve, com fórmulas e referências, tudo o que o painel calcu
 ## 1. Instrumentos
 
 | Tema | Sigla | Itens | Fonte |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Treinamento, Desenvolvimento e Educação | TD&E | 5 | *public* HRMPS (Demo; Costa; Coura, 2024) |
 | Relacionamento | REL | 5 | *public* HRMPS |
 | Condições de Trabalho | CDT | 4 | *public* HRMPS |
@@ -49,7 +49,7 @@ $$Q(p) = x_{(\lfloor h \rfloor + 1)} + (h - \lfloor h \rfloor)\,\bigl(x_{(\lceil
 ## 4. Faixas de leitura
 
 | Situação | Nota do tema ou da pergunta | Concordância (termômetro) |
-|---|---|---|
+| --- | --- | --- |
 | Meta atingida | ≥ 3,50 | ≥ 70 % |
 | Atenção | de 2,50 a 3,49 | de 50 % a 69 % |
 | Crítico | < 2,50 | < 50 % |
@@ -95,7 +95,7 @@ $$z = \operatorname{artanh}(r), \qquad \mathrm{IC} = \tanh\!\left(z \pm \frac{1{
 A matriz adapta a análise importância-desempenho (Martilla; James, 1977): o desempenho é a nota média da prática; a importância é aproximada pela correlação da prática com a identidade organizacional.
 
 | Quadrante | Regra | Prioridade no plano | Janela sugerida |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Agir agora | nota < 3,50 e r ≥ 0,50 | Prioridade máxima | meses 0 a 8 |
 | Observar | nota < 3,50 e r < 0,50 | Prioridade alta | meses 1 a 9 |
 | Manter | nota ≥ 3,50 e r < 0,50 | Prioridade média | meses 2 a 8 |
@@ -115,7 +115,7 @@ Fórmula para população finita de Barbetta (2007), com 95 % de confiança e pr
 $$n_0 = \frac{1}{E_0^2}, \qquad n = \left\lceil \frac{N\,n_0}{N+n_0} \right\rceil$$
 
 | População (N) | E₀ = 5 % | E₀ = 10 % |
-|---|---|---|
+| --- | --- | --- |
 | 11.300 (efetivo de referência da PMDF) | 387 | 100 |
 | 146 (cálculo original da TCB, para conferência) | 107 | 60 |
 
@@ -128,7 +128,7 @@ Recortes com menos de 5 respostas não são exibidos; visões que mostram pessoa
 ## 11. Verificação
 
 | O que | Como | Tolerância |
-|---|---|---|
+| --- | --- | --- |
 | Médias, desvios, distribuições, n | NumPy (`mean`, `std(ddof=1)`) | 10⁻¹² |
 | Quartis e hastes | `numpy.percentile` (linear = tipo 7) | 10⁻¹² |
 | α de Cronbach | Fórmula em NumPy | 10⁻¹² |
@@ -143,7 +143,7 @@ BARBETTA, Pedro Alberto. **Estatística aplicada às ciências sociais**. 7. ed.
 
 CRONBACH, Lee J. Coefficient alpha and the internal structure of tests. **Psychometrika**, v. 16, n. 3, p. 297-334, 1951.
 
-DEMO, Gisela; COSTA, Ana Carolina Rezende; COURA, Karla Veloso. HRM practices in the public service: a measurement model. **RAUSP Management Journal**, v. 59, n. 1, p. 50-66, 2024. DOI: https://doi.org/10.1108/RAUSP-01-2023-0005.
+DEMO, Gisela; COSTA, Ana Carolina Rezende; COURA, Karla Veloso. HRM practices in the public service: a measurement model. **RAUSP Management Journal**, v. 59, n. 1, p. 50-66, 2024. DOI: <https://doi.org/10.1108/RAUSP-01-2023-0005>.
 
 FISHER, Ronald A. On the “probable error” of a coefficient of correlation deduced from a small sample. **Metron**, v. 1, p. 3-32, 1921.
 

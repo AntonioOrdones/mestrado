@@ -20,7 +20,7 @@ Quem participa deste projeto — abrindo registros, comentando, revisando ou env
 
 ## Aplicação
 
-O mantenedor pode remover comentários, código ou contribuições contrárias a este código e, em casos graves ou repetidos, bloquear a participação. Relatos podem ser enviados, com sigilo, para o contato do rodapé do painel (neto.antonio@aluno.unb.br) e serão analisados com imparcialidade.
+O mantenedor pode remover comentários, código ou contribuições contrárias a este código e, em casos graves ou repetidos, bloquear a participação. Relatos podem ser enviados, com sigilo, para o contato do rodapé do painel (<neto.antonio@aluno.unb.br>) e serão analisados com imparcialidade.
 
 ## Inspiração
 

@@ -1,10 +1,11 @@
 // Testes das funções estatísticas (assets/js/estatistica.js).
 // Valores de referência: tests/referencias.json, gerado com NumPy/SciPy por
 // ferramentas/gerar_referencias.py (implementação independente).
-import { test } from 'node:test';
+
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { test } from 'node:test';
 
 const require = createRequire(import.meta.url);
 const Est = require('../assets/js/estatistica.js');
@@ -61,20 +62,31 @@ test('intervalo de Fisher: simétrico em z e dentro de (−1, 1)', () => {
 
 test('α de Cronbach com exclusão listwise', () => {
   // Exemplo com resultado conhecido: itens idênticos → α = 1
-  const iguais = [[1, 1, 1], [2, 2, 2], [4, 4, 4], [5, 5, 5]];
+  const iguais = [
+    [1, 1, 1],
+    [2, 2, 2],
+    [4, 4, 4],
+    [5, 5, 5],
+  ];
   perto(Est.alfaCronbach(iguais).alfa, 1);
-  const comVazio = [[1, 2], [2, 3], [3, 3], [null, 5], [4, 5]];
+  const comVazio = [
+    [1, 2],
+    [2, 3],
+    [3, 3],
+    [null, 5],
+    [4, 5],
+  ];
   assert.equal(Est.alfaCronbach(comVazio).n, 4);
   assert.equal(Est.alfaCronbach([[1, 2]]), null);
 });
 
 test('tamanho de amostra de Barbetta (2007) para população finita', () => {
   assert.equal(Est.tamanhoAmostra(11300, 0.05), REF.amostra.N11300_e05);
-  assert.equal(Est.tamanhoAmostra(11300, 0.10), REF.amostra.N11300_e10);
+  assert.equal(Est.tamanhoAmostra(11300, 0.1), REF.amostra.N11300_e10);
   assert.equal(Est.tamanhoAmostra(146, 0.05), REF.amostra.N146_e05);
-  assert.equal(Est.tamanhoAmostra(146, 0.10), REF.amostra.N146_e10);
+  assert.equal(Est.tamanhoAmostra(146, 0.1), REF.amostra.N146_e10);
   assert.equal(Est.tamanhoAmostra(146, 0.05), 107, 'valor do cálculo original da TCB');
-  assert.equal(Est.tamanhoAmostra(146, 0.10), 60, 'valor do cálculo original da TCB');
+  assert.equal(Est.tamanhoAmostra(146, 0.1), 60, 'valor do cálculo original da TCB');
   assert.equal(Est.tamanhoAmostra(0, 0.05), null);
 });
 
@@ -92,7 +104,11 @@ test('faixas de leitura e quadrantes', () => {
 });
 
 test('regressão linear de mínimos quadrados', () => {
-  const r = Est.regressaoLinear([{ x: 1, y: 3 }, { x: 2, y: 5 }, { x: 3, y: 7 }]);
+  const r = Est.regressaoLinear([
+    { x: 1, y: 3 },
+    { x: 2, y: 5 },
+    { x: 3, y: 7 },
+  ]);
   perto(r.inclinacao, 2);
   perto(r.intercepto, 1);
 });

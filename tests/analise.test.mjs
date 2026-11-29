@@ -1,8 +1,9 @@
 // Testes da análise completa (assets/js/analise.js) contra a referência Python.
-import { test } from 'node:test';
+
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { test } from 'node:test';
 
 const require = createRequire(import.meta.url);
 const Dados = require('../assets/js/dados.js');
@@ -13,10 +14,18 @@ const REF = JSON.parse(readFileSync(new URL('./referencias.json', import.meta.ur
 const COLUNAS = { carimbo: 0, consentimento: 1, primeiroItem: 2, idade: 27, genero: 28, escolaridade: 29, tempo: 30 };
 const PARAMS = {
   dims: Inst.dimensoes('PMDF', 'a'),
-  limiares: { meta: 3.5, atencao: 2.5, neutro: 3, concordanciaMeta: 70, alfaMinimo: 0.7, correlacaoForte: 0.5, significancia: 0.05 },
+  limiares: {
+    meta: 3.5,
+    atencao: 2.5,
+    neutro: 3,
+    concordanciaMeta: 70,
+    alfaMinimo: 0.7,
+    correlacaoForte: 0.5,
+    significancia: 0.05,
+  },
   privacidade: { minimoGrupo: 5, minimoIndividual: 10 },
   populacao: { N: 11300 },
-  amostra: { margensErro: [0.05, 0.1], margemMeta: 0.1 }
+  amostra: { margensErro: [0.05, 0.1], margemMeta: 0.1 },
 };
 const perto = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: esperado ${b}, obtido ${a}`);
 
@@ -30,7 +39,8 @@ test('médias, desvios, n e distribuição por tema conferem com NumPy', () => {
     assert.equal(d.n, ref.n, `${k} n`);
     perto(d.media, ref.media, 1e-12, `${k} média`);
     perto(d.desvio, ref.desvio, 1e-12, `${k} desvio`);
-    for (const nota of ['1', '2', '3', '4', '5']) assert.equal(d.distribuicao[nota], ref.distribuicao[nota], `${k} nota ${nota}`);
+    for (const nota of ['1', '2', '3', '4', '5'])
+      assert.equal(d.distribuicao[nota], ref.distribuicao[nota], `${k} nota ${nota}`);
     perto(d.concordancia.concordam, ref.concordancia.concordam, 1e-9, `${k} concordam`);
     perto(d.concordancia.discordam, ref.concordancia.discordam, 1e-9, `${k} discordam`);
   }
@@ -80,7 +90,10 @@ test('médias por pergunta conferem', () => {
 
 test('amostra e progresso usam Barbetta (2007)', () => {
   assert.equal(ctx.amostra.nMeta, 100);
-  assert.deepEqual(ctx.amostra.alvos.map((a) => a.n), [387, 100]);
+  assert.deepEqual(
+    ctx.amostra.alvos.map((a) => a.n),
+    [387, 100],
+  );
   perto(ctx.amostra.progresso, ctx.n / 100, 1e-12, 'progresso');
   assert.equal(ctx.amostra.atingida, false);
 });
@@ -90,7 +103,9 @@ test('destaques e escolhas automáticas são coerentes com as correlações', ()
   const maior = comR.reduce((a, b) => (b.r > a.r ? b : a));
   assert.equal(ctx.maisLigada.codigo, maior.codigo);
   assert.equal(ctx.dispersao.codigo, maior.codigo, 'dispersão mostra a relação mais forte');
-  const criticos = Inst.PRATICAS.map((k) => ctx.dimensoes[k]).sort((a, b) => (b.criticos - a.criticos) || (a.media - b.media));
+  const criticos = Inst.PRATICAS.map((k) => ctx.dimensoes[k]).sort(
+    (a, b) => b.criticos - a.criticos || a.media - b.media,
+  );
   assert.deepEqual([ctx.sobreposicao.a, ctx.sobreposicao.b], [criticos[0].codigo, criticos[1].codigo]);
   const s = ctx.sobreposicao.contagens;
   assert.equal(s.a + s.b + s.ambos + s.nenhum, s.total);
@@ -106,7 +121,10 @@ test('plano de ação segue a regra dos quadrantes e termina no monitoramento', 
     assert.equal(t.fim, regra.fim);
   });
   const ordens = ctx.plano.map((t) => t.ordem);
-  assert.deepEqual(ordens, [...ordens].sort((a, b) => a - b));
+  assert.deepEqual(
+    ordens,
+    [...ordens].sort((a, b) => a - b),
+  );
 });
 
 test('proteção do anonimato: recortes pequenos são suprimidos', () => {
@@ -137,7 +155,7 @@ test('evolução em blocos de k: nenhuma diferença entre pontos isola menos de 
   assert.equal(pontos[pontos.length - 1], ctx.n, 'último ponto = total');
   assert.ok(pontos[0] >= k && pontos[0] < 2 * k, 'primeiro bloco entre k e 2k − 1');
   for (let i = 1; i < pontos.length; i++) assert.equal(pontos[i] - pontos[i - 1], k);
-  Object.values(medias).forEach((serie) => assert.equal(serie.length, pontos.length));
+  for (const serie of Object.values(medias)) assert.equal(serie.length, pontos.length);
   perto(medias.TDE[pontos.length - 1], ctx.dimensoes.TDE.media, 1e-12, 'média acumulada final = média');
   assert.deepEqual(Analise.pontosDeControle(12, 5), [7, 12]);
   assert.deepEqual(Analise.pontosDeControle(4, 5), []);

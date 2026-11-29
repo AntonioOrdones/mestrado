@@ -30,7 +30,7 @@ Formulário ──► Planilha de respostas (privada)
 O painel e o *script* esperam esta ordem na planilha de respostas (detalhes em [`dicionario-de-dados.md`](dicionario-de-dados.md)):
 
 | Colunas | Conteúdo |
-|---|---|
+| --- | --- |
 | A | Carimbo de data/hora (Google Forms) |
 | B | Registro do consentimento (TCLE) |
 | C a AA | 25 itens, na ordem TDE1…TDE5, REL1…REL5, CDT1…CDT4, ACD1…ACD5, EIO1…EIO6 |
@@ -87,7 +87,7 @@ Abra o painel sem `?demo=1`. O selo do cabeçalho deve mostrar “Dados ao vivo�
 ## O que o *script* faz com os dados
 
 | Etapa | O que acontece | Por quê |
-|---|---|---|
+| --- | --- | --- |
 | Minimização | Só as colunas A a AE são lidas; a coluna AF (e-mail) nunca é tocada | Lei nº 13.709/2018 (LGPD), art. 6º, III |
 | Consentimento | Linha sem aceite do TCLE sai só com a coluna de consentimento | Quem não consentiu não tem dado publicado; o funil continua informativo |
 | Texto livre | Gênero e escolaridade saem nas categorias do painel; faixa etária e tempo só se forem opções conhecidas; notas só se forem uma das cinco opções | Texto livre pode conter nomes, lotações e outros identificadores |
@@ -116,7 +116,7 @@ Sem identificador do Google, o painel não faz nenhuma requisição externa: lê
 ## Problemas comuns
 
 | Sintoma | Causa provável | O que fazer |
-|---|---|---|
+| --- | --- | --- |
 | “Planilha não configurada” | `planilha.id` vazio | Preencha o identificador da planilha pública |
 | Erro “a planilha não respondeu a tempo” | Planilha não compartilhada ou identificador errado | Confira o compartilhamento “qualquer pessoa com o link” |
 | Erro sobre colunas esperadas | A aba lida tem menos de 31 colunas | Confira o `gid` (deve ser a aba “respostas”) e o mapa de colunas |

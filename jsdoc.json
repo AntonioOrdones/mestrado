@@ -1,0 +1,16 @@
+{
+  "source": {
+    "include": ["assets/js"],
+    "includePattern": "\\.js$"
+  },
+  "opts": {
+    "destination": "./jsdoc",
+    "encoding": "utf8",
+    "recurse": true
+  },
+  "templates": {
+    "default": {
+      "outputSourceFiles": true
+    }
+  }
+}

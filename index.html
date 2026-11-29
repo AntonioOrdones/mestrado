@@ -1,644 +1,1189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR" data-theme="light">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Painel People Analytics · PMDF</title>
-  <meta name="description" content="Painel de People Analytics da Polícia Militar do Distrito Federal: práticas de gestão de pessoas e identidade organizacional, calculadas ao vivo a partir da planilha de respostas da pesquisa.">
-  <meta name="author" content="Antonio Ordones Neto">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#071d49">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <!-- Política de segurança: só scripts locais e o endpoint de planilhas do Google (ver SECURITY.md) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: https://docs.google.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; img-src 'self' file: data:; style-src 'self' file:; font-src 'self' file:; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Painel People Analytics · PMDF</title>
+    <meta
+      name="description"
+      content="Painel People Analytics da PMDF: práticas de gestão de pessoas e identidade organizacional, calculadas ao vivo a partir da pesquisa anonimizada."
+    />
+    <meta name="author" content="Antonio Ordones Neto" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#071d49" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Política de segurança: só scripts locais e o endpoint de planilhas do Google (ver SECURITY.md) -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; img-src 'self' file: data:; style-src 'self' file:; font-src 'self' file:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <!-- Ícones: o atributo type indica o formato e evita baixar o SVG em navegador que não o aceita -->
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 
-  <!-- Camada 1: tokens do Padrão Digital de Governo (gov.br DS v4, MIT/SERPRO) -->
-  <link rel="stylesheet" href="assets/vendor/govbr-ds-tokens-4.0.0-next.39/govbr-ds-tokens.css">
-  <!-- Camada 2: tema PMDF (RIV 2022 e PMDF Design System) sobre os tokens gov.br -->
-  <link rel="stylesheet" href="assets/css/fontes.css">
-  <link rel="stylesheet" href="assets/css/tema-pmdf.css">
-  <!-- Camada 3: componentes e leiaute do painel -->
-  <link rel="stylesheet" href="assets/css/painel.css">
-</head>
-<body>
+    <!-- Camada 1: tokens do Padrão Digital de Governo (gov.br DS v4, MIT/SERPRO) -->
+    <link rel="stylesheet" href="assets/vendor/govbr-ds-tokens-4.0.0-next.39/govbr-ds-tokens.css" />
+    <!-- Camadas 2 e 3: tema PMDF e componentes do painel, compilados de assets/scss/ -->
+    <link rel="stylesheet" href="assets/css/painel.min.css" />
+    <!-- Modo Contraste do gov.br DS v4 (áreas com data-contrast="enabled"): sempre o último estilo -->
+    <link rel="stylesheet" href="assets/vendor/govbr-ds-tokens-4.0.0-next.39/govbr-ds-contraste.css" />
+  </head>
+  <body>
+    <svg class="painel-sprite-icones" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ícones Lucide (licença ISC) -->
+      <symbol id="i-atualizar" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+        <path d="M21 3v5h-5" />
+        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+        <path d="M8 16H3v5" />
+      </symbol>
+      <symbol id="i-imprimir" viewBox="0 0 24 24">
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+        <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+        <rect x="6" y="14" width="12" height="8" rx="1" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 16v-4" />
+        <path d="M12 8h.01" />
+      </symbol>
+      <symbol id="i-alerta" viewBox="0 0 24 24">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+        <path d="M12 9v4" />
+        <path d="M12 17h.01" />
+      </symbol>
+      <symbol id="i-ok" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m16 9-5.5 5.5L8 12" />
+      </symbol>
+      <symbol id="i-erro" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m15 9-6 6" />
+        <path d="m9 9 6 6" />
+      </symbol>
+      <symbol id="i-ajuda" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" />
+        <path d="M12 17h.01" />
+      </symbol>
+      <symbol id="i-filtro" viewBox="0 0 24 24">
+        <path d="M2 5h20" />
+        <path d="M6 12h12" />
+        <path d="M9 19h6" />
+      </symbol>
+      <symbol id="i-limpar" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+      </symbol>
+      <symbol id="i-externo" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+      <symbol id="i-abrir" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-topo" viewBox="0 0 24 24">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </symbol>
+      <symbol id="i-offline" viewBox="0 0 24 24">
+        <path d="M12 20h.01" />
+        <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+        <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+        <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+        <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+        <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+        <path d="m2 2 20 20" />
+      </symbol>
+      <symbol id="i-configurar" viewBox="0 0 24 24">
+        <path
+          d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+        />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-tabela" viewBox="0 0 24 24">
+        <path d="M12 3v18" />
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M3 9h18" />
+        <path d="M3 15h18" />
+      </symbol>
+      <symbol id="i-cadeado" viewBox="0 0 24 24">
+        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+      </symbol>
+      <symbol id="i-demonstracao" viewBox="0 0 24 24">
+        <path
+          d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"
+        />
+        <path d="M6.453 15h11.094" />
+        <path d="M8.5 2h7" />
+      </symbol>
+    </svg>
 
-<svg class="sprite-icones" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <!-- Ícones Lucide (licença ISC) -->
-  <symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
-  <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
-  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
-  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
-  <symbol id="i-erro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
-  <symbol id="i-ajuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol>
-  <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></symbol>
-  <symbol id="i-limpar" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
-  <symbol id="i-externo" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
-  <symbol id="i-abrir" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="i-topo" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
-  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
-  <symbol id="i-configurar" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-tabela" viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></symbol>
-  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-  <symbol id="i-demonstracao" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
-</svg>
-
-<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-
-<!-- gov.br DS v4 · Institutional Bar: identifica a instituição (formato texto) -->
-<section class="barra-institucional" aria-label="Identificação institucional">
-  <div class="container barra-institucional__interno">
-    <p class="barra-institucional__identificacao">
-      <span data-texto="instituicao.nome">Polícia Militar do Distrito Federal</span>
-      <span class="barra-institucional__separador" aria-hidden="true"></span>
-      <span class="barra-institucional__complemento" data-texto="instituicao.vinculo">Governo do Distrito Federal</span>
-    </p>
-    <nav class="barra-institucional__links" aria-label="Links institucionais">
-      <a href="#sec-metodo">Método</a>
-      <a href="#acessibilidade">Acessibilidade</a>
+    <!-- Atalhos de teclado (eMAG 3.1, recomendação 1.5): 1 conteúdo, 2 menu, 4 rodapé; o 3 é da busca, que o painel não tem -->
+    <nav class="painel-atalhos" aria-label="Atalhos de teclado">
+      <a class="painel-atalhos-item" href="#conteudo" accesskey="1">
+        Ir para o conteúdo
+        <span class="painel-atalhos-tecla" aria-hidden="true">1</span>
+      </a>
+      <a class="painel-atalhos-item" href="#menu-secoes" accesskey="2">
+        Ir para o menu
+        <span class="painel-atalhos-tecla" aria-hidden="true">2</span>
+      </a>
+      <a class="painel-atalhos-item" href="#rodape" accesskey="4">
+        Ir para o rodapé
+        <span class="painel-atalhos-tecla" aria-hidden="true">4</span>
+      </a>
     </nav>
-  </div>
-</section>
 
-<!-- gov.br DS v4 · Header: identificação do produto, status e funcionalidades -->
-<header class="cabecalho">
-  <div class="container cabecalho__interno">
-    <div class="cabecalho__identificacao">
-      <p class="cabecalho__produto">Painel <i lang="en">People Analytics</i></p>
-      <p class="cabecalho__subtitulo">Gestão de pessoas e identidade organizacional · <span data-texto="instituicao.sigla">PMDF</span></p>
-    </div>
-    <p class="cabecalho__status status" id="status" data-estado="carregando" role="status" aria-live="polite">
-      <span class="status__ponto" aria-hidden="true"></span>
-      <span class="status__texto">Conectando à planilha…</span>
-    </p>
-    <div class="cabecalho__acoes">
-      <button type="button" class="botao botao--secundario" id="botao-atualizar">
-        <svg class="icone" aria-hidden="true"><use href="#i-atualizar"/></svg>
-        Atualizar dados
-      </button>
-      <button type="button" class="botao botao--terciario" id="botao-imprimir">
-        <svg class="icone" aria-hidden="true"><use href="#i-imprimir"/></svg>
-        Imprimir
-      </button>
-    </div>
-  </div>
-</header>
-
-<nav class="menu-secoes" aria-label="Seções do painel">
-  <div class="container menu-secoes__interno">
-    <ol class="menu-secoes__lista">
-      <li><a href="#sec-resumo">Resumo</a></li>
-      <li><a href="#sec-clima">Clima</a></li>
-      <li><a href="#sec-evolucao">Evolução</a></li>
-      <li><a href="#sec-notas">Notas</a></li>
-      <li><a href="#sec-distribuicao">Distribuição</a></li>
-      <li><a href="#sec-perguntas">Perguntas</a></li>
-      <li><a href="#sec-concordancia">Concordância</a></li>
-      <li><a href="#sec-radar">Radar</a></li>
-      <li><a href="#sec-perfil">Quem respondeu</a></li>
-      <li><a href="#sec-qualidade">Qualidade</a></li>
-      <li><a href="#sec-relacoes">Relações</a></li>
-      <li><a href="#sec-incerteza">Incerteza</a></li>
-      <li><a href="#sec-prioridades">Prioridades</a></li>
-      <li><a href="#sec-plano">Plano</a></li>
-      <li><a href="#sec-etapas">Etapas</a></li>
-      <li><a href="#sec-metodo">Método</a></li>
-    </ol>
-    <p class="menu-secoes__contexto" id="contexto-recorte" hidden><svg class="icone" aria-hidden="true"><use href="#i-filtro"/></svg><span id="contexto-recorte-texto">—</span></p>
-  </div>
-</nav>
-
-<main id="conteudo" tabindex="-1">
-
-  <!-- PMDF DS · Cabeçalho de página (variante hero) com a marca oficial (RIV, item 1.1) -->
-  <section class="hero" aria-labelledby="titulo-pagina">
-    <div class="quadriculado" aria-hidden="true"></div>
-    <div class="container hero__interno">
-      <div class="hero__marca">
-        <img src="assets/img/pmdf-marca-vertical-240.png"
-             srcset="assets/img/pmdf-marca-vertical-240.png 2x, assets/img/pmdf-marca-vertical-360.png 3x"
-             width="102" height="120"
-             alt="Marca da Polícia Militar do Distrito Federal: símbolo e logotipo">
+    <!-- gov.br DS v4 · Institutional Bar: identifica a instituição (formato texto) -->
+    <section class="painel-barra-institucional" aria-label="Identificação institucional">
+      <div class="painel-container painel-barra-institucional-interno">
+        <p class="painel-barra-institucional-identificacao">
+          <span data-texto="instituicao.nome">Polícia Militar do Distrito Federal</span>
+          <span class="painel-barra-institucional-separador" aria-hidden="true"></span>
+          <span class="painel-barra-institucional-complemento" data-texto="instituicao.vinculo"
+            >Governo do Distrito Federal</span
+          >
+        </p>
+        <nav class="painel-barra-institucional-links" aria-label="Links institucionais">
+          <a href="#sec-metodo">Método</a>
+          <a href="#acessibilidade">Acessibilidade</a>
+        </nav>
       </div>
-      <div class="hero__texto">
-        <p class="sobretitulo">Resultados da pesquisa</p>
-        <h1 id="titulo-pagina" class="titulo-pagina">Práticas de gestão de pessoas e identidade organizacional</h1>
-        <p class="hero__meta">
-          <span data-texto="instituicao.nome">Polícia Militar do Distrito Federal</span> ·
-          Produto Técnico-Tecnológico do Mestrado Profissional em Administração Pública (UnB)
+    </section>
+
+    <!-- gov.br DS v4 · Header: identificação do produto, status e funcionalidades -->
+    <header class="painel-cabecalho">
+      <div class="painel-container painel-cabecalho-interno">
+        <div class="painel-cabecalho-identificacao">
+          <p class="painel-cabecalho-produto">Painel <i lang="en">People Analytics</i></p>
+          <p class="painel-cabecalho-subtitulo">
+            Gestão de pessoas e identidade organizacional · <span data-texto="instituicao.sigla">PMDF</span>
+          </p>
+        </div>
+        <p class="painel-status carregando" id="status" role="status" aria-live="polite">
+          <span class="painel-status-ponto" aria-hidden="true"></span>
+          <span class="painel-status-texto">Conectando à planilha…</span>
+        </p>
+        <div class="painel-cabecalho-acoes">
+          <button type="button" class="painel-botao secundario" data-acao="atualizar">
+            <svg class="painel-icone" aria-hidden="true"><use href="#i-atualizar" /></svg>
+            Atualizar dados
+          </button>
+          <button type="button" class="painel-botao terciario" data-acao="imprimir">
+            <svg class="painel-icone" aria-hidden="true"><use href="#i-imprimir" /></svg>
+            Imprimir
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="painel-menu-secoes" id="menu-secoes" aria-label="Seções do painel" tabindex="-1">
+      <div class="painel-container painel-menu-secoes-interno">
+        <ol class="painel-menu-secoes-lista">
+          <li><a href="#sec-resumo">Resumo</a></li>
+          <li><a href="#sec-clima">Clima</a></li>
+          <li><a href="#sec-evolucao">Evolução</a></li>
+          <li><a href="#sec-notas">Notas</a></li>
+          <li><a href="#sec-distribuicao">Distribuição</a></li>
+          <li><a href="#sec-perguntas">Perguntas</a></li>
+          <li><a href="#sec-concordancia">Concordância</a></li>
+          <li><a href="#sec-radar">Radar</a></li>
+          <li><a href="#sec-perfil">Quem respondeu</a></li>
+          <li><a href="#sec-qualidade">Qualidade</a></li>
+          <li><a href="#sec-relacoes">Relações</a></li>
+          <li><a href="#sec-incerteza">Incerteza</a></li>
+          <li><a href="#sec-prioridades">Prioridades</a></li>
+          <li><a href="#sec-plano">Plano</a></li>
+          <li><a href="#sec-etapas">Etapas</a></li>
+          <li><a href="#sec-metodo">Método</a></li>
+        </ol>
+        <p class="painel-menu-secoes-contexto" id="contexto-recorte" hidden>
+          <svg class="painel-icone" aria-hidden="true"><use href="#i-filtro" /></svg>
+          <span id="contexto-recorte-texto">—</span>
         </p>
       </div>
-    </div>
-  </section>
+    </nav>
 
-  <div class="container conteudo">
-
-    <div id="mensagens-globais" class="mensagens-globais"></div>
-
-    <!-- Como ler / O que mede -->
-    <div class="grade grade--2 intro">
-      <section class="cartao intro__bloco" aria-labelledby="intro-como-ler">
-        <h2 class="titulo-bloco" id="intro-como-ler">Como ler este painel</h2>
-        <p>Cada pergunta da pesquisa foi respondida em uma escala de 1 a 5: <strong>1 significa “Discordo totalmente”</strong> e <strong>5 significa “Concordo totalmente”</strong>. O painel calcula a média das respostas e mostra uma nota para cada tema.</p>
-        <p>Use os filtros abaixo para ver as respostas de grupos específicos (por faixa etária, gênero, escolaridade ou tempo na instituição): todos os gráficos se recalculam na hora. Para proteger o anonimato dos participantes, recortes com menos de <span data-numero="privacidade.minimoGrupo">5</span> respostas não são exibidos.</p>
-        <p>O painel lê a planilha pública de respostas — uma cópia anonimizada, atualizada periodicamente a partir do formulário — ao abrir e a cada <span data-numero="planilha.atualizarACadaMinutos">5</span> minutos. Nenhum número fica gravado no arquivo: o que aparece aqui reflete sempre a versão mais recente dessa planilha.</p>
-        <ul class="legenda-situacao" id="legenda-situacao" aria-label="Faixas de leitura das notas"></ul>
+    <main id="conteudo" tabindex="-1">
+      <!-- PMDF DS · Cabeçalho de página (variante hero) com a marca oficial (RIV, item 1.1) -->
+      <section class="painel-hero" aria-labelledby="titulo-pagina">
+        <div class="painel-quadriculado" aria-hidden="true"></div>
+        <div class="painel-container painel-hero-interno">
+          <div class="painel-hero-marca">
+            <img
+              src="assets/img/pmdf-marca-vertical-240.png"
+              srcset="assets/img/pmdf-marca-vertical-240.png 2x, assets/img/pmdf-marca-vertical-360.png 3x"
+              width="102"
+              height="120"
+              alt="Marca da Polícia Militar do Distrito Federal: símbolo e logotipo"
+            />
+          </div>
+          <div class="painel-hero-texto">
+            <p class="painel-sobretitulo">Resultados da pesquisa</p>
+            <h1 id="titulo-pagina" class="painel-titulo-pagina">
+              Práticas de gestão de pessoas e identidade organizacional
+            </h1>
+            <p class="painel-hero-meta">
+              <span data-texto="instituicao.nome">Polícia Militar do Distrito Federal</span> · Produto
+              Técnico-Tecnológico do Mestrado Profissional em Administração Pública (UnB)
+            </p>
+          </div>
+        </div>
       </section>
-      <section class="cartao intro__bloco" aria-labelledby="intro-mede">
-        <h2 class="titulo-bloco" id="intro-mede">O que este painel mede?</h2>
-        <p>A pesquisa avalia <strong>5 temas</strong>. Os 4 primeiros são práticas de gestão de pessoas, medidas pela <i lang="en">public Human Resource Management Practices Scale</i> (<i lang="en">public</i> HRMPS, de Demo e colaboradores, 2024): <strong>Treinamento, Desenvolvimento e Educação</strong>; <strong>Relacionamento</strong>; <strong>Condições de Trabalho</strong>; e <strong>Avaliação de Competências e Desempenho</strong>.</p>
-        <p>O quinto tema é a <strong>Identidade Organizacional</strong>, medida pela Escala de Identidade Organizacional (EIO, de Nascimento, 2014): o quanto cada participante se sente parte d<span data-texto="instituicao.artigo">a</span> <span data-texto="instituicao.sigla">PMDF</span>.</p>
-        <p>A nota de cada tema vai de 1 a 5. A letra grega α (alfa) indica a confiabilidade da medida: valores a partir de <span data-numero="limiares.alfaMinimo" data-casas="2">0,70</span> mostram que as perguntas medem bem o mesmo tema.</p>
-      </section>
-    </div>
 
-    <!-- Filtros (PMDF DS · Filtros, variante compacta) -->
-    <section class="cartao filtros" aria-labelledby="filtros-titulo">
-      <div class="filtros__cabecalho">
-        <h2 class="titulo-bloco" id="filtros-titulo">
-          <svg class="icone" aria-hidden="true"><use href="#i-filtro"/></svg>
-          Filtrar respostas
-        </h2>
-        <p class="filtros__contagem" id="filtros-contagem" aria-live="polite">—</p>
-      </div>
-      <div class="filtros__campos">
-        <div class="campo">
-          <label class="campo__rotulo" for="filtro-idade">Faixa etária</label>
-          <select class="campo__select" id="filtro-idade" data-filtro="idade"><option value="">Todas</option></select>
+      <div class="painel-container painel-conteudo">
+        <div id="mensagens-globais" class="painel-mensagens-globais"></div>
+
+        <!-- Como ler / O que mede -->
+        <div class="painel-grade colunas-2 painel-intro">
+          <section class="painel-cartao painel-intro-bloco" aria-labelledby="intro-como-ler">
+            <h2 class="painel-titulo-bloco" id="intro-como-ler">Como ler este painel</h2>
+            <p>
+              Cada pergunta da pesquisa foi respondida em uma escala de 1 a 5:
+              <strong>1 significa “Discordo totalmente”</strong> e <strong>5 significa “Concordo totalmente”</strong>. O
+              painel calcula a média das respostas e mostra uma nota para cada tema.
+            </p>
+            <p>
+              Use os filtros abaixo para ver as respostas de grupos específicos (por faixa etária, gênero, escolaridade
+              ou tempo na instituição): todos os gráficos se recalculam na hora. Para proteger o anonimato dos
+              participantes, recortes com menos de <span data-numero="privacidade.minimoGrupo">5</span> respostas não
+              são exibidos.
+            </p>
+            <p>
+              O painel lê a planilha pública de respostas — uma cópia anonimizada, atualizada periodicamente a partir do
+              formulário — ao abrir e a cada <span data-numero="planilha.atualizarACadaMinutos">5</span> minutos. Nenhum
+              número fica gravado no arquivo: o que aparece aqui reflete sempre a versão mais recente dessa planilha.
+            </p>
+            <ul class="painel-legenda situacao" id="legenda-situacao" aria-label="Faixas de leitura das notas"></ul>
+          </section>
+          <section class="painel-cartao painel-intro-bloco" aria-labelledby="intro-mede">
+            <h2 class="painel-titulo-bloco" id="intro-mede">O que este painel mede?</h2>
+            <p>
+              A pesquisa avalia <strong>5 temas</strong>. Os 4 primeiros são práticas de gestão de pessoas, medidas pela
+              <i lang="en">public Human Resource Management Practices Scale</i> (<i lang="en">public</i> HRMPS, de Demo
+              e colaboradores, 2024): <strong>Treinamento, Desenvolvimento e Educação</strong>;
+              <strong>Relacionamento</strong>; <strong>Condições de Trabalho</strong>; e
+              <strong>Avaliação de Competências e Desempenho</strong>.
+            </p>
+            <p>
+              O quinto tema é a <strong>Identidade Organizacional</strong>, medida pela Escala de Identidade
+              Organizacional (EIO, de Nascimento, 2014): o quanto cada participante se sente parte d<span
+                data-texto="instituicao.artigo"
+                >a</span
+              >
+              <span data-texto="instituicao.sigla">PMDF</span>.
+            </p>
+            <p>
+              A nota de cada tema vai de 1 a 5. A letra grega α (alfa) indica a confiabilidade da medida: valores a
+              partir de <span data-numero="limiares.alfaMinimo" data-casas="2">0,70</span> mostram que as perguntas
+              medem bem o mesmo tema.
+            </p>
+          </section>
         </div>
-        <div class="campo">
-          <label class="campo__rotulo" for="filtro-genero">Gênero</label>
-          <select class="campo__select" id="filtro-genero" data-filtro="genero"><option value="">Todos</option></select>
+
+        <!-- Filtros (PMDF DS · Filtros, variante compacta) -->
+        <section class="painel-cartao painel-filtros" aria-labelledby="filtros-titulo">
+          <div class="painel-filtros-cabecalho">
+            <h2 class="painel-titulo-bloco" id="filtros-titulo">
+              <svg class="painel-icone" aria-hidden="true"><use href="#i-filtro" /></svg>
+              Filtrar respostas
+            </h2>
+            <p class="painel-filtros-contagem" id="filtros-contagem" aria-live="polite">—</p>
+          </div>
+          <div class="painel-filtros-campos">
+            <div class="painel-campo">
+              <label class="painel-campo-rotulo" for="filtro-idade">Faixa etária</label>
+              <select class="painel-campo-select" id="filtro-idade" data-filtro="idade">
+                <option value="">Todas</option>
+              </select>
+            </div>
+            <div class="painel-campo">
+              <label class="painel-campo-rotulo" for="filtro-genero">Gênero</label>
+              <select class="painel-campo-select" id="filtro-genero" data-filtro="genero">
+                <option value="">Todos</option>
+              </select>
+            </div>
+            <div class="painel-campo">
+              <label class="painel-campo-rotulo" for="filtro-escolaridade">Escolaridade</label>
+              <select class="painel-campo-select" id="filtro-escolaridade" data-filtro="escolaridade">
+                <option value="">Todas</option>
+              </select>
+            </div>
+            <div class="painel-campo">
+              <label class="painel-campo-rotulo" for="filtro-tempo">Tempo na instituição</label>
+              <select class="painel-campo-select" id="filtro-tempo" data-filtro="tempo">
+                <option value="">Todos</option>
+              </select>
+            </div>
+            <button type="button" class="painel-botao terciario painel-filtros-limpar" data-acao="limpar-filtros">
+              <svg class="painel-icone" aria-hidden="true"><use href="#i-limpar" /></svg>
+              Limpar filtros
+            </button>
+          </div>
+          <div class="painel-mensagem alerta" id="aviso-anonimato" role="alert" hidden>
+            <svg class="painel-icone painel-mensagem-icone" aria-hidden="true"><use href="#i-cadeado" /></svg>
+            <div class="painel-mensagem-conteudo">
+              <p class="painel-mensagem-titulo">Recorte pequeno demais para exibir</p>
+              <p>
+                O recorte selecionado tem menos de <span data-numero="privacidade.minimoGrupo">5</span> respostas. Para
+                proteger o anonimato dos participantes, os resultados não são exibidos. Amplie o recorte ou limpe os
+                filtros.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 01 -->
+        <section class="painel-secao" id="sec-resumo" aria-labelledby="sec-resumo-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-resumo-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">01</span>
+            <span class="painel-secao-titulo">Resumo</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                Os quatro cartões resumem a pesquisa no recorte atual: quantas respostas já chegaram (e quanto falta
+                para o mínimo planejado), o tema mais bem avaliado, o tema de menor nota e a pergunta de menor nota.
+                Eles mudam sozinhos quando chegam novas respostas ou quando um filtro é aplicado.
+              </p>
+            </details>
+            <p class="painel-leitura" id="leitura-resumo" aria-live="polite"></p>
+            <div class="painel-grade colunas-4" id="kpis-resumo"></div>
+            <div id="aviso-amostra"></div>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="painel-secao" id="sec-clima" aria-labelledby="sec-clima-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-clima-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">02</span>
+            <span class="painel-secao-titulo">Clima geral</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                “Concordam” significa que a pessoa respondeu 4 (Concordo) ou 5 (Concordo totalmente). O
+                <strong>termômetro</strong> mostra o percentual de todas as respostas dadas — de todos os participantes,
+                nas 25 perguntas — que foram de concordância. A meta é chegar a
+                <span data-numero="limiares.concordanciaMeta">70</span> % de concordância: a partir dela, a situação é
+                “meta atingida”; entre 50 % e a meta, “atenção”; abaixo de 50 %, “crítico”. O texto no centro diz a
+                situação, sem depender da cor.
+              </p>
+              <p>
+                A <strong>barra ao lado</strong> detalha essa mesma informação nota a nota (1 a 5): muitas notas 5
+                contam uma história diferente de muitas notas 4, mesmo que ambas sejam concordância.
+              </p>
+            </details>
+            <div class="painel-grade colunas-2">
+              <figure class="painel-cartao painel-grafico">
+                <figcaption class="painel-grafico-titulo">Termômetro de concordância geral</figcaption>
+                <div class="painel-grafico-area pequena">
+                  <canvas id="g-termometro" role="img" aria-label="Termômetro de concordância geral"></canvas>
+                </div>
+                <p class="painel-grafico-vazio" hidden></p>
+              </figure>
+              <figure class="painel-cartao painel-grafico">
+                <figcaption class="painel-grafico-titulo">Todas as respostas, nota a nota</figcaption>
+                <div class="painel-grafico-area pequena">
+                  <canvas id="g-mistura" role="img" aria-label="Distribuição de todas as respostas de 1 a 5"></canvas>
+                </div>
+                <p class="painel-grafico-vazio" hidden></p>
+                <details class="painel-tabela-dados">
+                  <summary>
+                    <svg class="painel-icone" aria-hidden="true"><use href="#i-tabela" /></svg>Ver dados em tabela
+                  </summary>
+                  <div class="painel-tabela-rolagem" id="t-mistura"></div>
+                </details>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="painel-secao" id="sec-evolucao" aria-labelledby="sec-evolucao-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-evolucao-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">03</span>
+            <span class="painel-secao-titulo">Evolução da coleta</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                O primeiro gráfico mostra quantas pessoas já responderam, dia após dia. Uma linha que sobe rápido indica
+                coleta ativa; uma linha que estaciona pode indicar que a divulgação da pesquisa precisa de reforço. As
+                linhas tracejadas marcam o número mínimo de respostas planejado para cada margem de erro.
+              </p>
+              <p>
+                Os minigráficos mostram como a nota média de cada tema mudou à medida que novas respostas chegaram,
+                recalculada a cada bloco de <span data-numero="privacidade.minimoGrupo">5</span> respostas (nunca
+                resposta a resposta, para que a diferença entre dois pontos não revele a nota de uma pessoa).
+                <strong>Como interpretar, hoje ou daqui a seis meses:</strong> se as linhas ainda sobem e descem
+                bastante, a amostra ainda é pequena e a nota pode continuar mudando; quanto mais “retas” as linhas
+                ficarem, mais estável — e mais confiável — é a nota atual.
+              </p>
+            </details>
+            <p class="painel-nota-explicativa" id="nota-evolucao-geral" hidden>
+              Esta seção mostra sempre todas as respostas liberadas: a contagem por dia e a evolução das médias vêm da
+              planilha pública já consolidadas e não mudam com os filtros.
+            </p>
+            <div class="painel-grade colunas-2">
+              <figure class="painel-cartao painel-grafico">
+                <figcaption class="painel-grafico-titulo">Respostas acumuladas</figcaption>
+                <div class="painel-grafico-area media">
+                  <canvas id="g-acumulado" role="img" aria-label="Respostas acumuladas por dia"></canvas>
+                </div>
+                <p class="painel-grafico-vazio" hidden></p>
+                <details class="painel-tabela-dados">
+                  <summary>
+                    <svg class="painel-icone" aria-hidden="true"><use href="#i-tabela" /></svg>Ver dados em tabela
+                  </summary>
+                  <div class="painel-tabela-rolagem" id="t-acumulado"></div>
+                </details>
+              </figure>
+              <figure class="painel-cartao painel-grafico">
+                <figcaption class="painel-grafico-titulo">
+                  Nota média de cada tema, conforme as respostas chegam
+                </figcaption>
+                <div class="painel-multiplos" id="g-tendencias"></div>
+                <p class="painel-grafico-vazio" hidden></p>
+                <p class="painel-grafico-nota">
+                  Em cada minigráfico, o eixo vertical vai de 1 a 5, o eixo horizontal segue as respostas na ordem em
+                  que chegaram (em blocos de <span data-numero="privacidade.minimoGrupo">5</span>) e a linha tracejada
+                  marca a meta (<span data-numero="limiares.meta" data-casas="1">3,5</span>).
+                </p>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="painel-secao" id="sec-notas" aria-labelledby="sec-notas-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-notas-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">04</span>
+            <span class="painel-secao-titulo">Notas por tema</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                Cada cartão mostra a nota média de um tema, de 1 a 5, e a situação dele em texto. A régua tem três
+                zonas: <strong>crítico</strong> (abaixo de
+                <span data-numero="limiares.atencao" data-casas="1">2,5</span>), <strong>atenção</strong> (de
+                <span data-numero="limiares.atencao" data-casas="1">2,5</span> até antes de
+                <span data-numero="limiares.meta" data-casas="1">3,5</span>) e <strong>meta atingida</strong> (<span
+                  data-numero="limiares.meta"
+                  data-casas="1"
+                  >3,5</span
+                >
+                ou mais). O traço azul-escuro marca a nota atual dentro dessa régua; o objetivo é sempre chegar à zona
+                da meta, seja qual for o tema.
+              </p>
+              <p>
+                Abaixo da régua aparecem a confiabilidade da medida (α de Cronbach, calculado ao vivo com as respostas
+                do recorte) e quantas respostas entraram no cálculo.
+              </p>
+            </details>
+            <p class="painel-leitura" id="leitura-notas" aria-live="polite"></p>
+            <div class="painel-grade colunas-5" id="kpis-temas"></div>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="painel-secao" id="sec-distribuicao" aria-labelledby="sec-distribuicao-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-distribuicao-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">05</span>
+            <span class="painel-secao-titulo">Distribuição das notas</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                Os cartões acima mostram só a <strong>média</strong> — um único número. Mas duas situações podem ter a
+                mesma média por motivos opostos: todos acharem o tema mediano, ou metade dar nota 1 e metade dar nota 5.
+                Este gráfico (chamado <i lang="en">box plot</i>) mostra a <strong>distribuição inteira</strong> das
+                notas de cada tema e revela o quanto as opiniões estão parecidas ou divididas — informação que a média
+                sozinha esconde.
+              </p>
+              <ul class="painel-legenda">
+                <li>
+                  <span class="painel-amostra caixa" aria-hidden="true"></span>
+                  <span
+                    >A <strong>caixa</strong> reúne os 50 % de participantes do meio; o traço dentro dela é a
+                    mediana.</span
+                  >
+                </li>
+                <li>
+                  <span class="painel-amostra haste" aria-hidden="true"></span>
+                  <span
+                    >As <strong>hastes</strong> vão até as notas mais distantes que ainda são típicas do grupo.</span
+                  >
+                </li>
+                <li>
+                  <span class="painel-amostra ponto" aria-hidden="true"></span>
+                  <span><strong>Pontos isolados</strong> são notas muito distantes da maioria.</span>
+                </li>
+                <li>
+                  <span class="painel-amostra media" aria-hidden="true"></span>
+                  <span>A <strong>bolinha amarela</strong> é a média, para comparar com a mediana.</span>
+                </li>
+              </ul>
+            </details>
+            <figure class="painel-cartao painel-grafico">
+              <figcaption class="painel-grafico-titulo">Distribuição das notas por tema</figcaption>
+              <div class="painel-grafico-area grande">
+                <canvas id="g-boxplot" role="img" aria-label="Distribuição das notas por tema"></canvas>
+              </div>
+              <p class="painel-grafico-vazio" hidden></p>
+              <details class="painel-tabela-dados">
+                <summary>
+                  <svg class="painel-icone" aria-hidden="true"><use href="#i-tabela" /></svg>Ver dados em tabela
+                </summary>
+                <div class="painel-tabela-rolagem" id="t-boxplot"></div>
+              </details>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section class="painel-secao" id="sec-perguntas" aria-labelledby="sec-perguntas-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-perguntas-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">06</span>
+            <span class="painel-secao-titulo">Notas por pergunta</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                Cada barra é a nota média de uma pergunta específica — não do tema inteiro. A sigla no início indica o
+                tema da pergunta, e a cor da barra indica a situação (meta atingida, atenção ou crítico). A linha
+                tracejada vertical marca o ponto neutro (nota 3): barras que terminam antes dela indicam discordância;
+                depois dela, concordância. Passe o mouse (ou toque) numa barra para ler a pergunta completa.
+              </p>
+              <p>
+                Isso ajuda a descobrir, dentro de um tema com problema, <strong>qual pergunta</strong> está puxando a
+                nota para baixo: um tema pode parecer mediano no geral e esconder uma pergunta com nota muito baixa.
+              </p>
+            </details>
+            <figure class="painel-cartao painel-grafico">
+              <figcaption class="painel-grafico-titulo">Nota média de cada pergunta</figcaption>
+              <div class="painel-grafico-area" id="area-perguntas">
+                <canvas id="g-perguntas" role="img" aria-label="Nota média de cada pergunta"></canvas>
+              </div>
+              <p class="painel-grafico-vazio" hidden></p>
+              <details class="painel-tabela-dados">
+                <summary>
+                  <svg class="painel-icone" aria-hidden="true"><use href="#i-tabela" /></svg>Ver dados em tabela
+                </summary>
+                <div class="painel-tabela-rolagem" id="t-perguntas"></div>
+              </details>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 07 -->
+        <section class="painel-secao" id="sec-concordancia" aria-labelledby="sec-concordancia-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-concordancia-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">07</span>
+            <span class="painel-secao-titulo">Concordância e discordância</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                Para cada tema, as respostas foram divididas em três grupos: <strong>quem discordou</strong> (notas 1 e
+                2, em vermelho, à esquerda), <strong>quem ficou neutro</strong> (nota 3, em azul-claro, no centro) e
+                <strong>quem concordou</strong> (notas 4 e 5, em azul-escuro, à direita).
+              </p>
+              <p>
+                Quanto maior a parte vermelha, maior o grupo insatisfeito com aquele tema — mesmo que a média pareça
+                neutra. Isso acontece porque a média pode esconder opiniões divididas: um tema com metade das pessoas
+                concordando fortemente e metade discordando fortemente pode ter a <strong>mesma média</strong> de um
+                tema em que todos estão mornos.
+              </p>
+            </details>
+            <p class="painel-leitura" id="leitura-concordancia" aria-live="polite"></p>
+            <figure class="painel-cartao painel-grafico">
+              <figcaption class="painel-grafico-titulo">Concordância e discordância por tema</figcaption>
+              <div class="painel-grafico-area media">
+                <canvas id="g-concordancia" role="img" aria-label="Concordância e discordância por tema"></canvas>
+              </div>
+              <p class="painel-grafico-vazio" hidden></p>
+              <details class="painel-tabela-dados">
+                <summary>
+                  <svg class="painel-icone" aria-hidden="true"><use href="#i-tabela" /></svg>Ver dados em tabela
+                </summary>
+                <div class="painel-tabela-rolagem" id="t-concordancia"></div>
+              </details>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 08 -->
+        <section class="painel-secao" id="sec-radar" aria-labelledby="sec-radar-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-radar-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">08</span>
+            <span class="painel-secao-titulo">Os 5 temas em uma só imagem</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                Quanto mais perto da borda, maior a nota (máximo 5); quanto mais perto do centro, menor (mínimo 1). A
+                linha tracejada marca a meta (<span data-numero="limiares.meta" data-casas="1">3,5</span>). Um pentágono
+                grande e “redondo” indica uma gestão de pessoas equilibrada em todas as frentes; um pentágono com “bicos
+                para dentro” aponta onde estão os desequilíbrios. A ponta mais próxima do centro é sempre o tema que
+                mais precisa de atenção, seja qual for esse tema hoje ou numa coleta futura.
+              </p>
+            </details>
+            <div class="painel-grade colunas-2">
+              <figure class="painel-cartao painel-grafico">
+                <figcaption class="painel-grafico-titulo">Radar dos cinco temas</figcaption>
+                <div class="painel-grafico-area grande">
+                  <canvas id="g-radar" role="img" aria-label="Radar dos cinco temas"></canvas>
+                </div>
+                <p class="painel-grafico-vazio" hidden></p>
+              </figure>
+              <div class="painel-cartao">
+                <h3 class="painel-titulo-cartao">Situação de cada tema</h3>
+                <ul class="painel-lista-situacao" id="lista-situacao"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 09 -->
+        <section class="painel-secao" id="sec-perfil" aria-labelledby="sec-perfil-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-perfil-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">09</span>
+            <span class="painel-secao-titulo">Quem respondeu</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                Saber quem respondeu ajuda a entender as notas. Pessoas com mais tempo de serviço costumam ter vínculos
+                mais consolidados com a instituição; pessoas com mais estudo podem ter expectativas diferentes sobre a
+                gestão. Se um grupo estiver super-representado na coleta, as notas gerais podem refletir mais a visão
+                desse grupo do que a do efetivo como um todo. Por isso os filtros permitem comparar grupos e verificar
+                se a percepção muda conforme o perfil de quem responde.
+              </p>
+              <p>
+                A barra cinza <strong>“Sem informação”</strong> reúne quem deixou a pergunta em branco e quem teve o
+                dado omitido na publicação para que nenhuma combinação de características reúna menos de
+                <span data-numero="privacidade.minimoGrupo">5</span> pessoas. Essas respostas entram em todos os
+                resultados gerais; só não aparecem nos filtros daquela característica.
+              </p>
+            </details>
+            <div class="painel-grade colunas-4">
+              <figure class="painel-cartao painel-grafico compacto">
+                <figcaption class="painel-grafico-titulo">Faixa etária</figcaption>
+                <div class="painel-grafico-area pequena">
+                  <canvas id="g-idade" role="img" aria-label="Participantes por faixa etária"></canvas>
+                </div>
+                <p class="painel-grafico-vazio" hidden></p>
+              </figure>
+              <figure class="painel-cartao painel-grafico compacto">
+                <figcaption class="painel-grafico-titulo">Gênero</figcaption>
+                <div class="painel-grafico-area pequena">
+                  <canvas id="g-genero" role="img" aria-label="Participantes por gênero"></canvas>
+                </div>
+                <p class="painel-grafico-vazio" hidden></p>
+              </figure>
+              <figure class="painel-cartao painel-grafico compacto">
+                <figcaption class="painel-grafico-titulo">Escolaridade</figcaption>
+                <div class="painel-grafico-area pequena">
+                  <canvas id="g-escolaridade" role="img" aria-label="Participantes por escolaridade"></canvas>
+                </div>
+                <p class="painel-grafico-vazio" hidden></p>
+              </figure>
+              <figure class="painel-cartao painel-grafico compacto">
+                <figcaption class="painel-grafico-titulo">Tempo na instituição</figcaption>
+                <div class="painel-grafico-area pequena">
+                  <canvas id="g-tempo" role="img" aria-label="Participantes por tempo na instituição"></canvas>
+                </div>
+                <p class="painel-grafico-vazio" hidden></p>
+              </figure>
+            </div>
+            <details class="painel-tabela-dados solta">
+              <summary>
+                <svg class="painel-icone" aria-hidden="true"><use href="#i-tabela" /></svg>Ver dados em tabela
+              </summary>
+              <div class="painel-tabela-rolagem" id="t-perfil"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 10 -->
+        <section class="painel-secao" id="sec-qualidade" aria-labelledby="sec-qualidade-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-qualidade-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">10</span>
+            <span class="painel-secao-titulo">Qualidade dos dados</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                Nem toda linha da planilha vira uma resposta válida. Este funil mostra quantas respostas restam em cada
+                etapa de verificação e explica por que o número usado no cálculo da
+                <strong>Identidade Organizacional</strong> às vezes é menor do que o dos demais temas, seja qual for o
+                tamanho da amostra no momento. O funil considera a planilha inteira, sem filtros.
+              </p>
+            </details>
+            <figure class="painel-cartao painel-grafico">
+              <figcaption class="painel-grafico-titulo">Funil de qualidade dos dados</figcaption>
+              <div class="painel-grafico-area media">
+                <canvas id="g-funil" role="img" aria-label="Funil de qualidade dos dados"></canvas>
+              </div>
+              <p class="painel-grafico-vazio" hidden></p>
+            </figure>
+            <p class="painel-leitura" id="leitura-funil" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- 11 -->
+        <section class="painel-secao" id="sec-relacoes" aria-labelledby="sec-relacoes-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-relacoes-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">11</span>
+            <span class="painel-secao-titulo">Relações entre os temas</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                <strong>Correlação</strong> é uma medida que mostra se dois temas andam juntos. O valor vai de −1 a +1.
+                <strong>Perto de +1:</strong> quando a nota de um tema sobe, a do outro também tende a subir.
+                <strong>Perto de 0:</strong> os temas não parecem ter relação. <strong>Perto de −1:</strong> quando um
+                sobe, o outro tende a cair.
+              </p>
+              <p>
+                O símbolo <strong>†</strong> marca as relações estatisticamente significativas: a chance de serem só
+                coincidência é menor que <span data-numero="limiares.significancia" data-casas="2">0,05</span> (5 %),
+                considerando quantas respostas entraram em cada par. <strong>Importante:</strong> correlação mostra que
+                os temas andam juntos, mas não prova que um causa o outro — pode haver uma terceira causa por trás dos
+                dois.
+              </p>
+            </details>
+            <div class="painel-grade colunas-2">
+              <div class="painel-cartao">
+                <h3 class="painel-titulo-cartao">Matriz de correlações</h3>
+                <div class="painel-tabela-rolagem" id="t-correlacoes"></div>
+                <ul class="painel-legenda">
+                  <li><span class="painel-amostra forte" aria-hidden="true"></span>0,70 ou mais — relação forte</li>
+                  <li>
+                    <span class="painel-amostra moderada" aria-hidden="true"></span>0,50 a 0,69 — relação moderada
+                  </li>
+                  <li><span class="painel-amostra fraca" aria-hidden="true"></span>0,30 a 0,49 — relação fraca</li>
+                  <li>
+                    <span class="painel-amostra desprezivel" aria-hidden="true"></span>0,00 a 0,29 — relação desprezível
+                  </li>
+                  <li>
+                    <span class="painel-amostra negativa" aria-hidden="true"></span>Abaixo de 0 — relação negativa
+                  </li>
+                </ul>
+                <p class="painel-grafico-nota">
+                  Faixas de leitura de Hinkle, Wiersma e Jurs (2003). Passe o mouse sobre uma célula para ver o número
+                  de respostas e o valor-p.
+                </p>
+              </div>
+              <div class="painel-destaques" id="destaques-correlacao"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12 -->
+        <section class="painel-secao" id="sec-incerteza" aria-labelledby="sec-incerteza-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-incerteza-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">12</span>
+            <span class="painel-secao-titulo">Incerteza e sobreposição de problemas</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                O primeiro gráfico (<i lang="en">forest plot</i>) mostra, para cada prática de gestão de pessoas, a
+                correlação estimada com a Identidade Organizacional — o ponto — e a faixa onde o valor real
+                provavelmente está, com 95 % de confiança. Quanto mais estreita a faixa, mais precisa é a estimativa;
+                faixas largas indicam que ainda há poucas respostas para ter certeza. Isso muda sozinho conforme a
+                coleta avança.
+              </p>
+              <p>
+                O segundo gráfico (diagrama de Venn) mostra quantas pessoas estão em situação crítica (nota abaixo de
+                <span data-numero="limiares.atencao" data-casas="1">2,5</span>) em dois temas ao mesmo tempo. O painel
+                escolhe sozinho os dois temas com mais pessoas em situação crítica. A correlação analisa os
+                <strong>temas</strong> (quando um sobe, o outro sobe?); o Venn analisa as <strong>pessoas</strong> (é o
+                mesmo grupo insatisfeito nos dois temas, ou são pessoas diferentes?).
+              </p>
+            </details>
+            <div class="painel-grade colunas-2">
+              <figure class="painel-cartao painel-grafico">
+                <figcaption class="painel-grafico-titulo">
+                  Correlação com a Identidade: valor estimado e faixa de incerteza
+                </figcaption>
+                <div class="painel-grafico-area media">
+                  <canvas
+                    id="g-forest"
+                    role="img"
+                    aria-label="Correlação de cada prática com a identidade organizacional e intervalo de confiança"
+                  ></canvas>
+                </div>
+                <p class="painel-grafico-vazio" hidden></p>
+                <details class="painel-tabela-dados">
+                  <summary>
+                    <svg class="painel-icone" aria-hidden="true"><use href="#i-tabela" /></svg>Ver dados em tabela
+                  </summary>
+                  <div class="painel-tabela-rolagem" id="t-forest"></div>
+                </details>
+              </figure>
+              <figure class="painel-cartao painel-grafico">
+                <figcaption class="painel-grafico-titulo" id="titulo-venn">
+                  Quem está em situação crítica em mais de um tema?
+                </figcaption>
+                <div class="painel-grafico-area venn" id="g-venn"></div>
+                <p class="painel-grafico-vazio" hidden></p>
+                <p class="painel-leitura pequena" id="leitura-venn" aria-live="polite"></p>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13 -->
+        <section class="painel-secao" id="sec-prioridades" aria-labelledby="sec-prioridades-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-prioridades-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">13</span>
+            <span class="painel-secao-titulo">Prioridades</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <details class="painel-como-ler" open>
+              <summary>Como ler</summary>
+              <p>
+                A <strong>matriz de prioridade</strong> cruza duas perguntas ao mesmo tempo: “a nota deste tema está
+                boa?” (eixo horizontal; a linha tracejada vertical é a meta,
+                <span data-numero="limiares.meta" data-casas="1">3,5</span>) e “este tema anda junto com a identidade
+                das pessoas com a instituição?” (eixo vertical; a linha tracejada horizontal marca a ligação alta,
+                correlação de <span data-numero="limiares.correlacaoForte" data-casas="2">0,50</span> ou mais). Um tema
+                no canto superior esquerdo — nota baixa, mas ligação alta com a identidade — é sempre a prioridade mais
+                urgente, seja qual for o tema que ocupe essa posição hoje ou numa coleta futura.
+              </p>
+              <p>
+                O <strong>gráfico de dispersão</strong> detalha a relação mais forte encontrada, pessoa por pessoa: cada
+                ponto é alguém que respondeu, e a linha contínua mostra a tendência geral. As linhas tracejadas marcam o
+                ponto neutro (nota <span data-numero="limiares.neutro" data-casas="0">3</span>) nos dois eixos. Como as
+                notas são médias de poucas perguntas, várias pessoas podem cair no mesmo lugar: pontos mais escuros
+                indicam pessoas sobrepostas. O gráfico só aparece com pelo menos
+                <span data-numero="privacidade.minimoIndividual">10</span> respostas no recorte, para proteger o
+                anonimato.
+              </p>
+            </details>
+            <div class="painel-grade colunas-2">
+              <figure class="painel-cartao painel-grafico">
+                <figcaption class="painel-grafico-titulo">
+                  Matriz de prioridade: nota × ligação com a Identidade
+                </figcaption>
+                <div class="painel-grafico-area grande">
+                  <canvas id="g-prioridade" role="img" aria-label="Matriz de prioridade"></canvas>
+                </div>
+                <p class="painel-grafico-vazio" hidden></p>
+                <ul class="painel-legenda-quadrantes">
+                  <li class="painel-quadrante agir"><strong>Agir agora</strong> — abaixo da meta, ligação alta</li>
+                  <li class="painel-quadrante forte"><strong>Ponto forte</strong> — meta atingida, ligação alta</li>
+                  <li class="painel-quadrante observar"><strong>Observar</strong> — abaixo da meta, ligação baixa</li>
+                  <li class="painel-quadrante manter"><strong>Manter</strong> — meta atingida, ligação baixa</li>
+                </ul>
+                <details class="painel-tabela-dados">
+                  <summary>
+                    <svg class="painel-icone" aria-hidden="true"><use href="#i-tabela" /></svg>Ver dados em tabela
+                  </summary>
+                  <div class="painel-tabela-rolagem" id="t-prioridade"></div>
+                </details>
+              </figure>
+              <figure class="painel-cartao painel-grafico">
+                <figcaption class="painel-grafico-titulo" id="titulo-dispersao">
+                  Relação mais forte com a Identidade, pessoa por pessoa
+                </figcaption>
+                <div class="painel-grafico-area grande">
+                  <canvas
+                    id="g-dispersao"
+                    role="img"
+                    aria-label="Dispersão da relação mais forte com a identidade"
+                  ></canvas>
+                </div>
+                <p class="painel-grafico-vazio" hidden></p>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14 -->
+        <section class="painel-secao" id="sec-plano" aria-labelledby="sec-plano-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-plano-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">14</span>
+            <span class="painel-secao-titulo">Plano de ação sugerido</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-mensagem informacao">
+              <svg class="painel-icone painel-mensagem-icone" aria-hidden="true"><use href="#i-info" /></svg>
+              <div class="painel-mensagem-conteudo">
+                <p class="painel-mensagem-titulo">Este quadro é diferente dos demais</p>
+                <p>
+                  Ele não mede nada: aplica uma regra fixa à matriz de prioridades para sugerir uma ordem de ação. Temas
+                  em “Agir agora” entram com prioridade máxima; em “Observar”, prioridade alta; em “Manter”, prioridade
+                  média; e “Pontos fortes” são consolidados ao longo de todo o período. Os meses contam a partir da
+                  aprovação do plano pelo Comando e são sugestões, não dados medidos. Como a matriz muda com as
+                  respostas, o plano também muda.
+                </p>
+              </div>
+            </div>
+            <figure class="painel-cartao painel-grafico">
+              <figcaption class="painel-grafico-titulo">Cronograma sugerido (meses após a aprovação)</figcaption>
+              <div class="painel-grafico-area media">
+                <canvas id="g-plano" role="img" aria-label="Cronograma sugerido do plano de ação"></canvas>
+              </div>
+              <p class="painel-grafico-vazio" hidden></p>
+              <ul class="painel-legenda realce" id="legenda-plano" aria-label="Legenda das cores do cronograma"></ul>
+              <details class="painel-tabela-dados">
+                <summary>
+                  <svg class="painel-icone" aria-hidden="true"><use href="#i-tabela" /></svg>Ver dados em tabela
+                </summary>
+                <div class="painel-tabela-rolagem" id="t-plano"></div>
+              </details>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 15 -->
+        <section class="painel-secao" id="sec-etapas" aria-labelledby="sec-etapas-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-etapas-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">15</span>
+            <span class="painel-secao-titulo">Próximas etapas da pesquisa</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <p class="painel-nota-explicativa">
+              Também não é dado da planilha: é a proposta de coleta em três ondas (T1, T2, T3), recomendada na agenda de
+              pesquisas futuras da dissertação, para verificar se o plano de ação muda as notas ao longo do tempo.
+            </p>
+            <ol class="painel-linha-tempo">
+              <li class="painel-linha-tempo-etapa atual">
+                <span class="painel-linha-tempo-marco" aria-hidden="true">T1</span>
+                <p class="painel-chip primario">Etapa atual</p>
+                <h3 class="painel-linha-tempo-titulo">Diagnóstico inicial</h3>
+                <p>
+                  Coleta em andamento. Este painel mostra os dados desta primeira onda — o marco zero para todas as
+                  comparações futuras.
+                </p>
+              </li>
+              <li class="painel-linha-tempo-etapa">
+                <span class="painel-linha-tempo-marco" aria-hidden="true">T2</span>
+                <p class="painel-chip neutro">Planejada · +6 meses</p>
+                <h3 class="painel-linha-tempo-titulo">Reavaliação intermediária</h3>
+                <p id="texto-t2">
+                  Nova rodada de coleta após o início das ações prioritárias indicadas na matriz, para verificar os
+                  primeiros sinais de mudança.
+                </p>
+              </li>
+              <li class="painel-linha-tempo-etapa">
+                <span class="painel-linha-tempo-marco" aria-hidden="true">T3</span>
+                <p class="painel-chip neutro">Planejada · +12 meses</p>
+                <h3 class="painel-linha-tempo-titulo">Avaliação de impacto</h3>
+                <p>
+                  Comparação completa T1 → T2 → T3. Base para a decisão do Comando sobre continuidade e expansão do
+                  plano.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 16 -->
+        <section class="painel-secao" id="sec-metodo" aria-labelledby="sec-metodo-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-metodo-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">16</span>
+            <span class="painel-secao-titulo">Método da pesquisa</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-grade colunas-3">
+              <div class="painel-cartao painel-texto-corrido">
+                <h3 class="painel-sobretitulo">Instrumentos usados</h3>
+                <p>
+                  <strong
+                    ><i lang="en">public Human Resource Management Practices Scale</i> (<i lang="en">public</i>
+                    HRMPS)</strong
+                  >, de Demo, Costa e Coura (2024): 19 perguntas em 4 temas. Escala criada e validada para o serviço
+                  público brasileiro.
+                </p>
+                <p>
+                  <strong>Escala de Identidade Organizacional (EIO)</strong>, de Nascimento (2014): 6 perguntas. Mede o
+                  quanto a pessoa se sente parte da organização; foi desenvolvida em pesquisa sobre o serviço policial.
+                </p>
+                <p>
+                  Todas as respostas vão de <strong>1 (Discordo totalmente)</strong> a
+                  <strong>5 (Concordo totalmente)</strong>. A nota de cada pessoa num tema é a média das perguntas que
+                  ela respondeu; a nota do tema é a média dessas notas.
+                </p>
+              </div>
+              <div class="painel-cartao painel-texto-corrido">
+                <h3 class="painel-sobretitulo">Qualidade das medidas</h3>
+                <p>
+                  <strong>α de Cronbach</strong> mostra se as perguntas de um tema medem a mesma coisa. Valor mínimo
+                  aceito: <span data-numero="limiares.alfaMinimo" data-casas="2">0,70</span>; acima de 0,90 é excelente.
+                  O painel calcula o α ao vivo, com quem respondeu todas as perguntas do tema, e só o exibe a partir de
+                  <span data-numero="privacidade.minimoIndividual">10</span> respostas completas.
+                </p>
+                <div class="painel-tabela-rolagem" id="t-alfa"></div>
+              </div>
+              <div class="painel-cartao painel-texto-corrido">
+                <h3 class="painel-sobretitulo">Amostra, ética e anonimato</h3>
+                <div id="texto-amostra"></div>
+                <p>
+                  Pesquisa aprovada pelo
+                  <span data-texto="pesquisa.comite"
+                    >Comitê de Ética em Pesquisa em Ciências Humanas e Sociais da Universidade de Brasília</span
+                  >. Certificado de Apresentação para Apreciação Ética (CAAE) nº
+                  <span data-texto="pesquisa.caae">96439626.2.0000.5540</span>. Parecer nº
+                  <span data-texto="pesquisa.parecer">8.456.340</span>.
+                </p>
+                <p>
+                  Só entram no painel as respostas de quem aceitou o Termo de Consentimento Livre e Esclarecido. A
+                  planilha lida pelo painel não tem nome, e-mail, data nem texto livre, e cada combinação de faixa
+                  etária, gênero, escolaridade e tempo de serviço reúne ao menos
+                  <span data-numero="privacidade.minimoGrupo">5</span> pessoas (k-anonimato). Na tela, recortes com
+                  menos de <span data-numero="privacidade.minimoGrupo">5</span> respostas não são exibidos, e os
+                  gráficos que mostram pessoas uma a uma exigem ao menos
+                  <span data-numero="privacidade.minimoIndividual">10</span>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- Botão flutuante "voltar ao início": fica no conteúdo principal (marco "main") e fora do
+           rodapé, que é área de Modo Contraste -->
+      <a
+        class="painel-botao primario icone painel-voltar-topo"
+        href="#conteudo"
+        aria-label="Voltar ao início do conteúdo"
+        ><svg class="painel-icone" aria-hidden="true"><use href="#i-topo" /></svg
+      ></a>
+    </main>
+
+    <!-- gov.br DS v4 · Footer: minimapa e suporte institucional -->
+    <footer class="painel-rodape" id="rodape" tabindex="-1" data-contrast="enabled">
+      <div class="painel-rodape-minimapa">
+        <div class="painel-container painel-rodape-grade">
+          <section aria-labelledby="rodape-organizacao">
+            <h2 class="painel-rodape-titulo" id="rodape-organizacao">Organização pesquisada</h2>
+            <p>
+              <strong
+                ><span data-texto="instituicao.nome">Polícia Militar do Distrito Federal</span> (<span
+                  data-texto="instituicao.sigla"
+                  >PMDF</span
+                >)</strong
+              >
+            </p>
+            <p>CNPJ: <span data-texto="instituicao.cnpj">08.942.610/0001-16</span></p>
+            <p id="rodape-endereco"></p>
+            <p data-texto="instituicao.subordinacao"></p>
+          </section>
+          <section aria-labelledby="rodape-apoio">
+            <h2 class="painel-rodape-titulo" id="rodape-apoio">Instituições de apoio</h2>
+            <p><strong>Universidade de Brasília (UnB)</strong></p>
+            <p>Faculdade de Administração, Contabilidade, Economia e Gestão de Políticas Públicas (FACE)</p>
+            <p>Departamento de Administração (ADM)</p>
+            <p>Programa de Pós-Graduação em Administração Pública (PGAP)</p>
+            <p>Mestrado Profissional em Administração Pública (MPA)</p>
+          </section>
+          <section aria-labelledby="rodape-equipe">
+            <h2 class="painel-rodape-titulo" id="rodape-equipe">Equipe e contato</h2>
+            <p><strong>Autor:</strong> <span data-texto="pesquisa.autor">Antonio Ordones Neto</span></p>
+            <p>
+              <strong>Orientador:</strong>
+              <span data-texto="pesquisa.orientador">Professor Doutor Thiago Gomes Nascimento</span>
+            </p>
+            <p><a id="rodape-email" href="mailto:neto.antonio@aluno.unb.br">neto.antonio@aluno.unb.br</a></p>
+            <p><a id="rodape-telefone" href="tel:+5562981062212">+55&nbsp;(62)&nbsp;9&nbsp;8106&#8209;2212</a></p>
+            <p class="painel-rodape-escalas">
+              <strong>Escalas utilizadas:</strong><br /><i lang="en"
+                >public Human Resource Management Practices Scale</i
+              >
+              (Demo e colaboradores, 2024)<br />Escala de Identidade Organizacional (Nascimento, 2014)
+            </p>
+          </section>
         </div>
-        <div class="campo">
-          <label class="campo__rotulo" for="filtro-escolaridade">Escolaridade</label>
-          <select class="campo__select" id="filtro-escolaridade" data-filtro="escolaridade"><option value="">Todas</option></select>
-        </div>
-        <div class="campo">
-          <label class="campo__rotulo" for="filtro-tempo">Tempo na instituição</label>
-          <select class="campo__select" id="filtro-tempo" data-filtro="tempo"><option value="">Todos</option></select>
-        </div>
-        <button type="button" class="botao botao--terciario filtros__limpar" id="botao-limpar">
-          <svg class="icone" aria-hidden="true"><use href="#i-limpar"/></svg>
-          Limpar filtros
-        </button>
       </div>
-      <div class="mensagem mensagem--alerta" id="aviso-anonimato" role="alert" hidden>
-        <svg class="icone mensagem__icone" aria-hidden="true"><use href="#i-cadeado"/></svg>
-        <div class="mensagem__conteudo">
-          <p class="mensagem__titulo">Recorte pequeno demais para exibir</p>
-          <p>O recorte selecionado tem menos de <span data-numero="privacidade.minimoGrupo">5</span> respostas. Para proteger o anonimato dos participantes, os resultados não são exibidos. Amplie o recorte ou limpe os filtros.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 01 -->
-    <section class="secao" id="sec-resumo" aria-labelledby="sec-resumo-titulo">
-      <h2 class="secao__faixa" id="sec-resumo-titulo"><span class="secao__numeral" aria-hidden="true">01</span><span class="secao__titulo">Resumo</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p>Os quatro cartões resumem a pesquisa no recorte atual: quantas respostas já chegaram (e quanto falta para o mínimo planejado), o tema mais bem avaliado, o tema de menor nota e a pergunta de menor nota. Eles mudam sozinhos quando chegam novas respostas ou quando um filtro é aplicado.</p>
-        </details>
-        <p class="leitura" id="leitura-resumo" aria-live="polite"></p>
-        <div class="grade grade--4" id="kpis-resumo"></div>
-        <div id="aviso-amostra"></div>
-      </div>
-    </section>
-
-    <!-- 02 -->
-    <section class="secao" id="sec-clima" aria-labelledby="sec-clima-titulo">
-      <h2 class="secao__faixa" id="sec-clima-titulo"><span class="secao__numeral" aria-hidden="true">02</span><span class="secao__titulo">Clima geral</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p>“Concordam” significa que a pessoa respondeu 4 (Concordo) ou 5 (Concordo totalmente). O <strong>termômetro</strong> mostra o percentual de todas as respostas dadas — de todos os participantes, nas 25 perguntas — que foram de concordância. A meta é chegar a <span data-numero="limiares.concordanciaMeta">70</span> % de concordância: a partir dela, a situação é “meta atingida”; entre 50 % e a meta, “atenção”; abaixo de 50 %, “crítico”. O texto no centro diz a situação, sem depender da cor.</p>
-          <p>A <strong>barra ao lado</strong> detalha essa mesma informação nota a nota (1 a 5): muitas notas 5 contam uma história diferente de muitas notas 4, mesmo que ambas sejam concordância.</p>
-        </details>
-        <div class="grade grade--2">
-          <figure class="cartao grafico">
-            <figcaption class="grafico__titulo">Termômetro de concordância geral</figcaption>
-            <div class="grafico__area grafico__area--p"><canvas id="g-termometro" role="img" aria-label="Termômetro de concordância geral"></canvas></div>
-            <p class="grafico__vazio" hidden></p>
-          </figure>
-          <figure class="cartao grafico">
-            <figcaption class="grafico__titulo">Todas as respostas, nota a nota</figcaption>
-            <div class="grafico__area grafico__area--p"><canvas id="g-mistura" role="img" aria-label="Distribuição de todas as respostas de 1 a 5"></canvas></div>
-            <p class="grafico__vazio" hidden></p>
-            <details class="tabela-dados"><summary><svg class="icone" aria-hidden="true"><use href="#i-tabela"/></svg>Ver dados em tabela</summary><div class="tabela-rolagem" id="t-mistura"></div></details>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 -->
-    <section class="secao" id="sec-evolucao" aria-labelledby="sec-evolucao-titulo">
-      <h2 class="secao__faixa" id="sec-evolucao-titulo"><span class="secao__numeral" aria-hidden="true">03</span><span class="secao__titulo">Evolução da coleta</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p>O primeiro gráfico mostra quantas pessoas já responderam, dia após dia. Uma linha que sobe rápido indica coleta ativa; uma linha que estaciona pode indicar que a divulgação da pesquisa precisa de reforço. As linhas tracejadas marcam o número mínimo de respostas planejado para cada margem de erro.</p>
-          <p>Os minigráficos mostram como a nota média de cada tema mudou à medida que novas respostas chegaram, recalculada a cada bloco de <span data-numero="privacidade.minimoGrupo">5</span> respostas (nunca resposta a resposta, para que a diferença entre dois pontos não revele a nota de uma pessoa). <strong>Como interpretar, hoje ou daqui a seis meses:</strong> se as linhas ainda sobem e descem bastante, a amostra ainda é pequena e a nota pode continuar mudando; quanto mais “retas” as linhas ficarem, mais estável — e mais confiável — é a nota atual.</p>
-        </details>
-        <p class="nota-explicativa" id="nota-evolucao-geral" hidden>Esta seção mostra sempre todas as respostas liberadas: a contagem por dia e a evolução das médias vêm da planilha pública já consolidadas e não mudam com os filtros.</p>
-        <div class="grade grade--2">
-          <figure class="cartao grafico">
-            <figcaption class="grafico__titulo">Respostas acumuladas</figcaption>
-            <div class="grafico__area grafico__area--m"><canvas id="g-acumulado" role="img" aria-label="Respostas acumuladas por dia"></canvas></div>
-            <p class="grafico__vazio" hidden></p>
-            <details class="tabela-dados"><summary><svg class="icone" aria-hidden="true"><use href="#i-tabela"/></svg>Ver dados em tabela</summary><div class="tabela-rolagem" id="t-acumulado"></div></details>
-          </figure>
-          <figure class="cartao grafico">
-            <figcaption class="grafico__titulo">Nota média de cada tema, conforme as respostas chegam</figcaption>
-            <div class="multiplos" id="g-tendencias"></div>
-            <p class="grafico__vazio" hidden></p>
-            <p class="grafico__nota">Em cada minigráfico, o eixo vertical vai de 1 a 5, o eixo horizontal segue as respostas na ordem em que chegaram (em blocos de <span data-numero="privacidade.minimoGrupo">5</span>) e a linha tracejada marca a meta (<span data-numero="limiares.meta" data-casas="1">3,5</span>).</p>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 -->
-    <section class="secao" id="sec-notas" aria-labelledby="sec-notas-titulo">
-      <h2 class="secao__faixa" id="sec-notas-titulo"><span class="secao__numeral" aria-hidden="true">04</span><span class="secao__titulo">Notas por tema</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p>Cada cartão mostra a nota média de um tema, de 1 a 5, e a situação dele em texto. A régua tem três zonas: <strong>crítico</strong> (abaixo de <span data-numero="limiares.atencao" data-casas="1">2,5</span>), <strong>atenção</strong> (de <span data-numero="limiares.atencao" data-casas="1">2,5</span> até antes de <span data-numero="limiares.meta" data-casas="1">3,5</span>) e <strong>meta atingida</strong> (<span data-numero="limiares.meta" data-casas="1">3,5</span> ou mais). O traço azul-escuro marca a nota atual dentro dessa régua; o objetivo é sempre chegar à zona da meta, seja qual for o tema.</p>
-          <p>Abaixo da régua aparecem a confiabilidade da medida (α de Cronbach, calculado ao vivo com as respostas do recorte) e quantas respostas entraram no cálculo.</p>
-        </details>
-        <p class="leitura" id="leitura-notas" aria-live="polite"></p>
-        <div class="grade grade--5" id="kpis-temas"></div>
-      </div>
-    </section>
-
-    <!-- 05 -->
-    <section class="secao" id="sec-distribuicao" aria-labelledby="sec-distribuicao-titulo">
-      <h2 class="secao__faixa" id="sec-distribuicao-titulo"><span class="secao__numeral" aria-hidden="true">05</span><span class="secao__titulo">Distribuição das notas</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p>Os cartões acima mostram só a <strong>média</strong> — um único número. Mas duas situações podem ter a mesma média por motivos opostos: todos acharem o tema mediano, ou metade dar nota 1 e metade dar nota 5. Este gráfico (chamado <i lang="en">box plot</i>) mostra a <strong>distribuição inteira</strong> das notas de cada tema e revela o quanto as opiniões estão parecidas ou divididas — informação que a média sozinha esconde.</p>
-          <ul class="legenda-boxplot">
-            <li><span class="amostra amostra--caixa" aria-hidden="true"></span><span>A <strong>caixa</strong> reúne os 50 % de participantes do meio; o traço dentro dela é a mediana.</span></li>
-            <li><span class="amostra amostra--haste" aria-hidden="true"></span><span>As <strong>hastes</strong> vão até as notas mais distantes que ainda são típicas do grupo.</span></li>
-            <li><span class="amostra amostra--ponto" aria-hidden="true"></span><span><strong>Pontos isolados</strong> são notas muito distantes da maioria.</span></li>
-            <li><span class="amostra amostra--media" aria-hidden="true"></span><span>A <strong>bolinha amarela</strong> é a média, para comparar com a mediana.</span></li>
-          </ul>
-        </details>
-        <figure class="cartao grafico">
-          <figcaption class="grafico__titulo">Distribuição das notas por tema</figcaption>
-          <div class="grafico__area grafico__area--g"><canvas id="g-boxplot" role="img" aria-label="Distribuição das notas por tema"></canvas></div>
-          <p class="grafico__vazio" hidden></p>
-          <details class="tabela-dados"><summary><svg class="icone" aria-hidden="true"><use href="#i-tabela"/></svg>Ver dados em tabela</summary><div class="tabela-rolagem" id="t-boxplot"></div></details>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 06 -->
-    <section class="secao" id="sec-perguntas" aria-labelledby="sec-perguntas-titulo">
-      <h2 class="secao__faixa" id="sec-perguntas-titulo"><span class="secao__numeral" aria-hidden="true">06</span><span class="secao__titulo">Notas por pergunta</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p>Cada barra é a nota média de uma pergunta específica — não do tema inteiro. A sigla no início indica o tema da pergunta, e a cor da barra indica a situação (meta atingida, atenção ou crítico). A linha tracejada vertical marca o ponto neutro (nota 3): barras que terminam antes dela indicam discordância; depois dela, concordância. Passe o mouse (ou toque) numa barra para ler a pergunta completa.</p>
-          <p>Isso ajuda a descobrir, dentro de um tema com problema, <strong>qual pergunta</strong> está puxando a nota para baixo: um tema pode parecer mediano no geral e esconder uma pergunta com nota muito baixa.</p>
-        </details>
-        <figure class="cartao grafico">
-          <figcaption class="grafico__titulo">Nota média de cada pergunta</figcaption>
-          <div class="grafico__area" id="area-perguntas"><canvas id="g-perguntas" role="img" aria-label="Nota média de cada pergunta"></canvas></div>
-          <p class="grafico__vazio" hidden></p>
-          <details class="tabela-dados"><summary><svg class="icone" aria-hidden="true"><use href="#i-tabela"/></svg>Ver dados em tabela</summary><div class="tabela-rolagem" id="t-perguntas"></div></details>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 07 -->
-    <section class="secao" id="sec-concordancia" aria-labelledby="sec-concordancia-titulo">
-      <h2 class="secao__faixa" id="sec-concordancia-titulo"><span class="secao__numeral" aria-hidden="true">07</span><span class="secao__titulo">Concordância e discordância</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p>Para cada tema, as respostas foram divididas em três grupos: <strong>quem discordou</strong> (notas 1 e 2, em vermelho, à esquerda), <strong>quem ficou neutro</strong> (nota 3, em azul-claro, no centro) e <strong>quem concordou</strong> (notas 4 e 5, em azul-escuro, à direita).</p>
-          <p>Quanto maior a parte vermelha, maior o grupo insatisfeito com aquele tema — mesmo que a média pareça neutra. Isso acontece porque a média pode esconder opiniões divididas: um tema com metade das pessoas concordando fortemente e metade discordando fortemente pode ter a <strong>mesma média</strong> de um tema em que todos estão mornos.</p>
-        </details>
-        <p class="leitura" id="leitura-concordancia" aria-live="polite"></p>
-        <figure class="cartao grafico">
-          <figcaption class="grafico__titulo">Concordância e discordância por tema</figcaption>
-          <div class="grafico__area grafico__area--m"><canvas id="g-concordancia" role="img" aria-label="Concordância e discordância por tema"></canvas></div>
-          <p class="grafico__vazio" hidden></p>
-          <details class="tabela-dados"><summary><svg class="icone" aria-hidden="true"><use href="#i-tabela"/></svg>Ver dados em tabela</summary><div class="tabela-rolagem" id="t-concordancia"></div></details>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 08 -->
-    <section class="secao" id="sec-radar" aria-labelledby="sec-radar-titulo">
-      <h2 class="secao__faixa" id="sec-radar-titulo"><span class="secao__numeral" aria-hidden="true">08</span><span class="secao__titulo">Os 5 temas em uma só imagem</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p>Quanto mais perto da borda, maior a nota (máximo 5); quanto mais perto do centro, menor (mínimo 1). A linha tracejada marca a meta (<span data-numero="limiares.meta" data-casas="1">3,5</span>). Um pentágono grande e “redondo” indica uma gestão de pessoas equilibrada em todas as frentes; um pentágono com “bicos para dentro” aponta onde estão os desequilíbrios. A ponta mais próxima do centro é sempre o tema que mais precisa de atenção, seja qual for esse tema hoje ou numa coleta futura.</p>
-        </details>
-        <div class="grade grade--2">
-          <figure class="cartao grafico">
-            <figcaption class="grafico__titulo">Radar dos cinco temas</figcaption>
-            <div class="grafico__area grafico__area--g"><canvas id="g-radar" role="img" aria-label="Radar dos cinco temas"></canvas></div>
-            <p class="grafico__vazio" hidden></p>
-          </figure>
-          <div class="cartao">
-            <h3 class="titulo-cartao">Situação de cada tema</h3>
-            <ul class="lista-situacao" id="lista-situacao"></ul>
+      <div class="painel-rodape-suporte">
+        <div class="painel-container">
+          <nav class="painel-rodape-prateleira" aria-label="Informações institucionais">
+            <a data-doc="docs/metodologia.md" href="docs/metodologia.md">Metodologia</a>
+            <a data-doc="docs/privacidade-e-etica.md" href="docs/privacidade-e-etica.md">Privacidade e ética</a>
+            <a data-doc="docs/acessibilidade.md" href="docs/acessibilidade.md" id="acessibilidade">Acessibilidade</a>
+            <a data-doc="docs/uso-de-ia.md" href="docs/uso-de-ia.md">Integridade e uso de IA</a>
+            <a data-doc="LICENSE" href="LICENSE">Licença</a>
+            <a id="link-repositorio" href="#" hidden
+              >Código-fonte <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
+            ></a>
+          </nav>
+          <div class="painel-rodape-identificacao">
+            <div class="painel-licenca">
+              <p class="painel-licenca-selos" aria-hidden="true">
+                <span>CC</span><span>BY</span><span>NC</span><span>SA</span>
+              </p>
+              <p class="painel-licenca-texto">
+                <strong
+                  ><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" rel="license"
+                    >Licença <i lang="en">Creative Commons</i> BY-NC-SA 4.0</a
+                  ></strong
+                ><br />Você pode usar e adaptar este painel, desde que: cite o autor (BY) · não use para fins comerciais
+                (NC) · compartilhe com a mesma licença (SA)
+              </p>
+            </div>
+            <div class="painel-rodape-creditos">
+              <p>
+                Certificado de Apresentação para Apreciação Ética (CAAE) nº
+                <span data-texto="pesquisa.caae">96439626.2.0000.5540</span>
+              </p>
+              <p>
+                <span data-texto="pesquisa.comite"
+                  >Comitê de Ética em Pesquisa em Ciências Humanas e Sociais da Universidade de Brasília</span
+                >
+                · Parecer nº <span data-texto="pesquisa.parecer">8.456.340</span>
+              </p>
+              <p>
+                Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.3.0</span>
+              </p>
+              <p class="painel-rodape-aviso">
+                A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de
+                Identidade Visual (Portaria PMDF nº 1.299/2022) e não está coberta pela licença acima. Painel
+                desenvolvido com apoio de inteligência artificial generativa, conforme a declaração de integridade do
+                repositório.
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </section>
+    </footer>
 
-    <!-- 09 -->
-    <section class="secao" id="sec-perfil" aria-labelledby="sec-perfil-titulo">
-      <h2 class="secao__faixa" id="sec-perfil-titulo"><span class="secao__numeral" aria-hidden="true">09</span><span class="secao__titulo">Quem respondeu</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p>Saber quem respondeu ajuda a entender as notas. Pessoas com mais tempo de serviço costumam ter vínculos mais consolidados com a instituição; pessoas com mais estudo podem ter expectativas diferentes sobre a gestão. Se um grupo estiver super-representado na coleta, as notas gerais podem refletir mais a visão desse grupo do que a do efetivo como um todo. Por isso os filtros permitem comparar grupos e verificar se a percepção muda conforme o perfil de quem responde.</p>
-          <p>A barra cinza <strong>“Sem informação”</strong> reúne quem deixou a pergunta em branco e quem teve o dado omitido na publicação para que nenhuma combinação de características reúna menos de <span data-numero="privacidade.minimoGrupo">5</span> pessoas. Essas respostas entram em todos os resultados gerais; só não aparecem nos filtros daquela característica.</p>
-        </details>
-        <div class="grade grade--4">
-          <figure class="cartao grafico grafico--compacto">
-            <figcaption class="grafico__titulo">Faixa etária</figcaption>
-            <div class="grafico__area grafico__area--p"><canvas id="g-idade" role="img" aria-label="Participantes por faixa etária"></canvas></div>
-            <p class="grafico__vazio" hidden></p>
-          </figure>
-          <figure class="cartao grafico grafico--compacto">
-            <figcaption class="grafico__titulo">Gênero</figcaption>
-            <div class="grafico__area grafico__area--p"><canvas id="g-genero" role="img" aria-label="Participantes por gênero"></canvas></div>
-            <p class="grafico__vazio" hidden></p>
-          </figure>
-          <figure class="cartao grafico grafico--compacto">
-            <figcaption class="grafico__titulo">Escolaridade</figcaption>
-            <div class="grafico__area grafico__area--p"><canvas id="g-escolaridade" role="img" aria-label="Participantes por escolaridade"></canvas></div>
-            <p class="grafico__vazio" hidden></p>
-          </figure>
-          <figure class="cartao grafico grafico--compacto">
-            <figcaption class="grafico__titulo">Tempo na instituição</figcaption>
-            <div class="grafico__area grafico__area--p"><canvas id="g-tempo" role="img" aria-label="Participantes por tempo na instituição"></canvas></div>
-            <p class="grafico__vazio" hidden></p>
-          </figure>
-        </div>
-        <details class="tabela-dados tabela-dados--solta"><summary><svg class="icone" aria-hidden="true"><use href="#i-tabela"/></svg>Ver dados em tabela</summary><div class="tabela-rolagem" id="t-perfil"></div></details>
-      </div>
-    </section>
+    <noscript
+      ><p class="painel-noscript">
+        Este painel precisa de JavaScript para ler a planilha e calcular os resultados.
+      </p></noscript
+    >
 
-    <!-- 10 -->
-    <section class="secao" id="sec-qualidade" aria-labelledby="sec-qualidade-titulo">
-      <h2 class="secao__faixa" id="sec-qualidade-titulo"><span class="secao__numeral" aria-hidden="true">10</span><span class="secao__titulo">Qualidade dos dados</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p>Nem toda linha da planilha vira uma resposta válida. Este funil mostra quantas respostas restam em cada etapa de verificação e explica por que o número usado no cálculo da <strong>Identidade Organizacional</strong> às vezes é menor do que o dos demais temas, seja qual for o tamanho da amostra no momento. O funil considera a planilha inteira, sem filtros.</p>
-        </details>
-        <figure class="cartao grafico">
-          <figcaption class="grafico__titulo">Funil de qualidade dos dados</figcaption>
-          <div class="grafico__area grafico__area--m"><canvas id="g-funil" role="img" aria-label="Funil de qualidade dos dados"></canvas></div>
-          <p class="grafico__vazio" hidden></p>
-        </figure>
-        <p class="leitura" id="leitura-funil" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <!-- 11 -->
-    <section class="secao" id="sec-relacoes" aria-labelledby="sec-relacoes-titulo">
-      <h2 class="secao__faixa" id="sec-relacoes-titulo"><span class="secao__numeral" aria-hidden="true">11</span><span class="secao__titulo">Relações entre os temas</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p><strong>Correlação</strong> é uma medida que mostra se dois temas andam juntos. O valor vai de −1 a +1. <strong>Perto de +1:</strong> quando a nota de um tema sobe, a do outro também tende a subir. <strong>Perto de 0:</strong> os temas não parecem ter relação. <strong>Perto de −1:</strong> quando um sobe, o outro tende a cair.</p>
-          <p>O símbolo <strong>†</strong> marca as relações estatisticamente significativas: a chance de serem só coincidência é menor que <span data-numero="limiares.significancia" data-casas="2">0,05</span> (5 %), considerando quantas respostas entraram em cada par. <strong>Importante:</strong> correlação mostra que os temas andam juntos, mas não prova que um causa o outro — pode haver uma terceira causa por trás dos dois.</p>
-        </details>
-        <div class="grade grade--2">
-          <div class="cartao">
-            <h3 class="titulo-cartao">Matriz de correlações</h3>
-            <div class="tabela-rolagem" id="t-correlacoes"></div>
-            <ul class="legenda-correlacao">
-              <li><span class="amostra amostra--forte" aria-hidden="true"></span>0,70 ou mais — relação forte</li>
-              <li><span class="amostra amostra--moderada" aria-hidden="true"></span>0,50 a 0,69 — relação moderada</li>
-              <li><span class="amostra amostra--fraca" aria-hidden="true"></span>0,30 a 0,49 — relação fraca</li>
-              <li><span class="amostra amostra--desprezivel" aria-hidden="true"></span>0,00 a 0,29 — relação desprezível</li>
-              <li><span class="amostra amostra--negativa" aria-hidden="true"></span>Abaixo de 0 — relação negativa</li>
-            </ul>
-            <p class="grafico__nota">Faixas de leitura de Hinkle, Wiersma e Jurs (2003). Passe o mouse sobre uma célula para ver o número de respostas e o valor-p.</p>
-          </div>
-          <div class="destaques" id="destaques-correlacao"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 12 -->
-    <section class="secao" id="sec-incerteza" aria-labelledby="sec-incerteza-titulo">
-      <h2 class="secao__faixa" id="sec-incerteza-titulo"><span class="secao__numeral" aria-hidden="true">12</span><span class="secao__titulo">Incerteza e sobreposição de problemas</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p>O primeiro gráfico (<i lang="en">forest plot</i>) mostra, para cada prática de gestão de pessoas, a correlação estimada com a Identidade Organizacional — o ponto — e a faixa onde o valor real provavelmente está, com 95 % de confiança. Quanto mais estreita a faixa, mais precisa é a estimativa; faixas largas indicam que ainda há poucas respostas para ter certeza. Isso muda sozinho conforme a coleta avança.</p>
-          <p>O segundo gráfico (diagrama de Venn) mostra quantas pessoas estão em situação crítica (nota abaixo de <span data-numero="limiares.atencao" data-casas="1">2,5</span>) em dois temas ao mesmo tempo. O painel escolhe sozinho os dois temas com mais pessoas em situação crítica. A correlação analisa os <strong>temas</strong> (quando um sobe, o outro sobe?); o Venn analisa as <strong>pessoas</strong> (é o mesmo grupo insatisfeito nos dois temas, ou são pessoas diferentes?).</p>
-        </details>
-        <div class="grade grade--2">
-          <figure class="cartao grafico">
-            <figcaption class="grafico__titulo">Correlação com a Identidade: valor estimado e faixa de incerteza</figcaption>
-            <div class="grafico__area grafico__area--m"><canvas id="g-forest" role="img" aria-label="Correlação de cada prática com a identidade organizacional e intervalo de confiança"></canvas></div>
-            <p class="grafico__vazio" hidden></p>
-            <details class="tabela-dados"><summary><svg class="icone" aria-hidden="true"><use href="#i-tabela"/></svg>Ver dados em tabela</summary><div class="tabela-rolagem" id="t-forest"></div></details>
-          </figure>
-          <figure class="cartao grafico">
-            <figcaption class="grafico__titulo" id="titulo-venn">Quem está em situação crítica em mais de um tema?</figcaption>
-            <div class="grafico__area grafico__area--m venn" id="g-venn"></div>
-            <p class="grafico__vazio" hidden></p>
-            <p class="leitura leitura--pequena" id="leitura-venn" aria-live="polite"></p>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 13 -->
-    <section class="secao" id="sec-prioridades" aria-labelledby="sec-prioridades-titulo">
-      <h2 class="secao__faixa" id="sec-prioridades-titulo"><span class="secao__numeral" aria-hidden="true">13</span><span class="secao__titulo">Prioridades</span></h2>
-      <div class="secao__corpo">
-        <details class="como-ler" open>
-          <summary>Como ler</summary>
-          <p>A <strong>matriz de prioridade</strong> cruza duas perguntas ao mesmo tempo: “a nota deste tema está boa?” (eixo horizontal; a linha tracejada vertical é a meta, <span data-numero="limiares.meta" data-casas="1">3,5</span>) e “este tema anda junto com a identidade das pessoas com a instituição?” (eixo vertical; a linha tracejada horizontal marca a ligação alta, correlação de <span data-numero="limiares.correlacaoForte" data-casas="2">0,50</span> ou mais). Um tema no canto superior esquerdo — nota baixa, mas ligação alta com a identidade — é sempre a prioridade mais urgente, seja qual for o tema que ocupe essa posição hoje ou numa coleta futura.</p>
-          <p>O <strong>gráfico de dispersão</strong> detalha a relação mais forte encontrada, pessoa por pessoa: cada ponto é alguém que respondeu, e a linha contínua mostra a tendência geral. As linhas tracejadas marcam o ponto neutro (nota <span data-numero="limiares.neutro" data-casas="0">3</span>) nos dois eixos. Como as notas são médias de poucas perguntas, várias pessoas podem cair no mesmo lugar: pontos mais escuros indicam pessoas sobrepostas. O gráfico só aparece com pelo menos <span data-numero="privacidade.minimoIndividual">10</span> respostas no recorte, para proteger o anonimato.</p>
-        </details>
-        <div class="grade grade--2">
-          <figure class="cartao grafico">
-            <figcaption class="grafico__titulo">Matriz de prioridade: nota × ligação com a Identidade</figcaption>
-            <div class="grafico__area grafico__area--g"><canvas id="g-prioridade" role="img" aria-label="Matriz de prioridade"></canvas></div>
-            <p class="grafico__vazio" hidden></p>
-            <ul class="legenda-quadrantes">
-              <li class="quadrante quadrante--agir"><strong>Agir agora</strong> — abaixo da meta, ligação alta</li>
-              <li class="quadrante quadrante--forte"><strong>Ponto forte</strong> — meta atingida, ligação alta</li>
-              <li class="quadrante quadrante--observar"><strong>Observar</strong> — abaixo da meta, ligação baixa</li>
-              <li class="quadrante quadrante--manter"><strong>Manter</strong> — meta atingida, ligação baixa</li>
-            </ul>
-            <details class="tabela-dados"><summary><svg class="icone" aria-hidden="true"><use href="#i-tabela"/></svg>Ver dados em tabela</summary><div class="tabela-rolagem" id="t-prioridade"></div></details>
-          </figure>
-          <figure class="cartao grafico">
-            <figcaption class="grafico__titulo" id="titulo-dispersao">Relação mais forte com a Identidade, pessoa por pessoa</figcaption>
-            <div class="grafico__area grafico__area--g"><canvas id="g-dispersao" role="img" aria-label="Dispersão da relação mais forte com a identidade"></canvas></div>
-            <p class="grafico__vazio" hidden></p>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 14 -->
-    <section class="secao" id="sec-plano" aria-labelledby="sec-plano-titulo">
-      <h2 class="secao__faixa" id="sec-plano-titulo"><span class="secao__numeral" aria-hidden="true">14</span><span class="secao__titulo">Plano de ação sugerido</span></h2>
-      <div class="secao__corpo">
-        <div class="mensagem mensagem--informacao">
-          <svg class="icone mensagem__icone" aria-hidden="true"><use href="#i-info"/></svg>
-          <div class="mensagem__conteudo">
-            <p class="mensagem__titulo">Este quadro é diferente dos demais</p>
-            <p>Ele não mede nada: aplica uma regra fixa à matriz de prioridades para sugerir uma ordem de ação. Temas em “Agir agora” entram com prioridade máxima; em “Observar”, prioridade alta; em “Manter”, prioridade média; e “Pontos fortes” são consolidados ao longo de todo o período. Os meses contam a partir da aprovação do plano pelo Comando e são sugestões, não dados medidos. Como a matriz muda com as respostas, o plano também muda.</p>
-          </div>
-        </div>
-        <figure class="cartao grafico">
-          <figcaption class="grafico__titulo">Cronograma sugerido (meses após a aprovação)</figcaption>
-          <div class="grafico__area grafico__area--m"><canvas id="g-plano" role="img" aria-label="Cronograma sugerido do plano de ação"></canvas></div>
-          <p class="grafico__vazio" hidden></p>
-          <ul class="legenda-plano" id="legenda-plano" aria-label="Legenda das cores do cronograma"></ul>
-          <details class="tabela-dados"><summary><svg class="icone" aria-hidden="true"><use href="#i-tabela"/></svg>Ver dados em tabela</summary><div class="tabela-rolagem" id="t-plano"></div></details>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 15 -->
-    <section class="secao" id="sec-etapas" aria-labelledby="sec-etapas-titulo">
-      <h2 class="secao__faixa" id="sec-etapas-titulo"><span class="secao__numeral" aria-hidden="true">15</span><span class="secao__titulo">Próximas etapas da pesquisa</span></h2>
-      <div class="secao__corpo">
-        <p class="nota-explicativa">Também não é dado da planilha: é a proposta de coleta em três ondas (T1, T2, T3), recomendada na agenda de pesquisas futuras da dissertação, para verificar se o plano de ação muda as notas ao longo do tempo.</p>
-        <ol class="linha-tempo">
-          <li class="linha-tempo__etapa linha-tempo__etapa--atual">
-            <span class="linha-tempo__marco" aria-hidden="true">T1</span>
-            <p class="chip chip--primario">Etapa atual</p>
-            <h3 class="linha-tempo__titulo">Diagnóstico inicial</h3>
-            <p>Coleta em andamento. Este painel mostra os dados desta primeira onda — o marco zero para todas as comparações futuras.</p>
-          </li>
-          <li class="linha-tempo__etapa">
-            <span class="linha-tempo__marco" aria-hidden="true">T2</span>
-            <p class="chip chip--neutro">Planejada · +6 meses</p>
-            <h3 class="linha-tempo__titulo">Reavaliação intermediária</h3>
-            <p id="texto-t2">Nova rodada de coleta após o início das ações prioritárias indicadas na matriz, para verificar os primeiros sinais de mudança.</p>
-          </li>
-          <li class="linha-tempo__etapa">
-            <span class="linha-tempo__marco" aria-hidden="true">T3</span>
-            <p class="chip chip--neutro">Planejada · +12 meses</p>
-            <h3 class="linha-tempo__titulo">Avaliação de impacto</h3>
-            <p>Comparação completa T1 → T2 → T3. Base para a decisão do Comando sobre continuidade e expansão do plano.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 16 -->
-    <section class="secao" id="sec-metodo" aria-labelledby="sec-metodo-titulo">
-      <h2 class="secao__faixa" id="sec-metodo-titulo"><span class="secao__numeral" aria-hidden="true">16</span><span class="secao__titulo">Método da pesquisa</span></h2>
-      <div class="secao__corpo">
-        <div class="grade grade--3">
-          <div class="cartao texto-corrido">
-            <h3 class="sobretitulo">Instrumentos usados</h3>
-            <p><strong><i lang="en">public Human Resource Management Practices Scale</i> (<i lang="en">public</i> HRMPS)</strong>, de Demo, Costa e Coura (2024): 19 perguntas em 4 temas. Escala criada e validada para o serviço público brasileiro.</p>
-            <p><strong>Escala de Identidade Organizacional (EIO)</strong>, de Nascimento (2014): 6 perguntas. Mede o quanto a pessoa se sente parte da organização; foi desenvolvida em pesquisa sobre o serviço policial.</p>
-            <p>Todas as respostas vão de <strong>1 (Discordo totalmente)</strong> a <strong>5 (Concordo totalmente)</strong>. A nota de cada pessoa num tema é a média das perguntas que ela respondeu; a nota do tema é a média dessas notas.</p>
-          </div>
-          <div class="cartao texto-corrido">
-            <h3 class="sobretitulo">Qualidade das medidas</h3>
-            <p><strong>α de Cronbach</strong> mostra se as perguntas de um tema medem a mesma coisa. Valor mínimo aceito: <span data-numero="limiares.alfaMinimo" data-casas="2">0,70</span>; acima de 0,90 é excelente. O painel calcula o α ao vivo, com quem respondeu todas as perguntas do tema, e só o exibe a partir de <span data-numero="privacidade.minimoIndividual">10</span> respostas completas.</p>
-            <div class="tabela-rolagem" id="t-alfa"></div>
-          </div>
-          <div class="cartao texto-corrido">
-            <h3 class="sobretitulo">Amostra, ética e anonimato</h3>
-            <div id="texto-amostra"></div>
-            <p>Pesquisa aprovada pelo <span data-texto="pesquisa.comite">Comitê de Ética em Pesquisa em Ciências Humanas e Sociais da Universidade de Brasília</span>. Certificado de Apresentação para Apreciação Ética (CAAE) nº <span data-texto="pesquisa.caae">96439626.2.0000.5540</span>. Parecer nº <span data-texto="pesquisa.parecer">8.456.340</span>.</p>
-            <p>Só entram no painel as respostas de quem aceitou o Termo de Consentimento Livre e Esclarecido. A planilha lida pelo painel não tem nome, e-mail, data nem texto livre, e cada combinação de faixa etária, gênero, escolaridade e tempo de serviço reúne ao menos <span data-numero="privacidade.minimoGrupo">5</span> pessoas (k-anonimato). Na tela, recortes com menos de <span data-numero="privacidade.minimoGrupo">5</span> respostas não são exibidos, e os gráficos que mostram pessoas uma a uma exigem ao menos <span data-numero="privacidade.minimoIndividual">10</span>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </div>
-</main>
-
-<!-- gov.br DS v4 · Footer: minimapa e suporte institucional -->
-<footer class="rodape" id="rodape">
-  <div class="rodape__minimapa">
-    <div class="container rodape__grade">
-      <section aria-labelledby="rodape-organizacao">
-        <h2 class="rodape__titulo" id="rodape-organizacao">Organização pesquisada</h2>
-        <p><strong><span data-texto="instituicao.nome">Polícia Militar do Distrito Federal</span> (<span data-texto="instituicao.sigla">PMDF</span>)</strong></p>
-        <p>CNPJ: <span data-texto="instituicao.cnpj">08.942.610/0001-16</span></p>
-        <p id="rodape-endereco"></p>
-        <p data-texto="instituicao.subordinacao"></p>
-      </section>
-      <section aria-labelledby="rodape-apoio">
-        <h2 class="rodape__titulo" id="rodape-apoio">Instituições de apoio</h2>
-        <p><strong>Universidade de Brasília (UnB)</strong></p>
-        <p>Faculdade de Administração, Contabilidade, Economia e Gestão de Políticas Públicas (FACE)</p>
-        <p>Departamento de Administração (ADM)</p>
-        <p>Programa de Pós-Graduação em Administração Pública (PGAP)</p>
-        <p>Mestrado Profissional em Administração Pública (MPA)</p>
-      </section>
-      <section aria-labelledby="rodape-equipe">
-        <h2 class="rodape__titulo" id="rodape-equipe">Equipe e contato</h2>
-        <p><strong>Autor:</strong> <span data-texto="pesquisa.autor">Antonio Ordones Neto</span></p>
-        <p><strong>Orientador:</strong> <span data-texto="pesquisa.orientador">Professor Doutor Thiago Gomes Nascimento</span></p>
-        <p><a id="rodape-email" href="mailto:neto.antonio@aluno.unb.br">neto.antonio@aluno.unb.br</a></p>
-        <p><a id="rodape-telefone" href="tel:+5562981062212">+55&nbsp;(62)&nbsp;9&nbsp;8106&#8209;2212</a></p>
-        <p class="rodape__escalas"><strong>Escalas utilizadas:</strong><br><i lang="en">public Human Resource Management Practices Scale</i> (Demo e colaboradores, 2024)<br>Escala de Identidade Organizacional (Nascimento, 2014)</p>
-      </section>
-    </div>
-  </div>
-  <div class="rodape__suporte">
-    <div class="container">
-      <nav class="rodape__prateleira" aria-label="Informações institucionais">
-        <a data-doc="docs/metodologia.md" href="docs/metodologia.md">Metodologia</a>
-        <a data-doc="docs/privacidade-e-etica.md" href="docs/privacidade-e-etica.md">Privacidade e ética</a>
-        <a data-doc="docs/acessibilidade.md" href="docs/acessibilidade.md" id="acessibilidade">Acessibilidade</a>
-        <a data-doc="docs/uso-de-ia.md" href="docs/uso-de-ia.md">Integridade e uso de IA</a>
-        <a data-doc="LICENSE" href="LICENSE">Licença</a>
-        <a id="link-repositorio" href="#" hidden>Código-fonte <svg class="icone icone--p" aria-hidden="true"><use href="#i-externo"/></svg></a>
-      </nav>
-      <div class="rodape__identificacao">
-        <div class="licenca">
-          <p class="licenca__selos" aria-hidden="true"><span>CC</span><span>BY</span><span>NC</span><span>SA</span></p>
-          <p class="licenca__texto"><strong><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" rel="license">Licença <i lang="en">Creative Commons</i> BY-NC-SA 4.0</a></strong><br>Você pode usar e adaptar este painel, desde que: cite o autor (BY) · não use para fins comerciais (NC) · compartilhe com a mesma licença (SA)</p>
-        </div>
-        <div class="rodape__creditos">
-          <p>Certificado de Apresentação para Apreciação Ética (CAAE) nº <span data-texto="pesquisa.caae">96439626.2.0000.5540</span></p>
-          <p><span data-texto="pesquisa.comite">Comitê de Ética em Pesquisa em Ciências Humanas e Sociais da Universidade de Brasília</span> · Parecer nº <span data-texto="pesquisa.parecer">8.456.340</span></p>
-          <p>Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.0.0</span></p>
-          <p class="rodape__aviso">A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de Identidade Visual (Portaria PMDF nº 1.299/2022) e não está coberta pela licença acima. Painel desenvolvido com apoio de inteligência artificial generativa, conforme a declaração de integridade do repositório.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <a class="voltar-topo" href="#conteudo" aria-label="Voltar ao início do conteúdo"><svg class="icone" aria-hidden="true"><use href="#i-topo"/></svg></a>
-</footer>
-
-<noscript><p class="noscript">Este painel precisa de JavaScript para ler a planilha e calcular os resultados.</p></noscript>
-
-<script src="assets/vendor/chart.js-4.4.1/chart.umd.js"></script>
-<script src="assets/vendor/chartjs-chart-boxplot-4.4.5/index.umd.min.js"></script>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/instrumento.js"></script>
-<script src="assets/js/estatistica.js"></script>
-<script src="assets/js/dados.js"></script>
-<script src="assets/js/analise.js"></script>
-<script src="assets/js/formato.js"></script>
-<script src="assets/js/graficos.js"></script>
-<script src="assets/js/interface.js"></script>
-<script src="assets/js/app.js"></script>
-</body>
+    <script src="assets/vendor/chart.js-4.4.1/chart.umd.js"></script>
+    <script src="assets/vendor/chartjs-chart-boxplot-4.4.5/index.umd.min.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/instrumento.js"></script>
+    <script src="assets/js/estatistica.js"></script>
+    <script src="assets/js/dados.js"></script>
+    <script src="assets/js/analise.js"></script>
+    <script src="assets/js/formato.js"></script>
+    <script src="assets/js/graficos.js"></script>
+    <script src="assets/js/componentes.js"></script>
+    <script src="assets/js/interface.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
 </html>

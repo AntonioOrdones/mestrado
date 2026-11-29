@@ -1,6 +1,6 @@
 # ADR-0001 · Página estática, sem etapa de compilação
 
-- **Situação**: aceita
+- **Situação**: aceita, com a alteração do [ADR-0006](0006-ferramental-e-boas-praticas-do-govbr.md)
 - **Data**: 2026-11-27
 
 ## Contexto
@@ -13,7 +13,9 @@ O painel precisa funcionar no GitHub Pages, num servidor de intranet e até aber
 - Código dividido em módulos com responsabilidade única (`instrumento`, `estatistica`, `dados`, `analise`, `formato`, `graficos`, `interface`, `app`), carregados por `<script>` comum, na ordem de dependência.
 - Os módulos sem acesso à página usam o padrão UMD: no navegador viram objetos globais (`window.PainelEstatistica` etc.); no Node.js são carregados com `require`, o que permite testá-los com o executor nativo `node:test`, sem dependências.
 - Bibliotecas de terceiros copiadas para `assets/vendor/`, com a versão no nome da pasta e a licença ao lado.
-- Sintaxe compatível com ES5 nos módulos (exceto testes), para máxima compatibilidade.
+- ~~Sintaxe compatível com ES5 nos módulos~~ — substituída pelo ES6 do gov.br DS no [ADR-0006](0006-ferramental-e-boas-praticas-do-govbr.md).
+
+**Alteração (ADR-0006, versão 3.1.0):** os estilos passaram a ser escritos em Sass, com ferramental de qualidade do gov.br DS v4. A compilação existe só para quem desenvolve: o CSS compilado fica versionado, e a página continua abrindo sem instalar nada, direto do disco ou de qualquer servidor estático.
 
 ## Alternativas consideradas
 

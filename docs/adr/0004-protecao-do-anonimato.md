@@ -20,7 +20,7 @@ Além disso, foram identificados três vazamentos na própria tela:
 Um *script* do Google Apps Script, instalado na planilha privada, gera diariamente a planilha pública:
 
 | Regra | Implementação |
-|---|---|
+| --- | --- |
 | Minimização | Só colunas A a AE; a coluna de e-mail nunca é lida |
 | Consentimento | Linha sem aceite sai só com a coluna de consentimento |
 | Sem texto livre | Categorias agregadas (gênero, escolaridade); opções conhecidas (faixa etária, tempo); notas só da escala |
@@ -33,7 +33,7 @@ Um *script* do Google Apps Script, instalado na planilha privada, gera diariamen
 ### Camada 2 — tela (`assets/js/analise.js`, `graficos.js`, `interface.js`)
 
 | Regra | Limite padrão (`config.js`) |
-|---|---|
+| --- | --- |
 | Recorte exibido só com n ≥ k | `privacidade.minimoGrupo = 5` |
 | Visões que mostram pessoas uma a uma (dispersão, extremos do *box plot*, Venn, evolução, α) só com n ≥ m; os dados nem chegam a ser calculados abaixo disso | `privacidade.minimoIndividual = 10` |
 | Evolução das médias só nos pontos n, n − k, n − 2k…: entre dois pontos entram exatamente k pessoas | `privacidade.minimoGrupo = 5` |

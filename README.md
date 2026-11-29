@@ -5,7 +5,7 @@
 Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as notas de quatro práticas de gestão de pessoas e da identidade organizacional, com explicações para gestores não especialistas. É o Produto Técnico-Tecnológico da pesquisa de Mestrado Profissional em Administração Pública da Universidade de Brasília (PGAP/UnB).
 
 [![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
-![Versão 3.0.0](https://img.shields.io/badge/vers%C3%A3o-3.0.0-071d49.svg)
+![Versão 3.3.0](https://img.shields.io/badge/vers%C3%A3o-3.3.0-071d49.svg)
 ![WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-009966.svg)
 
 > **Antes de publicar com dados reais, leia a seção [Antes de publicar](#antes-de-publicar-lista-de-verificação).** Há pendências éticas e jurídicas que só o pesquisador responsável pode resolver.
@@ -37,7 +37,7 @@ Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as no
 Dezesseis seções, cada uma com um quadro **“Como ler”** escrito para quem não é da área e que continua válido à medida que os dados mudam:
 
 | Nº | Seção | O que responde |
-|---|---|---|
+| --- | --- | --- |
 | 01 | Resumo | Quantas respostas chegaram, qual tema vai melhor e qual vai pior |
 | 02 | Clima geral | Quanto das respostas é de concordância (termômetro e distribuição de 1 a 5) |
 | 03 | Evolução da coleta | Ritmo da coleta e estabilidade das médias |
@@ -81,7 +81,10 @@ Google Forms ──► planilha PRIVADA de respostas (com e-mail; nunca é publi
                index.html (página estática) ──► cálculos e gráficos no navegador
 ```
 
-- **Página estática, sem etapa de compilação**: HTML5, CSS e JavaScript puros. Abre direto do disco, no GitHub Pages ou em qualquer servidor da intranet.
+- **Página estática, sem etapa de compilação para executar**: HTML5, CSS e JavaScript (ES6). Os estilos são escritos em Sass, e o CSS compilado acompanha o repositório; a página abre direto do disco, no GitHub Pages ou em qualquer servidor da intranet.
+- **Boas práticas do gov.br DS**: código no padrão dos guias do Padrão Digital de Governo, conferido pelo mesmo ferramental da versão 4 (Biome, Prettier, stylelint, html-validate, markdownlint, cspell e axe-core). Ver [`docs/boas-praticas.md`](docs/boas-praticas.md).
+- **Fundamentos visuais do gov.br DS v4 com os valores da PMDF**: componentes só com *tokens* semânticos, Modo Contraste nas áreas escuras, estilos tipográficos, estados, elevação e movimento do gov.br com os valores da PMDF. Ver [`docs/fundamentos.md`](docs/fundamentos.md).
+- **Componentes no padrão do gov.br DS v4**: botão, mensagem, *tag*, cabeçalho, barra institucional, rodapé, atalhos, cartão, rótulo de campo e dica dos gráficos seguem as diretrizes da v4 e leem os *tokens* de componente oficiais, com os valores dos componentes da PMDF. Ver [`docs/componentes.md`](docs/componentes.md).
 - **Módulos testáveis** (`assets/js/`): os mesmos arquivos rodam no navegador e no Node.js, onde são conferidos contra NumPy e SciPy.
 - **Sem dependências externas em tempo de execução**: Chart.js, fontes e *tokens* do gov.br DS estão no próprio repositório, com versões fixas.
 - **Sem *cookies*, sem rastreamento e sem armazenamento local.** A única comunicação externa é a leitura da planilha pública.
@@ -90,7 +93,7 @@ Decisões de arquitetura registradas em [`docs/adr/`](docs/adr/README.md).
 
 ## Executar no seu computador
 
-Requisitos: um navegador atual. Para os testes, [Node.js](https://nodejs.org/) 22 ou superior.
+Requisitos: Chrome ou Edge 87+, Firefox 85+ ou Safari 15.4+ ([por quê](docs/boas-praticas.md#navegadores-suportados)). Para desenvolver, [Node.js](https://nodejs.org/) 22.12 ou superior.
 
 ```bash
 git clone https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO.git
@@ -103,8 +106,10 @@ cd NOME-DO-REPOSITORIO
 python3 -m http.server 8000
 #   acesse http://localhost:8000/?demo=1
 
-# Testes automáticos (sem instalar nada)
-npm test
+# Desenvolvimento: instala as ferramentas nas versões travadas e confere tudo
+npm ci
+npm run verificar      # lint, compilação do CSS, testes e acessibilidade
+npm run build:css      # depois de mudar os estilos em assets/scss/
 ```
 
 ## Usar com dados reais
@@ -120,7 +125,7 @@ Resumo (passo a passo completo em [`docs/configurar-planilha.md`](docs/configura
 
 ## Publicar no GitHub Pages
 
-Passo a passo em [`docs/publicar-no-github.md`](docs/publicar-no-github.md). O fluxo [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publica o site a cada envio para a ramificação `main`, e [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda os testes e a validação do HTML.
+Passo a passo em [`docs/publicar-no-github.md`](docs/publicar-no-github.md). O fluxo [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publica o site a cada envio para a ramificação `main`, e [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda o *lint*, confere o CSS compilado, executa os testes e a auditoria de acessibilidade.
 
 ## Estrutura do repositório
 
@@ -128,23 +133,30 @@ Passo a passo em [`docs/publicar-no-github.md`](docs/publicar-no-github.md). O f
 .
 ├── index.html                  página do painel (16 seções)
 ├── assets/
-│   ├── css/                    fontes.css · tema-pmdf.css (camada PMDF) · painel.css
+│   ├── scss/                   fontes Sass (Atomic Design): configuracoes · ferramentas · tema
+│   │                           base · templates · atomos · moleculas · organismos · utilitarios
+│   ├── css/                    painel.css e painel.min.css, compilados (npm run build:css)
 │   ├── js/                     config · instrumento · estatistica · dados · analise
-│   │                           formato · graficos · interface · app
+│   │                           formato · graficos · componentes · interface · app
 │   ├── fonts/                  Source Sans 3 e PT Sans Narrow (OFL), hospedadas aqui
 │   ├── img/                    marca oficial da PMDF (extraída do RIV) e ícones do site
-│   └── vendor/                 Chart.js 4.4.1, chartjs-chart-boxplot 4.4.5, tokens gov.br DS 4.0.0-next.39
+│   └── vendor/                 Chart.js 4.4.1, chartjs-chart-boxplot 4.4.5, tokens e Modo Contraste
+│                               do gov.br DS 4.0.0-next.39
 ├── dados/                      dados sintéticos de demonstração e modelo de colunas
 ├── ferramentas/
 │   ├── apps-script/            publicação da planilha pública anonimizada (Google Apps Script)
 │   ├── gerar_dados_sinteticos.py
 │   ├── gerar_referencias.py    valores de referência dos testes (NumPy/SciPy)
 │   ├── extrair_marca_riv.py    extração da marca oficial a partir do RIV
+│   ├── verificar-apps-script.mjs   lint do script do Apps Script com o Biome
 │   └── atualizar_tokens_govbr.sh
-├── tests/                      testes automáticos (node:test)
+├── tests/                      testes automáticos (node:test) e de acessibilidade (axe-core)
 ├── docs/                       metodologia, dados, configuração, privacidade, acessibilidade,
-│                               design system, marca, uso de IA, publicação e ADRs
+│                               design system, fundamentos visuais, componentes, boas práticas,
+│                               marca, uso de IA, publicação e ADRs
 ├── .github/                    integração contínua, GitHub Pages e modelos de contribuição
+├── biome.json · .prettierrc.yml · .stylelintrc.json · .htmlvalidate.json · cspell.json
+│   .markdownlint.yml · postcss.config.cjs · .browserslistrc · commitlint e lint-staged
 ├── CITATION.cff · CHANGELOG.md · CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md
 └── AVISOS-DE-TERCEIROS.md · LICENSE
 ```
@@ -173,19 +185,19 @@ A proteção acontece em duas camadas:
 
 ## Acessibilidade
 
-Meta: WCAG 2.2 nível AA, eMAG 3.1 e Lei Brasileira de Inclusão (Lei nº 13.146/2015, art. 63). Todo gráfico tem descrição textual e tabela de dados; a situação de cada tema aparece em texto, não só em cor; navegação completa por teclado; respeito a `prefers-reduced-motion`; versão para impressão. A auditoria automática com axe-core 4.14.1 não encontrou violações. Detalhes e limites em [`docs/acessibilidade.md`](docs/acessibilidade.md).
+Meta: WCAG 2.2 nível AA, eMAG 3.1 e Lei Brasileira de Inclusão (Lei nº 13.146/2015, art. 63). Todo gráfico tem descrição textual e tabela de dados; a situação de cada tema aparece em texto, não só em cor; navegação completa por teclado; respeito a `prefers-reduced-motion`; versão para impressão; atalhos de teclado do eMAG (1 conteúdo, 2 menu, 4 rodapé). A auditoria automática com axe-core (`npm run test:a11y`) não encontra violações. Detalhes e limites em [`docs/acessibilidade.md`](docs/acessibilidade.md).
 
 ## Identidade visual e padrões
 
-Ordem de precedência: (1) exigências legais e de acessibilidade; (2) identidade visual da PMDF — Regulamento de Identidade Visual (Portaria PMDF nº 1.299/2022) e PMDF Design System; (3) Padrão Digital de Governo, gov.br DS **v4** (estrutura e interação); (4) gov.br DS **v3**, só onde a v4 não tem orientação. Desvios e justificativas em [`docs/design-system.md`](docs/design-system.md); uso da marca em [`docs/marca-e-direitos.md`](docs/marca-e-direitos.md).
+Ordem de precedência: (1) exigências legais e de acessibilidade; (2) Padrão Digital de Governo como sistema-base — gov.br DS **v4** e, onde ela ainda não orienta, **v3**; (3) orientações da PMDF como camada de adaptação — Regulamento de Identidade Visual (Portaria PMDF nº 1.299/2022) e PMDF Design System para marca, cromia, tipografia, raios e elementos de identidade. Em marca, vale a PMDF; em estrutura, comportamento, acessibilidade e código, vale o gov.br; nos fundamentos visuais e nos componentes, o gov.br define os papéis e a PMDF dá os valores. Desvios e justificativas em [`docs/design-system.md`](docs/design-system.md), [`docs/fundamentos.md`](docs/fundamentos.md), [`docs/componentes.md`](docs/componentes.md) e [`docs/boas-praticas.md`](docs/boas-praticas.md); uso da marca em [`docs/marca-e-direitos.md`](docs/marca-e-direitos.md).
 
 ## Reprodutibilidade e testes
 
-- **Testes**: `npm test` (equivale a `node --test tests/*.test.mjs`) confere estatística, leitura da planilha, análise completa, formatação, integridade do HTML e o *script* de publicação.
+- **Testes**: `npm test` (equivale a `node --test tests/*.test.mjs`) confere estatística, leitura da planilha, análise completa, formatação, integridade do HTML, o *script* de publicação, as regras de boas práticas do gov.br DS que dá para verificar por programa, os fundamentos visuais (inclusive o contraste de 42 pares de cor, calculado a partir do tema) e os componentes (*tokens* de componente oficiais, valores da PMDF no tema e inventário). `npm run test:a11y` audita a página com axe-core em três estados.
 - **Referências independentes**: `python3 ferramentas/gerar_referencias.py` recalcula com NumPy e SciPy os valores esperados (`tests/referencias.json`). As médias, os desvios, os quartis, o α, as correlações, os valores-p e os intervalos coincidem com tolerância entre 10⁻¹² e 10⁻⁹.
 - **Dados sintéticos**: `python3 ferramentas/gerar_dados_sinteticos.py` regera `dados/` com semente fixa (2026).
 - **Versões fixas**: bibliotecas de terceiros copiadas para `assets/vendor/` com a versão no nome da pasta; nada é baixado de CDN.
-- **Validação**: `npm run validar` roda o html-validate; a integração contínua repete tudo a cada envio.
+- **Ferramentas com versões travadas**: `npm ci` instala exatamente as versões de `package-lock.json`; `npm run lint` roda Prettier, Biome, stylelint, html-validate, markdownlint e cspell. A integração contínua repete tudo a cada envio e confere se o CSS compilado corresponde aos fontes Sass.
 
 ## Integridade e uso de IA
 
@@ -193,13 +205,13 @@ O painel foi desenvolvido com apoio de inteligência artificial generativa. A de
 
 ## Como citar
 
-**ABNT (NBR 6023:2018)**
+### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.0.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: ENDEREÇO-DO-REPOSITÓRIO. Acesso em: dia mês ano.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.3.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: ENDEREÇO-DO-REPOSITÓRIO. Acesso em: dia mês ano.
 
-**APA (7ª ed.)**
+### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.0.0) [Software]. Universidade de Brasília. ENDEREÇO-DO-REPOSITÓRIO
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.3.0) [Software]. Universidade de Brasília. ENDEREÇO-DO-REPOSITÓRIO
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 
@@ -220,6 +232,7 @@ Itens que dependem do pesquisador e das instituições (fundamentos em [`docs/pr
 - [ ] **Marca**: confirme com o Centro de Comunicação Social da PMDF o uso da marca no painel (RIV, Portaria PMDF nº 1.299/2022).
 - [ ] **Repositório**: preencha `repositorio` em `config.js` e o endereço nas citações acima.
 - [ ] **Textos do instrumento**: confira se os itens em `assets/js/instrumento.js` são os mesmos do formulário aplicado.
+- [ ] **Verificação técnica**: rode `npm ci` e `npm run verificar` (ou confira o selo verde da integração contínua) depois de qualquer mudança.
 
 ## Créditos e contato
 

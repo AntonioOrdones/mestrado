@@ -1,0 +1,124 @@
+// Componentes: os componentes do painel que têm equivalente no gov.br DS v4 seguem a diretriz
+// e consomem os tokens de componente oficiais (--br-<componente>-*), com os valores da PMDF
+// pelo tema. Ver docs/componentes.md e docs/adr/0008-componentes-do-govbr.md.
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ler = (rel) => readFileSync(path.join(RAIZ, rel), 'utf8');
+const semComentarios = (fonte) => fonte.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+
+const html = ler('index.html');
+const css = ler('assets/css/painel.css');
+const tema = ler('assets/scss/tema/_tema-pmdf.scss');
+const doc = ler('docs/componentes.md');
+const VENDOR = 'assets/vendor/govbr-ds-tokens-4.0.0-next.39';
+const tokensGov = ler(`${VENDOR}/govbr-ds-tokens.css`) + ler(`${VENDOR}/govbr-ds-contraste.css`);
+const JS = readdirSync(path.join(RAIZ, 'assets/js'))
+  .filter((f) => f.endsWith('.js'))
+  .map((f) => ler(`assets/js/${f}`));
+
+const definidos = new Set([...`${tokensGov}\n${css}`.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+
+test('todo token usado no CSS compilado e nos scripts tem definição (sem nome digitado errado)', () => {
+  const usados = new Set([...css.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]));
+  for (const fonte of JS) for (const m of fonte.matchAll(/token\('(--[a-z0-9-]+)'\)/g)) usados.add(m[1]);
+  assert.ok(usados.size > 200, `${usados.size} tokens usados`);
+  const faltando = [...usados].filter((t) => !definidos.has(t)).sort();
+  assert.deepEqual(faltando, [], 'tokens usados sem definição');
+});
+
+// Componente do painel → componente do gov.br v4, prefixo dos tokens e uso mínimo
+const EQUIVALENTES = [
+  ['atomos/botao', 'Button', '--br-button-', 16],
+  ['moleculas/mensagem', 'Message', '--br-message-', 6],
+  ['atomos/chip', 'Tag', '--br-tag-', 2],
+  ['atomos/status', 'Header', '--br-header-', 4],
+  ['organismos/cabecalho', 'Header', '--br-header-', 6],
+  ['organismos/barra-institucional', 'Institutional Bar', '--br-institutional-bar-', 6],
+  ['organismos/rodape', 'Footer', '--br-footer-', 7],
+  ['organismos/atalhos', 'Skip Link', '--br-skip-link-', 3],
+  ['moleculas/cartao', 'Card', '--br-card-', 4],
+  ['atomos/campo', 'Form Label', '--br-form-label-', 1],
+];
+
+test('componentes com equivalente no gov.br v4 consomem os tokens de componente oficiais', () => {
+  for (const [pasta, nome, prefixo, minimo] of EQUIVALENTES) {
+    const fonte = ler(`assets/scss/${pasta}/_mixins.scss`);
+    const usados = new Set(semComentarios(fonte).match(new RegExp(`var\\(${prefixo}[a-z0-9-]+`, 'g')) || []);
+    assert.ok(usados.size >= minimo, `${pasta}: ${usados.size} tokens ${prefixo}* (mínimo ${minimo})`);
+    for (const u of usados)
+      assert.ok(definidos.has(u.slice(4)), `${pasta}: ${u.slice(4)} não existe nos tokens do gov.br`);
+    assert.match(
+      fonte,
+      new RegExp(`gov\\.br DS v4, ${nome}`),
+      `${pasta}: SassDoc cita o componente ${nome} do gov.br v4`,
+    );
+  }
+  const graficos = ler('assets/js/graficos.js');
+  assert.ok((graficos.match(/token\('--br-tooltip-[a-z0-9-]+'\)/g) || []).length >= 4, 'dica dos gráficos (Tooltip)');
+});
+
+test('Botão: cores, estados e foco só pelos tokens do componente, com versão de contraste', () => {
+  const fonte = semComentarios(ler('assets/scss/atomos/botao/_mixins.scss'));
+  assert.doesNotMatch(fonte, /var\(--br-state-/, 'o botão usa --br-button-*, não os tokens de estado diretamente');
+  assert.match(fonte, /\[data-contrast="enabled"\] &/, 'variante de contraste');
+  for (const t of ['background-contrast-primary', 'foreground-contrast-primary', 'focus-border-style-contrast'])
+    assert.match(fonte, new RegExp(`--br-button-(color-)?${t}`), t);
+  for (const enfase of ['primario', 'secundario', 'terciario', 'icone'])
+    assert.match(fonte, new RegExp(`&\\.${enfase}`), enfase);
+});
+
+test('tema: valores da PMDF nos tokens de componente do gov.br', () => {
+  for (const token of [
+    'br-button-rounder',
+    'br-button-color-background-main-secondary',
+    'br-button-color-foreground-main-secondary',
+    'br-button-border-style-main-secondary',
+    'br-message-global-rounder',
+    'br-tag-padding-default',
+    'br-tag-rounder-default',
+    'br-header-color-background-status',
+    'br-header-color-foreground-status',
+    'br-skip-link-color-scrim',
+    'br-tooltip-rounder',
+    'br-footer-font-style-identification',
+  ])
+    assert.match(tema, new RegExp(`--${token}:`), `--${token} no tema`);
+});
+
+test('ênfases secundária e terciária nas variantes "contorno" e "fantasma" da PMDF (borda de campo de 3:1)', () => {
+  assert.match(tema, /--br-button-color-background-main-secondary:\s*transparent;/);
+  assert.match(tema, /--br-button-border-style-main-secondary:[^;]*var\(--br-color-border-secondary\)/);
+  assert.match(tema, /--br-button-color-foreground-main-secondary:\s*var\(--br-color-foreground-main-primary\)/);
+  assert.match(tema, /--br-button-color-foreground-main-tertiary:\s*var\(--br-color-foreground-main-primary\)/);
+});
+
+test('o botão flutuante não cobre o fim da página nem o elemento em foco (WCAG 2.4.11)', () => {
+  assert.match(tema, /--pmdf-folga-flutuante:\s*calc\(var\(--pmdf-controle-altura-toque\)/);
+  assert.match(ler('assets/scss/base/_base.scss'), /scroll-padding-bottom:\s*var\(--pmdf-folga-flutuante\)/);
+  assert.match(
+    ler('assets/scss/organismos/rodape/_mixins.scss'),
+    /padding-block:\s*var\(--br-footer-density-support-spacious\)\s+var\(--pmdf-folga-flutuante\)/,
+  );
+  assert.match(ler('assets/scss/organismos/voltar-topo/_mixins.scss'), /bottom:\s*var\(--br-spacing-layout-2\)/);
+});
+
+test('nenhum código de componente da v3 nem fonte de ícones é carregado', () => {
+  for (const m of html.matchAll(/<(link|script)\b[^>]*(href|src)="([^"]+)"/g)) {
+    assert.doesNotMatch(m[3], /core(-base)?(\.min)?\.(css|js)$|font-?awesome|webcomponents/i, m[3]);
+  }
+  assert.doesNotMatch(html, /class="[^"]*\bbr-/, 'nenhuma classe br- (o painel não traz o código do gov.br)');
+});
+
+test('docs/componentes.md inventaria todos os componentes do painel', () => {
+  for (const camada of ['atomos', 'moleculas', 'organismos']) {
+    for (const nome of readdirSync(path.join(RAIZ, 'assets/scss', camada))) {
+      if (!statSync(path.join(RAIZ, 'assets/scss', camada, nome)).isDirectory()) continue;
+      assert.match(doc, new RegExp(`\`painel-${nome}\``), `componente ${camada}/${nome} no inventário`);
+    }
+  }
+});

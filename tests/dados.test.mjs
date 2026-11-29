@@ -1,8 +1,9 @@
 // Testes da leitura e interpretação da planilha (assets/js/dados.js).
-import { test } from 'node:test';
+
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { test } from 'node:test';
 
 const require = createRequire(import.meta.url);
 const Dados = require('../assets/js/dados.js');
@@ -11,7 +12,11 @@ const COLUNAS = { carimbo: 0, consentimento: 1, primeiroItem: 2, idade: 27, gene
 
 test('CSV: aspas, aspas duplicadas, vírgulas, CRLF, BOM e linhas vazias', () => {
   const texto = '﻿a,b,c\r\n"x, y","diz ""oi""",3\r\n\r\n,,\nfim,,\n';
-  assert.deepEqual(Dados.lerCSV(texto), [['a', 'b', 'c'], ['x, y', 'diz "oi"', '3'], ['fim', '', '']]);
+  assert.deepEqual(Dados.lerCSV(texto), [
+    ['a', 'b', 'c'],
+    ['x, y', 'diz "oi"', '3'],
+    ['fim', '', ''],
+  ]);
   assert.deepEqual(Dados.lerCSV(''), []);
 });
 
@@ -38,7 +43,10 @@ test('consentimento: só o aceite conta', () => {
 
 test('carimbo: formatos do Google Forms e do gviz', () => {
   const d1 = Dados.lerCarimbo('08/06/2026 14:20:05');
-  assert.deepEqual([d1.getFullYear(), d1.getMonth(), d1.getDate(), d1.getHours(), d1.getMinutes()], [2026, 5, 8, 14, 20]);
+  assert.deepEqual(
+    [d1.getFullYear(), d1.getMonth(), d1.getDate(), d1.getHours(), d1.getMinutes()],
+    [2026, 5, 8, 14, 20],
+  );
   const d2 = Dados.lerCarimbo('Date(2026,5,8,14,20,0)');
   assert.equal(d2.getMonth(), 5, 'mês do gviz começa em 0');
   const d3 = Dados.lerCarimbo('08/06/2026');
@@ -56,7 +64,10 @@ test('gênero e escolaridade são agregados (texto livre não é exibido)', () =
   assert.equal(Dados.normalizarEscolaridade('Ensino médio completo'), 'Até o ensino médio');
   assert.equal(Dados.normalizarEscolaridade('Ensino fundamental incompleto'), 'Até o ensino médio');
   assert.equal(Dados.normalizarEscolaridade('Ensino superior (graduação) incompleto'), 'Ensino superior');
-  assert.equal(Dados.normalizarEscolaridade('Pós-graduação (especialização, mestrado ou doutorado) completo'), 'Pós-graduação');
+  assert.equal(
+    Dados.normalizarEscolaridade('Pós-graduação (especialização, mestrado ou doutorado) completo'),
+    'Pós-graduação',
+  );
   assert.equal(Dados.normalizarEscolaridade('Mestrado'), 'Pós-graduação');
   assert.equal(Dados.normalizarEscolaridade('Outro curso'), 'Outra');
 });
@@ -65,7 +76,7 @@ test('categorias: ordem conhecida primeiro, depois pelo número do texto', () =>
   const ordem = Dados.ORDEM.tempo;
   assert.deepEqual(
     Dados.ordenarCategorias(['Mais de 5 anos', 'Até 6 meses', 'De 11 a 20 anos', 'De 6 a 10 anos'], ordem),
-    ['Até 6 meses', 'Mais de 5 anos', 'De 6 a 10 anos', 'De 11 a 20 anos']
+    ['Até 6 meses', 'Mais de 5 anos', 'De 6 a 10 anos', 'De 11 a 20 anos'],
   );
 });
 
@@ -83,9 +94,21 @@ test('consulta gviz pede só as colunas usadas (A até AE), nunca o e-mail (AF)'
 test('tabela do gviz: prefere Date(...) para datas e o valor formatado para o resto', () => {
   const linhas = Dados.tabelaGvizParaLinhas({
     cols: [{ label: 'Carimbo' }, { label: 'Item' }],
-    rows: [{ c: [{ v: 'Date(2026,5,8,14,20,0)', f: '6/8/2026 14:20:00' }, { v: 'Concordo', f: null }] }, { c: [null, { v: 4, f: '4' }] }]
+    rows: [
+      {
+        c: [
+          { v: 'Date(2026,5,8,14,20,0)', f: '6/8/2026 14:20:00' },
+          { v: 'Concordo', f: null },
+        ],
+      },
+      { c: [null, { v: 4, f: '4' }] },
+    ],
   });
-  assert.deepEqual(linhas, [['Carimbo', 'Item'], ['Date(2026,5,8,14,20,0)', 'Concordo'], ['', '4']]);
+  assert.deepEqual(linhas, [
+    ['Carimbo', 'Item'],
+    ['Date(2026,5,8,14,20,0)', 'Concordo'],
+    ['', '4'],
+  ]);
 });
 
 test('interpretação do arquivo de demonstração confere com a referência', () => {
@@ -108,14 +131,25 @@ test('assinatura muda quando os dados mudam', () => {
 });
 
 test('abas do script de publicação: "coleta" e "evolucao"', () => {
-  const coleta = Dados.interpretarColeta([['Dia', 'Novas respostas válidas', 'Total acumulado'], ['05/11/2026', '3', '3'], ['06/11/2026', '2', '5'], ['', '', '']]);
-  assert.deepEqual(coleta, [{ dia: '2026-11-05', novas: 3, total: 3 }, { dia: '2026-11-06', novas: 2, total: 5 }]);
+  const coleta = Dados.interpretarColeta([
+    ['Dia', 'Novas respostas válidas', 'Total acumulado'],
+    ['05/11/2026', '3', '3'],
+    ['06/11/2026', '2', '5'],
+    ['', '', ''],
+  ]);
+  assert.deepEqual(coleta, [
+    { dia: '2026-11-05', novas: 3, total: 3 },
+    { dia: '2026-11-06', novas: 2, total: 5 },
+  ]);
   assert.equal(Dados.interpretarColeta([['Carimbo de data/hora', 'x']]), null, 'aba com outro formato');
-  const evo = Dados.interpretarEvolucao([
-    ['Respostas acumuladas', 'TDE', 'REL', 'CDT', 'ACD', 'EIO'],
-    ['5', '3.2', '3,4', '2.9', '2.5', '4'],
-    ['10', '3.25', '3.5', '3', '2.6', '4.1']
-  ], ['TDE', 'REL', 'CDT', 'ACD', 'EIO']);
+  const evo = Dados.interpretarEvolucao(
+    [
+      ['Respostas acumuladas', 'TDE', 'REL', 'CDT', 'ACD', 'EIO'],
+      ['5', '3.2', '3,4', '2.9', '2.5', '4'],
+      ['10', '3.25', '3.5', '3', '2.6', '4.1'],
+    ],
+    ['TDE', 'REL', 'CDT', 'ACD', 'EIO'],
+  );
   assert.deepEqual(evo.pontos, [5, 10]);
   assert.equal(evo.passo, 5);
   assert.deepEqual(evo.medias.REL, [3.4, 3.5], 'aceita ponto ou vírgula decimal');

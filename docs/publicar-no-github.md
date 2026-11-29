@@ -16,7 +16,7 @@ Passo a passo para colocar o painel no GitHub e no ar pelo GitHub Pages. Não é
 ```bash
 git init
 git add .
-git commit -m "Painel People Analytics PMDF 3.0.0"
+git commit -m "feat: publica o painel People Analytics PMDF 3.3.0"
 git branch -M main
 git remote add origin https://github.com/SEU-USUARIO/painel-people-analytics-pmdf.git
 git push -u origin main
@@ -46,8 +46,9 @@ Atualize também o endereço nas citações do README e em `CITATION.cff` (campo
 
 O fluxo `.github/workflows/ci.yml` roda a cada envio e a cada *pull request*:
 
-- `node --test tests/*.test.mjs` — estatística, leitura de dados, análise, formatação, integridade do HTML e *script* de publicação;
-- `html-validate` — validação do HTML.
+- **Lint, compilação e testes**: `npm ci` (versões travadas), `npm run lint` (Prettier, Biome, stylelint, html-validate, markdownlint e cspell), recompilação do CSS com conferência de que o arquivo versionado está em dia e `npm test` (estatística, leitura de dados, análise, formatação, integridade do HTML, *script* de publicação e boas práticas do gov.br DS);
+- **Acessibilidade**: `npm run test:a11y` (axe-core em três estados da página);
+- **Mensagens de *commit***: nos *pull requests*, o commitlint confere o padrão do gov.br DS.
 
 Se algum teste falhar, o GitHub mostra um “X” vermelho no envio; clique para ver o motivo.
 
@@ -59,4 +60,4 @@ Se algum teste falhar, o GitHub mostra um “X” vermelho no envio; clique para
 
 ## 7. Versões
 
-Para marcar uma versão: atualize `versao` e `dataVersao` em `config.js`, `version` e `date-released` em `CITATION.cff` e o `CHANGELOG.md`; depois crie uma *tag* (`git tag v3.0.0 && git push --tags`) e uma *release* no GitHub. Para depósito com DOI, a integração do GitHub com o Zenodo arquiva cada *release*.
+Para marcar uma versão: atualize `versao` e `dataVersao` em `config.js`, a versão em `package.json` (`npm version 3.3.0 --no-git-tag-version`), `version` e `date-released` em `CITATION.cff`, o texto do rodapé em `index.html` e o `CHANGELOG.md` (um teste confere a coerência); depois crie uma *tag* (`git tag v3.3.0 && git push --tags`) e uma *release* no GitHub. Para depósito com DOI, a integração do GitHub com o Zenodo arquiva cada *release*.

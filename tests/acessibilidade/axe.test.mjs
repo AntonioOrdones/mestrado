@@ -1,0 +1,82 @@
+// Acessibilidade automática (axe-core, regras WCAG 2.0/2.1/2.2 A e AA e boas práticas),
+// como os testes "a11y" do gov.br DS v4. A avaliação manual continua necessária (eMAG):
+// ver docs/acessibilidade.md.
+//
+// Requer o Chrome do Puppeteer (npm ci baixa) ou PUPPETEER_EXECUTABLE_PATH apontando para
+// um Chromium instalado.
+import assert from 'node:assert/strict';
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import path from 'node:path';
+import { after, before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { AxePuppeteer } from '@axe-core/puppeteer';
+import puppeteer from 'puppeteer';
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const TIPOS = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.woff2': 'font/woff2',
+  '.csv': 'text/csv; charset=utf-8',
+};
+const REGRAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+
+let servidor;
+let navegador;
+let base;
+
+before(async () => {
+  servidor = createServer((req, res) => {
+    const caminho = decodeURIComponent(new URL(req.url, 'http://local').pathname);
+    const arquivo = path.join(RAIZ, caminho === '/' ? 'index.html' : caminho);
+    if (!arquivo.startsWith(RAIZ) || !existsSync(arquivo) || statSync(arquivo).isDirectory()) {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arquivo)] || 'application/octet-stream' });
+    createReadStream(arquivo).pipe(res);
+  });
+  await new Promise((resolver) => {
+    servidor.listen(0, '127.0.0.1', resolver);
+  });
+  base = `http://127.0.0.1:${servidor.address().port}/index.html`;
+  navegador = await puppeteer.launch({ args: ['--no-sandbox'] });
+});
+
+after(async () => {
+  if (navegador) await navegador.close();
+  if (servidor) servidor.close();
+});
+
+async function avaliar(consulta, largura, abrirDetalhes) {
+  const pagina = await navegador.newPage();
+  await pagina.setBypassCSP(true); // só para injetar o axe; a política da página fica valendo no uso real
+  await pagina.setViewport({ width: largura, height: 900 });
+  await pagina.goto(base + consulta, { waitUntil: 'networkidle0' });
+  await pagina.waitForFunction(() => !document.querySelector('.painel-status.carregando'));
+  if (abrirDetalhes) {
+    await pagina.evaluate(() => {
+      for (const d of document.querySelectorAll('details')) d.open = true;
+    });
+  }
+  const resultado = await new AxePuppeteer(pagina).withTags(REGRAS).analyze();
+  await pagina.close();
+  return resultado.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`);
+}
+
+test('demonstração em tela larga, com as tabelas abertas: nenhuma violação', async () => {
+  assert.deepEqual(await avaliar('?demo=1', 1440, true), []);
+});
+
+test('demonstração no celular (390 px): nenhuma violação', async () => {
+  assert.deepEqual(await avaliar('?demo=1', 390, true), []);
+});
+
+test('planilha não configurada: nenhuma violação', async () => {
+  assert.deepEqual(await avaliar('', 1440, false), []);
+});

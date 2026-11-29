@@ -11,7 +11,7 @@ Este documento explica que dados o painel usa, como o anonimato dos participante
 ## 2. Que dados circulam
 
 | Onde | Conteúdo | Quem acessa |
-|---|---|---|
+| --- | --- | --- |
 | Planilha de respostas do Google Forms | Carimbo de data e hora, consentimento, 25 respostas, perfil e, se o formulário coletar, e-mail | Só a equipe de pesquisa (planilha privada) |
 | Planilha pública (gerada pelo *script*) | Consentimento, 25 respostas e perfil generalizado, **sem e-mail, sem data, sem texto livre, em ordem embaralhada e com k-anonimato**; contagem diária e médias por bloco em abas separadas | Qualquer pessoa com o identificador |
 | Painel (navegador de quem acessa) | Os dados da planilha pública, só em memória, durante a visita | Quem abre o painel |
@@ -52,7 +52,7 @@ As respostas da pesquisa (percepções sobre práticas de gestão e identificaç
 A pergunta que orienta o desenho: **alguém que conhece um colega (sua idade, gênero, escolaridade, tempo de serviço e quando ele respondeu) consegue descobrir as respostas dele?**
 
 | Via de ataque | Proteção |
-|---|---|
+| --- | --- |
 | Baixar a planilha pública e procurar a combinação de perfil do colega | k-anonimato (k = 5): toda combinação publicada tem ao menos 5 pessoas; valores raros ficam em branco |
 | Usar a data ou a ordem da linha | Aba “respostas” sem data e em ordem embaralhada; contagem diária só em agregado |
 | Comparar duas versões da planilha publicada | Liberação em lotes de 5, nada antes de 20 respostas e supressão monotônica |

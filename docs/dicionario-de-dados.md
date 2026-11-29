@@ -5,7 +5,7 @@ Descrição das colunas que o painel lê, de como cada valor é interpretado e d
 ## Aba “respostas” (31 colunas, A a AE)
 
 | Coluna | Posição | Conteúdo | Tipo | Na planilha pública |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | A | 0 | Carimbo de data/hora do Google Forms | data e hora | **Vazia** (a data sai só em agregado, na aba “coleta”) |
 | B | 1 | Registro do consentimento (TCLE) | texto | “Li e concordo em participar da pesquisa” ou “Não concordo em participar da pesquisa” |
 | C–AA | 2–26 | 25 itens da escala (tabela abaixo) | texto da escala ou número de 1 a 5 | Texto padronizado da escala; vazio se a pessoa não respondeu |
@@ -20,7 +20,7 @@ Linhas de quem não consentiu saem com a coluna B preenchida e todas as demais v
 ## Itens (colunas C a AA)
 
 | Coluna | Código | Tema | Texto do item |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | C | TDE1 | TD&E | A organização oferece treinamentos adequados para o desenvolvimento das competências necessárias ao meu trabalho. |
 | D | TDE2 | TD&E | São fornecidas oportunidades de educação continuada para os colaboradores. |
 | E | TDE3 | TD&E | Os treinamentos disponibilizados contribuem para o meu crescimento profissional. |
@@ -52,7 +52,7 @@ Rótulos curtos usados nos gráficos (por exemplo, “Critérios claros de avali
 ## Valores aceitos na escala
 
 | Nota | Texto aceito (sem diferenciar maiúsculas, acentos e pontuação) |
-|---|---|
+| --- | --- |
 | 1 | Discordo totalmente |
 | 2 | Discordo |
 | 3 | Nem concordo, nem discordo |
@@ -64,7 +64,7 @@ Também são aceitos os números 1 a 5 e formatos como “4 - Concordo”. Qualq
 ## Categorias de perfil
 
 | Campo | Categorias exibidas | Regra de agregação |
-|---|---|---|
+| --- | --- | --- |
 | Faixa etária | De 18 a 24 anos; De 25 a 34 anos; De 35 a 44 anos; De 45 a 54 anos; 55 anos ou mais | Opções do formulário |
 | Gênero | Feminino; Masculino; Outro; Prefiro não informar | Qualquer texto livre vira “Outro” |
 | Escolaridade | Até o ensino médio; Ensino superior; Pós-graduação; Outra | Fundamental e médio são agregados; especialização, mestrado e doutorado viram “Pós-graduação” |
@@ -75,7 +75,7 @@ No painel, campos em branco aparecem como **“Sem informação”** (não respo
 ## Aba “coleta”
 
 | Coluna | Conteúdo |
-|---|---|
+| --- | --- |
 | A | Dia (dd/mm/aaaa) |
 | B | Novas respostas válidas liberadas naquele dia |
 | C | Total acumulado |
@@ -83,7 +83,7 @@ No painel, campos em branco aparecem como **“Sem informação”** (não respo
 ## Aba “evolucao”
 
 | Coluna | Conteúdo |
-|---|---|
+| --- | --- |
 | A | Respostas acumuladas no ponto (n, n − 5, n − 10, …) |
 | B–F | Média acumulada de TDE, REL, CDT, ACD e EIO naquele ponto |
 

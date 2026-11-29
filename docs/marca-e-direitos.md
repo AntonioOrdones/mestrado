@@ -5,7 +5,7 @@
 O painel exibe a **assinatura vertical oficial** da Polícia Militar do Distrito Federal (símbolo e logotipo), extraída em vetor do Regulamento de Identidade Visual (RIV, anexo único da Portaria PMDF nº 1.299/2022), sem redesenho e sem alteração de cores ou proporções. A decisão e o processo estão no [ADR-0005](adr/0005-marca-oficial-do-riv.md); o *script* de extração é [`ferramentas/extrair_marca_riv.py`](../ferramentas/extrair_marca_riv.py).
 
 | Regra do RIV | Como o painel atende |
-|---|---|
+| --- | --- |
 | 1.1 — usar os arquivos eletrônicos oficiais, preferencialmente a versão principal em cores sobre fundo branco, sem redesenhar | Marca extraída do próprio regulamento, em cores, sobre branco |
 | 1.2 — a assinatura vertical é prioritária | Usa a assinatura vertical |
 | 1.4 — redução mínima digital de 120 px (vertical) | Exibida com 120 px de altura; na barra institucional, onde ficaria menor, usa-se só o nome em texto |

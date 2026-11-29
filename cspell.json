@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en,pt-br",
+  "caseSensitive": false,
+  "dictionaries": ["companies", "css", "en_US", "html", "misc", "node", "pt-br", "softwareTerms", "typescript", "palavras-do-painel"],
+  "dictionaryDefinitions": [
+    {
+      "name": "palavras-do-painel",
+      "path": "./cspell-wordlist.txt",
+      "addWords": true
+    }
+  ],
+  "import": ["@cspell/dict-pt-br/cspell-ext.json"],
+  "files": ["**/*.{md,txt,js,mjs,cjs,gs,json,yml,yaml,scss,html,sh,py,cff}"],
+  "ignorePaths": [
+    "**/node_modules",
+    "**/_site",
+    "**/package-lock.json",
+    "assets/css",
+    "assets/vendor",
+    "assets/fonts",
+    "assets/img",
+    "dados",
+    "tests/referencias.json",
+    "LICENSE",
+    "cspell-wordlist.txt"
+  ],
+  "ignoreRegExpList": [
+    "/(```+)[\\s\\S]+?\\1/g",
+    "`([^`]*)`",
+    "https?://[^\\s)>\"']+",
+    "\\b[a-zA-Z0-9][a-zA-Z0-9-]*\\.[a-zA-Z]{2,}\\b",
+    "\\$[^\\s]+",
+    "\\b[0-9a-fA-F]{6}\\b",
+    "--[a-z0-9-]+"
+  ],
+  "languageSettings": [
+    {
+      "languageId": "markdown",
+      "ignoreRegExpList": ["/<\\/?[a-zA-Z][^>\\r\\n]*>/g"]
+    },
+    {
+      "languageId": "javascript,scss,css,python,shellscript",
+      "patterns": [{ "name": "comentarios", "pattern": "(?:\\/\\/.*|\\/\\*[\\s\\S]*?\\*\\/|#.*)" }],
+      "includeRegExpList": ["comentarios"]
+    }
+  ],
+  "overrides": [
+    {
+      "filename": "**/*.gs",
+      "languageId": "javascript"
+    }
+  ]
+}
