@@ -5,7 +5,7 @@
 Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as notas de quatro práticas de gestão de pessoas e da identidade organizacional, com explicações para gestores não especialistas. É o Produto Técnico-Tecnológico da pesquisa de Mestrado Profissional em Administração Pública da Universidade de Brasília (PGAP/UnB).
 
 [![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
-![Versão 3.4.0](https://img.shields.io/badge/vers%C3%A3o-3.4.0-071d49.svg)
+![Versão 3.5.0](https://img.shields.io/badge/vers%C3%A3o-3.5.0-071d49.svg)
 ![WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-009966.svg)
 
 > **Antes de publicar com dados reais, leia a seção [Antes de publicar](#antes-de-publicar-lista-de-verificação).** Há pendências éticas e jurídicas que só o pesquisador responsável pode resolver.
@@ -86,6 +86,8 @@ Google Forms ──► planilha PRIVADA de respostas (com e-mail; nunca é publi
 - **Fundamentos visuais do gov.br DS v4 com os valores da PMDF**: componentes só com *tokens* semânticos, Modo Contraste nas áreas escuras, estilos tipográficos, estados, elevação e movimento do gov.br com os valores da PMDF. Ver [`docs/fundamentos.md`](docs/fundamentos.md).
 - **Componentes no padrão do gov.br DS v4**: botão, mensagem, *tag*, cabeçalho, barra institucional, rodapé, atalhos, cartão, rótulo de campo e dica dos gráficos seguem as diretrizes da v4 e leem os *tokens* de componente oficiais, com os valores dos componentes da PMDF. Ver [`docs/componentes.md`](docs/componentes.md).
 - **Conferido com o gov.br DS 3.7.0**: fundamentos visuais e utilitários conferidos regra a regra; a leitura ao vivo pode ser pausada (WCAG 2.2.2), nenhuma animação se repete por 5 s ou mais e nenhuma informação depende do mouse. Ver [`docs/fundamentos.md`](docs/fundamentos.md#conferência-com-o-govbr-ds-370) e [`docs/utilitarios.md`](docs/utilitarios.md).
+- **Barra de acessibilidade do eMAG**: em todas as páginas, *link* para a [página de recursos de acessibilidade](acessibilidade.html) e botões de **alto contraste** (fundo preto, texto branco, *links* amarelos, 7:1) e **sem animações**; a escolha fica no endereço, sem nada gravado no navegador. Ver [ADR-0010](docs/adr/0010-barra-de-acessibilidade-alto-contraste-e-movimento.md).
+- **Padrões e *templates* do gov.br**: página de erro, trilha nas páginas auxiliares, estados sem dados que dizem o motivo, fonte dos dados em cada gráfico, sombra nas rolagens internas e conferência com o *template* de *dashboard*. Ver [`docs/padroes.md`](docs/padroes.md).
 - **Módulos testáveis** (`assets/js/`): os mesmos arquivos rodam no navegador e no Node.js, onde são conferidos contra NumPy e SciPy.
 - **Sem dependências externas em tempo de execução**: Chart.js, fontes e *tokens* do gov.br DS estão no próprio repositório, com versões fixas.
 - **Sem *cookies*, sem rastreamento e sem armazenamento local.** A única comunicação externa é a leitura da planilha pública.
@@ -133,6 +135,8 @@ Passo a passo em [`docs/publicar-no-github.md`](docs/publicar-no-github.md). O f
 ```text
 .
 ├── index.html                  página do painel (16 seções)
+├── acessibilidade.html         página de recursos de acessibilidade (eMAG 3.1, seção 4.5)
+├── 404.html                    página de erro (template Erro do gov.br DS)
 ├── assets/
 │   ├── scss/                   fontes Sass (Atomic Design): configuracoes · ferramentas · tema
 │   │                           base · templates · atomos · moleculas · organismos · utilitarios
@@ -153,8 +157,8 @@ Passo a passo em [`docs/publicar-no-github.md`](docs/publicar-no-github.md). O f
 │   └── atualizar_tokens_govbr.sh
 ├── tests/                      testes automáticos (node:test) e de acessibilidade (axe-core)
 ├── docs/                       metodologia, dados, configuração, privacidade, acessibilidade,
-│                               design system, fundamentos visuais, componentes, boas práticas,
-│                               marca, uso de IA, publicação e ADRs
+│                               design system, fundamentos visuais, componentes, padrões e
+│                               templates, boas práticas, marca, uso de IA, publicação e ADRs
 ├── .github/                    integração contínua, GitHub Pages e modelos de contribuição
 ├── biome.json · .prettierrc.yml · .stylelintrc.json · .htmlvalidate.json · cspell.json
 │   .markdownlint.yml · postcss.config.cjs · .browserslistrc · commitlint e lint-staged
@@ -186,7 +190,7 @@ A proteção acontece em duas camadas:
 
 ## Acessibilidade
 
-Meta: WCAG 2.2 nível AA, eMAG 3.1 e Lei Brasileira de Inclusão (Lei nº 13.146/2015, art. 63). Todo gráfico tem descrição textual e tabela de dados; a situação de cada tema aparece em texto, não só em cor; navegação completa por teclado; respeito a `prefers-reduced-motion`; versão para impressão; atalhos de teclado do eMAG (1 conteúdo, 2 menu, 4 rodapé). A auditoria automática com axe-core (`npm run test:a11y`) não encontra violações. Detalhes e limites em [`docs/acessibilidade.md`](docs/acessibilidade.md).
+Meta: WCAG 2.2 nível AA, eMAG 3.1 e Lei Brasileira de Inclusão (Lei nº 13.146/2015, art. 63). Todo gráfico tem descrição textual e tabela de dados; a situação de cada tema aparece em texto, não só em cor; navegação completa por teclado; barra de acessibilidade com alto contraste e controle de animações (além de `prefers-reduced-motion`); página de recursos de acessibilidade; versão para impressão; atalhos de teclado do eMAG (1 conteúdo, 2 menu, 4 rodapé). A auditoria automática com axe-core (`npm run test:a11y`) não encontra violações. Detalhes e limites em [`docs/acessibilidade.md`](docs/acessibilidade.md).
 
 ## Identidade visual e padrões
 
@@ -208,11 +212,11 @@ O painel foi desenvolvido com apoio de inteligência artificial generativa. A de
 
 ### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.4.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: ENDEREÇO-DO-REPOSITÓRIO. Acesso em: dia mês ano.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.5.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: ENDEREÇO-DO-REPOSITÓRIO. Acesso em: dia mês ano.
 
 ### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.4.0) [Software]. Universidade de Brasília. ENDEREÇO-DO-REPOSITÓRIO
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.5.0) [Software]. Universidade de Brasília. ENDEREÇO-DO-REPOSITÓRIO
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 

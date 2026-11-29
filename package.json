@@ -1,6 +1,6 @@
 {
   "name": "painel-people-analytics-pmdf",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "private": true,
   "description": "Painel People Analytics da PMDF: práticas de gestão de pessoas e identidade organizacional, calculadas ao vivo a partir de uma planilha anonimizada.",
   "license": "CC-BY-NC-SA-4.0",
@@ -22,7 +22,7 @@
     "lint:apps-script": "node ferramentas/verificar-apps-script.mjs",
     "lint:styles": "stylelint \"assets/scss/**/*.scss\"",
     "lint:styles:fix": "stylelint \"assets/scss/**/*.scss\" --fix",
-    "lint:html": "html-validate index.html",
+    "lint:html": "html-validate index.html acessibilidade.html 404.html",
     "lint:md": "markdownlint \"**/*.md\" --config .markdownlint.yml",
     "lint:md:fix": "markdownlint \"**/*.md\" --config .markdownlint.yml --fix",
     "lint:spell": "cspell --config cspell.json --no-progress",

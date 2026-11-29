@@ -3,7 +3,18 @@
   "version": "0.2",
   "language": "en,pt-br",
   "caseSensitive": false,
-  "dictionaries": ["companies", "css", "en_US", "html", "misc", "node", "pt-br", "softwareTerms", "typescript", "palavras-do-painel"],
+  "dictionaries": [
+    "companies",
+    "css",
+    "en_US",
+    "html",
+    "misc",
+    "node",
+    "pt-br",
+    "softwareTerms",
+    "typescript",
+    "palavras-do-painel"
+  ],
   "dictionaryDefinitions": [
     {
       "name": "palavras-do-painel",
@@ -42,7 +53,12 @@
     },
     {
       "languageId": "javascript,scss,css,python,shellscript",
-      "patterns": [{ "name": "comentarios", "pattern": "(?:\\/\\/.*|\\/\\*[\\s\\S]*?\\*\\/|#.*)" }],
+      "patterns": [
+        {
+          "name": "comentarios",
+          "pattern": "(?:\\/\\/.*|\\/\\*[\\s\\S]*?\\*\\/|#.*)"
+        }
+      ],
       "includeRegExpList": ["comentarios"]
     }
   ],

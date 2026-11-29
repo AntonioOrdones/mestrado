@@ -1,6 +1,8 @@
 # Palavras válidas do painel que os dicionários do cspell não conhecem:
 # nomes próprios, siglas, termos técnicos e identificadores de código (sem acento).
 acao
+Acessivel
+Animacao
 anonimização
 anpd
 artanh
@@ -22,6 +24,7 @@ comentarios
 conep
 configuracao
 configuracoes
+conteudo
 cpath
 cronbach
 datavisyn
@@ -50,6 +53,7 @@ jurs
 lanczos
 latanya
 lentz
+Lentz
 lgpd
 likert
 listwise
@@ -70,6 +74,7 @@ nygard
 opcoes
 operatorname
 ordones
+padrao
 pgap
 pierangela
 plone
@@ -82,8 +87,10 @@ rausp
 rawline
 recolhíveis
 recolhível
+regua
 reidentificar
 reidentificação
+repositorio
 rezende
 samarati
 secoes
@@ -98,6 +105,8 @@ tukey
 université
 venn
 versao
+VLibras
+widget
 wiersma
 yanan
 zenodo

@@ -2,6 +2,36 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [3.5.0] — 2026-11-29
+
+### Acrescentou
+
+- **Barra de acessibilidade do eMAG** (seção 4.3) em todas as páginas: *link* “Acessibilidade” com o símbolo de acessibilidade em destaque (Lei 13.146/2015, art. 63) e botões de alternância “Alto contraste” e “Sem animações” ([ADR-0010](docs/adr/0010-barra-de-acessibilidade-alto-contraste-e-movimento.md)).
+- **Alto contraste** (eMAG, seção 4.2): fundo preto, texto branco, *links* amarelos e sublinhados, ícones e contornos brancos e 7:1 ou mais, como camada de *tokens* do tema; os gráficos se redesenham nas cores do alto contraste, com os matizes de cada situação; a impressão continua no tema claro.
+- **Sem animações** na própria página (gov.br DS 3.7.0, Movimento), além da preferência de movimento reduzido do sistema. As duas escolhas ficam no endereço (`?contraste=alto`, `?movimento=reduzido`) e acompanham os *links*; nada é gravado no navegador.
+- **Página de recursos de acessibilidade** ([`acessibilidade.html`](acessibilidade.html), eMAG, seção 4.5): atalhos por navegador, alto contraste, animações, atualização automática, gráficos e tabelas, ampliação, Libras, testes feitos, limites e contato.
+- **Página de erro** ([`404.html`](404.html)) com a estrutura do *template* Erro do gov.br e a voz da PMDF; a publicação no GitHub Pages reescreve os caminhos dela a partir da raiz do *site*.
+- **Trilha de navegação** nas páginas auxiliares (gov.br DS 3.7.0 e PMDF DS, Breadcrumb), reduzida ao nível anterior no celular.
+- **Estados sem dados** com ícone, título e texto (PMDF DS, Estado), distinguindo carregando, sem respostas, sem resultado no recorte, oculto pelo anonimato, erro e fonte não configurada; os gráficos começam em “carregando”, nunca vazios antes da primeira leitura.
+- **Fonte dos dados** no rodapé de cada gráfico, com a hora da leitura (gov.br DS 3.7.0, Gráfico); títulos nos eixos da distribuição das respostas, da concordância e do perfil.
+- **Sombra nas rolagens internas** (gov.br DS 3.7.0, *Content overflow*): tabelas largas e menu de seções no celular mostram a sombra na borda que esconde conteúdo.
+- **Dica no botão “voltar ao início”** (gov.br DS v4, Tooltip; *template* de *dashboard*), no *hover* e no foco, dispensável com Esc.
+- Número da página na impressão (“Página n de N”), como no modelo de relatórios do gov.br.
+- Documentação: [`docs/padroes.md`](docs/padroes.md) (padrões, *templates*, escrita, *mobile* e conferência com o *template* de *dashboard*) e os ADRs [0010](docs/adr/0010-barra-de-acessibilidade-alto-contraste-e-movimento.md), [0011](docs/adr/0011-vlibras.md) e [0012](docs/adr/0012-templates-e-dashboard.md).
+- Testes: estrutura das três páginas (barra, cabeça e rodapé idênticos, versão, caminhos da página de erro), escrita (sem exclamação nem “clique aqui”), contraste do alto contraste (7:1), axe no alto contraste, sem animações e nas páginas novas, e os botões da barra.
+
+### Mudou
+
+- “Limpar filtros” com o ícone de borracha; “Como ler” com o ícone de ajuda; *link* da licença com ícone e aviso de outro *site*; UnB e WCAG como abreviaturas com o nome por extenso.
+- Escala divergente das respostas de 1 a 5 em *tokens* próprios (`--pmdf-grafico-divergente-*`), lidos pelo gráfico de distribuição.
+- O texto sobre a dispersão diz “pontos de cor mais intensa” (antes, “mais escuros”, que não vale no alto contraste).
+- Treze funções de análise, leitura de dados, estatística, interface e gráficos foram divididas em funções menores (nenhuma acima do limite de complexidade do Biome), com os resultados conferidos bit a bit antes e depois em todos os recortes da demonstração e em casos de borda.
+
+### Decidiu
+
+- **VLibras** pelo próprio usuário (extensão, programa ou aplicativo), sem o *widget* na página, que traria código de terceiros e coleta de métricas ([ADR-0011](docs/adr/0011-vlibras.md)).
+- Do *template* de *dashboard*, fica de fora a personalização de painéis (gestão, inclusão e exclusão de cartões), que pressupõe usuário identificado e gravação de preferências ([ADR-0012](docs/adr/0012-templates-e-dashboard.md)).
+
 ## [3.4.0] — 2026-11-29
 
 ### Mudou
