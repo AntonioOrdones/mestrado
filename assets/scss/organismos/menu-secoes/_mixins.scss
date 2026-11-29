@@ -48,9 +48,14 @@
 /// de 4 px na cor ativa (azul sobre o branco).
 /// @group 04
 @mixin menu-secoes-lista {
+  // Moldura da rolagem horizontal no celular (molécula rolagem): a sombra no lado com links
+  // escondidos avisa que a lista continua (gov.br DS 3.7.0, Content Overflow)
+  &-rolagem {
+    flex: 1 1 100%;
+  }
+
   &-lista {
     display: flex;
-    flex: 1 1 100%;
     gap: 0;
     overflow-x: auto;
     list-style: none;
