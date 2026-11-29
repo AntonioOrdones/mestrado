@@ -12,6 +12,7 @@
   padding: var(--br-spacing-adjust-2) var(--br-spacing-layout-2);
   color: var(--br-color-foreground-main-primary);
   background: var(--pmdf-estado-informacao-fundo);
+  border: var(--pmdf-contorno-separacao) solid var(--pmdf-estado-informacao-traco);
   border-radius: var(--pmdf-raio-controle);
 
   &:empty {
