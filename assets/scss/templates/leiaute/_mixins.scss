@@ -130,6 +130,18 @@
   .#{$prefixo}sobretitulo {
     margin-bottom: var(--br-spacing-adjust-2);
   }
+
+  // Listas do texto corrido (página de acessibilidade): marcador visível e respiro entre itens
+  ul,
+  ol {
+    margin: 0 0 var(--br-spacing-adjust-2);
+    padding-left: var(--br-spacing-layout-3);
+    line-height: 1.6;
+  }
+
+  li + li {
+    margin-top: var(--br-spacing-adjust-1);
+  }
 }
 
 /// Ajusta os tokens da tabela dentro do texto corrido (mobile first).
