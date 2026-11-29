@@ -1,0 +1,66 @@
+// Fontes hospedadas no próprio repositório (sem CDN: nenhum dado do visitante vai a
+// terceiros para carregar letras).
+// O RIV da PMDF (item 1.15) define a Myriad Pro, fonte proprietária licenciada à PMDF que
+// não pode ser publicada em repositório aberto. Por isso o painel declara "Myriad Pro"
+// primeiro (usada se estiver instalada no computador) e traz as substitutas livres
+// indicadas pelo PMDF Design System:
+//   - Source Sans 3 (Adobe, SIL OFL 1.1) para texto;
+//   - PT Sans Narrow (ParaType, SIL OFL 1.1) para títulos condensados.
+// Licenças em assets/fonts/<família>/OFL.txt. Subconjunto latino (fontsource).
+// Os caminhos são relativos ao CSS compilado (assets/css/).
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-600-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/source-sans-3/source-sans-3-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "PT Sans Narrow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/pt-sans-narrow/pt-sans-narrow-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "PT Sans Narrow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/pt-sans-narrow/pt-sans-narrow-latin-700-normal.woff2") format("woff2");
+}

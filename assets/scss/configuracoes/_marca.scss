@@ -1,0 +1,56 @@
+// Configurações da marca PMDF (camada de adaptação sobre o gov.br DS).
+
+/// Cromia institucional da PMDF: Regulamento de Identidade Visual (RIV 2022, Portaria PMDF
+/// nº 1.299/2022, itens 1.7 e 1.8) e tintas/inks do PMDF Design System v1.1.0, que garantem
+/// contraste WCAG. Única fonte de cores literais do painel: o tema (tema/_tema-pmdf.scss)
+/// transforma cada item em uma custom property --pmdf-<nome>.
+/// @group 01
+/// @type Map
+$pmdf-cores: (
+  // Pantone 2768 C · RGB 7 29 73 — cor primária; única que aparece sozinha
+  "azul": #071d49,
+  // hover da ação primária, sobretítulos
+  "azul-apoio": #1f3460,
+  // superfícies escuras (rodapé institucional)
+  "azul-escuro": #050f2b,
+  // fundo do numeral da faixa
+  "azul-80": #394a6d,
+  // referência em gráficos e marcas secundárias (4,4:1 sobre o branco: não é cor de texto)
+  "azul-60": #6b7893,
+  // marcadores secundários
+  "azul-40": #9da6b8,
+  // neutro em gráficos; bordas de destaque
+  "azul-20": #ced3dd,
+  // chip neutro, item ativo (limite de 10 % do RIV 1.8)
+  "azul-10": #e6e9ef,
+  // fundo da página e painéis de leitura
+  "azul-05": #f3f5f8,
+  // Pantone 2035 C — só acompanhando o azul; texto sobre ele é azul
+  "amarelo": #ffcd05,
+  "amarelo-10": #fffae6,
+  // amarelo escurecido para texto (≥ 4,5:1)
+  "amarelo-ink": #7a5a00,
+  // Pantone 7408 C — borda, ícone, marca gráfica; nunca texto pequeno
+  "vermelho": #ef3b39,
+  "vermelho-10": #fdebeb,
+  // vermelho escurecido para texto (5,6:1)
+  "vermelho-ink": #c62828,
+  // Pantone 7482 C — somente "concluído"/"meta atingida"
+  "verde": #009966,
+  "verde-10": #e6f5f0,
+  // verde escurecido para texto (≥ 4,5:1)
+  "verde-ink": #016e4a,
+  "branco": #ffffff,
+  // preto azulado de texto (14:1); preto puro só na impressão
+  "texto": #1c2230,
+  "texto-secundario": #5b6472,
+  "borda": #dde1e8,
+  // borda de campo: contraste 3:1 obrigatório
+  "borda-campo": #7c8aa0,
+  "texto-sobre-azul": #ced3dd
+);
+
+/// Ponto de quebra da marca: abaixo dele a faixa quadriculada some (PMDF DS, breakpoint-sm).
+/// @group 01
+/// @type Number
+$pmdf-quebra-quadriculado: 640px;

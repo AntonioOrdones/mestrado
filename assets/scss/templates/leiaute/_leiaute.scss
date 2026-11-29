@@ -1,0 +1,44 @@
+// Leiaute da página: contêiner, área de conteúdo, grades e blocos de texto.
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}container {
+  @include container-configs;
+}
+
+// Área de conteúdo principal
+.#{$prefixo}conteudo {
+  padding-block: var(--br-spacing-layout-3) var(--br-spacing-layout-6);
+}
+
+.#{$prefixo}grade {
+  @include grade-configs;
+}
+
+// Bloco de introdução ("Como ler este painel" e "O que este painel mede?")
+.#{$prefixo}intro {
+  margin-bottom: var(--br-spacing-layout-3);
+
+  &-bloco p {
+    max-width: var(--pmdf-medida-texto);
+  }
+}
+
+// Mensagens globais (planilha não configurada, demonstração, erro)
+.#{$prefixo}mensagens-globais:not(:empty) {
+  display: grid;
+  gap: var(--br-spacing-layout-2);
+  margin-bottom: var(--br-spacing-layout-3);
+}
+
+.#{$prefixo}texto-corrido {
+  @include texto-corrido-configs;
+}
+
+// Aviso para navegador sem JavaScript
+.#{$prefixo}noscript {
+  margin: var(--br-spacing-layout-3);
+  padding: var(--br-spacing-layout-2);
+  background: var(--pmdf-estado-alerta-fundo);
+  border-left: var(--br-surface-border-width-lg) solid var(--pmdf-estado-alerta-traco);
+}

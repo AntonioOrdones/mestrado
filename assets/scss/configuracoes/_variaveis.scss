@@ -1,0 +1,20 @@
+// Configurações de estrutura: prefixo das classes e pontos de quebra.
+
+/// Prefixo das classes do produto. Os componentes do gov.br DS usam "br-" e os do PMDF
+/// Design System usam "pmdf-"; os componentes próprios do painel usam "painel-", para não
+/// colidir com nenhum dos dois (gov.br DS, Construção de Componentes).
+/// @group 01
+/// @type String
+$prefixo: "painel-";
+
+/// Pontos de quebra do gov.br DS v4 (tokens --br-grid-breakpoint-*), em abordagem
+/// mobile first: cada valor é o início da faixa. Repetidos aqui porque media queries não
+/// aceitam custom properties; tests/scss.test.mjs confere que continuam iguais aos tokens.
+/// @group 01
+/// @type Map
+$pontos-de-quebra: (
+  "sm": 576px,
+  "md": 992px,
+  "lg": 1280px,
+  "xl": 1600px,
+);

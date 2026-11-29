@@ -1,0 +1,157 @@
+// Configurações de tipografia: os estilos tipográficos compostos do painel.
+
+/// Estilos tipográficos compostos. Seguem os estilos compostos do PMDF Design System
+/// (identidade: família, escala e caixa-alta da PMDF) no papel de "Estilos tipográficos" do
+/// gov.br DS v4 (um único conjunto de estilos, independente da grade). Cada texto do painel
+/// usa um destes estilos, e só eles.
+///
+/// O tema gera, para cada item, o token `--pmdf-estilo-<nome>` (peso, tamanho, entrelinha e
+/// família, para a propriedade `font`); o mixin `tipografia()` aplica o token e, quando o
+/// estilo pede, a caixa-alta com o rastreio próprio e os algarismos tabulares.
+///
+/// Chaves de cada estilo:
+/// - `peso`: sufixo de `--br-typography-font-weight-*` (regular, semi-bold, bold);
+/// - `tamanho`: sufixo de `--pmdf-fonte-tamanho-*` (escala da PMDF; nada fora dela);
+/// - `entrelinha`: número puro;
+/// - `familia` (opcional): `condensada` ou `mono`; sem ela, a família de texto;
+/// - `caixa-alta` (opcional): sufixo do rastreio `--pmdf-rastreio-*`. A PMDF só admite
+///   caixa-alta em faixa de seção, sobretítulo, rótulo de dado e chip;
+/// - `tabular` (opcional): algarismos de largura fixa, para números que se comparam.
+///
+/// Ordem: títulos (família condensada, RIV 1.15), rótulos em caixa-alta, texto e, por fim,
+/// os estilos que só dão valor aos estilos do gov.br sem uso direto nos componentes
+/// (subtítulos h4 a h6, legenda de formulário, apoio e meta).
+/// @group 01
+/// @type Map
+$estilos-tipograficos: (
+  "titulo-pagina": (
+    peso: "bold",
+    tamanho: "titulo-pagina",
+    entrelinha: 1.1,
+    familia: "condensada",
+  ),
+  "titulo-secao": (
+    peso: "bold",
+    tamanho: "2xl",
+    entrelinha: 1.1,
+    familia: "condensada",
+  ),
+  "titulo-cartao": (
+    peso: "bold",
+    tamanho: "xl",
+    entrelinha: 1.2,
+    familia: "condensada",
+  ),
+  "identificador": (
+    peso: "bold",
+    tamanho: "identificador",
+    entrelinha: 1.1,
+    familia: "condensada",
+    tabular: true,
+  ),
+  "numeral": (
+    peso: "bold",
+    tamanho: "xl",
+    entrelinha: 1,
+    familia: "condensada",
+    tabular: true,
+  ),
+  "numeral-pequeno": (
+    peso: "bold",
+    tamanho: "md",
+    entrelinha: 1,
+    familia: "condensada",
+    tabular: true,
+  ),
+  "faixa": (
+    peso: "bold",
+    tamanho: "lg",
+    entrelinha: 1.25,
+    caixa-alta: "faixa",
+  ),
+  "sobretitulo": (
+    peso: "semi-bold",
+    tamanho: "xs",
+    entrelinha: 1.35,
+    caixa-alta: "sobretitulo",
+  ),
+  "rotulo-dado": (
+    peso: "semi-bold",
+    tamanho: "xs",
+    entrelinha: 1.3,
+    caixa-alta: "rotulo",
+  ),
+  "chip": (
+    peso: "bold",
+    tamanho: "2xs",
+    entrelinha: 2,
+    caixa-alta: "chip",
+  ),
+  "corpo": (
+    peso: "regular",
+    tamanho: "lg",
+    entrelinha: 1.5,
+  ),
+  "rotulo-campo": (
+    peso: "semi-bold",
+    tamanho: "md",
+    entrelinha: 1.43,
+  ),
+  "botao": (
+    peso: "semi-bold",
+    tamanho: "md",
+    entrelinha: 1.2,
+  ),
+  "rotulo": (
+    peso: "semi-bold",
+    tamanho: "md",
+    entrelinha: 1.2,
+  ),
+  "meta-forte": (
+    peso: "semi-bold",
+    tamanho: "sm",
+    entrelinha: 1.3,
+  ),
+  "kpi": (
+    peso: "bold",
+    tamanho: "3xl",
+    entrelinha: 1.1,
+    tabular: true,
+  ),
+  "codigo": (
+    peso: "regular",
+    tamanho: "sm",
+    entrelinha: 1.5,
+    familia: "mono",
+  ),
+  "selo": (
+    peso: "bold",
+    tamanho: "2xs",
+    entrelinha: 1,
+  ),
+  "subtitulo-grande": (
+    peso: "semi-bold",
+    tamanho: "xl",
+    entrelinha: 1.25,
+  ),
+  "subtitulo": (
+    peso: "semi-bold",
+    tamanho: "lg",
+    entrelinha: 1.25,
+  ),
+  "subtitulo-pequeno": (
+    peso: "semi-bold",
+    tamanho: "base",
+    entrelinha: 1.25,
+  ),
+  "apoio": (
+    peso: "regular",
+    tamanho: "md",
+    entrelinha: 1.3,
+  ),
+  "meta": (
+    peso: "regular",
+    tamanho: "sm",
+    entrelinha: 1.3,
+  ),
+);

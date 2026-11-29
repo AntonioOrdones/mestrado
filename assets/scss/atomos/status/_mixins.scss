@@ -1,0 +1,74 @@
+@use "../../ferramentas" as *;
+
+/// Status do cabeçalho (gov.br DS v4, Header, elemento "Status"): situação da conexão com a
+/// planilha. Recuo, raio e cor do status de ambiente pelos tokens --br-header-*-status
+/// (demonstração e planilha não configurada usam o status de ambiente: amarelo com texto
+/// azul, na PMDF); carregando, ao vivo e erro usam os tons da função "Estado". Texto em
+/// 13 px (estilo "meta-forte"): os 10 px do gov.br ficam abaixo da escala da PMDF.
+/// @group 04
+@mixin status-configs {
+  @include status-tokens;
+  @include status-default;
+  @include status-estados;
+}
+
+/// @group 04
+@mixin status-tokens {
+  --painel-status-fundo: var(--pmdf-estado-informacao-fundo);
+  --painel-status-texto: var(--pmdf-estado-informacao-texto);
+  --painel-status-contorno: none;
+  --painel-status-ponto: var(--pmdf-cor-terciaria);
+  --painel-status-ponto-animacao: none;
+}
+
+/// @group 04
+@mixin status-default {
+  @include tipografia("meta-forte");
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--br-spacing-layout-1);
+  max-width: 100%;
+  margin: 0;
+  padding: var(--br-header-padding-status) var(--br-spacing-adjust-2);
+  color: var(--painel-status-texto);
+  background: var(--painel-status-fundo);
+  border-radius: var(--br-header-rounder-status);
+  box-shadow: var(--painel-status-contorno);
+
+  &-ponto {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--painel-status-ponto);
+    border-radius: var(--pmdf-raio-pilula);
+    animation: var(--painel-status-ponto-animacao);
+  }
+}
+
+/// O pulso do "carregando" é a única animação contínua do painel (PMDF: só o pulso de
+/// estado); some com o movimento reduzido.
+/// @group 04
+@mixin status-estados {
+  &.carregando {
+    --painel-status-ponto-animacao: painel-pulso 1.2s var(--pmdf-atenuacao-padrao) infinite;
+  }
+
+  &.ao-vivo {
+    --painel-status-ponto: var(--pmdf-estado-informacao-traco);
+  }
+
+  &.erro {
+    --painel-status-fundo: var(--pmdf-estado-erro-fundo);
+    --painel-status-texto: var(--pmdf-estado-erro-texto);
+    --painel-status-contorno: inset 0 0 0 var(--br-surface-border-width-sm) var(--pmdf-estado-erro-traco);
+    --painel-status-ponto: var(--pmdf-estado-erro-traco);
+  }
+
+  &.demonstracao,
+  &.nao-configurada {
+    --painel-status-fundo: var(--br-header-color-background-status);
+    --painel-status-texto: var(--br-header-color-foreground-status);
+    --painel-status-ponto: var(--br-header-color-foreground-status);
+  }
+}

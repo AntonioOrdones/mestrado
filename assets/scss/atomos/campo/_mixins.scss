@@ -1,0 +1,65 @@
+@use "../../ferramentas" as *;
+
+/// Campo de formulário: rótulo (gov.br DS v4, Form Label, tokens --br-form-label-*) e
+/// seleção nativa do sistema, a variante "nativo" do Select da PMDF, indicada para filtros
+/// densos e celular: o painel de opções próprio do Select do gov.br não é usado (o nativo
+/// já é acessível por teclado, leitor de tela e toque).
+/// @group 04
+@mixin campo-configs {
+  @include campo-tokens;
+  @include campo-default;
+  @include campo-select;
+  @include campo-responsivo;
+}
+
+/// @group 04
+@mixin campo-tokens {
+  --painel-campo-altura: var(--pmdf-controle-altura-toque);
+}
+
+/// @group 04
+@mixin campo-default {
+  display: flex;
+  flex-direction: column;
+  gap: var(--br-form-label-gap);
+
+  &-rotulo {
+    font: var(--br-typography-font-style-label);
+    color: var(--br-color-foreground-main-primary);
+  }
+}
+
+/// Seleção sem a aparência nativa, com seta da PMDF e borda de 3:1 (WCAG 1.4.11). A seta é
+/// um SVG embutido (data URI), que não aceita custom property: por isso a cor vem da
+/// cromia em tempo de compilação, pela função cor-pmdf().
+/// @group 04
+@mixin campo-select {
+  &-select {
+    min-height: var(--painel-campo-altura);
+    padding: var(--br-spacing-layout-1) var(--br-spacing-layout-4) var(--br-spacing-layout-1) var(--br-spacing-adjust-2);
+    color: var(--br-color-foreground-main-primary);
+    background: var(--br-color-background-main-primary) seta-para-baixo(cor-pmdf("azul")) no-repeat right
+      var(--br-spacing-adjust-2) center / var(--pmdf-icone-m);
+    border: var(--br-surface-border-width-sm) solid var(--br-color-border-secondary);
+    border-radius: var(--br-form-rounder-primary);
+    cursor: pointer;
+    appearance: none;
+
+    // Foco (PMDF DS, Campo): borda na cor primária e o anel de foco
+    &:focus-visible {
+      border-color: var(--br-state-interactive-color-main);
+      outline: var(--br-state-focus-border-style-main-low);
+      outline-offset: var(--br-state-focus-padding);
+    }
+
+    @include estado-desabilitado;
+  }
+}
+
+/// Mobile first: alvo de toque de 44 px no celular; 40 px a partir de telas pequenas.
+/// @group 04
+@mixin campo-responsivo {
+  @include a-partir-de("sm") {
+    --painel-campo-altura: var(--pmdf-controle-altura);
+  }
+}

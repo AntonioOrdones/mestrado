@@ -1,0 +1,89 @@
+@use "sass:map";
+@use "sass:meta";
+@use "sass:string";
+@use "../configuracoes" as *;
+
+/// Retorna uma cor da cromia da PMDF ($pmdf-cores). Use só onde uma custom property não
+/// funciona (por exemplo, dentro de um SVG em data URI).
+/// @group 02
+/// @param {String} $nome - Nome da cor no mapa $pmdf-cores
+/// @return {Color}
+@function cor-pmdf($nome) {
+  @if not map.has-key($pmdf-cores, $nome) {
+    @error "Cor desconhecida na cromia da PMDF: #{$nome}";
+  }
+
+  @return map.get($pmdf-cores, $nome);
+}
+
+/// Codifica uma cor hexadecimal para uso em data URI ("#" vira "%23").
+/// @group 02
+/// @param {Color} $cor - Cor em hexadecimal
+/// @return {String}
+@function cor-em-uri($cor) {
+  $texto: meta.inspect($cor);
+
+  @return "%23" + string.slice($texto, 2);
+}
+
+/// Ícone Lucide (licença ISC) em SVG embutido (data URI), na grade de 24 px com traço 2.
+/// @group 02
+/// @param {String} $caminho - Atributo d do traço, já codificado para URI
+/// @param {String} $traco - Cor do traço, já codificada para URI ("%23rrggbb" ou nome)
+/// @return {String} url() pronta para background-image ou mask-image
+@function icone-lucide($caminho, $traco) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#{$traco}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='#{$caminho}'/%3E%3C/svg%3E");
+}
+
+/// Seta para baixo (ícone Lucide chevron-down) na cor indicada, para o campo de seleção.
+/// @group 02
+/// @param {Color} $cor - Cor do traço
+/// @return {String} url() pronta para background-image
+@function seta-para-baixo($cor) {
+  @return icone-lucide("m6 9 6 6 6-6", cor-em-uri($cor));
+}
+
+/// Máscara da seta para baixo (ícone Lucide chevron-down): o desenho só recorta a forma, e a
+/// cor vem de background-color (por exemplo, currentcolor), o que funciona com qualquer tema.
+/// @group 02
+/// @return {String} url() pronta para mask-image
+@function mascara-seta-para-baixo() {
+  @return icone-lucide("m6 9 6 6 6-6", "black");
+}
+
+/// Retorna a definição de um estilo tipográfico ($estilos-tipograficos), com erro para nome
+/// desconhecido: nenhum texto do painel usa estilo fora da lista.
+/// @group 02
+/// @param {String} $nome - Nome do estilo
+/// @return {Map}
+@function estilo-tipografico($nome) {
+  @if not map.has-key($estilos-tipograficos, $nome) {
+    @error "Estilo tipográfico desconhecido: #{$nome}";
+  }
+
+  @return map.get($estilos-tipograficos, $nome);
+}
+
+/// Monta o valor da propriedade `font` de um estilo tipográfico, só com tokens: peso do
+/// gov.br DS, tamanho e família da PMDF.
+/// @group 02
+/// @param {String} $nome - Nome do estilo em $estilos-tipograficos
+/// @return {String} Valor para `font`
+@function fonte-composta($nome) {
+  $estilo: estilo-tipografico($nome);
+  $peso: map.get($estilo, "peso");
+  $tamanho: map.get($estilo, "tamanho");
+  $entrelinha: map.get($estilo, "entrelinha");
+  $familia: map.get($estilo, "familia");
+  $sufixo-familia: "";
+
+  @if $familia {
+    $sufixo-familia: "-#{$familia}";
+  }
+
+  $peso-css: "var(--br-typography-font-weight-#{$peso})";
+  $tamanho-css: "var(--pmdf-fonte-tamanho-#{$tamanho}) / #{$entrelinha}";
+  $familia-css: "var(--pmdf-fonte#{$sufixo-familia})";
+
+  @return string.unquote("#{$peso-css} #{$tamanho-css} #{$familia-css}");
+}

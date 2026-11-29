@@ -1,0 +1,8 @@
+@use "../configuracoes" as *;
+
+/// Letras gregas (α) não podem ir para caixa-alta: "Α" maiúsculo se confunde com "A".
+/// @group 03
+.#{$prefixo}sem-caixa {
+  letter-spacing: 0;
+  text-transform: none;
+}

@@ -1,0 +1,152 @@
+@use "../../configuracoes" as *;
+@use "../../ferramentas" as *;
+
+/// Contêiner centralizado (gov.br DS v4, Grid: contêiner fixo), com a largura útil máxima
+/// da PMDF (1440 px) e as margens laterais do gov.br na densidade espaçosa: 16 px no
+/// celular (= PMDF), 24 px a partir de 576 px (a medida de computador da PMDF, porque a tela
+/// pequena do gov.br vai até 991 px) e 40 px a partir de 992 px.
+/// @group 04
+@mixin container-configs {
+  @include container-tokens;
+  @include container-default;
+  @include container-responsivo;
+}
+
+/// @group 04
+@mixin container-tokens {
+  --painel-container-margem: var(--br-grid-margin-small-spacious);
+}
+
+/// @group 04
+@mixin container-default {
+  width: 100%;
+  max-width: var(--pmdf-container-maximo);
+  margin-inline: auto;
+  padding-inline: var(--painel-container-margem);
+}
+
+/// @group 04
+@mixin container-responsivo {
+  @include a-partir-de("sm") {
+    --painel-container-margem: var(--br-grid-margin-medium-compact);
+  }
+
+  @include a-partir-de("md") {
+    --painel-container-margem: var(--br-grid-margin-medium-spacious);
+  }
+
+  @include a-partir-de("lg") {
+    --painel-container-margem: var(--br-grid-margin-large-regular);
+  }
+}
+
+/// Grade de colunas iguais. Mobile first: uma coluna; as variações colunas-2 a colunas-5
+/// abrem colunas nos pontos de quebra do gov.br DS v4. Entre colunas, a medianiz do grid do
+/// gov.br na densidade da PMDF (16 px na tela pequena; 24 px na média e na grande, que no
+/// gov.br é a densidade compacta); entre linhas, o ritmo vertical de 24 px da PMDF.
+/// @group 04
+@mixin grade-configs {
+  @include grade-tokens;
+  @include grade-default;
+  @include grade-colunas;
+}
+
+/// @group 04
+@mixin grade-tokens {
+  --painel-grade-colunas: 1fr;
+  --painel-grade-linha: var(--br-spacing-layout-3);
+  --painel-grade-medianiz: var(--br-grid-gutter-small-regular);
+
+  @include a-partir-de("md") {
+    --painel-grade-medianiz: var(--br-grid-gutter-medium-regular);
+  }
+
+  @include a-partir-de("lg") {
+    --painel-grade-medianiz: var(--br-grid-gutter-large-compact);
+  }
+}
+
+/// @group 04
+@mixin grade-default {
+  display: grid;
+  grid-template-columns: var(--painel-grade-colunas);
+  gap: var(--painel-grade-linha) var(--painel-grade-medianiz);
+}
+
+/// @group 04
+@mixin grade-colunas {
+  &.colunas-2 {
+    @include a-partir-de("md") {
+      --painel-grade-colunas: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &.colunas-3 {
+    @include a-partir-de("md") {
+      --painel-grade-colunas: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &.colunas-4 {
+    @include a-partir-de("sm") {
+      --painel-grade-colunas: repeat(2, minmax(0, 1fr));
+    }
+
+    @include a-partir-de("lg") {
+      --painel-grade-colunas: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &.colunas-5 {
+    @include a-partir-de("sm") {
+      --painel-grade-colunas: repeat(2, minmax(0, 1fr));
+    }
+
+    @include a-partir-de("md") {
+      --painel-grade-colunas: repeat(3, minmax(0, 1fr));
+    }
+
+    @include a-partir-de("lg") {
+      --painel-grade-colunas: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+
+/// Texto corrido (seção Método): parágrafos com entrelinha maior e tabelas compactas.
+/// @group 04
+@mixin texto-corrido-configs {
+  @include texto-corrido-default;
+  @include texto-corrido-tabela;
+}
+
+/// @group 04
+@mixin texto-corrido-default {
+  // Entrelinha "relaxada" da PMDF (1,6), para leitura longa
+  p {
+    margin-bottom: var(--br-spacing-adjust-2);
+    line-height: 1.6;
+  }
+
+  .#{$prefixo}sobretitulo {
+    margin-bottom: var(--br-spacing-adjust-2);
+  }
+}
+
+/// Ajusta os tokens da tabela dentro do texto corrido (mobile first).
+/// @group 04
+@mixin texto-corrido-tabela {
+  .#{$prefixo}tabela {
+    --painel-tabela-fonte-tamanho: var(--pmdf-fonte-tamanho-sm);
+    --painel-tabela-celula-espaco: var(--br-spacing-layout-1) var(--br-spacing-adjust-1);
+    --painel-tabela-legenda-fonte-tamanho: var(--pmdf-fonte-tamanho-sm);
+    --painel-tabela-legenda-peso: var(--br-typography-font-weight-regular);
+    --painel-tabela-cabecalho-rastreio: var(--pmdf-rastreio-chip);
+
+    margin-top: var(--br-spacing-layout-1);
+
+    @include a-partir-de("sm") {
+      --painel-tabela-fonte-tamanho: var(--pmdf-fonte-tamanho-md);
+      --painel-tabela-cabecalho-rastreio: var(--pmdf-rastreio-rotulo);
+    }
+  }
+}

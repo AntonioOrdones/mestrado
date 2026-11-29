@@ -1,0 +1,19 @@
+// Tipografia institucional (PMDF): sobretítulo e títulos.
+@use "../../configuracoes" as *;
+@use "mixins" as *;
+
+.#{$prefixo}sobretitulo {
+  @include sobretitulo-default;
+}
+
+.#{$prefixo}titulo-pagina {
+  @include titulo-pagina-default;
+}
+
+.#{$prefixo}titulo-bloco {
+  @include titulo-bloco-default;
+}
+
+.#{$prefixo}titulo-cartao {
+  @include titulo-cartao-default;
+}

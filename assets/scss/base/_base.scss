@@ -1,0 +1,161 @@
+// Base do painel: reset mínimo para padronizar os navegadores (gov.br DS, "Reset CSS"),
+// estilos dos elementos HTML e estados de interação dos elementos nativos (gov.br DS v4,
+// núcleo "foundation" e "states"), só com tokens semânticos.
+@use "../ferramentas" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+
+  // A rolagem até um elemento em foco desconta o botão flutuante do canto inferior
+  scroll-padding-bottom: var(--pmdf-folga-flutuante);
+}
+
+body {
+  margin: 0;
+  font: var(--br-typography-font-style-paragraph);
+  font-variant-numeric: lining-nums;
+  color: var(--br-color-foreground-main-primary);
+  background: var(--br-color-background-main-secondary);
+}
+
+// Modo Contraste (gov.br DS v4): nas áreas de fundo escuro, o texto passa a usar o primeiro
+// plano trocado pelo arquivo de contraste (assets/vendor/.../govbr-ds-contraste.css).
+[data-contrast="enabled"] {
+  color: var(--br-color-foreground-main-primary);
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+p {
+  margin: 0 0 var(--br-spacing-layout-1);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Termos em inglês vão sempre em itálico (com lang="en", para a pronúncia correta no leitor de tela).
+i[lang="en"],
+em {
+  font-style: italic;
+}
+
+strong,
+b {
+  font-weight: var(--br-typography-font-weight-bold);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--br-state-interactive-color-main);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+// Estados dos links de texto (gov.br DS v4, Estado): hover por sobreposição, com a
+// duração e a atenuação da PMDF, e pressionado por sombra interna. Links com classe são
+// componentes e definem os próprios estados.
+a:not([class]) {
+  transition-timing-function: var(--br-state-hover-easing-out);
+  transition-duration: var(--br-state-hover-duration-out);
+  transition-property: background-color;
+
+  &:hover {
+    text-decoration-thickness: var(--br-surface-border-width-md);
+    background-color: var(--br-state-hover-color-interactive-fg-main);
+    transition-timing-function: var(--br-state-hover-easing-in-default);
+    transition-duration: var(--br-state-hover-duration-in-default);
+  }
+
+  &:active {
+    box-shadow: var(--br-state-pressed-shadow-style);
+  }
+}
+
+// Botões nativos (gov.br DS v4, Estado): cursor e desabilitado; os componentes de botão
+// acrescentam hover e pressionado.
+button {
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+
+  &:disabled {
+    opacity: var(--br-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+}
+
+// Foco visível (gov.br DS, estado "foco"), com o anel único da PMDF: azul sobre fundo claro
+// e, nas áreas de Modo Contraste, amarelo sobre o azul. Sem animação.
+:focus-visible {
+  outline: var(--br-state-focus-border-style-main-high);
+  outline-offset: var(--br-state-focus-padding);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+// Movimento reduzido: respeita a preferência do sistema (WCAG 2.3.3).
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@include impressao {
+  @page {
+    size: a4;
+    margin: 15mm 12mm;
+  }
+
+  body {
+    font-size: 11pt;
+    color: var(--pmdf-impressao-tinta);
+    background: var(--pmdf-impressao-papel);
+  }
+
+  a {
+    color: var(--pmdf-impressao-tinta);
+    text-decoration: none;
+  }
+}

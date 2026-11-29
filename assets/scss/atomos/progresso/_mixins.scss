@@ -1,0 +1,28 @@
+/// Barra de progresso fina (PMDF Design System, Progresso). A largura da barra interna é
+/// calculada pelo script a partir dos dados.
+/// @group 04
+@mixin progresso-configs {
+  @include progresso-tokens;
+  @include progresso-default;
+}
+
+/// @group 04
+@mixin progresso-tokens {
+  --painel-progresso-altura: 8px;
+}
+
+/// @group 04
+@mixin progresso-default {
+  height: var(--painel-progresso-altura);
+  margin-top: var(--br-spacing-adjust-1);
+  overflow: hidden;
+  background: var(--pmdf-superficie-destaque);
+  border-radius: var(--pmdf-raio-pilula);
+
+  &-barra {
+    width: 0;
+    height: 100%;
+    background: var(--pmdf-grafico-1);
+    border-radius: var(--pmdf-raio-pilula);
+  }
+}

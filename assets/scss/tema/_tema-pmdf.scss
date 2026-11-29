@@ -1,0 +1,361 @@
+// TEMA PMDF sobre os tokens do gov.br DS v4.
+
+// Princípio de adaptação (docs/adr/0007): o gov.br DS define os PAPÉIS — os tokens --br-* e
+// as regras de uso de cada fundamento — e este tema dá a cada papel o VALOR da PMDF quando a
+// PMDF tem orientação própria (RIV 2022 e PMDF Design System v1.1.0). Onde a PMDF é silente,
+// fica o valor do gov.br. A acessibilidade pode endurecer qualquer valor, nunca afrouxar.
+
+// Organização: 1) primitivos da PMDF; 2) um bloco por fundamento do gov.br DS v4 (Cor,
+// Tipografia, Espaçamento e grid, Elevação, Superfície, Movimento, Estado, Iconografia);
+// 3) ajustes de tokens de componentes do gov.br; 4) complemento do Modo Contraste;
+// 5) movimento reduzido. Matriz completa em docs/fundamentos.md.
+
+// Regra de uso: os componentes usam só tokens semânticos — as funções do gov.br (--br-*) e os
+// papéis complementares da PMDF definidos aqui (--pmdf-* sem nome de cor). Os primitivos de
+// cor (a cromia, --pmdf-azul, --pmdf-amarelo...) só aparecem neste arquivo.
+@use "../configuracoes" as *;
+@use "../ferramentas" as *;
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  // ==== 1. PRIMITIVOS DA PMDF ==========================================================
+
+  // Cromia institucional (RIV 1.7) e tintas/inks do PMDF Design System
+  @each $nome, $valor in $pmdf-cores {
+    --pmdf-#{$nome}: #{$valor};
+  }
+
+  // Famílias (RIV 1.15) e escala tipográfica do PMDF Design System
+  --pmdf-fonte: "Myriad Pro", "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --pmdf-fonte-condensada: "Myriad Pro Condensed", "PT Sans Narrow", "Arial Narrow", sans-serif;
+  --pmdf-fonte-mono: ui-monospace, "Cascadia Mono", consolas, "Liberation Mono", monospace;
+  --pmdf-fonte-tamanho-2xs: 0.6875rem; // 11 px: chip, selo
+  --pmdf-fonte-tamanho-xs: 0.75rem; // 12 px: sobretítulo, rótulo em caixa-alta
+  --pmdf-fonte-tamanho-sm: 0.8125rem; // 13 px: meta, status, créditos
+  --pmdf-fonte-tamanho-md: 0.875rem; // 14 px: rótulo de campo, botão, menu, legenda
+  --pmdf-fonte-tamanho-base: 0.9375rem; // 15 px: tabela, texto denso
+  --pmdf-fonte-tamanho-lg: 1rem; // 16 px: texto corrido (celular e computador); faixa
+  --pmdf-fonte-tamanho-xl: 1.125rem; // 18 px: título de cartão e de gráfico
+  --pmdf-fonte-tamanho-2xl: 1.375rem; // 22 px: título de bloco (condensada)
+  --pmdf-fonte-tamanho-identificador: 1.5rem; // 24 px: nome do produto no cabeçalho
+  --pmdf-fonte-tamanho-3xl: 1.75rem; // 28 px: valor de KPI
+  --pmdf-fonte-tamanho-4xl: 2.125rem; // 34 px: título de página (condensada)
+  --pmdf-fonte-tamanho-titulo-pagina: clamp(
+    var(--pmdf-fonte-tamanho-3xl),
+    1.35rem + 1.6vw,
+    var(--pmdf-fonte-tamanho-4xl)
+  );
+
+  // Rastreio dos estilos em caixa-alta (PMDF: sempre com o rastreio do estilo)
+  --pmdf-rastreio-faixa: 0.08em;
+  --pmdf-rastreio-sobretitulo: 0.3em;
+  --pmdf-rastreio-rotulo: 0.06em;
+  --pmdf-rastreio-chip: 0.04em;
+
+  // Sombras da PMDF: discretas, sem brilho e sem cor de marca (PMDF DS, Espaço e grade)
+  --pmdf-sombra-cartao: 0 1px 2px rgba(7, 29, 73, 0.06);
+  --pmdf-sombra-flutuante: 0 4px 16px rgba(7, 29, 73, 0.14);
+  --pmdf-sombra-gaveta: -8px 0 32px rgba(7, 29, 73, 0.2);
+  --pmdf-sombra-modal: 0 24px 64px rgba(7, 29, 73, 0.35);
+
+  // Véu atrás de modal, gaveta e atalhos (PMDF DS: azul a 55 %)
+  --pmdf-veu: rgba(7, 29, 73, 0.55);
+
+  // Contorno de botão sobre a faixa azul (PMDF DS: branco a 35 %)
+  --pmdf-contorno-sobre-azul: rgba(255, 255, 255, 0.35);
+
+  // Movimento da PMDF ("movimento informa, não decora"; nada de elástico ou salto)
+  --pmdf-duracao-rapida: 120ms; // hover, foco, troca de cor
+  --pmdf-duracao-base: 200ms; // menu, dica, aba
+  --pmdf-duracao-lenta: 300ms; // gaveta, modal; desenho dos gráficos
+  --pmdf-atenuacao-padrao: cubic-bezier(0.2, 0, 0, 1);
+  --pmdf-atenuacao-entrada: cubic-bezier(0, 0, 0.2, 1);
+  --pmdf-atenuacao-saida: cubic-bezier(0.4, 0, 1, 1);
+
+  // ==== 2. COR — funções do gov.br DS v4 com a cromia da PMDF =========================
+
+  // Primeiro Plano e Fundo: "principal" (fundo claro) e "contraste" (fundo escuro)
+  --br-color-foreground-main-primary: var(--pmdf-texto);
+  --br-color-foreground-main-secondary: var(--pmdf-texto-secundario);
+  --br-color-foreground-contrast-primary: var(--pmdf-branco);
+  --br-color-foreground-contrast-secondary: var(--pmdf-texto-sobre-azul);
+  --br-color-background-main-primary: var(--pmdf-branco);
+  --br-color-background-main-secondary: var(--pmdf-azul-05);
+  --br-color-background-contrast-primary: var(--pmdf-azul);
+  --br-color-background-contrast-secondary: var(--pmdf-azul-escuro);
+
+  // Borda: divisória (decorativa) e borda de campo (3:1 obrigatório, WCAG 1.4.11)
+  --br-color-border-primary: var(--pmdf-borda);
+  --br-color-border-secondary: var(--pmdf-borda-campo);
+
+  // Papéis complementares da PMDF, onde o gov.br não tem função própria
+  --pmdf-cor-titulo: var(--pmdf-azul); // PMDF "primary": títulos e marcas de destaque
+  --pmdf-cor-apoio: var(--pmdf-azul-apoio); // PMDF "accent-foreground": sobretítulos, rótulos
+  --pmdf-cor-terciaria: var(--pmdf-azul-60); // marcas secundárias (4,4:1: nunca texto pequeno)
+  --pmdf-superficie-destaque: var(--pmdf-azul-10); // PMDF "accent": item ativo, trilho, chip neutro
+  --pmdf-destaque: var(--pmdf-amarelo); // destaque sobre o azul: foco, item ativo, tecla de atalho
+  --pmdf-destaque-texto: var(--pmdf-azul); // texto sobre o amarelo
+  --pmdf-numeral-fundo: var(--pmdf-azul-80); // numeral da faixa de seção e das etapas (PMDF DS, Cor)
+  --pmdf-borda-destaque: var(--pmdf-azul-20); // borda de destaque e marcador neutro
+  --pmdf-borda-contraste: rgba(255, 255, 255, 0.15); // divisória sobre fundo escuro
+
+  // Estado (função "Estado" do gov.br: erro, alerta, sucesso) com os tons da PMDF. Cada
+  // estado tem fundo suave, traço (borda, ícone e marca, na cor pura do RIV, com 3:1 — exceto
+  // o amarelo, que nunca é a única marca de um estado) e texto (ink, 4,5:1). A PMDF acrescenta
+  // "informação" (o gov.br v4 usa a cor padrão do elemento).
+  --br-state-error-color-default: var(--pmdf-vermelho-ink);
+  --br-state-error-color-foreground: var(--pmdf-branco);
+  --br-state-alert-color-default: var(--pmdf-amarelo);
+  --br-state-alert-color-foreground: var(--pmdf-azul);
+  --br-state-success-color-default: var(--pmdf-verde);
+  --br-state-success-color-foreground: var(--pmdf-branco);
+  --pmdf-estado-erro-fundo: var(--pmdf-vermelho-10);
+  --pmdf-estado-erro-traco: var(--pmdf-vermelho);
+  --pmdf-estado-erro-texto: var(--br-state-error-color-default);
+  --pmdf-estado-alerta-fundo: var(--pmdf-amarelo-10);
+  --pmdf-estado-alerta-traco: var(--br-state-alert-color-default);
+  --pmdf-estado-alerta-texto: var(--pmdf-amarelo-ink);
+  --pmdf-estado-sucesso-fundo: var(--pmdf-verde-10);
+  --pmdf-estado-sucesso-traco: var(--br-state-success-color-default);
+  --pmdf-estado-sucesso-texto: var(--pmdf-verde-ink);
+  --pmdf-estado-informacao-fundo: var(--pmdf-azul-10);
+  --pmdf-estado-informacao-traco: var(--pmdf-azul);
+  --pmdf-estado-informacao-texto: var(--pmdf-azul-apoio);
+
+  // Gráficos (PMDF DS, "Gráficos e mapas"): paleta categórica de ordem fixa e escala
+  // sequencial do azul. A semântica vence a ordem: verde = concluído/meta, amarelo =
+  // atenção (sempre com contorno azul), vermelho = crítico, azul = medida, azul-60 = referência.
+  --pmdf-grafico-1: var(--pmdf-azul);
+  --pmdf-grafico-2: var(--pmdf-verde);
+  --pmdf-grafico-3: var(--pmdf-amarelo);
+  --pmdf-grafico-4: var(--pmdf-vermelho);
+  --pmdf-grafico-5: var(--pmdf-azul-60);
+  --pmdf-grafico-6: var(--pmdf-azul-20);
+  --pmdf-grafico-sequencial-1: var(--pmdf-azul-10);
+  --pmdf-grafico-sequencial-2: var(--pmdf-azul-20);
+  --pmdf-grafico-sequencial-3: var(--pmdf-azul-40);
+  --pmdf-grafico-sequencial-4: var(--pmdf-azul-60);
+  --pmdf-grafico-sequencial-5: var(--pmdf-azul-80);
+  --pmdf-grafico-sequencial-6: var(--pmdf-azul);
+
+  // Impressão (PMDF, modo "print"): papel branco e tinta preta
+  --pmdf-impressao-papel: #ffffff;
+  --pmdf-impressao-tinta: #000000;
+
+  // ==== 3. TIPOGRAFIA — estilos compostos da PMDF no papel dos estilos do gov.br =======
+
+  // Um token por estilo (configuracoes/_tipografia.scss); aplicados pelo mixin tipografia()
+  @each $nome, $estilo in $estilos-tipograficos {
+    --pmdf-estilo-#{$nome}: #{fonte-composta($nome)};
+  }
+
+  // Famílias do gov.br trocadas pelas da PMDF (RIV 1.15), em todos os estilos do gov.br
+  --br-typography-font-family-primary: var(--pmdf-fonte);
+  --br-typography-font-family-secondary: var(--pmdf-fonte-mono);
+
+  // Estilos tipográficos do gov.br DS v4 com os valores da PMDF (nada fora da escala)
+  --br-typography-font-style-default: var(--pmdf-estilo-corpo);
+  --br-typography-font-style-paragraph: var(--pmdf-estilo-corpo);
+  --br-typography-font-style-heading1: var(--pmdf-estilo-titulo-pagina);
+  --br-typography-font-style-heading2: var(--pmdf-estilo-titulo-secao);
+  --br-typography-font-style-heading3: var(--pmdf-estilo-titulo-cartao);
+  --br-typography-font-style-heading4: var(--pmdf-estilo-subtitulo-grande);
+  --br-typography-font-style-heading5: var(--pmdf-estilo-subtitulo);
+  --br-typography-font-style-heading6: var(--pmdf-estilo-subtitulo-pequeno);
+  --br-typography-font-style-label: var(--pmdf-estilo-rotulo-campo);
+  --br-typography-font-style-legend: var(--pmdf-estilo-subtitulo-grande);
+  --br-typography-font-style-input: var(--pmdf-estilo-corpo);
+  --br-typography-font-style-placeholder: italic var(--pmdf-estilo-corpo);
+  --br-typography-font-style-code: var(--pmdf-estilo-codigo);
+  --br-header-font-style-subtitle: var(--pmdf-estilo-apoio);
+  --br-institutional-bar-font-style-secondary: var(--pmdf-estilo-meta);
+  --br-footer-font-style-identification: var(--pmdf-estilo-meta);
+  --br-tooltip-font-style: var(--pmdf-estilo-meta);
+
+  // ==== 4. ESPAÇAMENTO E GRID ===========================================================
+  // Espaçamento: escalas do gov.br (--br-spacing-layout-* e --br-spacing-adjust-*), sem
+  // ajuste (são múltiplos de 4 px, compatíveis com a escala da PMDF).
+  // Grid: pontos de quebra, margens e medianizes do gov.br; a PMDF define a largura útil
+  // máxima e a densidade (medianiz de 16 px no celular e de 24 px no computador).
+  --pmdf-espaco-minimo: 2px; // PMDF space-0-5 (a escala do gov.br começa em 4 px)
+  --pmdf-container-maximo: 1440px;
+  --pmdf-medida-texto: 75ch;
+  --pmdf-medida-mensagem: 90ch;
+  --pmdf-medida-nota: 95ch;
+
+  // Folga do botão flutuante no canto inferior (44 px de altura, 16 px de margem e 16 px de
+  // respiro): o fim da página e a rolagem até um elemento em foco reservam essa faixa, para
+  // que o botão não cubra conteúdo (WCAG 2.4.11, foco não encoberto)
+  --pmdf-folga-flutuante: calc(var(--pmdf-controle-altura-toque) + var(--br-spacing-layout-2) * 2);
+
+  // ==== 5. ELEVAÇÃO — níveis do gov.br com as sombras da PMDF ==========================
+  // Nível 0: plano. 1: cartão em repouso e menu fixo. 2: elemento flutuante (botão
+  // flutuante, dica). 3: gaveta. 4: modal e atalhos (acima de tudo). Sem sombra no papel.
+  --br-elevation-shadow-style-level1: var(--pmdf-sombra-cartao);
+  --br-elevation-shadow-style-level2: var(--pmdf-sombra-flutuante);
+  --br-elevation-shadow-style-level3: var(--pmdf-sombra-gaveta);
+  --br-elevation-shadow-style-level4: var(--pmdf-sombra-modal);
+
+  // Camadas (z-index) da PMDF; o gov.br não define camadas
+  --pmdf-camada-fixa: 10; // menu de seções fixo, botão flutuante
+  --pmdf-camada-suspensa: 20;
+  --pmdf-camada-gaveta: 30;
+  --pmdf-camada-modal: 40;
+  --pmdf-camada-aviso: 50;
+  --pmdf-camada-dica: 60; // a mais alta: atalhos de teclado
+
+  // ==== 6. SUPERFÍCIE ===================================================================
+  // Espessuras de borda e opacidades: tokens do gov.br, sem ajuste.
+  // Arredondamento: "cantos retos" da PMDF (PMDF DS ADR-0003), ligado aos arredondadores
+  // do gov.br onde os valores coincidem; o raio de controle (6 px) é próprio da PMDF.
+  --pmdf-raio-marca: var(--br-surface-rounder-sm); // 4 px: faixa de seção, chip, numeral
+  --pmdf-raio-controle: 6px; // botão, campo, tabela, corpo da seção
+  --pmdf-raio-cartao: var(--br-surface-rounder-md); // 8 px: cartão de conteúdo e KPI
+  --pmdf-raio-pilula: var(--br-surface-rounder-full); // ponto de estado, marcador
+
+  // Faixa quadriculada (RIV 1.19)
+  --pmdf-quadriculado: conic-gradient(var(--pmdf-azul) 25%, transparent 0 50%, var(--pmdf-azul) 0 75%, transparent 0);
+  --pmdf-quadriculado-passo: 12px;
+
+  // ==== 7. MOVIMENTO — durações e atenuações da PMDF nos tokens de estado do gov.br ====
+  // Entrada em 120 ms com a atenuação padrão; saída mais curta (100 ms, do gov.br). As
+  // atenuações elásticas do gov.br (foco e hover especial) dão lugar à padrão da PMDF.
+  --br-state-hover-duration-in-default: var(--pmdf-duracao-rapida);
+  --br-state-hover-duration-in-highlight: var(--pmdf-duracao-rapida);
+  --br-state-hover-easing-in-default: var(--pmdf-atenuacao-padrao);
+  --br-state-hover-easing-in-highlight: var(--pmdf-atenuacao-padrao);
+  --br-state-hover-easing-out: var(--pmdf-atenuacao-saida);
+  --br-state-focus-duration-in: var(--pmdf-duracao-rapida);
+  --br-state-focus-easing-in: var(--pmdf-atenuacao-padrao);
+  --br-state-focus-easing-out: var(--pmdf-atenuacao-saida);
+
+  // ==== 8. ESTADO =======================================================================
+
+  // Interativo, ativo, selecionado, visitado e chamada para ação (principal e contraste).
+  // Sobre o azul, a PMDF usa branco para o que se aciona e amarelo para o que marca.
+  --br-state-interactive-color-main: var(--pmdf-azul);
+  --br-state-interactive-color-foreground-main: var(--pmdf-branco);
+  --br-state-interactive-color-contrast: var(--pmdf-branco);
+  --br-state-interactive-color-foreground-contrast: var(--pmdf-azul);
+  --br-state-cta-color-main: var(--pmdf-azul);
+  --br-state-cta-color-foreground-main: var(--pmdf-branco);
+  --br-state-cta-color-contrast: var(--pmdf-branco);
+  --br-state-cta-color-foreground-contrast: var(--pmdf-azul);
+  --br-state-visited-color-main: var(--pmdf-azul-apoio);
+  --br-state-visited-color-contrast: var(--pmdf-texto-sobre-azul);
+  --br-state-selected-color-main: var(--pmdf-azul);
+  --br-state-selected-color-foreground-main: var(--pmdf-branco);
+  --br-state-selected-color-contrast: var(--pmdf-destaque);
+  --br-state-selected-color-foreground-contrast: var(--pmdf-destaque-texto);
+
+  // Ativo (item atual de navegação): filete de 4 px do gov.br. Sobre fundo claro, azul;
+  // o amarelo da PMDF só sobre o azul, porque sobre o branco não atinge 3:1 (WCAG 1.4.11).
+  --br-state-active-color-main: var(--pmdf-azul);
+  --br-state-active-color-foreground-main: var(--pmdf-branco);
+  --br-state-active-color-contrast: var(--pmdf-destaque);
+  --br-state-active-color-foreground-contrast: var(--pmdf-destaque-texto);
+  --br-state-active-border-style-main: var(--br-state-active-border-width) solid var(--br-state-active-color-main);
+  --br-state-active-border-style-contrast: var(--br-state-active-border-width) solid
+    var(--br-state-active-color-contrast);
+
+  // Hover: as duas sobreposições do gov.br v4, com as cores de hover da PMDF. Sobre o texto
+  // interativo, um véu de 10 % do azul (≈ PMDF "accent", azul-10); sobre o preenchimento
+  // azul, um véu branco de 10 % (≈ PMDF "primary-hover", azul de apoio).
+  --br-state-hover-color-interactive-fg-main: rgba(7, 29, 73, 0.1);
+  --br-state-hover-color-interactive-bg-main: rgba(255, 255, 255, 0.1);
+  --br-state-hover-color-interactive-fg-contrast: rgba(255, 255, 255, 0.1);
+  --br-state-hover-color-interactive-bg-contrast: rgba(7, 29, 73, 0.1);
+
+  // Pressionado: sombra interna do gov.br v4 (a PMDF é silente sobre o tipo de retorno).
+  // Desabilitado: opacidade da PMDF (0,5; o gov.br usa 0,3), mais legível; cores da PMDF
+  // para ícone desabilitado (azul-40 no claro, azul-60 sobre o azul).
+  --br-state-disabled-opacity: 0.5;
+  --br-state-disabled-color-main: var(--pmdf-azul-40);
+  --br-state-disabled-color-contrast: var(--pmdf-azul-60);
+
+  // Foco: anel único da PMDF — 2 px contínuo, azul sobre claro e amarelo sobre azul,
+  // afastado 2 px (o gov.br usa 4 px tracejado em laranja). Sem animação.
+  --br-state-focus-color-main: var(--pmdf-azul);
+  --br-state-focus-color-contrast: var(--pmdf-destaque);
+  --br-state-focus-padding: 2px;
+  --br-state-focus-border-style-main-high: var(--br-surface-border-width-md) solid var(--br-state-focus-color-main);
+  --br-state-focus-border-style-main-low: var(--br-surface-border-width-md) solid var(--br-state-focus-color-main);
+  --br-state-focus-border-style-contrast-high: var(--br-surface-border-width-md) solid
+    var(--br-state-focus-color-contrast);
+  --br-state-focus-border-style-contrast-low: var(--br-surface-border-width-md) solid
+    var(--br-state-focus-color-contrast);
+
+  // ==== 9. ICONOGRAFIA — Lucide (PMDF DS ADR-0002) na grade de tamanhos da PMDF ========
+  --pmdf-icone-p: 16px; // dentro do texto e do chip (traço 1,75)
+  --pmdf-icone-m: 20px; // botão e campo (traço 2)
+  --pmdf-icone-g: 24px; // navegação e mensagem (traço 2)
+  --pmdf-icone-traco: 2;
+  --pmdf-icone-traco-pequeno: 1.75;
+  --pmdf-controle-altura-media: 36px; // PMDF control-md: controle secundário no computador
+  --pmdf-controle-altura: 40px; // PMDF control-lg: ação principal e campo
+  --pmdf-controle-altura-toque: var(--br-state-target-enhanced); // 44 px no celular
+
+  // ==== 10. TOKENS DE COMPONENTES DO GOV.BR AJUSTADOS À PMDF ===========================
+  // Os componentes do painel consomem os tokens de componente do gov.br v4 (--br-<componente>-*);
+  // aqui eles recebem os valores dos componentes da PMDF, quando a PMDF os define
+  // (docs/componentes.md). Os demais ficam com o valor do gov.br, que já parte dos papéis
+  // semânticos acima.
+
+  // Raios: botões sem pílula, cartões até 8 px ("cantos retos")
+  --br-button-rounder: var(--pmdf-raio-controle);
+  --br-form-rounder-primary: var(--pmdf-raio-controle);
+  --br-card-rounder-default: var(--pmdf-raio-cartao);
+  --br-tag-rounder-default: var(--pmdf-raio-marca);
+  --br-tag-status-rounder-default: var(--pmdf-raio-marca);
+  --br-message-contextual-rounder: var(--pmdf-raio-controle);
+  --br-message-global-rounder: var(--pmdf-raio-controle); // PMDF Alerta: raio de controle
+  --br-footer-rounder-default: var(--pmdf-raio-marca);
+  --br-tooltip-rounder: var(--pmdf-raio-controle); // PMDF Tooltip: raio de controle
+
+  // Botão de ênfase secundária: no gov.br é o botão de contorno; na PMDF, a variante
+  // "contorno" (PMDF DS, Botão: "as demais [ações] em contorno"): fundo transparente, borda
+  // de campo (3:1) e texto principal; sobre o azul, contorno branco a 35 % e texto branco.
+  // A variante "secundario" da PMDF (preenchida) não tem ênfase correspondente no gov.br.
+  --br-button-color-background-main-secondary: transparent;
+  --br-button-color-foreground-main-secondary: var(--br-color-foreground-main-primary);
+  --br-button-border-style-main-secondary: var(--br-surface-border-width-sm) solid var(--br-color-border-secondary);
+  --br-button-border-style-contrast-secondary: var(--br-surface-border-width-sm) solid var(--pmdf-contorno-sobre-azul);
+
+  // Ênfase terciária: variante "fantasma" da PMDF (sem fundo nem borda, texto principal);
+  // sobre o azul, texto branco (a cor interativa de contraste, valor do gov.br)
+  --br-button-color-foreground-main-tertiary: var(--br-color-foreground-main-primary);
+
+  // Tag (chip da PMDF): recuo horizontal de 8 px; a altura de 22 px vem do estilo "chip"
+  --br-tag-padding-default: var(--br-spacing-layout-1);
+
+  // Status do cabeçalho: o status de ambiente da PMDF (demonstração, não configurado) é o
+  // amarelo com texto azul, como o chip de atenção
+  --br-header-color-background-status: var(--br-state-alert-color-default);
+  --br-header-color-foreground-status: var(--br-state-alert-color-foreground);
+
+  // Atalhos: véu azul da PMDF atrás do atalho em foco
+  --br-skip-link-color-scrim: var(--pmdf-veu);
+}
+
+// ==== COMPLEMENTO DO MODO CONTRASTE ======================================================
+// O Modo Contraste do gov.br (assets/vendor/.../govbr-ds-contraste.css, ativado por
+// data-contrast="enabled") troca texto, fundo e estados pelos valores de contraste, mas não
+// as bordas: aqui as divisórias passam a ser translúcidas sobre o fundo escuro.
+[data-theme="light"][data-contrast="enabled"],
+[data-theme="light"] [data-contrast="enabled"] {
+  --br-color-border-primary: var(--pmdf-borda-contraste);
+}
+
+// ==== MOVIMENTO REDUZIDO (WCAG 2.3.3; PMDF: os tokens zeram as durações) ================
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] {
+    --pmdf-duracao-rapida: 0ms;
+    --pmdf-duracao-base: 0ms;
+    --pmdf-duracao-lenta: 0ms;
+    --br-state-hover-duration-out: 0ms;
+    --br-state-focus-duration-out: 0ms;
+    --br-state-pressed-duration-in: 0ms;
+    --br-state-pressed-duration-out: 0ms;
+  }
+}

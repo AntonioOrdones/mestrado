@@ -1,0 +1,40 @@
+@use "../../ferramentas" as *;
+
+/// Sobretítulo em caixa-alta (PMDF Design System, Cabeçalho de página).
+/// @group 04
+@mixin sobretitulo-default {
+  @include tipografia("sobretitulo");
+
+  margin: 0 0 var(--br-spacing-adjust-1);
+  color: var(--pmdf-cor-apoio);
+}
+
+/// Título da página (h1), na fonte condensada da PMDF.
+/// @group 04
+@mixin titulo-pagina-default {
+  @include tipografia("titulo-pagina");
+
+  color: var(--pmdf-cor-titulo);
+  text-wrap: balance;
+}
+
+/// Título de bloco (h2 dos cartões de introdução e dos filtros), com ícone opcional.
+/// @group 04
+@mixin titulo-bloco-default {
+  @include tipografia("titulo-secao");
+
+  display: flex;
+  align-items: center;
+  gap: var(--br-spacing-layout-1);
+  margin-bottom: var(--br-spacing-adjust-2);
+  color: var(--pmdf-cor-titulo);
+}
+
+/// Título de cartão (h3).
+/// @group 04
+@mixin titulo-cartao-default {
+  @include tipografia("titulo-cartao");
+
+  margin-bottom: var(--br-spacing-adjust-2);
+  color: var(--pmdf-cor-titulo);
+}

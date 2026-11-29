@@ -1,0 +1,117 @@
+@use "sass:map";
+@use "../configuracoes" as *;
+@use "funcoes" as *;
+
+/// Media query a partir de um ponto de quebra (mobile first). Equivale ao mixin
+/// from-breakpoint do gov.br DS v4.
+/// @group 02
+/// @param {String} $ponto - Nome do ponto de quebra: sm, md, lg ou xl
+/// @example scss - Duas colunas a partir de telas médias
+///  .grade {
+///    @include a-partir-de("md") {
+///      grid-template-columns: repeat(2, minmax(0, 1fr));
+///    }
+///  }
+@mixin a-partir-de($ponto) {
+  $largura: map.get($pontos-de-quebra, $ponto);
+
+  @if not $largura {
+    @error "Ponto de quebra desconhecido: #{$ponto}";
+  }
+
+  @media (min-width: $largura) {
+    @content;
+  }
+}
+
+/// Media query a partir de uma largura própria (só para regras de marca, como a faixa
+/// quadriculada da PMDF, que tem ponto de quebra definido pelo PMDF Design System).
+/// @group 02
+/// @param {Number} $largura - Largura mínima
+@mixin a-partir-da-largura($largura) {
+  @media (min-width: $largura) {
+    @content;
+  }
+}
+
+/// Regras só para impressão (PMDF Design System, modo "print").
+/// @group 02
+/// @example scss - Esconde um bloco no papel
+///  .acoes {
+///    @include impressao {
+///      display: none;
+///    }
+///  }
+@mixin impressao {
+  @media print {
+    @content;
+  }
+}
+
+/// Aplica um estilo tipográfico composto ($estilos-tipograficos): a fonte pelo token
+/// --pmdf-estilo-<nome> e, quando o estilo pede, a caixa-alta com o rastreio próprio e os
+/// algarismos tabulares. Use antes de qualquer propriedade font-* do mesmo bloco, porque a
+/// propriedade `font` redefine todas elas.
+/// @group 02
+/// @param {String} $nome - Nome do estilo
+/// @example scss - Título da faixa de seção
+///  .faixa-titulo {
+///    @include tipografia("faixa");
+///  }
+@mixin tipografia($nome) {
+  $estilo: estilo-tipografico($nome);
+  $rastreio: map.get($estilo, "caixa-alta");
+
+  font: var(--pmdf-estilo-#{$nome});
+
+  @if $rastreio {
+    letter-spacing: var(--pmdf-rastreio-#{$rastreio});
+    text-transform: uppercase;
+  }
+
+  @if map.get($estilo, "tabular") {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/// Estado "hover" do gov.br DS v4: uma sobreposição translúcida sobre o fundo do elemento,
+/// que funciona sobre qualquer superfície. Por padrão, a sobreposição de elementos cuja cor
+/// interativa está no texto (links, botões sem preenchimento); para elementos preenchidos com
+/// a cor interativa, passe var(--br-state-hover-color-interactive-bg-main).
+/// @group 02
+/// @param {String} $sobreposicao - Cor translúcida da sobreposição
+@mixin estado-hover($sobreposicao: var(--br-state-hover-color-interactive-fg-main)) {
+  &:hover:not(:disabled) {
+    background-image: linear-gradient($sobreposicao, $sobreposicao);
+  }
+}
+
+/// Estado "pressionado" do gov.br DS v4: retorno visual por sombra interna. Componentes do
+/// gov.br passam a sombra do próprio token (por exemplo, --br-button-pressed-shadow-style).
+/// @group 02
+/// @param {String} $sombra - Sombra interna
+@mixin estado-pressionado($sombra: var(--br-state-pressed-shadow-style)) {
+  &:active:not(:disabled) {
+    box-shadow: $sombra;
+  }
+}
+
+/// Estado "desabilitado" do gov.br DS v4 (opacidade e cursor), com a opacidade da PMDF
+/// definida no tema. Componentes do gov.br passam a opacidade do próprio token.
+/// @group 02
+/// @param {String} $opacidade - Opacidade do elemento desabilitado
+@mixin estado-desabilitado($opacidade: var(--br-state-disabled-opacity)) {
+  &:disabled {
+    opacity: $opacidade;
+    cursor: not-allowed;
+  }
+}
+
+/// Anel de foco por dentro de um controle preenchido de azul que flutua sobre fundos
+/// variados (botão "voltar ao início", atalhos): o anel amarelo da PMDF fica sobre o próprio
+/// azul do controle, com contraste garantido seja qual for o fundo da página atrás dele.
+/// @group 02
+@mixin foco-interno {
+  outline: var(--br-state-focus-border-style-contrast-high);
+  outline-offset: calc(var(--br-surface-border-width-md) * -2);
+}
