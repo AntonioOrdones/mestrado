@@ -1,0 +1,85 @@
+@use "../../configuracoes" as *;
+@use "../../ferramentas" as *;
+
+/// Barra de acessibilidade (eMAG 3.1, seção 4.3), dentro da barra institucional, em todas as
+/// páginas: o link para a página de recursos de acessibilidade, com o símbolo de
+/// acessibilidade em destaque (Lei 13.146/2015, art. 63, § 1º), e as preferências da página
+/// em botões de alternância (aria-pressed): alto contraste (eMAG, seção 4.2) e sem animações
+/// (gov.br DS 3.7.0, Movimento). Os atalhos de teclado são o organismo atalhos, que aparece
+/// no foco.
+/// @group 04
+@mixin barra-acessibilidade-configs {
+  @include barra-acessibilidade-default;
+  @include barra-acessibilidade-item;
+  @include barra-acessibilidade-impressao;
+}
+
+/// @group 04
+@mixin barra-acessibilidade-default {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--br-spacing-layout-2);
+  margin: 0;
+  list-style: none;
+}
+
+/// Item da barra: link ou botão com aparência de link de texto, no texto secundário da barra
+/// institucional. Alvo de 44 px no celular e de 36 px a partir de telas pequenas (WCAG
+/// 2.5.8; PMDF control-md). A preferência ligada usa o estado "Ativo" do gov.br DS v4: texto
+/// em negrito e traço inferior na cor ativa. No alto contraste, como todo link, fica amarelo e
+/// sublinhado (eMAG, seção 4.2).
+/// @group 04
+@mixin barra-acessibilidade-item {
+  &-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--br-spacing-adjust-1);
+    min-height: var(--pmdf-controle-altura-toque);
+    padding: 0;
+    font: inherit;
+    color: var(--br-color-foreground-main-secondary);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-bottom: var(--br-state-active-border-width) solid transparent;
+
+    .#{$prefixo}icone {
+      --painel-icone-tamanho: var(--pmdf-icone-p);
+      --painel-icone-traco: var(--pmdf-icone-traco-pequeno);
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &[aria-pressed="true"] {
+      font-weight: var(--br-typography-font-weight-bold);
+      color: var(--pmdf-cor-titulo);
+      border-bottom-color: var(--br-state-active-color-main);
+    }
+
+    @include alto-contraste {
+      color: var(--br-state-interactive-color-main);
+      text-decoration: underline;
+    }
+
+    @include a-partir-de("sm") {
+      min-height: var(--pmdf-controle-altura-media);
+    }
+  }
+
+  // O símbolo de acessibilidade vai no tamanho dos ícones de navegação (24 px), em destaque
+  &-item.simbolo .#{$prefixo}icone {
+    --painel-icone-tamanho: var(--pmdf-icone-g);
+    --painel-icone-traco: var(--pmdf-icone-traco);
+  }
+}
+
+/// Na impressão a barra não tem função: some.
+/// @group 04
+@mixin barra-acessibilidade-impressao {
+  @include impressao {
+    display: none !important;
+  }
+}
