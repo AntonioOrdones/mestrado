@@ -253,10 +253,138 @@
   }
 
   /**
+   * Botão de preferência da barra de acessibilidade (eMAG 3.1, seção 4.3): alto contraste ou
+   * sem animações, conforme data-preferencia. É um botão de alternância (aria-pressed), com
+   * rótulo fixo (WAI-ARIA APG, Button: o rótulo não muda com o estado). Quem guarda e aplica
+   * a escolha é assets/js/preferencias.js; sem ele, o botão continua escondido.
+   */
+  class PainelPreferencia {
+    /**
+     * @param {string} name - Nome do componente
+     * @param {HTMLButtonElement} component - Botão com data-preferencia
+     */
+    constructor(name, component) {
+      this.name = name;
+      this.component = component;
+      this.preferencia = component.getAttribute('data-preferencia');
+      this._setBehavior();
+    }
+
+    _setBehavior() {
+      const preferencias = window.PainelPreferencias;
+      if (!preferencias || !preferencias.existe(this.preferencia)) return;
+      this.sincronizar();
+      const item = this.component.closest('li');
+      if (item) item.hidden = false;
+      this.component.hidden = false;
+      this.component.addEventListener('click', () => {
+        preferencias.alternar(this.preferencia);
+      });
+      document.addEventListener('painel:preferencias', () => {
+        this.sincronizar();
+      });
+    }
+
+    /** Mostra no botão se a preferência está ligada. */
+    sincronizar() {
+      this.component.setAttribute('aria-pressed', String(window.PainelPreferencias.ligada(this.preferencia)));
+    }
+  }
+
+  /**
+   * Rolagem interna com aviso de conteúdo escondido (gov.br DS 3.7.0, Content Overflow,
+   * "Rolagem Interna": a borda que esconde conteúdo sobe um nível e mostra a sombra). O
+   * componente é a moldura (.painel-rolagem), que não rola; a área que rola é o filho com
+   * data-rolagem-area, que pode ser trocado (as tabelas são redesenhadas a cada leitura).
+   * A moldura recebe rola-inicio e rola-fim enquanto há conteúdo escondido de cada lado.
+   */
+  class PainelRolagem {
+    /**
+     * @param {string} name - Nome do componente
+     * @param {HTMLElement} component - Moldura (.painel-rolagem)
+     */
+    constructor(name, component) {
+      this.name = name;
+      this.component = component;
+      this._setBehavior();
+    }
+
+    _setBehavior() {
+      const atualizar = () => {
+        this.atualizar();
+      };
+      // O evento scroll não borbulha, mas passa pela moldura na fase de captura: vale para a
+      // área atual e para as que vierem depois
+      this.component.addEventListener('scroll', atualizar, { capture: true, passive: true });
+      // A moldura muda de tamanho com a janela e quando o bloco recolhido que a contém abre
+      if ('ResizeObserver' in window) new ResizeObserver(atualizar).observe(this.component);
+      else window.addEventListener('resize', atualizar, { passive: true });
+      this.atualizar();
+    }
+
+    /** Recalcula as sombras (chame depois de trocar o conteúdo da área). */
+    atualizar() {
+      const area = this.component.querySelector('[data-rolagem-area]');
+      const excesso = area ? area.scrollWidth - area.clientWidth : 0;
+      const posicao = area ? Math.abs(area.scrollLeft) : 0;
+      this.component.classList.toggle('rola-inicio', excesso > 1 && posicao > 1);
+      this.component.classList.toggle('rola-fim', excesso > 1 && excesso - posicao > 1);
+    }
+  }
+
+  /**
+   * Dica de botão só com ícone (gov.br DS v4, Tooltip; template Dashboard do gov.br DS 3.7.0,
+   * "uso de tooltip"). O texto vem de data-dica e aparece no hover e no foco pelo teclado; o
+   * nome acessível continua no aria-label. Esc esconde a dica sem tirar o foco (WCAG 1.4.13:
+   * dispensável); o ponteiro pode passar sobre ela (o balão faz parte do botão).
+   */
+  class PainelDica {
+    /**
+     * @param {string} name - Nome do componente
+     * @param {HTMLElement} component - Botão ou link com data-dica
+     */
+    constructor(name, component) {
+      this.name = name;
+      this.component = component;
+      this._setBehavior();
+    }
+
+    _setBehavior() {
+      this.component.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape') this.component.classList.add('dica-oculta');
+      });
+      const mostrar = () => {
+        this.component.classList.remove('dica-oculta');
+      };
+      this.component.addEventListener('blur', mostrar);
+      this.component.addEventListener('mouseleave', mostrar);
+    }
+  }
+
+  /** Molduras de rolagem já ligadas a um componente (as tabelas são redesenhadas). */
+  const rolagens = new WeakMap();
+
+  /**
+   * Liga (uma vez) o componente de rolagem a uma moldura e recalcula as sombras.
+   * @param {HTMLElement} moldura - Elemento com a classe painel-rolagem
+   * @returns {PainelRolagem}
+   */
+  function ligarRolagem(moldura) {
+    let rolagem = rolagens.get(moldura);
+    if (rolagem) rolagem.atualizar();
+    else {
+      rolagem = new PainelRolagem('painel-rolagem', moldura);
+      rolagens.set(moldura, rolagem);
+    }
+    return rolagem;
+  }
+
+  /**
    * Procura os componentes na página e cria uma instância para cada um (gov.br DS,
    * "Instanciação"), guardando as referências.
    * @returns {{status: PainelStatus[], menuSecoes: PainelMenuSecoes[], filtros: PainelFiltros[],
-   *   atualizacao: PainelAtualizacaoAutomatica[]}}
+   *   atualizacao: PainelAtualizacaoAutomatica[], preferencias: PainelPreferencia[],
+   *   rolagens: PainelRolagem[], dicas: PainelDica[]}}
    */
   function iniciar() {
     const statusList = [];
@@ -275,8 +403,38 @@
     for (const botao of window.document.querySelectorAll('[data-acao="pausar-atualizacao"]')) {
       atualizacaoList.push(new PainelAtualizacaoAutomatica('painel-atualizacao-automatica', botao));
     }
-    return { status: statusList, menuSecoes: menuSecoesList, filtros: filtrosList, atualizacao: atualizacaoList };
+    const preferenciasList = [];
+    for (const botao of window.document.querySelectorAll('[data-preferencia]')) {
+      preferenciasList.push(new PainelPreferencia('painel-preferencia', botao));
+    }
+    const rolagensList = [];
+    for (const moldura of window.document.querySelectorAll('.painel-rolagem')) {
+      rolagensList.push(ligarRolagem(moldura));
+    }
+    const dicasList = [];
+    for (const elemento of window.document.querySelectorAll('[data-dica]')) {
+      dicasList.push(new PainelDica('painel-dica', elemento));
+    }
+    return {
+      status: statusList,
+      menuSecoes: menuSecoesList,
+      filtros: filtrosList,
+      atualizacao: atualizacaoList,
+      preferencias: preferenciasList,
+      rolagens: rolagensList,
+      dicas: dicasList,
+    };
   }
 
-  window.PainelComponentes = { PainelStatus, PainelMenuSecoes, PainelFiltros, PainelAtualizacaoAutomatica, iniciar };
+  window.PainelComponentes = {
+    PainelStatus,
+    PainelMenuSecoes,
+    PainelFiltros,
+    PainelAtualizacaoAutomatica,
+    PainelPreferencia,
+    PainelRolagem,
+    PainelDica,
+    ligarRolagem,
+    iniciar,
+  };
 })();

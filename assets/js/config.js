@@ -8,7 +8,7 @@
  * Antes de publicar, leia docs/configurar-planilha.md.
  */
 window.PAINEL_CONFIG = {
-  versao: '3.4.0',
+  versao: '3.5.0',
   dataVersao: '2026-11-29',
 
   instituicao: {

@@ -31,6 +31,7 @@
     ultimaHora: null,
     status: 'carregando',
     pausada: false,
+    desenhado: false,
   };
 
   /** Minutos entre as leituras automáticas (config.js; 5 por padrão). */
@@ -71,6 +72,7 @@
   }
 
   function renderizar() {
+    estado.desenhado = true;
     const f = UI.lerFiltros();
     const recorte = filtrar(estado.respostas, f);
     const ctx = Analise.analisar(recorte, {
@@ -88,6 +90,8 @@
       filtros: f,
       amostraTotal: amostraTotal(estado.respostas.length),
       modo: estado.modo,
+      status: estado.status,
+      hora: estado.ultimaHora,
     });
   }
 
@@ -195,8 +199,16 @@
       if (!estado.pausada && Date.now() - estado.ultimaLeitura > intervaloMs()) carregar();
     });
 
-    // Impressão: abre os blocos recolhidos e ajusta os gráficos à página.
+    // Preferências da barra de acessibilidade (alto contraste, sem animações): os gráficos são
+    // desenhados em canvas com as cores lidas dos tokens; por isso releem as cores e se
+    // redesenham. Antes do primeiro desenho, basta reler (o desenho já sai com as cores certas).
+    document.addEventListener('painel:preferencias', redesenharComTema);
+
+    // Impressão: abre os blocos recolhidos e ajusta os gráficos à página. O papel usa sempre o
+    // tema claro (PMDF, modo "print"): com o alto contraste ligado, os gráficos são
+    // redesenhados nas cores do tema claro e voltam ao alto contraste depois.
     let abertos = [];
+    let contrasteNaImpressao = false;
     window.addEventListener('beforeprint', () => {
       abertos = [];
       document.querySelectorAll('details').forEach((d) => {
@@ -205,6 +217,11 @@
           d.open = true;
         }
       });
+      contrasteNaImpressao = document.documentElement.hasAttribute('data-alto-contraste');
+      if (contrasteNaImpressao) {
+        document.documentElement.removeAttribute('data-alto-contraste');
+        redesenharComTema({ semAnimacao: true });
+      }
       Object.keys(Chart.instances).forEach((k) => {
         Chart.instances[k].resize();
       });
@@ -213,6 +230,11 @@
       abertos.forEach((d) => {
         d.open = false;
       });
+      if (contrasteNaImpressao) {
+        document.documentElement.setAttribute('data-alto-contraste', '');
+        contrasteNaImpressao = false;
+        redesenharComTema();
+      }
       Object.keys(Chart.instances).forEach((k) => {
         Chart.instances[k].resize();
       });
@@ -222,6 +244,16 @@
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && !estado.pausada && Date.now() - estado.ultimaLeitura > intervaloMs()) carregar();
     });
+  }
+
+  /**
+   * Relê as cores e o movimento dos tokens e redesenha os gráficos, se já houve desenho.
+   * @param {{semAnimacao: boolean}} [opcoes] - semAnimacao: desenho imediato (impressão)
+   */
+  function redesenharComTema(opcoes) {
+    G.iniciar();
+    if (opcoes && opcoes.semAnimacao === true) Chart.defaults.animation.duration = 0;
+    if (estado.desenhado) renderizar();
   }
 
   function iniciar() {
@@ -241,6 +273,7 @@
     estado.dims = Inst.dimensoes(CFG.instituicao.sigla, CFG.instituicao.artigo);
     UI.preencherTextos(CFG);
     G.iniciar();
+    UI.mostrarCarregamento();
     ligarEventos();
 
     if (demonstracao) {

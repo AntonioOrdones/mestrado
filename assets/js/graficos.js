@@ -13,7 +13,17 @@
   const F = window.PainelFormato;
   const instancias = {};
   let cor = {};
-  const reduzirMovimento = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /**
+   * Movimento reduzido pelo sistema operacional ou pela escolha "Sem animações" da barra de
+   * acessibilidade (assets/js/preferencias.js). Lido a cada iniciar(), porque pode mudar com
+   * a página aberta.
+   * @returns {boolean}
+   */
+  function reduzirMovimento() {
+    if (window.PainelPreferencias) return window.PainelPreferencias.movimentoReduzido();
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
 
   function token(nome) {
     return getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
@@ -41,14 +51,14 @@
     return `rgba(${r},${g},${b},${alfa})`;
   }
   /**
-   * Lê as cores dos tokens CSS e configura os padrões do Chart.js (fonte, cores, animação e dicas).
+   * Cores dos gráficos, lidas dos papéis semânticos do tema (paleta de gráficos, função
+   * "Estado" e funções de cor do gov.br), nunca dos primitivos da cromia: um tema novo (o
+   * alto contraste, por exemplo) muda as cores sem mexer aqui. As chaves descrevem a cor que
+   * cada papel tem no tema claro da PMDF.
+   * @returns {object}
    */
-
-  function iniciar() {
-    // Papéis semânticos do tema (paleta de gráficos, função "Estado" e funções de cor do
-    // gov.br), nunca os primitivos da cromia: um tema novo muda as cores sem mexer aqui.
-    // As chaves descrevem a cor que cada papel tem no tema claro da PMDF.
-    cor = {
+  function lerCores() {
+    return {
       azul: token('--pmdf-grafico-1'),
       azulApoio: token('--pmdf-cor-apoio'),
       azul80: token('--pmdf-grafico-sequencial-5'),
@@ -66,11 +76,70 @@
       verde: token('--pmdf-grafico-2'),
       verde10: token('--pmdf-estado-sucesso-fundo'),
       verdeInk: token('--pmdf-estado-sucesso-texto'),
+      // Escala divergente das respostas de 1 a 5 (discordância → concordância)
+      divergente: [1, 2, 3, 4, 5].map((n) => token(`--pmdf-grafico-divergente-${n}`)),
       texto: token('--br-color-foreground-main-primary'),
       textoSec: token('--br-color-foreground-main-secondary'),
       borda: token('--br-color-border-primary'),
       branco: token('--br-color-background-main-primary'),
+      // Contorno de separação: 0 no tema claro; no alto contraste, o contorno que separa do
+      // fundo preto as partes preenchidas com a cor do próprio fundo
+      contorno: Number.parseFloat(token('--pmdf-contorno-separacao')) || 0,
     };
+  }
+
+  /**
+   * Movimento: duração "lenta" da PMDF no desenho do gráfico e a "base" na transição do
+   * destaque; nenhuma com movimento reduzido. A duração vai a zero em vez de desligar o objeto
+   * de animação, porque a escolha pode voltar atrás com a página aberta.
+   * @param {object} d - Chart.defaults
+   */
+  function configurarMovimento(d) {
+    const lenta = duracaoDoToken('--pmdf-duracao-lenta', 300);
+    const semMovimento = reduzirMovimento() || lenta === 0;
+    if (!d.animation || typeof d.animation !== 'object') d.animation = {};
+    d.animation.duration = semMovimento ? 0 : lenta;
+    const ativa = d.transitions && d.transitions.active;
+    if (ativa && ativa.animation)
+      ativa.animation.duration = semMovimento ? 0 : duracaoDoToken('--pmdf-duracao-base', 0);
+  }
+
+  /**
+   * Duração (ms) lida de um token de movimento, ou o valor padrão quando o token falta.
+   * @param {string} nome - Token
+   * @param {number} padrao - Duração padrão
+   * @returns {number}
+   */
+  function duracaoDoToken(nome, padrao) {
+    const v = Number.parseFloat(token(nome));
+    return Number.isFinite(v) ? v : padrao;
+  }
+
+  /**
+   * Dica (gov.br DS v4, Tooltip, versão de contraste; PMDF DS, Tooltip "escuro"): tokens de
+   * componente --br-tooltip-*, com o raio de controle da PMDF e a densidade regular. A borda
+   * é invisível no tema claro (cor do fundo) e branca no alto contraste.
+   * @param {object} t - Chart.defaults.plugins.tooltip
+   */
+  function configurarDica(t) {
+    const textoDica = token('--br-tooltip-color-foreground-contrast');
+    t.backgroundColor = token('--br-tooltip-color-background-contrast-primary');
+    t.titleColor = textoDica;
+    t.bodyColor = textoDica;
+    t.borderColor = token('--pmdf-dica-borda');
+    t.borderWidth = 1;
+    t.padding = Number.parseFloat(token('--br-tooltip-density-regular')) || 8;
+    t.cornerRadius = Number.parseFloat(token('--br-tooltip-rounder')) || 6;
+    t.boxPadding = 4;
+    t.titleFont = { weight: '700' };
+  }
+
+  /**
+   * Lê as cores dos tokens CSS e configura os padrões do Chart.js (fonte, cores, animação e
+   * dicas). O painel chama de novo quando o alto contraste ou o movimento mudam.
+   */
+  function iniciar() {
+    cor = lerCores();
     const d = Chart.defaults;
     d.font.family = token('--br-typography-font-family-primary');
     // 13 px (--pmdf-fonte-tamanho-sm). A PMDF indica 12 px nos rótulos de gráfico; o painel
@@ -81,26 +150,8 @@
     d.responsive = true;
     d.maintainAspectRatio = false;
     d.locale = 'pt-BR';
-    // Movimento: duração "lenta" da PMDF (desenho do gráfico); nenhuma com movimento reduzido
-    const duracao = Number.parseFloat(token('--pmdf-duracao-lenta'));
-    if (reduzirMovimento || duracao === 0) {
-      d.animation = false;
-    } else {
-      d.animation.duration = Number.isFinite(duracao) ? duracao : 300;
-    }
-    // Dica (gov.br DS v4, Tooltip, versão de contraste; PMDF DS, Tooltip "escuro"): tokens de
-    // componente --br-tooltip-*, com o raio de controle da PMDF e a densidade regular
-    const t = d.plugins.tooltip;
-    const fundoDica = token('--br-tooltip-color-background-contrast-primary');
-    const textoDica = token('--br-tooltip-color-foreground-contrast');
-    t.backgroundColor = fundoDica;
-    t.titleColor = textoDica;
-    t.bodyColor = textoDica;
-    t.borderColor = fundoDica;
-    t.padding = Number.parseFloat(token('--br-tooltip-density-regular')) || 8;
-    t.cornerRadius = Number.parseFloat(token('--br-tooltip-rounder')) || 6;
-    t.boxPadding = 4;
-    t.titleFont = { weight: '700' };
+    configurarMovimento(d);
+    configurarDica(d.plugins.tooltip);
     d.plugins.legend.labels.boxWidth = 12;
     d.plugins.legend.labels.boxHeight = 12;
     d.plugins.legend.labels.padding = 12;
@@ -136,17 +187,82 @@
     return el ? el.closest('.painel-grafico') : null;
   }
 
-  /** Mostra o estado "dados ausentes" (gov.br DS v4) no lugar do gráfico. */
-  function vazio(id, mensagem) {
+  /**
+   * Estados de um gráfico sem dados (PMDF DS, Estado; gov.br DS 3.7.0, Empty States): cada
+   * tipo tem ícone, título e texto padrão (fato e próximo passo). Zero não é estado vazio: um
+   * valor 0 aparece como número. Nenhum estado tem papel de região viva: com 18 gráficos, o
+   * leitor de tela anunciaria a mesma coisa 18 vezes; o anúncio único fica no status do
+   * cabeçalho e na mensagem do topo da página.
+   */
+  const ESTADOS_VAZIO = {
+    carregando: {
+      icone: 'i-atualizar',
+      titulo: 'Carregando os dados…',
+      texto: 'O gráfico aparece quando a leitura da planilha terminar.',
+    },
+    vazio: {
+      icone: 'i-caixa-vazia',
+      titulo: 'Ainda não há respostas suficientes',
+      texto: 'O gráfico aparece quando houver respostas suficientes no recorte.',
+    },
+    'sem-resultado': {
+      icone: 'i-filtro',
+      titulo: 'Nenhuma resposta neste recorte',
+      texto: 'Ajuste os filtros ou use “Limpar filtros”.',
+    },
+    suprimido: {
+      icone: 'i-cadeado',
+      titulo: 'Resultado oculto para proteger o anonimato',
+      texto: 'Amplie o recorte nos filtros para ver o resultado.',
+    },
+    erro: {
+      icone: 'i-erro',
+      titulo: 'Não foi possível ler a planilha',
+      texto: 'Use “Tentar novamente”, no aviso do topo da página, para ler de novo; o diagnóstico está no mesmo aviso.',
+    },
+    configuracao: {
+      icone: 'i-configurar',
+      titulo: 'Fonte de dados não configurada',
+      texto: 'O gráfico aparece quando a planilha for indicada na configuração; veja o aviso do topo da página.',
+    },
+  };
+
+  /**
+   * Mostra um estado sem dados no lugar do gráfico: esconde a área, a legenda, a nota e a
+   * tabela da figura (gov.br DS 3.7.0: o estado vazio substitui toda a estrutura).
+   * @param {string} id - Elemento do gráfico (canvas ou área)
+   * @param {{tipo: string, titulo: string, texto: string}|string} [estado] - Tipo de
+   *   ESTADOS_VAZIO e, se for o caso, título e texto próprios; um texto solto é do tipo "vazio"
+   */
+  function vazio(id, estado) {
     destruir(id);
     const fig = figuraDe(id);
     if (!fig) return;
+    const e = typeof estado === 'string' ? { texto: estado } : estado || {};
+    const tipo = ESTADOS_VAZIO[e.tipo] ? e.tipo : 'vazio';
+    const padrao = ESTADOS_VAZIO[tipo];
     fig.classList.add('vazio');
     const aviso = fig.querySelector('.painel-grafico-vazio');
-    if (aviso) {
-      aviso.textContent = mensagem;
-      aviso.hidden = false;
-    }
+    if (!aviso) return;
+    aviso.className = `painel-grafico-vazio ${tipo}`;
+    aviso.textContent = '';
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'painel-icone');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS(ns, 'use');
+    use.setAttribute('href', `#${padrao.icone}`);
+    svg.appendChild(use);
+    const titulo = document.createElement('strong');
+    titulo.className = 'painel-grafico-vazio-titulo';
+    titulo.textContent = e.titulo || padrao.titulo;
+    const texto = document.createElement('span');
+    texto.className = 'painel-grafico-vazio-texto';
+    texto.textContent = e.texto || padrao.texto;
+    aviso.appendChild(svg);
+    aviso.appendChild(titulo);
+    aviso.appendChild(texto);
+    aviso.hidden = false;
   }
 
   function cheio(id) {
@@ -252,7 +368,7 @@
     const id = 'g-termometro';
     const pct = ctx.clima.concordancia;
     if (pct == null) {
-      vazio(id, 'Ainda não há respostas suficientes.');
+      vazio(id);
       return;
     }
     cheio(id);
@@ -266,8 +382,8 @@
           {
             data: [pct, 100 - pct],
             backgroundColor: [s.fundo, cor.azul10],
-            borderColor: [s.borda, cor.azul20],
-            borderWidth: [ctx.clima.situacao === 'atencao' ? 2 : 0, 0],
+            borderColor: [s.borda, cor.borda],
+            borderWidth: [ctx.clima.situacao === 'atencao' ? 2 : 0, cor.contorno],
             circumference: 180,
             rotation: 270,
           },
@@ -346,12 +462,12 @@
     const id = 'g-mistura';
     const total = ctx.clima.total;
     if (!total) {
-      vazio(id, 'Ainda não há respostas suficientes.');
+      vazio(id);
       return;
     }
     cheio(id);
     const dist = ctx.clima.distribuicao;
-    const cores = [cor.vermelhoInk, cor.vermelho, cor.azul20, cor.azul60, cor.azul];
+    const cores = cor.divergente;
     const pcts = [1, 2, 3, 4, 5].map((k) => (dist[k] / total) * 100);
     criar(id, {
       type: 'bar',
@@ -381,6 +497,7 @@
               },
             },
             grid: { color: cor.borda },
+            title: { display: true, text: 'Percentual de todas as respostas' },
           },
           y: { stacked: true, display: false },
         },
@@ -415,8 +532,11 @@
       vazio(
         id,
         ctx.n
-          ? 'A contagem por dia aparece quando a fonte de dados informa as datas (aba “coleta” da planilha pública).'
-          : 'Ainda não há respostas.',
+          ? {
+              titulo: 'Contagem por dia indisponível nesta fonte',
+              texto: 'Ela aparece quando a fonte de dados informa as datas (aba “coleta” da planilha pública).',
+            }
+          : { titulo: 'Ainda não há respostas' },
       );
       return;
     }
@@ -482,6 +602,30 @@
    * @param {object} lim - Limiares de config.js
    */
 
+  /**
+   * Estado sem dados da evolução por tema, conforme o motivo.
+   * @param {object} ctx - Resultado da análise do recorte
+   * @returns {{tipo: string, titulo: string, texto: string}}
+   */
+  function estadoTendencias(ctx) {
+    if (!ctx.n) return { titulo: 'Ainda não há respostas' };
+    if (!ctx.individualPermitido) {
+      return {
+        tipo: 'suprimido',
+        titulo: 'Evolução oculta para proteger o anonimato',
+        texto: `A evolução só aparece com pelo menos ${ctx.minimoIndividual} respostas no recorte.`,
+      };
+    }
+    if (ctx.semDatas) {
+      return {
+        titulo: 'Evolução indisponível nesta fonte',
+        texto:
+          'A evolução depende da ordem de chegada das respostas, que esta fonte de dados não informa (use as abas “coleta” e “evolucao” da planilha pública).',
+      };
+    }
+    return { texto: 'A evolução aparece quando houver ao menos dois blocos de respostas.' };
+  }
+
   function tendencias(ctx, lim) {
     const area = document.getElementById('g-tendencias');
     const fig = area.closest('.painel-grafico');
@@ -491,16 +635,7 @@
     area.innerHTML = '';
     const evo = ctx.evolucao;
     if (!evo || evo.pontos.length < 2) {
-      fig.classList.add('vazio');
-      const av = fig.querySelector('.painel-grafico-vazio');
-      av.textContent = !ctx.n
-        ? 'Ainda não há respostas.'
-        : !ctx.individualPermitido
-          ? `A evolução só aparece com pelo menos ${ctx.minimoIndividual} respostas no recorte, para proteger o anonimato.`
-          : ctx.semDatas
-            ? 'A evolução depende da ordem de chegada das respostas, que esta fonte de dados não informa (use as abas “coleta” e “evolucao” da planilha pública).'
-            : 'A evolução aparece quando houver ao menos dois blocos de respostas.';
-      av.hidden = false;
+      vazio('g-tendencias', estadoTendencias(ctx));
       return;
     }
     fig.classList.remove('vazio');
@@ -569,19 +704,24 @@
   function boxplot(ctx) {
     const id = 'g-boxplot';
     if (!safeGetController('boxplot')) {
-      vazio(id, 'O componente do box plot não carregou. As médias continuam disponíveis nos cartões acima.');
+      vazio(id, {
+        tipo: 'erro',
+        titulo: 'Não foi possível desenhar este gráfico',
+        texto: 'O componente do box plot não carregou. As médias continuam nos cartões acima.',
+      });
       return;
     }
     if (!ctx.individualPermitido) {
-      vazio(
-        id,
-        `O box plot mostra notas individuais nas pontas e só aparece com pelo menos ${ctx.minimoIndividual} respostas no recorte, para proteger o anonimato. As médias continuam nos cartões acima.`,
-      );
+      vazio(id, {
+        tipo: 'suprimido',
+        titulo: 'Gráfico oculto para proteger o anonimato',
+        texto: `O box plot mostra notas individuais nas pontas e só aparece com pelo menos ${ctx.minimoIndividual} respostas no recorte. As médias continuam nos cartões acima.`,
+      });
       return;
     }
     const dados = ctx.ordemDimensoes.map((k) => ctx.dimensoes[k].boxplot);
     if (dados.every((b) => !b)) {
-      vazio(id, 'Ainda não há respostas suficientes.');
+      vazio(id);
       return;
     }
     cheio(id);
@@ -673,7 +813,7 @@
     const id = 'g-perguntas';
     const itens = ctx.itens;
     if (!itens.some((it) => it.media != null)) {
-      vazio(id, 'Ainda não há respostas suficientes.');
+      vazio(id);
       return;
     }
     cheio(id);
@@ -766,7 +906,7 @@
     const id = 'g-concordancia';
     const dims = ctx.ordemDimensoes.map((k) => ctx.dimensoes[k]);
     if (!dims.some((d) => d.concordancia)) {
-      vazio(id, 'Ainda não há respostas suficientes.');
+      vazio(id);
       return;
     }
     cheio(id);
@@ -821,6 +961,7 @@
                 return F.percentual(Math.abs(v));
               },
             },
+            title: { display: true, text: '% das respostas do tema: discordam à esquerda, concordam à direita' },
           },
           y: {
             stacked: true,
@@ -870,7 +1011,7 @@
     const id = 'g-radar';
     const dims = ctx.ordemDimensoes.map((k) => ctx.dimensoes[k]);
     if (!dims.some((d) => d.media != null)) {
-      vazio(id, 'Ainda não há respostas suficientes.');
+      vazio(id);
       return;
     }
     cheio(id);
@@ -932,7 +1073,10 @@
 
   function perfil(id, categorias, total) {
     if (!categorias.length) {
-      vazio(id, 'Sem respostas nesta pergunta.');
+      vazio(id, {
+        titulo: 'Sem respostas nesta pergunta',
+        texto: 'O gráfico aparece quando a pergunta tiver respostas no recorte.',
+      });
       return;
     }
     cheio(id);
@@ -955,7 +1099,12 @@
         indexAxis: 'y',
         layout: { padding: { right: 56 } },
         scales: {
-          x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: cor.borda } },
+          x: {
+            beginAtZero: true,
+            ticks: { precision: 0 },
+            grid: { color: cor.borda },
+            title: { display: true, text: 'Número de respostas' },
+          },
           y: { grid: { display: false }, ticks: { autoSkip: false, color: cor.texto } },
         },
         plugins: {
@@ -996,7 +1145,7 @@
   function funil(f) {
     const id = 'g-funil';
     if (!f || !f.linhas) {
-      vazio(id, 'Aguardando dados da planilha.');
+      vazio(id, { tipo: 'carregando' });
       return;
     }
     cheio(id);
@@ -1074,7 +1223,7 @@
     const id = 'g-forest';
     const itens = ctx.comIdentidade.filter((x) => x.ic);
     if (!itens.length) {
-      vazio(id, 'São necessárias ao menos 4 respostas com as duas notas para estimar a faixa de incerteza.');
+      vazio(id, { texto: 'São necessárias ao menos 4 respostas com as duas notas para estimar a faixa de incerteza.' });
       return;
     }
     cheio(id);
@@ -1170,12 +1319,16 @@
     const aviso = fig.querySelector('.painel-grafico-vazio');
     if (!s || !s.contagens.total) {
       alvo.innerHTML = '';
-      fig.classList.add('vazio');
-      aviso.textContent =
+      vazio(
+        'g-venn',
         ctx.n && ctx.individualPermitido === false
-          ? `Este diagrama conta pessoas uma a uma e só aparece com pelo menos ${ctx.minimoIndividual} respostas no recorte, para proteger o anonimato.`
-          : 'Ainda não há respostas suficientes.';
-      aviso.hidden = false;
+          ? {
+              tipo: 'suprimido',
+              titulo: 'Diagrama oculto para proteger o anonimato',
+              texto: `Ele conta pessoas uma a uma e só aparece com pelo menos ${ctx.minimoIndividual} respostas no recorte.`,
+            }
+          : {},
+      );
       return;
     }
     fig.classList.remove('vazio');
@@ -1288,7 +1441,9 @@
     const id = 'g-prioridade';
     const pts = ctx.comIdentidade.filter((x) => x.media != null && x.r != null);
     if (!pts.length) {
-      vazio(id, 'São necessárias ao menos 3 respostas com as duas notas para calcular a ligação com a identidade.');
+      vazio(id, {
+        texto: 'São necessárias ao menos 3 respostas com as duas notas para calcular a ligação com a identidade.',
+      });
       return;
     }
     cheio(id);
@@ -1495,8 +1650,12 @@
       vazio(
         id,
         ctx.individualPermitido
-          ? 'Ainda não há respostas suficientes.'
-          : `Este gráfico mostra respostas individuais e só aparece com pelo menos ${privacidade.minimoIndividual} respostas no recorte.`,
+          ? {}
+          : {
+              tipo: 'suprimido',
+              titulo: 'Gráfico oculto para proteger o anonimato',
+              texto: `Este gráfico mostra respostas individuais e só aparece com pelo menos ${privacidade.minimoIndividual} respostas no recorte.`,
+            },
       );
       return;
     }
@@ -1572,7 +1731,7 @@
     const id = 'g-plano';
     const tarefas = ctx.plano;
     if (!tarefas || tarefas.length <= 1) {
-      vazio(id, 'O plano aparece quando a matriz de prioridade puder ser calculada.');
+      vazio(id, { texto: 'O plano aparece quando a matriz de prioridade puder ser calculada.' });
       const legenda = document.getElementById('legenda-plano');
       if (legenda) legenda.textContent = '';
       return;

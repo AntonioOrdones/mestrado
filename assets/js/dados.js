@@ -82,51 +82,84 @@
     return s.includes('concordo em participar') && !/^nao\b/.test(s);
   }
 
+  /* Leitor de CSV (RFC 4180): um autômato de dois estados, dentro e fora de aspas. Cada
+     passo recebe a posição atual e devolve a posição do último caractere consumido. */
+
+  function fecharCampo(leitor) {
+    leitor.linha.push(leitor.campo);
+    leitor.campo = '';
+  }
+
+  /** Fecha a linha; linhas sem nenhum campo preenchido são descartadas. */
+  function fecharLinha(leitor) {
+    fecharCampo(leitor);
+    if (leitor.linha.some((x) => x !== '')) leitor.linhas.push(leitor.linha);
+    leitor.linha = [];
+  }
+
+  /** Dentro de aspas: aspas duplicadas viram uma aspa; uma aspa sozinha fecha o campo. */
+  function passoDentroDeAspas(t, i, leitor) {
+    const c = t[i];
+    if (c !== '"') {
+      leitor.campo += c;
+      return i;
+    }
+    if (t[i + 1] === '"') {
+      leitor.campo += '"';
+      return i + 1;
+    }
+    leitor.aspas = false;
+    return i;
+  }
+
+  /** Fora de aspas: vírgula fecha o campo; quebra de linha (LF, CR ou CRLF) fecha a linha. */
+  function passoForaDeAspas(t, i, leitor) {
+    const c = t[i];
+    if (c === '"') leitor.aspas = true;
+    else if (c === ',') fecharCampo(leitor);
+    else if (c === '\n' || c === '\r') {
+      fecharLinha(leitor);
+      return c === '\r' && t[i + 1] === '\n' ? i + 1 : i;
+    } else leitor.campo += c;
+    return i;
+  }
+
   /** Leitor de CSV (RFC 4180): aspas, aspas duplicadas, CRLF e BOM. */
   function lerCSV(texto) {
-    const t = String(texto == null ? '' : texto).replace(/^﻿/, '');
-    const linhas = [];
-    let linha = [];
-    let campo = '';
-    let aspas = false;
+    const t = String(texto == null ? '' : texto).replace(/^\ufeff/, '');
+    const leitor = { linhas: [], linha: [], campo: '', aspas: false };
     for (let i = 0; i < t.length; i++) {
-      const c = t[i];
-      if (aspas) {
-        if (c === '"') {
-          if (t[i + 1] === '"') {
-            campo += '"';
-            i++;
-          } else {
-            aspas = false;
-          }
-        } else {
-          campo += c;
-        }
-      } else if (c === '"') {
-        aspas = true;
-      } else if (c === ',') {
-        linha.push(campo);
-        campo = '';
-      } else if (c === '\n' || c === '\r') {
-        if (c === '\r' && t[i + 1] === '\n') i++;
-        linha.push(campo);
-        campo = '';
-        if (linha.some((x) => x !== '')) linhas.push(linha);
-        linha = [];
-      } else {
-        campo += c;
-      }
+      i = leitor.aspas ? passoDentroDeAspas(t, i, leitor) : passoForaDeAspas(t, i, leitor);
     }
-    if (campo !== '' || linha.length) {
-      linha.push(campo);
-      if (linha.some((x) => x !== '')) linhas.push(linha);
-    }
-    return linhas;
+    if (leitor.campo !== '' || leitor.linha.length) fecharLinha(leitor);
+    return leitor.linhas;
   }
 
   function dataValida(ano, mes, dia, h, mi, s) {
     const d = new Date(ano, mes, dia, h || 0, mi || 0, s || 0);
     return d.getFullYear() === ano && d.getMonth() === mes && d.getDate() === dia ? d : null;
+  }
+
+  /**
+   * Formatos de carimbo aceitos, na ordem de tentativa: posição do ano, do mês e do dia nos
+   * grupos da expressão e base do mês (o gviz conta os meses de 0 a 11). Hora, minuto e
+   * segundo são sempre os grupos 4, 5 e 6.
+   */
+  const FORMATOS_CARIMBO = [
+    { re: /^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+)(?:,(\d+))?)?\)$/, ano: 1, mes: 2, dia: 3, mesBase: 0 },
+    {
+      re: /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/,
+      ano: 3,
+      mes: 2,
+      dia: 1,
+      mesBase: 1,
+    },
+    { re: /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/, ano: 1, mes: 2, dia: 3, mesBase: 1 },
+  ];
+
+  /** Hora, minuto e segundo de um carimbo (0 quando faltam). */
+  function horario(m) {
+    return [4, 5, 6].map((g) => +(m[g] || 0));
   }
 
   /**
@@ -137,12 +170,10 @@
     if (valor instanceof Date) return Number.isNaN(valor.getTime()) ? null : valor;
     const s = String(valor == null ? '' : valor).trim();
     if (!s) return null;
-    let m = s.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+)(?:,(\d+))?)?\)$/);
-    if (m) return dataValida(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
-    m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
-    if (m) return dataValida(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
-    m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/);
-    if (m) return dataValida(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+    for (const f of FORMATOS_CARIMBO) {
+      const m = s.match(f.re);
+      if (m) return dataValida(+m[f.ano], +m[f.mes] - f.mesBase, +m[f.dia], ...horario(m));
+    }
     return null;
   }
 
@@ -192,6 +223,45 @@
     });
   }
 
+  /** Aviso quando a planilha tem menos colunas que o mapa de config.js espera. */
+  function avisoColunas(cabecalho, colunas, totalItens) {
+    const esperadas =
+      Math.max(
+        colunas.tempo,
+        colunas.escolaridade,
+        colunas.genero,
+        colunas.idade,
+        colunas.primeiroItem + totalItens - 1,
+      ) + 1;
+    if (!cabecalho.length || cabecalho.length >= esperadas) return null;
+    return `A planilha tem ${cabecalho.length} colunas; o painel espera pelo menos ${esperadas}. Confira o mapa de colunas em assets/js/config.js.`;
+  }
+
+  function linhaPreenchida(l) {
+    return l.some((x) => String(x == null ? '' : x).trim() !== '');
+  }
+
+  /** Uma resposta com consentimento: notas dos itens e perfil, e a contagem do funil. */
+  function lerResposta(l, colunas, codigos, funil) {
+    const nPraticas = codigos.length - 6;
+    const itens = {};
+    codigos.forEach((codigo, j) => {
+      itens[codigo] = valorLikert(l[colunas.primeiroItem + j]);
+    });
+    const praticasOk = codigos.slice(0, nPraticas).every((k) => itens[k] != null);
+    const identidadeOk = codigos.slice(nPraticas).every((k) => itens[k] != null);
+    if (praticasOk) funil.praticasCompletas += 1;
+    if (praticasOk && identidadeOk) funil.identidadeCompleta += 1;
+    return {
+      carimbo: lerCarimbo(l[colunas.carimbo]),
+      idade: limpar(l[colunas.idade]),
+      genero: normalizarGenero(l[colunas.genero]),
+      escolaridade: normalizarEscolaridade(l[colunas.escolaridade]),
+      tempo: limpar(l[colunas.tempo]),
+      itens,
+    };
+  }
+
   /**
    * Interpreta as linhas da planilha (a primeira é o cabeçalho).
    * @param {Array<Array<string>>} linhas
@@ -200,49 +270,17 @@
    */
   function interpretar(linhas, colunas) {
     const codigos = Instrumento.codigosItens();
-    const nPraticas = codigos.length - 6;
     const funil = { linhas: 0, consentimento: 0, praticasCompletas: 0, identidadeCompleta: 0 };
     const respostas = [];
-    const avisos = [];
-    const esperadas =
-      Math.max(
-        colunas.tempo,
-        colunas.escolaridade,
-        colunas.genero,
-        colunas.idade,
-        colunas.primeiroItem + codigos.length - 1,
-      ) + 1;
-    const cabecalho = linhas[0] || [];
-    if (cabecalho.length && cabecalho.length < esperadas) {
-      avisos.push(
-        `A planilha tem ${cabecalho.length} colunas; o painel espera pelo menos ${esperadas}. Confira o mapa de colunas em assets/js/config.js.`,
-      );
-    }
+    const aviso = avisoColunas(linhas[0] || [], colunas, codigos.length);
+    const avisos = aviso ? [aviso] : [];
     for (let i = 1; i < linhas.length; i++) {
       const l = linhas[i] || [];
-      const preenchida = l.some((x) => String(x == null ? '' : x).trim() !== '');
-      if (!preenchida) continue;
+      if (!linhaPreenchida(l)) continue;
       funil.linhas += 1;
       if (!temConsentimento(l[colunas.consentimento])) continue;
       funil.consentimento += 1;
-      const itens = {};
-      codigos.forEach((codigo, j) => {
-        itens[codigo] = valorLikert(l[colunas.primeiroItem + j]);
-      });
-      const praticasOk = codigos.slice(0, nPraticas).every((k) => itens[k] != null);
-      const identidadeOk = codigos.slice(nPraticas).every((k) => itens[k] != null);
-      if (praticasOk) {
-        funil.praticasCompletas += 1;
-        if (identidadeOk) funil.identidadeCompleta += 1;
-      }
-      respostas.push({
-        carimbo: lerCarimbo(l[colunas.carimbo]),
-        idade: limpar(l[colunas.idade]),
-        genero: normalizarGenero(l[colunas.genero]),
-        escolaridade: normalizarEscolaridade(l[colunas.escolaridade]),
-        tempo: limpar(l[colunas.tempo]),
-        itens,
-      });
+      respostas.push(lerResposta(l, colunas, codigos, funil));
     }
     return { respostas, funil, avisos };
   }
@@ -370,20 +408,36 @@
    * @returns {string[][]}
    */
 
+  /** Texto de uma célula do gviz: data no formato Date(…), valor formatado ou valor bruto. */
+  function textoCelulaGviz(cel) {
+    if (!cel) return '';
+    if (typeof cel.v === 'string' && cel.v.indexOf('Date(') === 0) return cel.v;
+    if (cel.f != null) return String(cel.f);
+    return cel.v != null ? String(cel.v) : '';
+  }
+
   function tabelaGvizParaLinhas(tabela) {
     const linhas = [(tabela.cols || []).map((c) => c.label || c.id || '')];
     (tabela.rows || []).forEach((r) => {
-      linhas.push(
-        (r.c || []).map((cel) => {
-          if (!cel) return '';
-          if (typeof cel.v === 'string' && cel.v.indexOf('Date(') === 0) return cel.v;
-          if (cel.f != null) return String(cel.f);
-          if (cel.v != null) return String(cel.v);
-          return '';
-        }),
-      );
+      linhas.push((r.c || []).map(textoCelulaGviz));
     });
     return linhas;
+  }
+
+  /**
+   * Erro de uma resposta do gviz (status "error" ou resposta vazia), com o motivo informado
+   * pelo Google; null quando a resposta é válida.
+   * @param {object} resposta
+   * @returns {Error|null}
+   */
+  function erroGviz(resposta) {
+    if (resposta && resposta.status !== 'error') return null;
+    const detalhe = resposta && resposta.errors && resposta.errors[0];
+    const erro = new Error(
+      detalhe ? detalhe.detailed_message || detalhe.message || detalhe.reason : 'resposta inválida',
+    );
+    erro.codigo = detalhe ? detalhe.reason : null;
+    return erro;
   }
 
   let requisicaoAtiva = null;
@@ -416,12 +470,8 @@
         },
       };
       g.visualization.Query.setResponse = (resposta) => {
-        if (!resposta || resposta.status === 'error') {
-          const detalhe = resposta && resposta.errors && resposta.errors[0];
-          const erro = new Error(
-            detalhe ? detalhe.detailed_message || detalhe.message || detalhe.reason : 'resposta inválida',
-          );
-          erro.codigo = detalhe ? detalhe.reason : null;
+        const erro = erroGviz(resposta);
+        if (erro) {
           encerrar(erro);
           return;
         }

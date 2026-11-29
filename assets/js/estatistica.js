@@ -167,39 +167,46 @@
     return 0.5 * Math.log(2 * Math.PI) + (w + 0.5) * Math.log(t) - t + Math.log(x);
   }
 
+  /** Menor valor absoluto aceito nos denominadores do método de Lentz. */
+  const MINIMO_LENTZ = 1e-300;
+
+  /** Troca um valor quase nulo pelo mínimo do algoritmo (evita divisão por zero). */
+  function semZero(v) {
+    return Math.abs(v) < MINIMO_LENTZ ? MINIMO_LENTZ : v;
+  }
+
+  /**
+   * Um passo do algoritmo de Lentz modificado: atualiza c, d e o produto h e devolve o fator
+   * do passo (a convergência é medida por ele).
+   * @param {{c: number, d: number, h: number}} e - Estado do algoritmo (alterado no lugar)
+   * @param {number} aa - Coeficiente do passo
+   * @returns {number}
+   */
+  function passoLentz(e, aa) {
+    e.d = semZero(1 + aa * e.d);
+    e.c = semZero(1 + aa / e.c);
+    e.d = 1 / e.d;
+    const delta = e.d * e.c;
+    e.h *= delta;
+    return delta;
+  }
+
   /** Fração contínua da beta incompleta (método de Lentz modificado). */
   function fracaoContinuaBeta(a, b, x) {
     const MAXIT = 400;
     const EPS = 1e-15;
-    const MIN = 1e-300;
     const qab = a + b;
     const qap = a + 1;
     const qam = a - 1;
-    let c = 1;
-    let d = 1 - (qab * x) / qap;
-    if (Math.abs(d) < MIN) d = MIN;
-    d = 1 / d;
-    let h = d;
+    const d = 1 / semZero(1 - (qab * x) / qap);
+    const e = { c: 1, d, h: d };
     for (let m = 1; m <= MAXIT; m++) {
       const m2 = 2 * m;
-      let aa = (m * (b - m) * x) / ((qam + m2) * (a + m2));
-      d = 1 + aa * d;
-      if (Math.abs(d) < MIN) d = MIN;
-      c = 1 + aa / c;
-      if (Math.abs(c) < MIN) c = MIN;
-      d = 1 / d;
-      h *= d * c;
-      aa = (-(a + m) * (qab + m) * x) / ((a + m2) * (qap + m2));
-      d = 1 + aa * d;
-      if (Math.abs(d) < MIN) d = MIN;
-      c = 1 + aa / c;
-      if (Math.abs(c) < MIN) c = MIN;
-      d = 1 / d;
-      const delta = d * c;
-      h *= delta;
+      passoLentz(e, (m * (b - m) * x) / ((qam + m2) * (a + m2)));
+      const delta = passoLentz(e, (-(a + m) * (qab + m) * x) / ((a + m2) * (qap + m2)));
       if (Math.abs(delta - 1) < EPS) break;
     }
-    return h;
+    return e.h;
   }
 
   /** Função beta incompleta regularizada I_x(a, b). */

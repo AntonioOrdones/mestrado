@@ -35,7 +35,15 @@
   }
 
   /** Instâncias dos componentes da página (assets/js/componentes.js), criadas em iniciar(). */
-  let componentes = { status: [], menuSecoes: [], filtros: [], atualizacao: [] };
+  let componentes = {
+    status: [],
+    menuSecoes: [],
+    filtros: [],
+    atualizacao: [],
+    preferencias: [],
+    rolagens: [],
+    dicas: [],
+  };
 
   function $(id) {
     return document.getElementById(id);
@@ -73,38 +81,8 @@
   /* ---------- Textos institucionais vindos de config.js ------------------ */
 
   function preencherTextos(cfg) {
-    document.querySelectorAll('[data-texto]').forEach((el) => {
-      const v = F.caminho(cfg, el.getAttribute('data-texto'));
-      if (v != null) el.textContent = v;
-    });
-    document.querySelectorAll('[data-numero]').forEach((el) => {
-      const v = F.caminho(cfg, el.getAttribute('data-numero'));
-      const casas = el.hasAttribute('data-casas') ? Number(el.getAttribute('data-casas')) : 0;
-      if (typeof v === 'number') el.textContent = F.numero(v, casas);
-    });
-    const end = $('rodape-endereco');
-    end.textContent = '';
-    cfg.instituicao.endereco.forEach((linha, i) => {
-      if (i) end.appendChild(document.createElement('br'));
-      end.appendChild(document.createTextNode(linha));
-    });
-    const email = $('rodape-email');
-    email.href = `mailto:${cfg.pesquisa.email}`;
-    email.textContent = cfg.pesquisa.email;
-    const tel = $('rodape-telefone');
-    tel.href = `tel:${cfg.pesquisa.telefoneLink}`;
-    // Espaços e hífen inseparáveis: o número não quebra entre linhas.
-    tel.textContent = cfg.pesquisa.telefone.replace(/ /g, '\u00a0').replace(/-/g, '\u2011');
-    $('versao').textContent = `Versão ${cfg.versao} (${F.dataIso(cfg.dataVersao)})`;
-    if (cfg.repositorio) {
-      const base = cfg.repositorio.replace(/\/$/, '');
-      const repo = $('link-repositorio');
-      repo.href = base;
-      repo.hidden = false;
-      document.querySelectorAll('[data-doc]').forEach((a) => {
-        a.href = `${base}/blob/main/${a.getAttribute('data-doc')}`;
-      });
-    }
+    // Barra institucional, rodapé, versão e repositório: comuns a todas as páginas (pagina.js)
+    window.PainelPagina.preencherTextos(cfg);
     document.title = `Painel People Analytics · ${cfg.instituicao.sigla}`;
     montarLegenda(cfg.limiares);
   }
@@ -387,51 +365,95 @@
     t.linhas.forEach((linha) => {
       const r = criar('tr');
       linha.forEach((valor, i) => {
-        const cabecaLinha = t.cabecalhoLinha && i === 0;
-        const cel = criar(cabecaLinha ? 'th' : 'td', (t.numericas || []).includes(i) ? 'numerico' : null);
-        if (cabecaLinha) cel.scope = 'row';
-        if (valor && typeof valor === 'object' && valor.html != null) cel.innerHTML = valor.html;
-        else cel.textContent = valor == null ? F.AUSENTE : valor;
-        r.appendChild(cel);
+        r.appendChild(celula(t, valor, i));
       });
       tbody.appendChild(r);
     });
     tab.appendChild(tbody);
-    alvo.appendChild(tab);
-    rolagemAcessivel(alvo, t.legenda);
+    montarRolagem(alvo, tab, t.legenda);
   }
 
-  /** Área com rolagem horizontal alcançável pelo teclado (WCAG 2.1.1), com nome acessível. */
-  function rolagemAcessivel(el, nome) {
-    if (!el || !el.classList.contains('painel-tabela-rolagem')) return;
-    el.setAttribute('tabindex', '0');
-    el.setAttribute('role', 'region');
-    el.setAttribute('aria-label', nome || 'Tabela de dados');
+  /**
+   * Célula do corpo da tabela: cabeçalho de linha na primeira coluna (se pedido), alinhamento
+   * numérico e conteúdo em texto; HTML só quando o próprio painel o monta ({html}), nunca
+   * com dados da planilha.
+   * @param {object} t - Definição da tabela
+   * @param {*} valor - Conteúdo
+   * @param {number} i - Índice da coluna
+   * @returns {HTMLTableCellElement}
+   */
+  function celula(t, valor, i) {
+    const cabecaLinha = t.cabecalhoLinha && i === 0;
+    const cel = criar(cabecaLinha ? 'th' : 'td', (t.numericas || []).includes(i) ? 'numerico' : null);
+    if (cabecaLinha) cel.scope = 'row';
+    if (valor && typeof valor === 'object' && valor.html != null) cel.innerHTML = valor.html;
+    else cel.textContent = valor == null ? F.AUSENTE : valor;
+    return cel;
+  }
+
+  /**
+   * Põe a tabela numa área com rolagem horizontal alcançável pelo teclado (WCAG 2.1.1) e com
+   * nome acessível, dentro da moldura que mostra a sombra do lado com conteúdo escondido
+   * (gov.br DS 3.7.0, Content Overflow; componente PainelRolagem).
+   * @param {HTMLElement} moldura - Contêiner .painel-tabela-rolagem
+   * @param {HTMLElement} conteudo - Tabela
+   * @param {string} nome - Nome da região (a legenda da tabela)
+   */
+  function montarRolagem(moldura, conteudo, nome) {
+    const area = criar('div', 'painel-rolagem-area');
+    area.setAttribute('data-rolagem-area', '');
+    area.setAttribute('tabindex', '0');
+    area.setAttribute('role', 'region');
+    area.setAttribute('aria-label', nome || 'Tabela de dados');
+    area.appendChild(conteudo);
+    moldura.classList.add('painel-rolagem');
+    moldura.appendChild(area);
+    window.PainelComponentes.ligarRolagem(moldura);
   }
 
   /* ---------- KPIs ------------------------------------------------------- */
 
+  /** Barra de progresso decorativa (o número e o texto ficam no cartão). */
+  function barraProgresso(progresso) {
+    const barra = criar('div', 'painel-progresso');
+    barra.setAttribute('role', 'presentation');
+    const interno = criar('div', 'painel-progresso-barra');
+    interno.style.width = `${Math.round(progresso * 100)}%`;
+    barra.appendChild(interno);
+    return barra;
+  }
+
+  /** Linha do valor do KPI, com o chip de situação ao lado. */
+  function linhaKpi(o) {
+    const linha = criar('div', 'painel-kpi-linha');
+    linha.appendChild(criar('p', `painel-kpi-valor${o.valorTexto ? ' texto' : ''}`, o.valor));
+    if (o.chip) linha.appendChild(o.chip);
+    return linha;
+  }
+
+  /**
+   * Cartão de KPI (PMDF DS, KPI informativo): rótulo, valor, chip e as partes opcionais, na
+   * ordem descrição, régua, progresso, dica e informação.
+   * @param {object} o - {rotulo, valor, estado, rotuloAcessivel, valorTexto, chip, titulo,
+   *   regua, progresso, dica, info}
+   * @returns {HTMLElement}
+   */
   function kpi(o) {
     const c = criar('div', `painel-kpi${o.estado ? ` ${o.estado}` : ''}`);
     c.setAttribute('role', 'group');
     c.setAttribute('aria-label', o.rotuloAcessivel || `${o.rotulo}: ${o.valor}`);
     c.appendChild(criar('p', 'painel-kpi-rotulo', o.rotulo));
-    const linha = criar('div', 'painel-kpi-linha');
-    linha.appendChild(criar('p', `painel-kpi-valor${o.valorTexto ? ' texto' : ''}`, o.valor));
-    if (o.chip) linha.appendChild(o.chip);
-    c.appendChild(linha);
-    if (o.titulo) c.appendChild(criar('p', 'painel-kpi-descricao', o.titulo));
-    if (o.regua) c.appendChild(o.regua);
-    if (o.progresso != null) {
-      const barra = criar('div', 'painel-progresso');
-      barra.setAttribute('role', 'presentation');
-      const interno = criar('div', 'painel-progresso-barra');
-      interno.style.width = `${Math.round(o.progresso * 100)}%`;
-      barra.appendChild(interno);
-      c.appendChild(barra);
-    }
-    if (o.dica) c.appendChild(criar('p', 'painel-kpi-dica', o.dica));
-    if (o.info) c.appendChild(criar('p', 'painel-kpi-info', o.info));
+    c.appendChild(linhaKpi(o));
+    const partes = [
+      o.titulo ? criar('p', 'painel-kpi-descricao', o.titulo) : null,
+      o.regua,
+      o.progresso != null ? barraProgresso(o.progresso) : null,
+      o.dica ? criar('p', 'painel-kpi-dica', o.dica) : null,
+      o.info ? criar('p', 'painel-kpi-info', o.info) : null,
+    ];
+    partes.forEach((parte) => {
+      if (parte) c.appendChild(parte);
+    });
     return c;
   }
 
@@ -496,12 +518,17 @@
   ];
   const LEITURAS = ['leitura-resumo', 'leitura-notas', 'leitura-concordancia', 'leitura-venn'];
 
-  function suprimirTudo(mensagemTexto, cfg) {
-    CANVAS.forEach((id) => {
-      G.vazio(id, mensagemTexto);
-    });
+  /**
+   * Põe todos os gráficos num mesmo estado sem dados e limpa tabelas, leituras e cartões.
+   * @param {{tipo: string, titulo: string, texto: string}} estado - Estado (graficos.js)
+   * @param {object} cfg - Configuração (limiares)
+   */
+  function suprimirTudo(estado, cfg) {
     G.tendencias({ n: 0 }, cfg.limiares);
     G.venn({ sobreposicao: null });
+    CANVAS.concat(['g-tendencias', 'g-venn']).forEach((id) => {
+      G.vazio(id, estado);
+    });
     TABELAS.forEach((id) => {
       const el = $(id);
       if (el) el.textContent = '';
@@ -518,24 +545,77 @@
   }
 
   /**
+   * Estado dos gráficos quando a planilha não trouxe nenhuma resposta: lendo, falhou, sem
+   * fonte configurada ou, de fato, sem respostas ainda (PMDF DS, Dashboard: distinguir zero,
+   * vazio, erro e fonte indisponível em cada bloco).
+   * @param {string} status - Status do painel (app.js)
+   * @returns {{tipo: string, titulo: string}}
+   */
+  function estadoSemDados(status) {
+    if (status === 'carregando') return { tipo: 'carregando' };
+    if (status === 'erro') return { tipo: 'erro' };
+    if (status === 'nao-configurada') return { tipo: 'configuracao' };
+    return { tipo: 'vazio', titulo: 'Ainda não há respostas válidas na planilha' };
+  }
+
+  /**
+   * Linha de fonte no rodapé de cada gráfico (gov.br DS 3.7.0, Gráfico: "área de rodapé",
+   * fonte), com a origem dos dados e a hora da leitura. Muda a cada leitura; some com o
+   * gráfico quando ele está num estado sem dados.
+   * @param {object} cfg - Configuração (instituição e população)
+   * @param {object} extra - {modo, hora}
+   */
+  function atualizarFontes(cfg, extra) {
+    const leitura = extra.hora ? `, leitura de ${F.dataHora(extra.hora)}` : '';
+    const texto =
+      extra.modo === 'demonstracao'
+        ? 'Fonte: dados sintéticos de demonstração, gerados por computador; não são respostas reais.'
+        : `Fonte: pesquisa com ${cfg.populacao.descricao} d${cfg.instituicao.artigo} ${cfg.instituicao.sigla}, planilha pública de respostas anonimizadas${leitura}.`;
+    document.querySelectorAll('.painel-grafico').forEach((fig) => {
+      let fonte = fig.querySelector('.painel-grafico-fonte');
+      if (!fonte) {
+        fonte = criar('p', 'painel-grafico-fonte');
+        fig.insertBefore(fonte, fig.querySelector('.painel-tabela-dados'));
+      }
+      fonte.textContent = texto;
+    });
+  }
+
+  /**
+   * Primeiro estado dos gráficos, enquanto a planilha é lida: "carregando", nunca "vazio"
+   * (PMDF DS, Estado: o estado vazio não aparece antes da primeira resposta).
+   */
+  function mostrarCarregamento() {
+    CANVAS.concat(['g-tendencias', 'g-venn']).forEach((id) => {
+      G.vazio(id, { tipo: 'carregando' });
+    });
+  }
+
+  /**
    * @param {object} ctx     resultado de PainelAnalise.analisar (recorte)
-   * @param {object} extra   {cfg, nTotal, funil, filtros, modo}
+   * @param {object} extra   {cfg, nTotal, funil, filtros, modo, status, hora}
    */
   function renderizar(ctx, extra) {
     const cfg = extra.cfg;
     const lim = cfg.limiares;
     atualizarContagem(ctx.n, extra.nTotal, extra.filtros, ctx.suprimido);
+    atualizarFontes(cfg, extra);
     G.funil(extra.funil);
     leituraFunil(extra.funil);
     textoAmostra(cfg, extra.nTotal, extra.amostraTotal);
 
     if (!extra.nTotal) {
-      suprimirTudo('Ainda não há respostas válidas na planilha.', cfg);
+      suprimirTudo(estadoSemDados(extra.status), cfg);
       return;
     }
     if (ctx.suprimido) {
       suprimirTudo(
-        `Recorte com menos de ${cfg.privacidade.minimoGrupo} respostas: resultado oculto para proteger o anonimato.`,
+        ctx.n
+          ? {
+              tipo: 'suprimido',
+              texto: `Este recorte tem menos de ${cfg.privacidade.minimoGrupo} respostas. Amplie o recorte nos filtros para ver o resultado.`,
+            }
+          : { tipo: 'sem-resultado' },
         cfg,
       );
       return;
@@ -578,54 +658,62 @@
     leituraNotas(ctx);
   }
 
+  /**
+   * KPI de um destaque com nota (tema ou pergunta): valor, chip e situação, ou "Sem dados".
+   * @param {string} rotulo - Rótulo do cartão
+   * @param {{media: number, situacao: string}|null} alvo - Tema ou pergunta
+   * @param {string} titulo - Nome exibido sob o valor
+   * @param {string} nome - Nome lido pelo leitor de tela
+   * @returns {HTMLElement}
+   */
+  function kpiDestaque(rotulo, alvo, titulo, nome) {
+    if (!alvo) {
+      return kpi({
+        rotulo,
+        valor: F.AUSENTE,
+        chip: chipSituacao(null),
+        titulo: 'Sem dados',
+        estado: null,
+        rotuloAcessivel: `${rotulo}: sem dados`,
+      });
+    }
+    return kpi({
+      rotulo,
+      valor: F.nota(alvo.media),
+      chip: chipSituacao(alvo.situacao),
+      titulo,
+      estado: alvo.situacao,
+      rotuloAcessivel: `${rotulo}: ${nome}, ${F.nota(alvo.media)}`,
+    });
+  }
+
   function kpisResumo(ctx, extra) {
     const alvo = $('kpis-resumo');
     alvo.textContent = '';
     const a = extra.amostraTotal;
     const algumFiltro = FILTROS.some((c) => extra.filtros[c]);
+    const noRecorte = algumFiltro ? ` · ${F.inteiro(ctx.n)} no recorte` : '';
     alvo.appendChild(
       kpi({
         rotulo: 'Progresso da coleta',
         valor: F.inteiro(extra.nTotal),
         progresso: a.progresso,
-        dica: `respostas de ${F.inteiro(a.nMeta)} planejadas (${F.percentual(a.progresso * 100)})${algumFiltro ? ` · ${F.inteiro(ctx.n)} no recorte` : ''}`,
+        dica: `respostas de ${F.inteiro(a.nMeta)} planejadas (${F.percentual(a.progresso * 100)})${noRecorte}`,
         rotuloAcessivel: `Progresso da coleta: ${extra.nTotal} respostas de ${a.nMeta} planejadas`,
       }),
     );
     const m = ctx.melhorDimensao;
     const p = ctx.piorDimensao;
     const it = ctx.piorItem;
+    alvo.appendChild(kpiDestaque('Tema com maior nota', m, m && m.nome, m && m.nome));
+    alvo.appendChild(kpiDestaque('Tema com menor nota', p, p && p.nome, p && p.nome));
     alvo.appendChild(
-      kpi({
-        rotulo: 'Tema com maior nota',
-        valor: m ? F.nota(m.media) : F.AUSENTE,
-        chip: chipSituacao(m && m.situacao),
-        titulo: m ? m.nome : 'Sem dados',
-        estado: m ? m.situacao : null,
-        rotuloAcessivel: m ? `Tema com maior nota: ${m.nome}, ${F.nota(m.media)}` : 'Tema com maior nota: sem dados',
-      }),
-    );
-    alvo.appendChild(
-      kpi({
-        rotulo: 'Tema com menor nota',
-        valor: p ? F.nota(p.media) : F.AUSENTE,
-        chip: chipSituacao(p && p.situacao),
-        titulo: p ? p.nome : 'Sem dados',
-        estado: p ? p.situacao : null,
-        rotuloAcessivel: p ? `Tema com menor nota: ${p.nome}, ${F.nota(p.media)}` : 'Tema com menor nota: sem dados',
-      }),
-    );
-    alvo.appendChild(
-      kpi({
-        rotulo: 'Pergunta com menor nota',
-        valor: it ? F.nota(it.media) : F.AUSENTE,
-        chip: chipSituacao(it && it.situacao),
-        titulo: it ? `${it.rotulo} (${ctx.dimensoes[it.dimensao].sigla})` : 'Sem dados',
-        estado: it ? it.situacao : null,
-        rotuloAcessivel: it
-          ? `Pergunta com menor nota: ${it.rotulo}, ${F.nota(it.media)}`
-          : 'Pergunta com menor nota: sem dados',
-      }),
+      kpiDestaque(
+        'Pergunta com menor nota',
+        it,
+        it && `${it.rotulo} (${ctx.dimensoes[it.dimensao].sigla})`,
+        it && it.rotulo,
+      ),
     );
   }
 
@@ -877,8 +965,7 @@
       tbody.appendChild(linha);
     });
     tab.appendChild(tbody);
-    alvo.appendChild(tab);
-    rolagemAcessivel(alvo, 'Matriz de correlações');
+    montarRolagem(alvo, tab, 'Matriz de correlações');
     tabelaCorrelacoesPares(ctx, lim);
   }
 
@@ -1009,29 +1096,34 @@
     });
   }
 
+  /**
+   * Leitura do α de Cronbach: excelente a partir de 0,90, aceitável a partir do mínimo de
+   * config.js e "amostra pequena" quando o α não é exibido (menos respostas completas que o
+   * mínimo individual).
+   */
+  function leituraAlfa(alfa, minimo) {
+    if (!alfa) return 'amostra pequena';
+    if (alfa.alfa >= 0.9) return 'excelente';
+    return alfa.alfa >= minimo ? 'aceitável' : 'abaixo do mínimo';
+  }
+
+  function linhaAlfa(d, minimo) {
+    const a = d.alfaBruto;
+    return [
+      d.curto,
+      a ? String(a.k) : F.AUSENTE,
+      d.alfa ? F.numero(d.alfa.alfa, 2) : F.AUSENTE,
+      a ? F.inteiro(a.n) : F.AUSENTE,
+      leituraAlfa(d.alfa, minimo),
+    ];
+  }
+
   function tabelaAlfa(ctx, cfg) {
     tabela('t-alfa', {
       legenda:
         'Confiabilidade (α de Cronbach) no recorte atual. Respostas: pessoas que responderam todas as perguntas do tema.',
       cabecalho: ['Tema', 'Itens', 'α', 'Respostas', 'Leitura'],
-      linhas: ctx.ordemDimensoes.map((k) => {
-        const d = ctx.dimensoes[k];
-        const a = d.alfaBruto;
-        const leitura = !d.alfa
-          ? 'amostra pequena'
-          : d.alfa.alfa >= 0.9
-            ? 'excelente'
-            : d.alfa.alfa >= cfg.limiares.alfaMinimo
-              ? 'aceitável'
-              : 'abaixo do mínimo';
-        return [
-          d.curto,
-          a ? String(a.k) : F.AUSENTE,
-          d.alfa ? F.numero(d.alfa.alfa, 2) : F.AUSENTE,
-          a ? F.inteiro(a.n) : F.AUSENTE,
-          leitura,
-        ];
-      }),
+      linhas: ctx.ordemDimensoes.map((k) => linhaAlfa(ctx.dimensoes[k], cfg.limiares.alfaMinimo)),
       numericas: [1, 2, 3],
       cabecalhoLinha: true,
     });
@@ -1161,6 +1253,7 @@
     lerFiltros,
     limparFiltros,
     iniciar,
+    mostrarCarregamento,
     renderizar,
   };
 })();
