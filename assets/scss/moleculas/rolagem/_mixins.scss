@@ -1,0 +1,72 @@
+@use "../../ferramentas" as *;
+
+/// Rolagem interna com aviso de conteúdo escondido (gov.br DS 3.7.0, Content Overflow,
+/// "Rolagem Interna": a borda que esconde o conteúdo sobe um nível e mostra a sombra
+/// correspondente). A moldura não rola; a área que rola é o filho com data-rolagem-area
+/// (nas tabelas, com a classe painel-rolagem-area). O componente PainelRolagem põe as classes
+/// rola-inicio e rola-fim enquanto há conteúdo escondido de cada lado; no alto contraste, a
+/// sombra vira um filete branco (o tema troca os tokens).
+/// @group 04
+@mixin rolagem-configs {
+  @include rolagem-default;
+  @include rolagem-sombras;
+  @include rolagem-impressao;
+}
+
+/// @group 04
+@mixin rolagem-default {
+  position: relative;
+  min-width: 0;
+
+  &-area {
+    overflow-x: auto;
+  }
+}
+
+/// As sombras ficam por cima da área (elemento posicionado pinta depois do conteúdo em fluxo,
+/// sem precisar de camada), sem capturar o ponteiro, e aparecem com a duração base da PMDF
+/// (zerada no movimento reduzido).
+/// @group 04
+@mixin rolagem-sombras {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--pmdf-rolagem-sombra-largura);
+    pointer-events: none;
+    opacity: var(--br-surface-opacity-none);
+    transition: opacity var(--pmdf-duracao-base) var(--pmdf-atenuacao-padrao);
+  }
+
+  &::before {
+    left: 0;
+    background: var(--pmdf-rolagem-sombra-inicio);
+  }
+
+  &::after {
+    right: 0;
+    background: var(--pmdf-rolagem-sombra-fim);
+  }
+
+  &.rola-inicio::before,
+  &.rola-fim::after {
+    opacity: var(--br-surface-opacity-full);
+  }
+}
+
+/// No papel não há rolagem: a área mostra tudo e as sombras somem.
+/// @group 04
+@mixin rolagem-impressao {
+  @include impressao {
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    &-area {
+      overflow: visible;
+    }
+  }
+}
