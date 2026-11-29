@@ -1,6 +1,6 @@
 # Padrões visuais: gov.br DS adaptado pela PMDF
 
-Como o painel usa o Padrão Digital de Governo como sistema-base e o adapta com a identidade visual da Polícia Militar do Distrito Federal. A decisão está registrada no [ADR-0002](adr/0002-precedencia-dos-padroes-visuais.md); os fundamentos visuais (cor, tipografia, espaçamento, *grid*, elevação, superfície, movimento, estado e iconografia), em [`fundamentos.md`](fundamentos.md) e no [ADR-0007](adr/0007-fundamentos-visuais.md); os componentes, em [`componentes.md`](componentes.md) e no [ADR-0008](adr/0008-componentes-do-govbr.md); as regras de código, em [`boas-praticas.md`](boas-praticas.md).
+Como o painel usa o Padrão Digital de Governo como sistema-base e o adapta com a identidade visual da Polícia Militar do Distrito Federal. A decisão está registrada no [ADR-0002](adr/0002-precedencia-dos-padroes-visuais.md); os fundamentos visuais (cor, tipografia, espaçamento, *grid*, elevação, superfície, movimento, estado e iconografia), em [`fundamentos.md`](fundamentos.md) e no [ADR-0007](adr/0007-fundamentos-visuais.md); os componentes, em [`componentes.md`](componentes.md) e no [ADR-0008](adr/0008-componentes-do-govbr.md); os utilitários e a conferência com a versão 3.7.0, em [`utilitarios.md`](utilitarios.md) e no [ADR-0009](adr/0009-conferencia-govbr-3-7-e-utilitarios.md); as regras de código, em [`boas-praticas.md`](boas-praticas.md).
 
 ## Fontes consultadas
 
@@ -10,7 +10,7 @@ Como o painel usa o Padrão Digital de Governo como sistema-base e o adapta com 
 | Regulamento de Insígnias e Brasões da PMDF (RIB) | 2026 | Aviso sobre uso de insígnias e brasões |
 | PMDF Design System (repositório institucional e documento de princípios) | versão de referência indicada pelo autor | Tokens, componentes, padrões de gráficos e de situação |
 | gov.br DS v4 — `next-ds.estaleiro.serpro.gov.br`, pacote `@govbr-ds/tokens` e monorrepositório | 4.0.0-next.39 (pré-lançamento) | Sistema-base: estrutura, interação, *tokens* semânticos e de componente, diretrizes dos componentes, pontos de quebra e ferramental |
-| gov.br DS v3 — `gov.br/ds` | 3.7.0 | Guias e boas práticas de código; o que a v4 ainda não orienta |
+| gov.br DS v3 — `gov.br/ds` (guias, fundamentos visuais e utilitários; páginas de fundamentos e utilitários enviadas pelo autor em 29/11/2026) | 3.7.0 | Guias e boas práticas de código; fundamentos e utilitários onde a v4 ainda não orienta ([`fundamentos.md`](fundamentos.md#conferência-com-o-govbr-ds-370), [`utilitarios.md`](utilitarios.md)) |
 
 O Padrão Digital de Governo é disciplinado, para os órgãos e entidades do Poder Executivo federal, pela Portaria SECOM-MCOM nº 7.508/2022. A PMDF é órgão do Distrito Federal (Constituição Federal, art. 144, § 6º); aqui o gov.br DS é adotado como referência de boas práticas, por decisão do autor. Por isso **a marca gov.br não é usada**.
 
