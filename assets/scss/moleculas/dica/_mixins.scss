@@ -2,13 +2,20 @@
 
 /// Dica de botão só com ícone (gov.br DS v4, Tooltip, versão de contraste; PMDF DS, Tooltip
 /// "escuro"; template Dashboard do gov.br DS 3.7.0, prancheta "uso de tooltip"). O texto vem
-/// do atributo data-dica e aparece à esquerda do botão no hover e no foco pelo teclado; o
-/// nome acessível continua no aria-label. O componente PainelDica esconde a dica com Esc
-/// (WCAG 1.4.13), e o balão faz parte do botão, para o ponteiro passar sobre ele. O elemento
-/// precisa ser posicionado (o botão flutuante já é fixo).
+/// do atributo data-dica e aparece ao lado do botão no hover e no foco pelo teclado; o nome
+/// acessível continua no aria-label (a dica repete o nome, por isso não há aria-describedby).
+/// Elementos da v4: superfície e conteúdo (obrigatórios); sem título (opcional). Largura
+/// máxima de 256 px, com quebra de linha e sem rolagem interna. Posição: a v4 sugere acima e
+/// centralizada, com troca de lado quando colide com a borda; os botões com dica ficam junto
+/// às bordas da tela, então a dica sai pelo lado livre: à esquerda (padrão, botão flutuante do
+/// canto direito) ou abaixo (classe "abaixo", botão Página Inicial da trilha, para não cobrir a
+/// página atual nem o cabeçalho). O componente PainelDica esconde a dica com Esc (WCAG 1.4.13),
+/// e o balão faz parte do botão, para o ponteiro passar sobre ele. O elemento precisa ser
+/// posicionado (o botão flutuante já é fixo).
 /// @group 04
 @mixin dica-configs {
   @include dica-balao;
+  @include dica-lado;
   @include dica-estados;
   @include dica-impressao;
 }
@@ -21,10 +28,12 @@
     top: 50%;
     right: calc(100% + var(--br-spacing-layout-1));
     z-index: var(--pmdf-camada-dica);
+    width: max-content;
+    max-width: var(--pmdf-dica-largura-maxima);
     padding: var(--br-tooltip-density-compact) var(--br-tooltip-density-regular);
     font: var(--br-tooltip-font-style);
     color: var(--br-tooltip-color-foreground-contrast);
-    white-space: nowrap;
+    text-align: start;
     visibility: hidden;
     background: var(--br-tooltip-color-background-contrast-primary);
     border: var(--br-surface-border-width-sm) solid var(--pmdf-dica-borda);
@@ -36,6 +45,17 @@
       opacity var(--pmdf-duracao-rapida) var(--pmdf-atenuacao-padrao),
       visibility var(--pmdf-duracao-rapida) var(--pmdf-atenuacao-padrao);
     pointer-events: none;
+  }
+}
+
+/// Dica abaixo do botão, alinhada à borda esquerda dele (botões junto à borda esquerda da tela).
+/// @group 04
+@mixin dica-lado {
+  &.abaixo::after {
+    top: calc(100% + var(--br-spacing-layout-1));
+    right: auto;
+    left: 0;
+    transform: none;
   }
 }
 
