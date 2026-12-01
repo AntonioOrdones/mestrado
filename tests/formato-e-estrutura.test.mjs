@@ -32,7 +32,15 @@ test('escape de HTML e itálico para termos em inglês', () => {
   assert.equal(F.italicoIngles('O feedback é dado'), 'O <i lang="en">feedback</i> é dado');
 });
 
-const PAGINAS = ['index.html', 'acessibilidade.html', '404.html'];
+const PAGINAS = [
+  'index.html',
+  'acessibilidade.html',
+  '404.html',
+  'metodologia.html',
+  'privacidade-e-etica.html',
+  'uso-de-ia.html',
+  'licenca.html',
+];
 
 test('páginas: idioma, um único h1, título próprio e arquivos locais existentes', () => {
   const titulos = new Set();
@@ -42,7 +50,7 @@ test('páginas: idioma, um único h1, título próprio e arquivos locais existen
     assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${pagina}: um h1`);
     titulos.add(html.match(/<title>([^<]+)<\/title>/)[1]);
     const refs = [...html.matchAll(/(?:src|href)="([^"#?][^"]*)"/g)]
-      .map((m) => m[1])
+      .map((m) => m[1].replace(/[#?].*$/, ''))
       .filter((u) => !/^(https?:|mailto:|tel:)/.test(u));
     assert.ok(refs.length > 10, pagina);
     for (const u of refs) assert.ok(existsSync(path.join(RAIZ, u)), `${pagina}: arquivo ausente: ${u}`);
@@ -56,7 +64,7 @@ function bloco(html, inicio, fim) {
   return i === -1 ? null : html.slice(i, html.indexOf(fim, i) + fim.length);
 }
 
-test('páginas: barra institucional com a de acessibilidade, cabeça e rodapé idênticos nas três', () => {
+test('páginas: barra institucional com a de acessibilidade, cabeça e rodapé idênticos em todas', () => {
   const [painel, ...auxiliares] = PAGINAS.map(ler);
   const partes = [
     ['barra', '<section class="painel-barra-institucional"', '</section>'],
@@ -68,6 +76,16 @@ test('páginas: barra institucional com a de acessibilidade, cabeça e rodapé i
     assert.ok(referencia, `${nome} no painel`);
     for (const [i, html] of auxiliares.entries())
       assert.equal(bloco(html, inicio, fim), referencia, `${nome} em ${PAGINAS[i + 1]}`);
+  }
+  // Partes só das páginas auxiliares: atalhos (sem o do menu de seções) e cabeçalho com o link
+  // para o painel, iguais em todas
+  const [modelo] = auxiliares;
+  for (const [nome, inicio, fim] of [
+    ['atalhos', '<div class="painel-atalhos">', '</div>'],
+    ['cabeçalho', '<header class="painel-cabecalho">', '</header>'],
+  ]) {
+    for (const [i, html] of auxiliares.entries())
+      assert.equal(bloco(html, inicio, fim), bloco(modelo, inicio, fim), `${nome} em ${PAGINAS[i + 1]}`);
   }
   for (const html of auxiliares) {
     assert.match(html, /<body data-pagina="auxiliar">/);
@@ -85,12 +103,12 @@ test('página de erro: só caminhos que a publicação reescreve a partir da rai
   const locais = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
     .map((m) => m[1])
     .filter((u) => !/^(https?:|mailto:|tel:|#)/.test(u));
-  for (const u of locais) assert.match(u, /^(assets\/|index\.html|acessibilidade\.html|docs\/|LICENSE$)/, u);
+  for (const u of locais) assert.match(u, /^(assets\/|[a-z0-9-]+\.html|docs\/|LICENSE$)/, u);
   const fluxo = ler('.github/workflows/pages.yml');
-  assert.match(fluxo, /cp -r index\.html acessibilidade\.html 404\.html/);
-  assert.match(
-    fluxo,
-    /sed -i -E "s#\(href\|src\)=\\"\(assets\/\|index\\\.html\|acessibilidade\\\.html\|docs\/\|LICENSE\)#/,
+  assert.match(fluxo, /cp -r \*\.html assets dados docs ferramentas /, 'publica todas as páginas');
+  assert.ok(
+    fluxo.includes('sed -i -E "s#(href|src)=\\"(assets/|[a-z0-9-]+\\.html|docs/|LICENSE)#'),
+    'reescreve os caminhos de todas as páginas na página de erro',
   );
 });
 
@@ -164,6 +182,13 @@ test('arquivos de governança, documentação e licença presentes', () => {
     'docs/adr/0008-componentes-do-govbr.md',
     'docs/utilitarios.md',
     'docs/adr/0009-conferencia-govbr-3-7-e-utilitarios.md',
+    'docs/padroes.md',
+    'docs/licenca.md',
+    'docs/conformidade-govbr-v4.md',
+    'docs/adr/0013-paginas-de-documentacao.md',
+    'docs/adr/0014-revisao-govbr-v4.md',
+    'ferramentas/gerar-paginas.mjs',
+    'tests/paginas.test.mjs',
     'tests/fundamentos.test.mjs',
     'tests/componentes.test.mjs',
     'assets/scss/configuracoes/_tipografia.scss',
@@ -232,6 +257,9 @@ test('links relativos da documentação apontam para arquivos existentes', () =>
       'fundamentos.md',
       'componentes.md',
       'utilitarios.md',
+      'padroes.md',
+      'licenca.md',
+      'conformidade-govbr-v4.md',
     ].map((f) => `docs/${f}`),
     'docs/adr/README.md',
     'docs/adr/0001-pagina-estatica-sem-compilacao.md',
@@ -240,6 +268,11 @@ test('links relativos da documentação apontam para arquivos existentes', () =>
     'docs/adr/0007-fundamentos-visuais.md',
     'docs/adr/0008-componentes-do-govbr.md',
     'docs/adr/0009-conferencia-govbr-3-7-e-utilitarios.md',
+    'docs/adr/0010-barra-de-acessibilidade-alto-contraste-e-movimento.md',
+    'docs/adr/0011-vlibras.md',
+    'docs/adr/0012-templates-e-dashboard.md',
+    'docs/adr/0013-paginas-de-documentacao.md',
+    'docs/adr/0014-revisao-govbr-v4.md',
     'CHANGELOG.md',
     'ferramentas/README.md',
   ];
