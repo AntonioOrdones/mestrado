@@ -1,0 +1,46 @@
+# Registra uma versao citavel do PTT depois da validacao da branch principal.
+name: Publicar versao academica
+
+on:
+  workflow_run:
+    workflows: ["Verificações"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lancamento:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Identificar a versao do produto
+        id: versao
+        run: echo "tag=v$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Registrar tag e release da entrega
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.versao.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Versao $TAG ja registrada."
+            exit 0
+          fi
+          gh release create "$TAG" \
+            --target "$(git rev-parse HEAD)" \
+            --title "$TAG - Painel People Analytics PMDF" \
+            --notes "Entrega do Produto Tecnico-Tecnologico para a Policia Militar do Distrito Federal (PMDF) e para a banca do Mestrado Profissional em Administracao Publica (PGAP/UnB).
+
+          Autor: Antonio Ordones Neto. Orientador: Prof. Dr. Thiago Gomes Nascimento.
+          Aplicacao: https://antonioordones.github.io/mestrado/
+          Demonstracao com dados sinteticos: https://antonioordones.github.io/mestrado/?demo=1
+          Dossie de entrega: ENTREGA-ACADEMICA.md
+          Populacao historica de referencia (02/02/2026): 10.476 policiais, sendo 1.230 oficiais e 9.246 pracas.
+
+          A demonstracao utiliza exclusivamente dados sinteticos; os resultados demonstrativos nao representam a PMDF. A documentacao de etica, privacidade e dos instrumentos oficiais da pesquisa integra o repositorio." \
+            --latest
