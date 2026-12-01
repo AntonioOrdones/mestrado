@@ -88,11 +88,46 @@ test('alto contraste e sem animações, com as tabelas abertas: nenhuma violaç�
   assert.deepEqual(await avaliar('?demo=1&contraste=alto', 390, true), []);
 });
 
-test('página de recursos de acessibilidade e página de erro, nos dois temas: nenhuma violação', async () => {
-  for (const arquivo of ['acessibilidade.html', '404.html']) {
+// Páginas auxiliares: recursos de acessibilidade, erro e as quatro páginas da documentação
+// (geradas do Markdown, com tabelas e fórmulas em MathML)
+const AUXILIARES = [
+  'acessibilidade.html',
+  '404.html',
+  'metodologia.html',
+  'privacidade-e-etica.html',
+  'uso-de-ia.html',
+  'licenca.html',
+];
+
+test('páginas auxiliares e de documentação, nos dois temas: nenhuma violação', async () => {
+  for (const arquivo of AUXILIARES) {
     assert.deepEqual(await avaliar('', 1440, false, arquivo), [], arquivo);
     assert.deepEqual(await avaliar('?contraste=alto', 390, false, arquivo), [], `${arquivo} em alto contraste`);
   }
+});
+
+test('atalhos (gov.br DS v4, Skip Link): o primeiro Tab mostra o grupo inteiro no topo, com o véu', async () => {
+  const pagina = await navegador.newPage();
+  await pagina.setViewport({ width: 1280, height: 800 });
+  await pagina.goto(`${base}metodologia.html`, { waitUntil: 'networkidle0' });
+  const antes = await pagina.$eval('.painel-atalhos-lista', (l) => l.getBoundingClientRect().bottom);
+  assert.ok(antes <= 0, 'grupo escondido acima da tela antes do foco');
+  await pagina.keyboard.press('Tab');
+  await new Promise((resolver) => setTimeout(resolver, 400));
+  const depois = await pagina.evaluate(() => {
+    const lista = document.querySelector('.painel-atalhos-lista').getBoundingClientRect();
+    return {
+      foco: document.activeElement.getAttribute('href'),
+      topo: lista.top,
+      centro: Math.round(lista.left + lista.width / 2),
+      veu: getComputedStyle(document.querySelector('.painel-atalhos'), '::before').visibility,
+    };
+  });
+  await pagina.close();
+  assert.equal(depois.foco, '#conteudo', 'o primeiro item recebe o foco');
+  assert.ok(depois.topo >= 0 && depois.topo <= 16, `grupo no topo (${depois.topo})`);
+  assert.ok(Math.abs(depois.centro - 640) <= 2, `grupo centralizado (${depois.centro})`);
+  assert.equal(depois.veu, 'visible', 'véu visível enquanto o foco está nos atalhos');
 });
 
 test('botões da barra de acessibilidade: alternância anunciada, endereço e links atualizados', async () => {
