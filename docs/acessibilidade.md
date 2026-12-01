@@ -7,10 +7,10 @@
 | Recurso | Seção do eMAG | Como |
 | --- | --- | --- |
 | Barra de acessibilidade | 4.3 | No topo de todas as páginas, dentro da barra institucional: *link* “Acessibilidade” com o símbolo de acessibilidade em destaque (Lei 13.146/2015, art. 63, § 1º) e os botões “Alto contraste” e “Sem animações” ([ADR-0010](adr/0010-barra-de-acessibilidade-alto-contraste-e-movimento.md)) |
-| Atalhos | 4.1 | 1 conteúdo, 2 menu de seções (só no painel), 4 rodapé, com `accesskey`; o 3 é da busca, que o painel não tem |
+| Atalhos | 4.1 | 1 conteúdo, 2 menu de seções (só no painel), 4 rodapé, com `accesskey`; o 3 é da busca, que o painel não tem. No primeiro Tab, o grupo de atalhos aparece inteiro, no topo e ao centro, com o véu atrás (gov.br DS v4, Skip Link); não é marco de navegação |
 | Primeira folha de contraste | 4.2 | Fundo preto, texto branco, *links* amarelos (#FFF333) e sublinhados, ícones e contornos brancos, 7:1 ou mais (teste automático); os gráficos se redesenham nas cores do alto contraste; a impressão usa sempre o tema claro |
 | Página de recursos de acessibilidade | 4.5 | [`acessibilidade.html`](../acessibilidade.html): atalhos por navegador, alto contraste, animações, atualização automática, gráficos e tabelas, ampliação, Libras, testes feitos, limites e contato |
-| Mapa do sítio | 4.4 | Não se aplica a um *site* de três páginas: o menu de seções e o rodapé dão acesso a todo o conteúdo |
+| Mapa do sítio | 4.4 | Não se aplica a um *site* de sete páginas em dois níveis: o rodapé de todas as páginas leva a cada uma delas (metodologia, privacidade e ética, acessibilidade, integridade e uso de IA, licença), o botão Página Inicial da trilha e o nome do produto levam ao painel, e o menu de seções leva a cada bloco do painel |
 | Libras | — | VLibras do próprio usuário (extensão, programa ou aplicativo), sem o *widget* na página ([ADR-0011](adr/0011-vlibras.md)) |
 
 As escolhas de alto contraste e de animações ficam no endereço da página (`?contraste=alto`, `?movimento=reduzido`) e acompanham os *links* entre as páginas; nada é gravado no navegador.
@@ -31,9 +31,9 @@ As escolhas de alto contraste e de animações ficam no endereço da página (`?
 | 2.1.1 Teclado | Só controles nativos (`button`, `select`, `a`, `details`); áreas de tabela com rolagem horizontal recebem foco; nada depende do mouse (o número de respostas e o valor-p da matriz de correlações também estão em tabela) |
 | 2.2.2 Pausar, parar, ocultar | A leitura ao vivo, que se repete a cada 5 minutos, tem o botão “Pausar atualização automática”; o pulso do indicador de carregamento para em 3,6 s; nenhuma animação se repete por 5 s ou mais (teste automático) |
 | 2.3.3 Animação a partir de interações | “Sem animações”, na barra de acessibilidade, e a preferência de movimento reduzido do sistema zeram as transições e a animação dos gráficos |
-| 2.4.1 Ignorar blocos | Atalhos do eMAG (recomendação 1.5): “Ir para o conteúdo” (1), “Ir para o menu” (2) e “Ir para o rodapé” (4), com `accesskey`, visíveis ao receber o foco, com o véu do *skip link* do gov.br atrás; o 3 é reservado à busca, que o painel não tem |
+| 2.4.1 Ignorar blocos | Atalhos do eMAG (recomendação 1.5): “Ir para o conteúdo” (1), “Ir para o menu” (2) e “Ir para o rodapé” (4), com `accesskey`; o grupo aparece inteiro no primeiro Tab, no topo e ao centro, com o véu do Skip Link do gov.br v4 atrás, e não é marco de navegação; o 3 é reservado à busca, que o painel não tem |
 | 2.4.2 Título da página | “Painel People Analytics · PMDF”, “Recursos de acessibilidade · …” e “Página não encontrada · …” |
-| 2.4.8 Localização | Trilha de navegação nas páginas auxiliares (“Painel › página”), com `aria-current="page"` |
+| 2.4.8 Localização | Trilha de navegação nas páginas auxiliares: botão Página Inicial (nome “Página inicial do painel”, com dica) e página atual com `aria-current="page"`, com o mesmo rótulo do rodapé e do título da janela |
 | 2.4.3 e 2.4.7 Ordem e foco visível | Ordem natural; foco de 2 px em azul (amarelo sobre fundo escuro); nos controles azuis que flutuam sobre fundos variados (“voltar ao início”, atalhos), o anel amarelo fica por dentro do controle, com 10,9:1 em qualquer fundo |
 | 2.4.11 Foco não encoberto | As seções reservam espaço sob o menu fixo (`scroll-margin-top`); a rolagem até um elemento em foco desconta o botão flutuante “voltar ao início” (`scroll-padding-bottom`), e o rodapé termina com a folga desse botão, que nunca cobre a última linha |
 | 2.5.8 Tamanho do alvo | Alvos de no mínimo 36 px de altura (40 px em botões e campos), acima dos 24 px exigidos; em telas estreitas, 44 px em botões, campos e blocos recolhíveis (alvo mínimo da PMDF no celular) |
