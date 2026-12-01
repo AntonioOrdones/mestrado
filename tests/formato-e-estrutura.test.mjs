@@ -187,6 +187,10 @@ test('arquivos de governança, documentação e licença presentes', () => {
     'docs/conformidade-govbr-v4.md',
     'docs/adr/0013-paginas-de-documentacao.md',
     'docs/adr/0014-revisao-govbr-v4.md',
+    'docs/adr/0015-widget-vlibras.md',
+    'docs/adr/0016-publicacao-a-cada-envio.md',
+    'assets/js/libras.js',
+    'tests/cabecalho-formulario-pmdf.mjs',
     'ferramentas/gerar-paginas.mjs',
     'tests/paginas.test.mjs',
     'tests/fundamentos.test.mjs',
@@ -273,6 +277,8 @@ test('links relativos da documentação apontam para arquivos existentes', () =>
     'docs/adr/0012-templates-e-dashboard.md',
     'docs/adr/0013-paginas-de-documentacao.md',
     'docs/adr/0014-revisao-govbr-v4.md',
+    'docs/adr/0015-widget-vlibras.md',
+    'docs/adr/0016-publicacao-a-cada-envio.md',
     'CHANGELOG.md',
     'ferramentas/README.md',
   ];
@@ -291,4 +297,27 @@ test('página: política de segurança de conteúdo e nenhum script externo alé
   assert.match(html, /http-equiv="Content-Security-Policy"/);
   const externos = [...html.matchAll(/<script[^>]+src="(https?:[^"]+)"/g)];
   assert.deepEqual(externos, [], 'scripts só locais');
+});
+
+test('blocos recolhíveis começam fechados (os gráficos ficam à vista) e o texto acompanha a largura da tela', () => {
+  for (const pagina of PAGINAS)
+    assert.doesNotMatch(ler(pagina), /<details\b[^>]*\sopen[\s>]/, `${pagina}: bloco aberto`);
+  assert.match(ler('index.html'), /<details class="painel-como-ler">/);
+  assert.doesNotMatch(ler('assets/css/painel.css'), /pmdf-medida-/, 'sem medida máxima de linha no texto');
+});
+
+test('VLibras: carregador local em todas as páginas e política de segurança só com o Google e o VLibras', () => {
+  for (const pagina of PAGINAS) {
+    const html = ler(pagina);
+    assert.match(html, /<script src="assets\/js\/libras\.js"><\/script>/, pagina);
+    const csp = html.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/)[1];
+    const destinos = [...new Set([...csp.matchAll(/https:\/\/([^\s;]+)/g)].map((m) => m[1]))].sort();
+    assert.deepEqual(
+      destinos,
+      ['*.googleusercontent.com', '*.vlibras.gov.br', 'docs.google.com', 'vlibras.gov.br'],
+      pagina,
+    );
+    assert.match(csp, /object-src 'none'/);
+  }
+  assert.match(ler('assets/js/libras.js'), /https:\/\/vlibras\.gov\.br\/app/);
 });

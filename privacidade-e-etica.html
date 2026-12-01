@@ -13,10 +13,11 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#071d49" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <!-- Política de segurança: só scripts locais e o endpoint de planilhas do Google (ver SECURITY.md) -->
+    <!-- Política de segurança: scripts locais, o endpoint de planilhas do Google e o tradutor de
+         Libras do Governo Federal (VLibras); nenhum outro destino (ver SECURITY.md) -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; img-src 'self' file: data:; style-src 'self' file:; font-src 'self' file:; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com https://vlibras.gov.br https://*.vlibras.gov.br 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://vlibras.gov.br https://*.vlibras.gov.br; img-src 'self' file: data: blob: https://vlibras.gov.br https://*.vlibras.gov.br; style-src 'self' file: 'unsafe-inline' https://vlibras.gov.br https://*.vlibras.gov.br; font-src 'self' file: data: https://vlibras.gov.br https://*.vlibras.gov.br; media-src 'self' blob: https://vlibras.gov.br https://*.vlibras.gov.br; worker-src 'self' blob:; frame-src https://vlibras.gov.br https://*.vlibras.gov.br; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <!-- Ícones: o atributo type indica o formato e evita baixar o SVG em navegador que não o aceita -->
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
@@ -225,8 +226,9 @@
               <ul>
                 <li>
                   <strong>Pesquisa</strong>: <i lang="en">survey</i> com participantes voluntários (policiais militares
-                  da ativa), que respondem a 25 itens em escala de 1 a 5 e a quatro perguntas de perfil (faixa etária,
-                  gênero, escolaridade e tempo na instituição).
+                  da ativa), que respondem a 25 itens em escala de 1 a 5 e a sete perguntas de perfil (faixa etária,
+                  gênero, escolaridade, natureza da atividade, Unidade Policial Militar, posto ou graduação e tempo na
+                  instituição); quem quiser receber os resultados informa um e-mail.
                 </li>
                 <li>
                   <strong>Base normativa</strong>: Resolução CNS nº 510/2016 (pesquisas em Ciências Humanas e Sociais);
@@ -271,15 +273,37 @@
                       <tr>
                         <th scope="row">Planilha de respostas do Google Forms</th>
                         <td>
-                          Carimbo de data e hora, consentimento, 25 respostas, perfil e, se o formulário coletar, e-mail
+                          Carimbo de data e hora, consentimento, 25 respostas, as sete perguntas de perfil (inclusive
+                          Unidade Policial Militar, em texto livre, e posto ou graduação) e o e-mail de quem pediu os
+                          resultados
                         </td>
-                        <td>Só a equipe de pesquisa (planilha privada)</td>
+                        <td>
+                          Só a equipe de pesquisa, por nome: acesso restrito, sem publicação na Web e sem
+                          <i lang="en">link</i> aberto (o <i lang="en">script</i> recusa publicar se a planilha estiver
+                          aberta a quem tiver o <i lang="en">link</i>)
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <i lang="en">Script</i> de publicação (Google Apps Script, na conta da pesquisa)
+                        </th>
+                        <td>
+                          Lê só o consentimento, o carimbo, as 25 respostas e quatro perguntas de perfil (faixa etária,
+                          gênero, escolaridade e tempo na instituição), localizadas pelo título da pergunta;
+                          <strong
+                            >nunca lê e-mail, Unidade Policial Militar, posto ou graduação nem natureza da
+                            atividade</strong
+                          >
+                        </td>
+                        <td>Roda a cada envio do formulário e a cada hora, dentro da conta Google da pesquisa</td>
                       </tr>
                       <tr>
                         <th scope="row">Planilha pública (gerada pelo <i lang="en">script</i>)</th>
                         <td>
-                          Consentimento, 25 respostas e perfil generalizado,
-                          <strong>sem e-mail, sem data, sem texto livre, em ordem embaralhada e com k-anonimato</strong
+                          Consentimento, 25 respostas e as quatro perguntas de perfil generalizadas,
+                          <strong
+                            >sem e-mail, sem data, sem unidade, sem posto ou graduação, sem natureza da atividade, sem
+                            texto livre, em ordem embaralhada, em lotes de 5 e com k-anonimato</strong
                           >; contagem diária e médias por bloco em abas separadas
                         </td>
                         <td>Qualquer pessoa com o identificador</td>
@@ -289,30 +313,44 @@
                         <td>Os dados da planilha pública, só em memória, durante a visita</td>
                         <td>Quem abre o painel</td>
                       </tr>
+                      <tr>
+                        <th scope="row">
+                          VLibras (tradutor de Libras do Governo Federal, <code>vlibras.gov.br</code>)
+                        </th>
+                        <td>
+                          O código do <i lang="en">widget</i>, baixado ao abrir cada página, e o trecho que a pessoa
+                          escolhe traduzir; nenhum dado da planilha é enviado além do texto que aparece na tela
+                        </td>
+                        <td>
+                          O serviço VLibras, que recebe o endereço IP e os dados técnicos do navegador, como qualquer
+                          <i lang="en">site</i>
+                        </td>
+                      </tr>
                     </tbody>
                   </table>
                 </section>
               </div>
               <p>
-                O painel
+                O painel em si
                 <strong
-                  >não usa <i lang="en">cookies</i>, não armazena nada no navegador, não tem ferramentas de rastreamento
-                  ou estatística de acesso</strong
-                >
-                e só se comunica com o <i lang="en">endpoint</i> de planilhas do Google (ou, no modo intranet, com o
-                próprio servidor). A política de segurança de conteúdo (<code>Content-Security-Policy</code>) da página
-                bloqueia qualquer outro destino.
+                  >não usa <i lang="en">cookies</i>, não armazena nada no navegador e não tem ferramentas de
+                  rastreamento ou estatística de acesso</strong
+                >. Ele só se comunica com o <i lang="en">endpoint</i> de planilhas do Google (ou, no modo intranet, com
+                o próprio servidor) e com o VLibras. O <i lang="en">widget</i> do VLibras é código de terceiros: pode
+                guardar no navegador as preferências do tradutor e segue as regras do serviço do Governo Federal. A
+                política de segurança de conteúdo (<code>Content-Security-Policy</code>) da página libera só esses
+                destinos e bloqueia qualquer outro, inclusive serviços de estatística que o
+                <i lang="en">widget</i> tente chamar (<a
+                  href="docs/adr/0015-widget-vlibras.md"
+                  data-doc="docs/adr/0015-widget-vlibras.md"
+                  >ADR-0015</a
+                >).
               </p>
               <p>
                 As escolhas da barra de acessibilidade (alto contraste e sem animações) ficam só no endereço da página
                 (<code>?contraste=alto</code>, <code>?movimento=reduzido</code>), que o próprio navegador mostra e que
                 vai junto nos <i lang="en">links</i> entre as páginas do painel; nada é gravado no computador, e o
-                endereço não identifica ninguém. Pelo mesmo motivo, o tradutor de Libras (VLibras) não é embutido: o
-                <i lang="en">widget</i> carregaria código de terceiros com coleta de métricas de uso a cada visita (<a
-                  href="docs/adr/0011-vlibras.md"
-                  data-doc="docs/adr/0011-vlibras.md"
-                  >ADR-0011</a
-                >).
+                endereço não identifica ninguém.
               </p>
             </div>
           </div>
@@ -473,8 +511,13 @@
                         <td>Médias calculadas só a cada bloco de 5 respostas</td>
                       </tr>
                       <tr>
-                        <th scope="row">E-mail na planilha</th>
-                        <td>A coluna AF nunca é lida; a planilha do formulário nunca é compartilhada</td>
+                        <th scope="row">E-mail, unidade, posto ou graduação e natureza da atividade</th>
+                        <td>
+                          O <i lang="en">script</i> localiza as colunas pelo título da pergunta e nunca lê essas quatro;
+                          a planilha do formulário não é compartilhada nem publicada na Web, e o
+                          <i lang="en">script</i> recusa publicar se ela estiver aberta a quem tiver o
+                          <i lang="en">link</i>
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -522,8 +565,9 @@
                 </li>
                 <li>
                   <strong>Configuração indevida.</strong> Todas as proteções dependem de o painel ler a planilha gerada
-                  pelo <i lang="en">script</i>. Apontar o painel para a planilha do formulário, ou compartilhá-la, anula
-                  as garantias.
+                  pelo <i lang="en">script</i>. Apontar o painel para a planilha do formulário, compartilhá-la por
+                  <i lang="en">link</i> ou publicá-la na Web anula as garantias: ela tem e-mail, unidade e posto ou
+                  graduação, que identificam a pessoa.
                 </li>
               </ol>
             </div>
@@ -553,6 +597,10 @@
                 </li>
                 <li>A PMDF concedeu anuência à pesquisa e ao uso de sua marca no painel?</li>
                 <li>A planilha pública é a gerada pelo <i lang="en">script</i> e só ela está compartilhada?</li>
+                <li>
+                  A planilha do formulário está com acesso restrito e <strong>sem publicação na Web</strong> (Arquivo
+                  &gt; Compartilhar &gt; Publicar na Web)?
+                </li>
                 <li>
                   O valor de k (padrão 5) foi mantido igual no <i lang="en">script</i> (<code>CONFIG.K</code>) e no
                   painel (<code>privacidade.minimoGrupo</code>)?
@@ -732,7 +780,7 @@
               </p>
               <p>
                 Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
-                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.6.0</span>
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.7.0</span>
               </p>
               <p class="painel-rodape-aviso">
                 A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de
@@ -749,5 +797,6 @@
     <script src="assets/js/formato.js"></script>
     <script src="assets/js/componentes.js"></script>
     <script src="assets/js/pagina.js"></script>
+    <script src="assets/js/libras.js"></script>
   </body>
 </html>

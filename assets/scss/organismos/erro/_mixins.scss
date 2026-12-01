@@ -9,13 +9,10 @@
   @include erro-acoes;
 }
 
+/// O bloco e o texto ocupam toda a largura do conteúdo, como no restante do painel.
 /// @group 04
 @mixin erro-default {
-  max-width: var(--pmdf-medida-mensagem);
-
-  p {
-    max-width: var(--pmdf-medida-texto);
-  }
+  min-width: 0;
 }
 
 /// Ações lado a lado; no celular, uma por linha, com o alvo de toque do botão.

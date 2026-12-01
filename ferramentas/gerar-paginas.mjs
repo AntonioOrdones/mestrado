@@ -568,7 +568,7 @@ export function montarPagina(pagina, partes, simbolos) {
     voltarTopo.texto,
     '</main>',
     partes.rodape,
-    ...['config.js', 'formato.js', 'componentes.js', 'pagina.js'].map(
+    ...['config.js', 'formato.js', 'componentes.js', 'pagina.js', 'libras.js'].map(
       (js) => `<script src="assets/js/${js}"></script>`,
     ),
   ].join('\n');

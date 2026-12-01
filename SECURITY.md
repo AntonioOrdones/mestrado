@@ -15,7 +15,8 @@ Exemplos do que relatar: qualquer forma de reidentificar participantes a partir 
 
 ## Modelo de segurança
 
-- **Página estática**: não há servidor, banco de dados, contas ou formulários. Nada é gravado no navegador (sem *cookies*, `localStorage` ou rastreadores).
+- **Página estática**: não há servidor, banco de dados, contas ou formulários. O código do painel não grava nada no navegador (sem *cookies*, `localStorage` ou rastreadores).
+- **VLibras** ([ADR-0015](docs/adr/0015-widget-vlibras.md)): o *widget* de Libras do Governo Federal é carregado de `vlibras.gov.br` por `assets/js/libras.js`. Para ele funcionar, a política de segurança libera esse domínio e seus subdomínios e aceita `'unsafe-eval'` e `'wasm-unsafe-eval'` (o avatar é WebAssembly) e estilo embutido (`'unsafe-inline'` em `style-src`), usado pelo *widget*. Nenhum outro domínio de terceiros é liberado. O código do painel continua sem estilo embutido e sem inserir HTML vindo de fora.
 - **Leitura por JSONP**: a página executa o JavaScript devolvido pelo endpoint de planilhas do Google (`docs.google.com`). Isso exige confiança nesse domínio. A política de segurança de conteúdo da página (`Content-Security-Policy` em `index.html`) permite scripts só da própria origem e de `docs.google.com`, e conexões só com a própria origem, `docs.google.com` e `*.googleusercontent.com` (CSV). A fonte `file:` aparece na política apenas para que o modo de demonstração funcione ao abrir o arquivo direto do disco; páginas servidas por HTTP(S) nunca carregam arquivos locais.
 - **Conteúdo da planilha tratado como dado**: valores lidos da planilha são inseridos na página com `textContent` e desenhados em `canvas`; nunca são interpretados como HTML.
 - **Sem dependências remotas**: bibliotecas e fontes ficam no repositório, com versões fixas; não há CDN.

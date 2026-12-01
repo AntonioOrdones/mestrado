@@ -11,6 +11,12 @@ Este repositório é distribuído sob CC BY-NC-SA 4.0 (ver [`LICENSE`](LICENSE))
 | PT Sans Narrow | — | `assets/fonts/pt-sans-narrow/` | SIL Open Font License 1.1 (`OFL.txt`) | ParaType Ltd. |
 | Ícones Lucide (desenhos SVG incorporados) | 1.82.0 (referência) | `index.html` (`<svg>` inicial) e seta do campo de seleção (`assets/scss/ferramentas/_funcoes.scss`) | ISC; ícones derivados do Feather sob MIT (`assets/img/LICENCA-ICONES-LUCIDE.txt`) | Lucide Icons and Contributors; Cole Bemis |
 
+## Serviço carregado durante o uso
+
+| Serviço | Onde | Situação |
+| --- | --- | --- |
+| VLibras Widget (tradutor de Libras do Governo Federal) | Carregado de `https://vlibras.gov.br/app` por `assets/js/libras.js`, a cada página | Não é distribuído neste repositório: o navegador baixa o código do próprio serviço, que segue as regras do Governo Federal ([ADR-0015](docs/adr/0015-widget-vlibras.md)) |
+
 ## Elementos que não são de terceiros licenciados
 
 | Elemento | Situação |

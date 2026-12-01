@@ -206,3 +206,10 @@ a:not(.painel-botao) {
     text-decoration: none;
   }
 }
+
+// Tradutor de Libras (VLibras Widget, montado por assets/js/libras.js): some no papel
+@include impressao {
+  [vw] {
+    display: none !important;
+  }
+}

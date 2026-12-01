@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import vm from 'node:vm';
+import { CABECALHO_FORMULARIO_PMDF } from './cabecalho-formulario-pmdf.mjs';
 
 const require = createRequire(import.meta.url);
 const Dados = require('../assets/js/dados.js');
@@ -147,4 +148,55 @@ test('abas "coleta" e "evolucao" conferem com o cálculo do painel', () => {
     .forEach((tema, i) => {
       assert.ok(Math.abs(final[i + 1] - ctx.dimensoes[tema].media) < 1e-12, tema);
     });
+});
+
+// ---- Leitura pelo título das perguntas (formulário aplicado na PMDF, 35 colunas) ----------
+
+test('localiza as colunas pelo título e nunca lê e-mail, UPM, posto ou natureza da atividade', () => {
+  const ordem = Array.from(S.localizarColunas(CABECALHO_FORMULARIO_PMDF));
+  const esperado = [0, 1].concat(
+    Array.from({ length: 25 }, (_, i) => i + 2),
+    [27, 28, 29, 33],
+  );
+  assert.deepEqual(ordem, esperado, 'carimbo, consentimento, 25 itens, idade, gênero, escolaridade e tempo (AH)');
+  for (const proibida of [30, 31, 32, 34]) assert.ok(!ordem.includes(proibida), CABECALHO_FORMULARIO_PMDF[proibida]);
+  assert.deepEqual(
+    Array.from(S.blocosContiguos(ordem), (b) => Array.from(b)),
+    [
+      [0, 30],
+      [33, 1],
+    ],
+  );
+});
+
+test('formulário diferente do esperado: o script para com mensagem clara', () => {
+  const semTempo = CABECALHO_FORMULARIO_PMDF.filter((_, i) => i !== 33);
+  assert.throws(() => S.localizarColunas(semTempo), /Pergunta "tempo"/);
+  const semItem = CABECALHO_FORMULARIO_PMDF.filter((_, i) => i !== 5);
+  assert.throws(() => S.localizarColunas(semItem), /itens do formulário não batem/);
+  const emailNoLugar = CABECALHO_FORMULARIO_PMDF.slice();
+  emailNoLugar[33] = 'Há quanto tempo você atua? Informe seu e-mail';
+  assert.throws(() => S.localizarColunas(emailNoLugar), /nunca pode ser lida/);
+});
+
+test('linhas montadas da leitura em blocos = linhas na ordem da planilha pública', () => {
+  // Simula a planilha do formulário: as linhas de demonstração (31 colunas na ordem pública)
+  // espalhadas nas 35 colunas do formulário, com natureza, UPM, posto e e-mail fictícios
+  const formulario = privadas.map((l, i) => {
+    const linha = l.slice(0, 30).concat(['Operacional', `UPM ${i}`, 'Soldado', l[30], `pessoa${i}@exemplo.gov.br`]);
+    return linha;
+  });
+  const ordem = S.localizarColunas(CABECALHO_FORMULARIO_PMDF);
+  const blocos = S.blocosContiguos(ordem);
+  const valores = blocos.map(([inicio, quantidade]) => formulario.map((l) => l.slice(inicio, inicio + quantidade)));
+  const linhas = S.linhasNaOrdemPublica(ordem, blocos, valores);
+  // Array.from: as listas criadas dentro do vm têm outro protótipo
+  assert.deepEqual(
+    Array.from(linhas, (l) => Array.from(l, String)),
+    privadas.map((l) => l.slice(0, 31).map(String)),
+  );
+  const publicada = S.montarPlanilhaPublica(linhas, {}, 'sal-de-teste', CFG);
+  assert.deepEqual(publicada.respostas, resultado.respostas, 'mesma planilha pública');
+  const texto = JSON.stringify(publicada);
+  assert.doesNotMatch(texto, /@exemplo|UPM \d|Soldado|Operacional/, 'nada das colunas não lidas');
 });

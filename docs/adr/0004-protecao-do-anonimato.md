@@ -21,7 +21,7 @@ Um *script* do Google Apps Script, instalado na planilha privada, gera diariamen
 
 | Regra | Implementação |
 | --- | --- |
-| Minimização | Só colunas A a AE; a coluna de e-mail nunca é lida |
+| Minimização | Só as colunas usadas, localizadas pelo título da pergunta; e-mail, Unidade Policial Militar, posto ou graduação e natureza da atividade nunca são lidos |
 | Consentimento | Linha sem aceite sai só com a coluna de consentimento |
 | Sem texto livre | Categorias agregadas (gênero, escolaridade); opções conhecidas (faixa etária, tempo); notas só da escala |
 | Sem data e sem ordem | Aba “respostas” sem carimbo e embaralhada com sal secreto |

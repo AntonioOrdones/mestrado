@@ -93,7 +93,7 @@ Sessão (*login* e *logout*), CRUD, Guia de recolhimento e os protótipos de apl
 
 | Padrão | Como o painel atende |
 | --- | --- |
-| Ajuda e comunicação | Ajuda contextual no próprio bloco (“Como ler”, aberto por padrão); dica em botão só com ícone; mensagens globais de situação; página de recursos de acessibilidade; contato no rodapé |
+| Ajuda e comunicação | Ajuda contextual no próprio bloco (“Como ler”, recolhido por padrão desde a 3.7.0, para a tela começar limpa); dica em botão só com ícone; mensagens globais de situação; página de recursos de acessibilidade; contato no rodapé |
 | Densidade | Densidade regular em todos os componentes; alvos de toque de 44 px no celular e de 40 px no computador (acima dos 40 px e 24 px mínimos do padrão) |
 | *Content overflow* | Hierarquia: resumo e cartões primeiro, “Como ler” e tabelas recolhíveis; rolagem horizontal só onde o conteúdo exige (tabelas largas e menu do celular), com a sombra de elevação na borda que esconde conteúdo e a barra de rolagem nativa |
 | *Dropdown* | Não há elemento flutuante; os filtros usam `<select>` nativo (PMDF, Select “nativo”) |

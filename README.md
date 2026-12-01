@@ -5,7 +5,7 @@
 Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as notas de quatro práticas de gestão de pessoas e da identidade organizacional, com explicações para gestores não especialistas. É o Produto Técnico-Tecnológico da pesquisa de Mestrado Profissional em Administração Pública da Universidade de Brasília (PGAP/UnB).
 
 [![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
-![Versão 3.6.0](https://img.shields.io/badge/vers%C3%A3o-3.6.0-071d49.svg)
+![Versão 3.7.0](https://img.shields.io/badge/vers%C3%A3o-3.7.0-071d49.svg)
 ![WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-009966.svg)
 
 > **Antes de publicar com dados reais, leia a seção [Antes de publicar](#antes-de-publicar-lista-de-verificação).** Há pendências éticas e jurídicas que só o pesquisador responsável pode resolver.
@@ -62,7 +62,7 @@ Filtros por faixa etária, gênero, escolaridade e tempo na instituição recalc
 O repositório traz **dados sintéticos** (gerados por computador, sem nenhuma resposta real) para que qualquer pessoa veja o painel funcionando:
 
 - abra `index.html?demo=1` no navegador (funciona até direto do disco, sem servidor); ou
-- depois de publicar no GitHub Pages, acesse `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/?demo=1`.
+- depois de publicar no GitHub Pages, acesse `https://antonioordones.github.io/mestrado/?demo=1`.
 
 Sem `?demo=1` e sem planilha configurada, o painel mostra um aviso com o caminho da configuração.
 
@@ -91,8 +91,11 @@ Google Forms ──► planilha PRIVADA de respostas (com e-mail; nunca é publi
 - **Páginas de documentação**: Metodologia, Privacidade e ética, Integridade e uso de IA e Licença são páginas do painel, com a mesma barra, trilha e rodapé, geradas dos arquivos Markdown (fórmulas em MathML, tabelas acessíveis e o texto integral da licença); o rodapé não abre nem baixa arquivos. Ver [ADR-0013](docs/adr/0013-paginas-de-documentacao.md).
 - **Revisão com o gov.br DS v4**: cada componente, padrão e fundamento da documentação da v4 conferido elemento a elemento (obrigatórios, condicionais e opcionais), à luz do PMDF DS: botão Página Inicial na trilha, atalhos em grupo com véu, prateleira do rodapé em lista. Ver [`docs/conformidade-govbr-v4.md`](docs/conformidade-govbr-v4.md).
 - **Módulos testáveis** (`assets/js/`): os mesmos arquivos rodam no navegador e no Node.js, onde são conferidos contra NumPy e SciPy.
-- **Sem dependências externas em tempo de execução**: Chart.js, fontes e *tokens* do gov.br DS estão no próprio repositório, com versões fixas.
-- **Sem *cookies*, sem rastreamento e sem armazenamento local.** A única comunicação externa é a leitura da planilha pública.
+- **Dependências no próprio repositório**: Chart.js, fontes e *tokens* do gov.br DS, com versões fixas. O único código externo é o *widget* do VLibras, carregado de `vlibras.gov.br` ([ADR-0015](docs/adr/0015-widget-vlibras.md)).
+- **Sem *cookies*, sem rastreamento e sem armazenamento local no código do painel.** A comunicação externa é a leitura da planilha pública e o tradutor de Libras.
+- **Atualização a cada resposta**: o *script* de publicação roda a cada envio do formulário, lê as colunas pelo título das perguntas e nunca lê e-mail, unidade, posto ou graduação nem natureza da atividade; o painel relê a planilha pública a cada 5 minutos ([ADR-0016](docs/adr/0016-publicacao-a-cada-envio.md)).
+- **Tela limpa**: os blocos “Como ler” e “Ver dados em tabela” começam recolhidos (os gráficos ficam à vista), e o texto ocupa a largura da tela, acompanhando o tamanho da janela.
+- **Libras**: *widget* do VLibras em todas as páginas.
 
 Decisões de arquitetura registradas em [`docs/adr/`](docs/adr/README.md).
 
@@ -101,8 +104,8 @@ Decisões de arquitetura registradas em [`docs/adr/`](docs/adr/README.md).
 Requisitos: Chrome ou Edge 87+, Firefox 85+ ou Safari 15.4+ ([por quê](docs/boas-praticas.md#navegadores-suportados)). Para desenvolver, [Node.js](https://nodejs.org/) 22.12 ou superior.
 
 ```bash
-git clone https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO.git
-cd NOME-DO-REPOSITORIO
+git clone https://github.com/AntonioOrdones/mestrado.git
+cd mestrado
 
 # Opção 1: abrir direto (modo demonstração)
 #   abra o arquivo index.html no navegador e acrescente ?demo=1 ao endereço
@@ -122,12 +125,11 @@ npm run paginas        # depois de mudar docs/*.md, o LICENSE ou as partes comun
 
 Resumo (passo a passo completo em [`docs/configurar-planilha.md`](docs/configurar-planilha.md)):
 
-1. Crie uma **planilha pública separada**, vazia.
-2. Na planilha de respostas do formulário, instale o *script* [`ferramentas/apps-script/publicar-planilha-publica.gs`](ferramentas/apps-script/publicar-planilha-publica.gs), informe o identificador da planilha pública e agende a execução diária.
-3. Compartilhe **só a planilha pública** como “qualquer pessoa com o link pode ver”.
-4. Em [`assets/js/config.js`](assets/js/config.js), preencha `planilha.id` e `planilha.gid` com os dados da planilha pública e confira o efetivo de referência (`populacao.N`).
+1. Deixe a planilha de respostas do formulário **restrita** e **sem publicação na Web** (Arquivo > Compartilhar > Publicar na Web > Interromper publicação).
+2. Nela, em **Extensões > Apps Script**, cole o *script* [`ferramentas/apps-script/publicar-planilha-publica.gs`](ferramentas/apps-script/publicar-planilha-publica.gs) e execute `configurarPublicacao()` uma vez: ele cria e compartilha a planilha pública anonimizada, publica e passa a atualizá-la a cada envio do formulário (e a cada hora).
+3. Em [`assets/js/config.js`](assets/js/config.js), preencha `planilha.id` com o identificador mostrado no registro de execução e confira o efetivo de referência (`populacao.N`). O painel relê a planilha a cada 5 minutos.
 
-> **Nunca aponte o painel para a planilha do formulário.** Ela tem o e-mail dos participantes (coluna AF), o carimbo de data e hora e respostas em texto livre. O painel pede ao Google só as colunas A a AE, mas isso não protege uma planilha que esteja compartilhada: qualquer pessoa com o identificador poderia baixá-la inteira.
+> **Nunca aponte o painel para a planilha do formulário, nem a publique na Web.** Ela tem o e-mail dos participantes, o carimbo de data e hora, a Unidade Policial Militar (texto livre) e o posto ou graduação. O painel pede ao Google só as colunas que usa, mas isso não protege uma planilha compartilhada ou publicada: qualquer pessoa com o endereço poderia baixá-la inteira.
 
 ## Publicar no GitHub Pages
 
@@ -213,17 +215,23 @@ Ordem de precedência: (1) exigências legais e de acessibilidade; (2) Padrão D
 
 ## Integridade e uso de IA
 
-O painel foi desenvolvido com apoio de inteligência artificial generativa. A declaração exigida pela Resolução PGAP nº 04/2026 — ferramentas, dados de treinamento, fases e principais instruções — está em [`docs/uso-de-ia.md`](docs/uso-de-ia.md). Nenhum dado pessoal de participante foi submetido à ferramenta de IA na construção desta versão.
+O painel foi desenvolvido com apoio de inteligência artificial generativa. A declaração exigida pela Resolução PGAP nº 04/2026 — ferramentas, dados de treinamento, fases e principais instruções — está em [`docs/uso-de-ia.md`](docs/uso-de-ia.md). Até a versão 3.6.0, nenhum dado de participante foi submetido à ferramenta; na 3.7.0, a cópia da planilha de respostas anexada pelo autor para mostrar a estrutura do formulário foi carregada na sessão, e só a linha de cabeçalho foi usada (detalhes na declaração).
+
+## Entrega acadêmica
+
+Este repositório documenta o **Produto Técnico-Tecnológico** desenvolvido no Mestrado Profissional em Administração Pública (PGAP/UnB). Para conferir autoria, orientação, execução, resultados de validação e cuidados éticos, consulte o [guia de entrega acadêmica](ENTREGA-ACADEMICA.md).
+
+**Demonstração com dados sintéticos:** https://antonioordones.github.io/mestrado/?demo=1. A demonstração não representa resultados reais da PMDF. A disponibilização de dados de participantes está condicionada às autorizações e às salvaguardas descritas na documentação.
 
 ## Como citar
 
 ### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.6.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: ENDEREÇO-DO-REPOSITÓRIO. Acesso em: dia mês ano.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.7.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: https://github.com/AntonioOrdones/mestrado. Acesso em: dia mês ano.
 
 ### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.6.0) [Software]. Universidade de Brasília. ENDEREÇO-DO-REPOSITÓRIO
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.7.0) [Software]. Universidade de Brasília. https://github.com/AntonioOrdones/mestrado
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 
@@ -243,7 +251,7 @@ Itens que dependem do pesquisador e das instituições (fundamentos em [`docs/pr
 - [ ] **Planilha pública gerada pelo *script***, nunca a do formulário; confira se as listas de opções do *script* batem com o formulário.
 - [ ] **Efetivo de referência** (`populacao.N`): substitua pelo número oficial informado pela PMDF na data da coleta.
 - [ ] **Marca**: confirme com o Centro de Comunicação Social da PMDF o uso da marca no painel (RIV, Portaria PMDF nº 1.299/2022).
-- [ ] **Repositório**: preencha `repositorio` em `config.js` (o rodapé ganha o item “Código-fonte” e os *links* das páginas de documentação para arquivos do repositório passam a abrir no GitHub) e o endereço nas citações acima.
+- [x] **Repositório**: endereço público registrado em `config.js` e nas referências do README.
 - [ ] **Textos do instrumento**: confira se os itens em `assets/js/instrumento.js` são os mesmos do formulário aplicado.
 - [ ] **Verificação técnica**: rode `npm ci` e `npm run verificar` (ou confira o selo verde da integração contínua) depois de qualquer mudança.
 

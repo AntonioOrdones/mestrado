@@ -53,7 +53,7 @@ Todos os componentes do painel (pasta em `assets/scss/`, classe `painel-<nome>`)
 | `painel-cartao` | Card não interativo, densidade espaçosa | Raio de cartão de 8 px; sombra de cartão | `--br-card-density-spacious`, `--br-card-color-background-main-primary`, `--br-card-rounder-default`, `--br-card-shadow-style-default` |
 | `painel-campo` | Form Label (rótulo) e Select | Select na variante “nativo” (seleção do sistema) | `--br-form-label-gap`, `--br-form-rounder-primary` |
 | `painel-trilha` | Breadcrumbs (3.7.0 subsidiário): botão Página Inicial e página atual (obrigatórios) e separador (condicional); sem página ancestral nem condensação, porque o site tem dois níveis; só a página atual quebra linha | PMDF DS, Breadcrumb: estilo “meta”, separador `chevron-right` de 16 px na cor terciária, página atual em 600 com `aria-current="page"`; só nas páginas auxiliares | — (os *tokens* do Breadcrumbs, espaço e recuo de 4 px, estão só na documentação; a trilha usa `--br-spacing-adjust-1`) |
-| `painel-como-ler` | Collapse: acionador, identificador e conteúdo persistente, aberto por padrão | Seta do Lucide (`chevron-down`, que gira para `chevron-up` ao abrir, os mesmos ícones do Collapse) | — (os *tokens* do Collapse são nomes de ícone) |
+| `painel-como-ler` | Collapse: acionador, identificador e conteúdo, recolhido por padrão (como “Ver dados em tabela”); os gráficos ficam sempre à vista | Seta do Lucide (`chevron-down`, que gira para `chevron-up` ao abrir, os mesmos ícones do Collapse) | — (os *tokens* do Collapse são nomes de ícone) |
 | `painel-tabela-dados` | Collapse com ícone de apoio (tabela) | Alvo de 44 px no celular | — |
 | Dica dos gráficos (`graficos.js`) | Tooltip em superfície de contraste, densidade regular | Raio de controle; estilo “meta”; os mesmos números ficam sempre na tabela de dados | `--br-tooltip-color-background-contrast-primary`, `--br-tooltip-color-foreground-contrast`, `--br-tooltip-density-regular`, `--br-tooltip-rounder` |
 
@@ -82,7 +82,7 @@ Todos os componentes do painel (pasta em `assets/scss/`, classe `painel-<nome>`)
 | `painel-diagnostico` | Lista de diagnóstico da leitura da planilha | Texto monoespaçado, copiável |
 | `painel-linha-tempo` | Linha do tempo das etapas da pesquisa | Etapa atual com borda e marco em azul |
 | `painel-icone` | Iconografia da PMDF (Lucide, ADR-0002 do PMDF DS) | No lugar do Font Awesome do gov.br |
-| `painel-documento` | Páginas de documentação geradas do Markdown ([ADR-0013](adr/0013-paginas-de-documentacao.md)); tabelas do Table da 3.7.0, mensagens do Message e rolagem do *Content Overflow* | Medida de leitura de 75 caracteres; sumário “Nesta página”; fórmulas em MathML numa rolagem focável; lista de verificação; texto integral da licença com os marcadores do original |
+| `painel-documento` | Páginas de documentação geradas do Markdown ([ADR-0013](adr/0013-paginas-de-documentacao.md)); tabelas do Table da 3.7.0, mensagens do Message e rolagem do *Content Overflow* | Texto na largura toda do cartão, que acompanha a tela; sumário “Nesta página”; fórmulas em MathML numa rolagem focável; lista de verificação; texto integral da licença com os marcadores do original |
 
 ## Desvios conscientes
 

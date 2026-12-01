@@ -13,10 +13,11 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#071d49" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <!-- Política de segurança: só scripts locais e o endpoint de planilhas do Google (ver SECURITY.md) -->
+    <!-- Política de segurança: scripts locais, o endpoint de planilhas do Google e o tradutor de
+         Libras do Governo Federal (VLibras); nenhum outro destino (ver SECURITY.md) -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; img-src 'self' file: data:; style-src 'self' file:; font-src 'self' file:; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com https://vlibras.gov.br https://*.vlibras.gov.br 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://vlibras.gov.br https://*.vlibras.gov.br; img-src 'self' file: data: blob: https://vlibras.gov.br https://*.vlibras.gov.br; style-src 'self' file: 'unsafe-inline' https://vlibras.gov.br https://*.vlibras.gov.br; font-src 'self' file: data: https://vlibras.gov.br https://*.vlibras.gov.br; media-src 'self' blob: https://vlibras.gov.br https://*.vlibras.gov.br; worker-src 'self' blob:; frame-src https://vlibras.gov.br https://*.vlibras.gov.br; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <!-- Ícones: o atributo type indica o formato e evita baixar o SVG em navegador que não o aceita -->
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
@@ -403,14 +404,18 @@
               <div class="painel-cartao painel-texto-corrido">
                 <h3 class="painel-sobretitulo">Tradução para Libras com o VLibras</h3>
                 <p>
-                  O conteúdo do painel pode ser traduzido para a Língua Brasileira de Sinais com o
+                  Todas as páginas trazem o tradutor do
                   <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras" rel="external"
                     >VLibras <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
                     ><span class="painel-visualmente-oculto">(abre em outro site)</span></a
-                  >, ferramenta pública do Governo Federal, disponível como extensão do Chrome e do Firefox, programa
-                  para Windows e Linux e aplicativo para Android e iOS. O tradutor não vem embutido na página: assim o
-                  painel não carrega código de terceiros a cada visita e mantém a política de segurança e o compromisso
-                  de não usar rastreadores.
+                  >, ferramenta pública do Governo Federal: o botão com o símbolo de Libras, na lateral direita da tela,
+                  abre um avatar que traduz para a Língua Brasileira de Sinais o texto que for selecionado.
+                </p>
+                <p>
+                  O tradutor é carregado dos servidores do VLibras; sem acesso a eles (por exemplo, numa intranet sem
+                  internet), o botão não aparece. O VLibras também existe como extensão do Chrome e do Firefox, programa
+                  para Windows e Linux e aplicativo para Android e iOS. O que o tradutor recebe está descrito na página
+                  <a href="privacidade-e-etica.html">Privacidade e ética</a>.
                 </p>
               </div>
             </div>
@@ -579,7 +584,7 @@
               </p>
               <p>
                 Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
-                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.6.0</span>
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.7.0</span>
               </p>
               <p class="painel-rodape-aviso">
                 A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de
@@ -597,5 +602,6 @@
     <script src="assets/js/formato.js"></script>
     <script src="assets/js/componentes.js"></script>
     <script src="assets/js/pagina.js"></script>
+    <script src="assets/js/libras.js"></script>
   </body>
 </html>

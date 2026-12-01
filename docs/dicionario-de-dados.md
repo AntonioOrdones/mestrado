@@ -2,7 +2,29 @@
 
 Descrição das colunas que o painel lê, de como cada valor é interpretado e do que é publicado pela planilha pública. As posições estão em `colunas` ([`assets/js/config.js`](../assets/js/config.js)) e em `CONFIG.COLUNAS` no *script* de publicação.
 
-## Aba “respostas” (31 colunas, A a AE)
+## Planilha de respostas do formulário (privada, 35 colunas, A a AI)
+
+O *script* de publicação localiza cada coluna pelo título da pergunta (`CONFIG.CABECALHOS`), e não pela posição, e lê só as que o painel usa. Estrutura do formulário aplicado na PMDF:
+
+<!-- legenda: Colunas da planilha de respostas do formulário e o que o script faz com cada uma -->
+
+| Coluna | Pergunta | O *script* |
+| --- | --- | --- |
+| A | Carimbo de data/hora | Lê (ordem de chegada e contagem diária); não publica a data por pessoa |
+| B | Registro do consentimento para participação em ambiente virtual | Lê e publica |
+| C–AA | 1 a 5. Dimensões 1 a 5 (25 itens, título “N. Dimensão N: tema [item]”) | Lê e publica a nota |
+| AB | 6. Qual é a sua faixa etária? | Lê e publica generalizada (k-anonimato) |
+| AC | 7. Qual o seu gênero? | Lê e publica generalizada |
+| AD | 8. Qual o seu nível de escolaridade? | Lê e publica generalizada |
+| AE | 9. Qual é a natureza predominante da atividade que você exerce atualmente? | **Nunca lê** |
+| AF | 10. Em qual Unidade Policial Militar (UPM) você serve atualmente? | **Nunca lê** (texto livre e identificador) |
+| AG | 11. Qual é o seu posto ou graduação? | **Nunca lê** (identificador) |
+| AH | 12. Há quanto tempo você atua nesta instituição? | Lê e publica generalizada |
+| AI | Caso queira receber os resultados dessa pesquisa, em qual e-mail gostaria de recebê-los? | **Nunca lê** (dado pessoal) |
+
+Se o formulário mudar (pergunta nova, removida ou fora de ordem), o *script* para e explica qual pergunta não encontrou, em vez de publicar colunas trocadas.
+
+## Planilha pública: aba “respostas” (31 colunas, A a AE)
 
 | Coluna | Posição | Conteúdo | Tipo | Na planilha pública |
 | --- | --- | --- | --- | --- |
@@ -13,7 +35,6 @@ Descrição das colunas que o painel lê, de como cada valor é interpretado e d
 | AC | 28 | Gênero | categoria | Feminino, Masculino, Outro ou Prefiro não informar; **em branco** se apagado |
 | AD | 29 | Escolaridade | categoria | Até o ensino médio, Ensino superior, Pós-graduação ou Outra; **em branco** se apagada |
 | AE | 30 | Tempo na instituição | categoria | Uma das opções conhecidas ou “Outra”; **em branco** se apagado |
-| AF | 31 | E-mail (se o formulário coletar) | texto | **Nunca é lida nem publicada** |
 
 Linhas de quem não consentiu saem com a coluna B preenchida e todas as demais vazias. A ordem das linhas é embaralhada.
 

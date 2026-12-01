@@ -18,7 +18,6 @@
   border-radius: 0 var(--pmdf-raio-controle) var(--pmdf-raio-controle) 0;
 
   > :not(summary) {
-    max-width: var(--pmdf-medida-nota);
     margin: 0;
     padding: 0 var(--br-spacing-layout-2) var(--br-spacing-adjust-2);
   }

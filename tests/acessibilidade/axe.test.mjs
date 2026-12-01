@@ -53,8 +53,20 @@ after(async () => {
   if (servidor) servidor.close();
 });
 
-async function avaliar(consulta, largura, abrirDetalhes, arquivo = 'index.html') {
+/**
+ * Página nova sem o widget do VLibras (serviço externo, vlibras.gov.br): a auditoria fica igual
+ * com e sem internet e não avalia a marcação de terceiros.
+ */
+async function novaPagina() {
   const pagina = await navegador.newPage();
+  const cdp = await pagina.createCDPSession();
+  await cdp.send('Network.enable');
+  await cdp.send('Network.setBlockedURLs', { urls: ['*vlibras.gov.br*'] });
+  return pagina;
+}
+
+async function avaliar(consulta, largura, abrirDetalhes, arquivo = 'index.html') {
+  const pagina = await novaPagina();
   await pagina.setBypassCSP(true); // só para injetar o axe; a política da página fica valendo no uso real
   await pagina.setViewport({ width: largura, height: 900 });
   await pagina.goto(base + arquivo + consulta, { waitUntil: 'networkidle0' });
@@ -107,7 +119,7 @@ test('páginas auxiliares e de documentação, nos dois temas: nenhuma violaçã
 });
 
 test('atalhos (gov.br DS v4, Skip Link): o primeiro Tab mostra o grupo inteiro no topo, com o véu', async () => {
-  const pagina = await navegador.newPage();
+  const pagina = await novaPagina();
   await pagina.setViewport({ width: 1280, height: 800 });
   await pagina.goto(`${base}metodologia.html`, { waitUntil: 'networkidle0' });
   const antes = await pagina.$eval('.painel-atalhos-lista', (l) => l.getBoundingClientRect().bottom);
@@ -131,7 +143,7 @@ test('atalhos (gov.br DS v4, Skip Link): o primeiro Tab mostra o grupo inteiro n
 });
 
 test('botões da barra de acessibilidade: alternância anunciada, endereço e links atualizados', async () => {
-  const pagina = await navegador.newPage();
+  const pagina = await novaPagina();
   await pagina.goto(`${base}index.html?demo=1`, { waitUntil: 'networkidle0' });
   const contraste = await pagina.$('[data-preferencia="contraste"]');
   assert.equal(await contraste.evaluate((b) => b.getAttribute('aria-pressed')), 'false');
@@ -154,7 +166,7 @@ test('botões da barra de acessibilidade: alternância anunciada, endereço e li
 // Leitura ao vivo simulada pelo modo intranet: config.js passa a apontar para o CSV
 // sintético do próprio servidor (dados/demonstracao.csv), sem rede externa.
 test('leitura ao vivo (CSV do próprio servidor): nenhuma violação, e a atualização automática pode ser pausada', async () => {
-  const pagina = await navegador.newPage();
+  const pagina = await novaPagina();
   await pagina.setBypassCSP(true);
   await pagina.setViewport({ width: 1440, height: 900 });
   await pagina.setRequestInterception(true);
@@ -179,4 +191,21 @@ test('leitura ao vivo (CSV do próprio servidor): nenhuma violação, e a atuali
     resultado.violations.map((v) => `${v.id}: ${v.help}`),
     [],
   );
+});
+
+test('VLibras: sem acesso ao serviço, a área do widget some e a página continua funcionando', async () => {
+  const pagina = await novaPagina();
+  const erros = [];
+  pagina.on('pageerror', (e) => erros.push(e.message));
+  await pagina.goto(`${base}licenca.html`, { waitUntil: 'networkidle0' });
+  const estado = await pagina.evaluate(() => ({
+    carregador: typeof window.PainelLibras === 'object',
+    area: document.querySelectorAll('[vw]').length,
+    script: document.querySelectorAll('script[src*="vlibras.gov.br"]').length,
+  }));
+  await pagina.close();
+  assert.equal(estado.carregador, true, 'assets/js/libras.js carregado');
+  assert.equal(estado.area, 0, 'sem o serviço, a área do widget é retirada');
+  assert.equal(estado.script, 0, 'e o script que falhou também');
+  assert.deepEqual(erros, [], 'nenhum erro de script na página');
 });

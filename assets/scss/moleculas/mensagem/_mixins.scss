@@ -47,12 +47,9 @@
     color: var(--painel-mensagem-icone-cor);
   }
 
+  // O texto ocupa toda a largura disponível e acompanha o tamanho da tela
   &-conteudo {
     min-width: 0;
-
-    p {
-      max-width: var(--pmdf-medida-mensagem);
-    }
   }
 
   &-titulo {

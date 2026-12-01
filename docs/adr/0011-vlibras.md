@@ -1,6 +1,6 @@
 # ADR-0011 · Libras pelo VLibras do usuário, sem o *widget* na página
 
-- **Situação**: aceita
+- **Situação**: substituída pela [ADR-0015](0015-widget-vlibras.md) (3.7.0), a pedido do autor
 - **Data**: 2026-11-29
 - **Complementa**: [ADR-0010](0010-barra-de-acessibilidade-alto-contraste-e-movimento.md)
 

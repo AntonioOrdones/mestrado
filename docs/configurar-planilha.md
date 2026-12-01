@@ -6,73 +6,59 @@ Este guia liga o painel às respostas reais **sem expor dados pessoais**. Leia a
 
 O painel é uma página estática: ele lê a planilha diretamente do Google, pelo endpoint público `gviz`. Isso tem uma consequência importante: **qualquer pessoa que tenha o identificador da planilha consegue baixá-la inteira**, e o identificador fica visível no código do painel (`assets/js/config.js`). Portanto:
 
-- a planilha de respostas do Google Forms **nunca** pode ser compartilhada nem lida pelo painel — ela tem e-mail (coluna AF), carimbo de data e hora e respostas em texto livre;
+- a planilha de respostas do Google Forms **nunca** pode ser compartilhada, publicada na Web (**Arquivo > Compartilhar > Publicar na Web**) nem lida pelo painel — ela tem e-mail, carimbo de data e hora, Unidade Policial Militar (texto livre) e posto ou graduação;
 - o painel deve ler uma **planilha pública separada**, que contenha só o necessário, já protegido. Quem gera essa planilha é o *script* de publicação.
 
-Pedir ao Google só as colunas A a AE (o painel faz isso) evita trafegar colunas desnecessárias, mas **não protege** uma planilha compartilhada.
+Pedir ao Google só as colunas que usa (o painel faz isso) evita trafegar colunas desnecessárias, mas **não protege** uma planilha compartilhada ou publicada.
 
 ## Visão geral
 
 ```text
 Formulário ──► Planilha de respostas (privada)
-                  └─ Extensões > Apps Script: publicar-planilha-publica.gs (diário, 5h)
+                  └─ Extensões > Apps Script: publicar-planilha-publica.gs
+                     (a cada envio do formulário e, de reserva, a cada hora)
                         └─► Planilha pública (leitura por link)
                               ├─ aba "respostas"  (31 colunas, k-anonimato)
                               ├─ aba "coleta"     (respostas por dia)
                               └─ aba "evolucao"   (médias a cada 5 respostas)
-                                    └─► painel (assets/js/config.js → planilha.id)
+                                    └─► painel (assets/js/config.js → planilha.id),
+                                        relida a cada 5 minutos
 ```
 
 ## Passo a passo
 
-### 1. Confira as colunas do formulário
+### 1. Confira o formulário
 
-O painel e o *script* esperam esta ordem na planilha de respostas (detalhes em [`dicionario-de-dados.md`](dicionario-de-dados.md)):
+O *script* acha as colunas pelo título das perguntas (`CONFIG.CABECALHOS`), na estrutura descrita em [`dicionario-de-dados.md`](dicionario-de-dados.md): consentimento, os 25 itens com o título “N. Dimensão N: tema [item]”, faixa etária, gênero, escolaridade e tempo na instituição. As colunas de natureza da atividade, Unidade Policial Militar, posto ou graduação e e-mail **nunca são lidas**. Se uma pergunta mudar de título, ajuste o padrão correspondente em `CONFIG.CABECALHOS`; se faltar ou sobrar pergunta, o *script* para e diz qual.
 
-| Colunas | Conteúdo |
-| --- | --- |
-| A | Carimbo de data/hora (Google Forms) |
-| B | Registro do consentimento (TCLE) |
-| C a AA | 25 itens, na ordem TDE1…TDE5, REL1…REL5, CDT1…CDT4, ACD1…ACD5, EIO1…EIO6 |
-| AB | Faixa etária |
-| AC | Gênero |
-| AD | Escolaridade |
-| AE | Tempo na instituição |
-| AF | E-mail (se o formulário coletar) — **nunca é lido nem publicado** |
+Confira também as listas `OPCOES` (faixa etária e tempo na instituição): elas precisam ter exatamente as opções do formulário. Respostas fora da lista são publicadas como “Outra”. Mantenha `CONFIG.K` igual a `privacidade.minimoGrupo` em `config.js` (padrão: 5).
 
-Se a ordem for outra, ajuste `CONFIG.COLUNAS` e `CONFIG.DIMENSOES` no *script* e `colunas` em `assets/js/config.js`.
+### 2. Deixe a planilha de respostas restrita
 
-### 2. Crie a planilha pública
+Na planilha de respostas: **Compartilhar > Acesso geral > Restrito** (só a equipe de pesquisa, por nome) e **Arquivo > Compartilhar > Publicar na Web > Interromper publicação**, se ela tiver sido publicada. O *script* recusa publicar enquanto a planilha estiver aberta a qualquer pessoa com o link ou a todo o domínio; a publicação na Web ele não consegue ver, e por isso precisa ser conferida à mão.
 
-1. No Google Drive, crie uma planilha nova e vazia, por exemplo “Painel PMDF — dados públicos”.
-2. Copie o identificador dela: o trecho do endereço entre `/d/` e `/edit`.
-
-### 3. Instale o *script* na planilha de respostas
+### 3. Instale o *script* e configure em um passo
 
 1. Abra a **planilha de respostas** (a privada) e vá em **Extensões > Apps Script**.
-2. Apague o conteúdo de exemplo e cole todo o arquivo [`ferramentas/apps-script/publicar-planilha-publica.gs`](../ferramentas/apps-script/publicar-planilha-publica.gs).
-3. No topo do *script*, preencha `CONFIG.ID_PLANILHA_PUBLICA` com o identificador do passo 2.
-4. Confira as listas `OPCOES` (faixa etária e tempo na instituição): elas precisam ter exatamente as opções do formulário. Respostas fora da lista são publicadas como “Outra”.
-5. Mantenha `CONFIG.K` igual a `privacidade.minimoGrupo` em `config.js` (padrão: 5).
-6. Selecione a função `publicarPlanilhaPublica` e clique em **Executar**. Na primeira vez, o Google pede autorização para o *script* ler a planilha de respostas e escrever na pública.
-7. Selecione `instalarGatilhoDiario` e clique em **Executar**: a planilha pública passa a ser atualizada todo dia, por volta das 5h.
+2. Apague o conteúdo de exemplo e cole todo o arquivo [`ferramentas/apps-script/publicar-planilha-publica.gs`](../ferramentas/apps-script/publicar-planilha-publica.gs). Salve.
+3. Selecione a função `configurarPublicacao` e clique em **Executar**. Na primeira vez, o Google pede autorização para o *script* ler a planilha de respostas, criar e compartilhar a planilha pública e instalar os gatilhos.
+4. A função cria a planilha pública “Painel People Analytics — respostas anonimizadas (pública)” no seu Drive (ou usa `CONFIG.ID_PLANILHA_PUBLICA`, se preenchido), compartilha só ela como **qualquer pessoa com o link: leitor**, publica a primeira versão e instala dois gatilhos: **a cada envio do formulário** e, de reserva, **a cada hora** (pega edições e exclusões, como a retirada de um consentimento).
+5. No **registro de execução**, copie o identificador da planilha pública. Se a organização não permitir o compartilhamento automático, o registro avisa: compartilhe a planilha pública à mão (**Compartilhar > Acesso geral > Qualquer pessoa com o link > Leitor**).
 
-O registro de execução mostra um resumo, por exemplo `{"validas":72,"publicadas":70,"aguardando":2,"semConsentimento":3,"menorClasse":5,"camposApagados":41}`.
+O registro também mostra um resumo, por exemplo `{"validas":72,"publicadas":70,"aguardando":2,"semConsentimento":3,"menorClasse":5,"camposApagados":41}`. Respostas “aguardando” entram quando completarem um lote de 5.
 
-### 4. Compartilhe só a planilha pública
+### 4. Como a atualização acontece
 
-Na planilha pública: **Compartilhar > Acesso geral > Qualquer pessoa com o link > Leitor**. A planilha de respostas continua restrita.
-
-Na aba “respostas” da planilha pública, copie o número que aparece depois de `gid=` no endereço (normalmente `0`).
+Cada resposta enviada dispara o *script*, que relê a planilha de respostas e regrava a pública; envios quase simultâneos esperam um ao outro. Para proteger o anonimato, a planilha pública só muda quando as respostas válidas completam um lote de 5 (e nada aparece antes de 20). O painel relê a planilha pública ao abrir, a cada `planilha.atualizarACadaMinutos` minutos (padrão: 5) e quando a aba volta a ficar visível; quem estiver lendo pode pausar a atualização automática.
 
 ### 5. Configure o painel
 
-Em [`assets/js/config.js`](../assets/js/config.js):
+Em [`assets/js/config.js`](../assets/js/config.js), com o identificador copiado no passo 3:
 
 ```js
 planilha: {
   id: 'IDENTIFICADOR-DA-PLANILHA-PÚBLICA',
-  gid: '0',                                        // aba "respostas"
+  gid: '0',                                        // aba "respostas" (a primeira da planilha criada)
   abas: { coleta: 'coleta', evolucao: 'evolucao' }, // abas extras do script
   ...
 }
@@ -88,7 +74,7 @@ Abra o painel sem `?demo=1`. O selo do cabeçalho deve mostrar “Dados ao vivo�
 
 | Etapa | O que acontece | Por quê |
 | --- | --- | --- |
-| Minimização | Só as colunas A a AE são lidas; a coluna AF (e-mail) nunca é tocada | Lei nº 13.709/2018 (LGPD), art. 6º, III |
+| Minimização | Só as colunas usadas, localizadas pelo título da pergunta, são lidas; e-mail, Unidade Policial Militar, posto ou graduação e natureza da atividade nunca são tocados | Lei nº 13.709/2018 (LGPD), art. 6º, III |
 | Consentimento | Linha sem aceite do TCLE sai só com a coluna de consentimento | Quem não consentiu não tem dado publicado; o funil continua informativo |
 | Texto livre | Gênero e escolaridade saem nas categorias do painel; faixa etária e tempo só se forem opções conhecidas; notas só se forem uma das cinco opções | Texto livre pode conter nomes, lotações e outros identificadores |
 | Data e ordem | A aba “respostas” sai sem data e em ordem embaralhada | Data e posição revelariam quando cada pessoa respondeu |
@@ -111,13 +97,17 @@ Sem identificador do Google, o painel não faz nenhuma requisição externa: lê
 
 ## Alternativa sem *script* (não recomendada)
 
-É possível montar a planilha pública com fórmulas (`IMPORTRANGE` e `QUERY`) que copiem só as colunas A a AE, sem a hora do carimbo. Essa via **não aplica k-anonimato, não embaralha as linhas e não remove texto livre**, e por isso só deve ser usada se o protocolo aprovado e o TCLE autorizarem expressamente a publicação desses dados. Prefira o *script*.
+É possível montar a planilha pública com fórmulas (`IMPORTRANGE` e `QUERY`) que copiem só as colunas que o painel usa, sem a hora do carimbo. Essa via **não aplica k-anonimato, não embaralha as linhas e não remove texto livre**, e por isso só deve ser usada se o protocolo aprovado e o TCLE autorizarem expressamente a publicação desses dados. Prefira o *script*.
 
 ## Problemas comuns
 
 | Sintoma | Causa provável | O que fazer |
 | --- | --- | --- |
-| “Planilha não configurada” | `planilha.id` vazio | Preencha o identificador da planilha pública |
+| “Planilha não configurada” | `planilha.id` vazio | Preencha o identificador da planilha pública (registro de `configurarPublicacao`) |
+| Erro do *script*: “A planilha de respostas está aberta a quem tiver o link” | Compartilhamento por *link* ou com todo o domínio | Restrinja o acesso e interrompa a publicação na Web (passo 2) |
+| Erro do *script*: “Pergunta "tempo": 0 colunas correspondem” (ou outra pergunta) | O título da pergunta mudou no formulário | Ajuste o padrão em `CONFIG.CABECALHOS` |
+| Erro do *script*: “Os itens do formulário não batem com os temas” | Item acrescentado, removido ou fora de ordem | Confira os 25 itens com o instrumento (`assets/js/instrumento.js`) |
+| Respostas novas não aparecem | Ainda não completaram um lote de 5, ou o painel não releu a planilha | Esperado; o painel relê a cada 5 minutos |
 | Erro “a planilha não respondeu a tempo” | Planilha não compartilhada ou identificador errado | Confira o compartilhamento “qualquer pessoa com o link” |
 | Erro sobre colunas esperadas | A aba lida tem menos de 31 colunas | Confira o `gid` (deve ser a aba “respostas”) e o mapa de colunas |
 | “Evolução” calculada das respostas, sem contagem por dia | Abas “coleta”/“evolucao” ausentes | Execute o *script* de novo ou esvazie `planilha.abas` |

@@ -3,9 +3,9 @@
 
 /// Texto das páginas de documentação (metodologia, privacidade e ética, uso de IA e licença),
 /// geradas dos arquivos Markdown por ferramentas/gerar-paginas.mjs, dentro do cartão de texto
-/// corrido: medida de leitura da PMDF (75 caracteres), subtítulos, sumário ("Nesta página"),
-/// fórmulas em MathML numa rolagem horizontal, lista de verificação e texto integral da
-/// licença com os marcadores do original (a., 1., A., i.).
+/// corrido: texto na largura toda do cartão (acompanha a tela), subtítulos, sumário ("Nesta
+/// página"), fórmulas em MathML numa rolagem horizontal, lista de verificação e texto integral
+/// da licença com os marcadores do original (a., 1., A., i.).
 /// @group 04
 @mixin documento-configs {
   @include documento-default;
@@ -21,13 +21,6 @@
 /// @group 04
 @mixin documento-default {
   overflow-wrap: break-word;
-
-  > p,
-  > ul,
-  > ol,
-  li > p {
-    max-width: var(--pmdf-medida-texto);
-  }
 
   // Subtítulo depois de um bloco: o respiro marca o começo de outro assunto
   * + .#{$prefixo}titulo-cartao {
@@ -67,9 +60,7 @@
 /// sem rolar a página quando a fórmula não cabe (celular).
 /// @group 04
 @mixin documento-formula {
-  // Na mesma medida do texto, para a fórmula ficar centrada sob o parágrafo que a apresenta
   &-formula {
-    max-width: var(--pmdf-medida-texto);
     margin-block: var(--br-spacing-layout-2);
 
     .#{$prefixo}rolagem-area {

@@ -16,7 +16,7 @@ Passo a passo para colocar o painel no GitHub e no ar pelo GitHub Pages. Não é
 ```bash
 git init
 git add .
-git commit -m "feat: publica o painel People Analytics PMDF 3.6.0"
+git commit -m "feat: publica o painel People Analytics PMDF 3.7.0"
 git branch -M main
 git remote add origin https://github.com/SEU-USUARIO/painel-people-analytics-pmdf.git
 git push -u origin main
@@ -62,4 +62,4 @@ Se algum teste falhar, o GitHub mostra um “X” vermelho no envio; clique para
 
 ## 7. Versões
 
-Para marcar uma versão: atualize `versao` e `dataVersao` em `config.js`, a versão em `package.json` (`npm version 3.6.0 --no-git-tag-version`), `version` e `date-released` em `CITATION.cff`, o texto do rodapé no `index.html` (depois rode `npm run paginas`, que leva o rodapé às demais páginas) e o `CHANGELOG.md` (um teste confere a coerência); depois crie uma *tag* (`git tag v3.6.0 && git push --tags`) e uma *release* no GitHub. Para depósito com DOI, a integração do GitHub com o Zenodo arquiva cada *release*.
+Para marcar uma versão: atualize `versao` e `dataVersao` em `config.js`, a versão em `package.json` (`npm version 3.7.0 --no-git-tag-version`), `version` e `date-released` em `CITATION.cff`, o texto do rodapé no `index.html` (depois rode `npm run paginas`, que leva o rodapé às demais páginas) e o `CHANGELOG.md` (um teste confere a coerência); depois crie uma *tag* (`git tag v3.7.0 && git push --tags`) e uma *release* no GitHub. Para depósito com DOI, a integração do GitHub com o Zenodo arquiva cada *release*.

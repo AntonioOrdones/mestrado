@@ -118,8 +118,6 @@
 
   &-vazio-texto {
     @include tipografia("meta");
-
-    max-width: var(--pmdf-medida-texto);
   }
 
   // O estado substitui toda a estrutura do gráfico (gov.br DS 3.7.0, Empty States)

@@ -13,10 +13,11 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#071d49" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <!-- Política de segurança: só scripts locais e o endpoint de planilhas do Google (ver SECURITY.md) -->
+    <!-- Política de segurança: scripts locais, o endpoint de planilhas do Google e o tradutor de
+         Libras do Governo Federal (VLibras); nenhum outro destino (ver SECURITY.md) -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; img-src 'self' file: data:; style-src 'self' file:; font-src 'self' file:; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com https://vlibras.gov.br https://*.vlibras.gov.br 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://vlibras.gov.br https://*.vlibras.gov.br; img-src 'self' file: data: blob: https://vlibras.gov.br https://*.vlibras.gov.br; style-src 'self' file: 'unsafe-inline' https://vlibras.gov.br https://*.vlibras.gov.br; font-src 'self' file: data: https://vlibras.gov.br https://*.vlibras.gov.br; media-src 'self' blob: https://vlibras.gov.br https://*.vlibras.gov.br; worker-src 'self' blob:; frame-src https://vlibras.gov.br https://*.vlibras.gov.br; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <!-- Ícones: o atributo type indica o formato e evita baixar o SVG em navegador que não o aceita -->
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
@@ -319,7 +320,7 @@
 
         <!-- Como ler / O que mede -->
         <div class="painel-grade colunas-2 painel-intro">
-          <section class="painel-cartao painel-intro-bloco" aria-labelledby="intro-como-ler">
+          <section class="painel-cartao" aria-labelledby="intro-como-ler">
             <h2 class="painel-titulo-bloco" id="intro-como-ler">Como ler este painel</h2>
             <p>
               Cada pergunta da pesquisa foi respondida em uma escala de 1 a 5:
@@ -333,13 +334,14 @@
               são exibidos.
             </p>
             <p>
-              O painel lê a planilha pública de respostas — uma cópia anonimizada, atualizada periodicamente a partir do
-              formulário — ao abrir e a cada <span data-numero="planilha.atualizarACadaMinutos">5</span> minutos. Nenhum
-              número fica gravado no arquivo: o que aparece aqui reflete sempre a versão mais recente dessa planilha.
+              O painel lê a planilha pública de respostas — uma cópia anonimizada, atualizada automaticamente a cada
+              nova resposta do formulário, em lotes, para proteger o anonimato — ao abrir e a cada
+              <span data-numero="planilha.atualizarACadaMinutos">5</span> minutos. Nenhum número fica gravado no
+              arquivo: o que aparece aqui reflete sempre a versão mais recente dessa planilha.
             </p>
             <ul class="painel-legenda situacao" id="legenda-situacao" aria-label="Faixas de leitura das notas"></ul>
           </section>
-          <section class="painel-cartao painel-intro-bloco" aria-labelledby="intro-mede">
+          <section class="painel-cartao" aria-labelledby="intro-mede">
             <h2 class="painel-titulo-bloco" id="intro-mede">O que este painel mede?</h2>
             <p>
               A pesquisa avalia <strong>5 temas</strong>. Os 4 primeiros são práticas de gestão de pessoas, medidas pela
@@ -423,7 +425,7 @@
             <span class="painel-secao-titulo">Resumo</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -447,7 +449,7 @@
             <span class="painel-secao-titulo">Clima geral</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -497,7 +499,7 @@
             <span class="painel-secao-titulo">Evolução da coleta</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -557,7 +559,7 @@
             <span class="painel-secao-titulo">Notas por tema</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -592,7 +594,7 @@
             <span class="painel-secao-titulo">Distribuição das notas</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -651,7 +653,7 @@
             <span class="painel-secao-titulo">Notas por pergunta</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -690,7 +692,7 @@
             <span class="painel-secao-titulo">Concordância e discordância</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -731,7 +733,7 @@
             <span class="painel-secao-titulo">Os 5 temas em uma só imagem</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -767,7 +769,7 @@
             <span class="painel-secao-titulo">Quem respondeu</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -832,7 +834,7 @@
             <span class="painel-secao-titulo">Qualidade dos dados</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -862,7 +864,7 @@
             <span class="painel-secao-titulo">Relações entre os temas</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -921,7 +923,7 @@
             <span class="painel-secao-titulo">Incerteza e sobreposição de problemas</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -980,7 +982,7 @@
             <span class="painel-secao-titulo">Prioridades</span>
           </h2>
           <div class="painel-secao-corpo">
-            <details class="painel-como-ler" open>
+            <details class="painel-como-ler">
               <summary>
                 <svg class="painel-icone" aria-hidden="true"><use href="#i-ajuda" /></svg>
                 Como ler
@@ -1290,7 +1292,7 @@
               </p>
               <p>
                 Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
-                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.6.0</span>
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.7.0</span>
               </p>
               <p class="painel-rodape-aviso">
                 A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de
@@ -1323,5 +1325,6 @@
     <script src="assets/js/pagina.js"></script>
     <script src="assets/js/interface.js"></script>
     <script src="assets/js/app.js"></script>
+    <script src="assets/js/libras.js"></script>
   </body>
 </html>
