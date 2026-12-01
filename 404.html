@@ -10,10 +10,11 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#071d49" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <!-- Política de segurança: só scripts locais e o endpoint de planilhas do Google (ver SECURITY.md) -->
+    <!-- Política de segurança: scripts locais, o endpoint de planilhas do Google e o tradutor de
+         Libras do Governo Federal (VLibras); nenhum outro destino (ver SECURITY.md) -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; img-src 'self' file: data:; style-src 'self' file:; font-src 'self' file:; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com https://vlibras.gov.br https://*.vlibras.gov.br 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://vlibras.gov.br https://*.vlibras.gov.br; img-src 'self' file: data: blob: https://vlibras.gov.br https://*.vlibras.gov.br; style-src 'self' file: 'unsafe-inline' https://vlibras.gov.br https://*.vlibras.gov.br; font-src 'self' file: data: https://vlibras.gov.br https://*.vlibras.gov.br; media-src 'self' blob: https://vlibras.gov.br https://*.vlibras.gov.br; worker-src 'self' blob:; frame-src https://vlibras.gov.br https://*.vlibras.gov.br; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <!-- Ícones: o atributo type indica o formato e evita baixar o SVG em navegador que não o aceita -->
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
@@ -314,7 +315,7 @@
               </p>
               <p>
                 Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
-                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.6.0</span>
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.7.0</span>
               </p>
               <p class="painel-rodape-aviso">
                 A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de
@@ -332,5 +333,6 @@
     <script src="assets/js/formato.js"></script>
     <script src="assets/js/componentes.js"></script>
     <script src="assets/js/pagina.js"></script>
+    <script src="assets/js/libras.js"></script>
   </body>
 </html>

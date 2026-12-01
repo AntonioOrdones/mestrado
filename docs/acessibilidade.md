@@ -11,9 +11,9 @@
 | Primeira folha de contraste | 4.2 | Fundo preto, texto branco, *links* amarelos (#FFF333) e sublinhados, ícones e contornos brancos, 7:1 ou mais (teste automático); os gráficos se redesenham nas cores do alto contraste; a impressão usa sempre o tema claro |
 | Página de recursos de acessibilidade | 4.5 | [`acessibilidade.html`](../acessibilidade.html): atalhos por navegador, alto contraste, animações, atualização automática, gráficos e tabelas, ampliação, Libras, testes feitos, limites e contato |
 | Mapa do sítio | 4.4 | Não se aplica a um *site* de sete páginas em dois níveis: o rodapé de todas as páginas leva a cada uma delas (metodologia, privacidade e ética, acessibilidade, integridade e uso de IA, licença), o botão Página Inicial da trilha e o nome do produto levam ao painel, e o menu de seções leva a cada bloco do painel |
-| Libras | — | VLibras do próprio usuário (extensão, programa ou aplicativo), sem o *widget* na página ([ADR-0011](adr/0011-vlibras.md)) |
+| Libras | — | *Widget* do VLibras, do Governo Federal, em todas as páginas: botão na lateral direita da tela ([ADR-0015](adr/0015-widget-vlibras.md)); o VLibras também existe como extensão, programa e aplicativo |
 
-As escolhas de alto contraste e de animações ficam no endereço da página (`?contraste=alto`, `?movimento=reduzido`) e acompanham os *links* entre as páginas; nada é gravado no navegador.
+As escolhas de alto contraste e de animações ficam no endereço da página (`?contraste=alto`, `?movimento=reduzido`) e acompanham os *links* entre as páginas; o painel não grava nada no navegador (o *widget* do VLibras, que é de terceiros, pode guardar as preferências do tradutor).
 
 ## Como o painel atende
 
@@ -60,7 +60,7 @@ Para repetir: `npm ci` e `npm run test:a11y` (detalhes na seção “Reprodutibi
 
 - **Gráficos em `canvas`**: leitores de tela recebem a descrição resumida de cada gráfico e a tabela de dados, não a navegação ponto a ponto.
 - **Teste com tecnologia assistiva real**: a verificação foi automática e por inspeção; recomenda-se testar com NVDA (Windows) e VoiceOver (macOS/iOS) e com usuários com deficiência antes da divulgação ampla.
-- **Libras**: a tradução depende do VLibras do próprio usuário; o *widget* não é embutido, para a página não carregar código de terceiros ([ADR-0011](adr/0011-vlibras.md)).
+- **Libras**: o *widget* do VLibras depende do serviço do Governo Federal; sem acesso a ele (intranet sem internet), o botão não aparece e vale o VLibras instalado no computador ou no celular ([ADR-0015](adr/0015-widget-vlibras.md)).
 - **Alto contraste nos gráficos**: as escalas de muitos degraus usam tons próximos (azul-claro, cinza); a tabela de cada gráfico tem os mesmos números.
 - **Escolhas no endereço**: o alto contraste e o “sem animações” valem enquanto o endereço os tiver; quem quiser mantê-los guarda o endereço nos favoritos (o painel não grava preferências no navegador).
 

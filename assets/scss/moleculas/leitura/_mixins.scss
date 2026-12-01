@@ -30,7 +30,6 @@
 /// Nota explicativa: texto de apoio em cor secundária.
 /// @group 04
 @mixin nota-explicativa-default {
-  max-width: var(--pmdf-medida-nota);
   margin: 0;
   color: var(--br-color-foreground-main-secondary);
 }

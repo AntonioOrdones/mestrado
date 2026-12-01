@@ -8,7 +8,7 @@
  * Antes de publicar, leia docs/configurar-planilha.md.
  */
 window.PAINEL_CONFIG = {
-  versao: '3.6.0',
+  versao: '3.7.0',
   dataVersao: '2026-11-30',
 
   instituicao: {
@@ -36,7 +36,7 @@ window.PAINEL_CONFIG = {
    * o aviso de configuração e oferece a demonstração.
    */
   planilha: {
-    id: '',
+    id: '1lzYRUMcJ0yZ3pJBlnoR73rLBWYpJYe792RGmN4yDwBQ',
     gid: '0',
     // Abas extras gravadas pelo script (contagem diária e evolução das médias).
     // Deixe vazio o nome de uma aba para o painel não tentar lê-la.
@@ -106,6 +106,6 @@ window.PAINEL_CONFIG = {
     comite: 'Comitê de Ética em Pesquisa em Ciências Humanas e Sociais da Universidade de Brasília',
   },
 
-  /* Endereço do repositório no GitHub (preencha depois de criar). */
-  repositorio: '',
+  /* Endereço público e permanente do código-fonte. */
+  repositorio: 'https://github.com/AntonioOrdones/mestrado',
 };

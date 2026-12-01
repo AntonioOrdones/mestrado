@@ -4,7 +4,7 @@ Este documento explica que dados o painel usa, como o anonimato dos participante
 
 ## 1. Contexto
 
-- **Pesquisa**: *survey* com participantes voluntários (policiais militares da ativa), que respondem a 25 itens em escala de 1 a 5 e a quatro perguntas de perfil (faixa etária, gênero, escolaridade e tempo na instituição).
+- **Pesquisa**: *survey* com participantes voluntários (policiais militares da ativa), que respondem a 25 itens em escala de 1 a 5 e a sete perguntas de perfil (faixa etária, gênero, escolaridade, natureza da atividade, Unidade Policial Militar, posto ou graduação e tempo na instituição); quem quiser receber os resultados informa um e-mail.
 - **Base normativa**: Resolução CNS nº 510/2016 (pesquisas em Ciências Humanas e Sociais); Norma Operacional CNS nº 001/2013 (tramitação de protocolos e emendas); Lei nº 13.709/2018 (LGPD).
 - **Por que o cuidado é maior aqui**: numa instituição militar, hierarquizada, a possibilidade de um superior descobrir a opinião de um subordinado sobre chefia, avaliação de desempenho ou condições de trabalho é um dano real. O desenho do painel parte desse risco.
 
@@ -14,13 +14,15 @@ Este documento explica que dados o painel usa, como o anonimato dos participante
 
 | Onde | Conteúdo | Quem acessa |
 | --- | --- | --- |
-| Planilha de respostas do Google Forms | Carimbo de data e hora, consentimento, 25 respostas, perfil e, se o formulário coletar, e-mail | Só a equipe de pesquisa (planilha privada) |
-| Planilha pública (gerada pelo *script*) | Consentimento, 25 respostas e perfil generalizado, **sem e-mail, sem data, sem texto livre, em ordem embaralhada e com k-anonimato**; contagem diária e médias por bloco em abas separadas | Qualquer pessoa com o identificador |
+| Planilha de respostas do Google Forms | Carimbo de data e hora, consentimento, 25 respostas, as sete perguntas de perfil (inclusive Unidade Policial Militar, em texto livre, e posto ou graduação) e o e-mail de quem pediu os resultados | Só a equipe de pesquisa, por nome: acesso restrito, sem publicação na Web e sem *link* aberto (o *script* recusa publicar se a planilha estiver aberta a quem tiver o *link*) |
+| *Script* de publicação (Google Apps Script, na conta da pesquisa) | Lê só o consentimento, o carimbo, as 25 respostas e quatro perguntas de perfil (faixa etária, gênero, escolaridade e tempo na instituição), localizadas pelo título da pergunta; **nunca lê e-mail, Unidade Policial Militar, posto ou graduação nem natureza da atividade** | Roda a cada envio do formulário e a cada hora, dentro da conta Google da pesquisa |
+| Planilha pública (gerada pelo *script*) | Consentimento, 25 respostas e as quatro perguntas de perfil generalizadas, **sem e-mail, sem data, sem unidade, sem posto ou graduação, sem natureza da atividade, sem texto livre, em ordem embaralhada, em lotes de 5 e com k-anonimato**; contagem diária e médias por bloco em abas separadas | Qualquer pessoa com o identificador |
 | Painel (navegador de quem acessa) | Os dados da planilha pública, só em memória, durante a visita | Quem abre o painel |
+| VLibras (tradutor de Libras do Governo Federal, `vlibras.gov.br`) | O código do *widget*, baixado ao abrir cada página, e o trecho que a pessoa escolhe traduzir; nenhum dado da planilha é enviado além do texto que aparece na tela | O serviço VLibras, que recebe o endereço IP e os dados técnicos do navegador, como qualquer *site* |
 
-O painel **não usa *cookies*, não armazena nada no navegador, não tem ferramentas de rastreamento ou estatística de acesso** e só se comunica com o *endpoint* de planilhas do Google (ou, no modo intranet, com o próprio servidor). A política de segurança de conteúdo (`Content-Security-Policy`) da página bloqueia qualquer outro destino.
+O painel em si **não usa *cookies*, não armazena nada no navegador e não tem ferramentas de rastreamento ou estatística de acesso**. Ele só se comunica com o *endpoint* de planilhas do Google (ou, no modo intranet, com o próprio servidor) e com o VLibras. O *widget* do VLibras é código de terceiros: pode guardar no navegador as preferências do tradutor e segue as regras do serviço do Governo Federal. A política de segurança de conteúdo (`Content-Security-Policy`) da página libera só esses destinos e bloqueia qualquer outro, inclusive serviços de estatística que o *widget* tente chamar ([ADR-0015](adr/0015-widget-vlibras.md)).
 
-As escolhas da barra de acessibilidade (alto contraste e sem animações) ficam só no endereço da página (`?contraste=alto`, `?movimento=reduzido`), que o próprio navegador mostra e que vai junto nos *links* entre as páginas do painel; nada é gravado no computador, e o endereço não identifica ninguém. Pelo mesmo motivo, o tradutor de Libras (VLibras) não é embutido: o *widget* carregaria código de terceiros com coleta de métricas de uso a cada visita ([ADR-0011](adr/0011-vlibras.md)).
+As escolhas da barra de acessibilidade (alto contraste e sem animações) ficam só no endereço da página (`?contraste=alto`, `?movimento=reduzido`), que o próprio navegador mostra e que vai junto nos *links* entre as páginas do painel; nada é gravado no computador, e o endereço não identifica ninguém.
 
 ## 3. Fundamentos legais e éticos
 
@@ -66,7 +68,7 @@ A pergunta que orienta o desenho: **alguém que conhece um colega (sua idade, g�
 | Filtrar o painel até isolar uma pessoa | Recortes com menos de 5 respostas não são exibidos |
 | Ler pontos individuais em gráficos | Dispersão, extremos do *box plot*, Venn e evolução só com 10 ou mais respostas no recorte |
 | Diferença entre pontos da evolução das médias | Médias calculadas só a cada bloco de 5 respostas |
-| E-mail na planilha | A coluna AF nunca é lida; a planilha do formulário nunca é compartilhada |
+| E-mail, unidade, posto ou graduação e natureza da atividade | O *script* localiza as colunas pelo título da pergunta e nunca lê essas quatro; a planilha do formulário não é compartilhada nem publicada na Web, e o *script* recusa publicar se ela estiver aberta a quem tiver o *link* |
 
 ## 5. Riscos residuais (o que as proteções não eliminam)
 
@@ -74,7 +76,7 @@ A pergunta que orienta o desenho: **alguém que conhece um colega (sua idade, g�
 2. **Subtração entre recortes.** Comparar o total com recortes complementares pode revelar a média das pessoas que ficaram com determinado campo em branco. Esse grupo é sempre uma união de combinações de perfil com ao menos 5 pessoas e de registros sem nenhuma característica de perfil publicada; por isso o resultado não se associa a uma pessoa identificável.
 3. **Conhecimento externo forte.** Quem souber de antemão várias respostas de um colega pode reconhecer a linha dele pelo padrão de respostas. Nenhuma técnica de anonimização de microdados elimina esse cenário; ele é mitigado pela ausência de data e ordem.
 4. **Amostras pequenas.** No início da coleta, a proteção apaga muitos campos de perfil e os filtros ficam pouco úteis. É o comportamento esperado.
-5. **Configuração indevida.** Todas as proteções dependem de o painel ler a planilha gerada pelo *script*. Apontar o painel para a planilha do formulário, ou compartilhá-la, anula as garantias.
+5. **Configuração indevida.** Todas as proteções dependem de o painel ler a planilha gerada pelo *script*. Apontar o painel para a planilha do formulário, compartilhá-la por *link* ou publicá-la na Web anula as garantias: ela tem e-mail, unidade e posto ou graduação, que identificam a pessoa.
 
 ## 6. Decisões de publicação que cabem ao pesquisador
 
@@ -82,6 +84,7 @@ A pergunta que orienta o desenho: **alguém que conhece um colega (sua idade, g�
 - [ ] A emenda ao protocolo (PMDF como coparticipante) foi aprovada? O parecer em `config.js` foi atualizado?
 - [ ] A PMDF concedeu anuência à pesquisa e ao uso de sua marca no painel?
 - [ ] A planilha pública é a gerada pelo *script* e só ela está compartilhada?
+- [ ] A planilha do formulário está com acesso restrito e **sem publicação na Web** (Arquivo > Compartilhar > Publicar na Web)?
 - [ ] O valor de k (padrão 5) foi mantido igual no *script* (`CONFIG.K`) e no painel (`privacidade.minimoGrupo`)?
 
 ## 7. Direitos dos participantes e contato

@@ -13,10 +13,11 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#071d49" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <!-- Política de segurança: só scripts locais e o endpoint de planilhas do Google (ver SECURITY.md) -->
+    <!-- Política de segurança: scripts locais, o endpoint de planilhas do Google e o tradutor de
+         Libras do Governo Federal (VLibras); nenhum outro destino (ver SECURITY.md) -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; img-src 'self' file: data:; style-src 'self' file:; font-src 'self' file:; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com https://vlibras.gov.br https://*.vlibras.gov.br 'unsafe-eval' 'wasm-unsafe-eval'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://vlibras.gov.br https://*.vlibras.gov.br; img-src 'self' file: data: blob: https://vlibras.gov.br https://*.vlibras.gov.br; style-src 'self' file: 'unsafe-inline' https://vlibras.gov.br https://*.vlibras.gov.br; font-src 'self' file: data: https://vlibras.gov.br https://*.vlibras.gov.br; media-src 'self' blob: https://vlibras.gov.br https://*.vlibras.gov.br; worker-src 'self' blob:; frame-src https://vlibras.gov.br https://*.vlibras.gov.br; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <!-- Ícones: o atributo type indica o formato e evita baixar o SVG em navegador que não o aceita -->
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
@@ -198,9 +199,7 @@
               <li><a href="#sec-confirmacao-das-diretrizes-art-2">Confirmação das diretrizes (art. 2º)</a></li>
               <li><a href="#sec-ferramentas-art-3-i">Ferramentas (art. 3º, I)</a></li>
               <li><a href="#sec-dados-de-treinamento-art-3-ii">Dados de treinamento (art. 3º, II)</a></li>
-              <li>
-                <a href="#sec-fases-e-principais-comandos-art-3-iii">Fases e principais comandos (art. 3º, III)</a>
-              </li>
+              <li><a href="#sec-fases-art-3-iii">Fases (art. 3º, III)</a></li>
               <li><a href="#sec-revisao-humana">Revisão humana</a></li>
             </ol>
           </nav>
@@ -235,12 +234,16 @@
                   <strong>Gestão de dados (inciso IV)</strong>: na construção das versões 3.0.0 a 3.6.0, a ferramenta de
                   IA trabalhou apenas com o código, os textos do painel, documentos públicos de referência (regulamentos
                   da PMDF fornecidos pelo autor, documentação do gov.br DS e normas) e
-                  <strong>dados sintéticos</strong>. Nenhuma resposta real de participante foi lida, processada ou
-                  enviada à ferramenta.
+                  <strong>dados sintéticos</strong>. Na versão 3.7.0, para mostrar a estrutura do formulário, o autor
+                  anexou à conversa uma cópia da planilha de respostas, que foi carregada na sessão da ferramenta; dela,
+                  foi usada só a linha de cabeçalho (os títulos das perguntas). Nenhuma resposta foi analisada, copiada
+                  para o repositório ou usada nos testes, que continuam com dados sintéticos.
                 </li>
                 <li>
-                  <strong>Vedações de dados (inciso V)</strong>: nenhum dado pessoal, sigiloso ou institucional restrito
-                  foi submetido à ferramenta.
+                  <strong>Vedações de dados (inciso V)</strong>: até a versão 3.6.0, nenhum dado pessoal, sigiloso ou
+                  institucional restrito foi submetido à ferramenta. A cópia da planilha anexada na versão 3.7.0
+                  continha respostas e e-mails de participantes; o autor deve avaliar esse envio à luz do inciso V e do
+                  protocolo aprovado no Comitê de Ética.
                 </li>
                 <li>
                   <strong>Referências (parágrafo único)</strong>: as referências citadas na documentação foram
@@ -314,14 +317,10 @@
           </div>
         </section>
         <!-- 04 -->
-        <section
-          class="painel-secao"
-          id="sec-fases-e-principais-comandos-art-3-iii"
-          aria-labelledby="sec-fases-e-principais-comandos-art-3-iii-titulo"
-        >
-          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-fases-e-principais-comandos-art-3-iii-titulo">
+        <section class="painel-secao" id="sec-fases-art-3-iii" aria-labelledby="sec-fases-art-3-iii-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-fases-art-3-iii-titulo">
             <span class="painel-secao-numeral" aria-hidden="true">04</span>
-            <span class="painel-secao-titulo">Fases e principais comandos (art. 3º, III)</span>
+            <span class="painel-secao-titulo">Fases (art. 3º, III)</span>
           </h2>
           <div class="painel-secao-corpo">
             <div class="painel-cartao painel-texto-corrido painel-documento">
@@ -330,26 +329,22 @@
                   class="painel-rolagem-area"
                   data-rolagem-area
                   tabindex="0"
-                  aria-label="Apoio da inteligência artificial e principais comandos do autor em cada fase"
+                  aria-label="Apoio da inteligência artificial em cada fase"
                 >
                   <table class="painel-tabela">
                     <caption>
-                      Apoio da inteligência artificial e principais comandos do autor em cada fase
+                      Apoio da inteligência artificial em cada fase
                     </caption>
                     <thead>
                       <tr>
                         <th scope="col">Fase</th>
                         <th scope="col">Apoio da IA</th>
-                        <th scope="col">Principais comandos do autor</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
                         <th scope="row">Versão 2.0 (TCB, 2026)</th>
                         <td>Construção do painel em arquivo único, gráficos e textos explicativos</td>
-                        <td>
-                          Pedidos de gráficos autoexplicativos, válidos com dados futuros; sem dados fixos no código
-                        </td>
                       </tr>
                       <tr>
                         <th scope="row">Mudança de instituição e de padrão visual (3.0.0)</th>
@@ -357,19 +352,10 @@
                           Leitura do RIV, do RIB e do PMDF Design System; aplicação do gov.br DS v4 (v3 subsidiária);
                           extração da marca oficial
                         </td>
-                        <td>
-                          “vamos aplicar o padrão digital do governo federal, o Design System versão mais atual […]
-                          Aplique a versão 3 apenas subsidiariamente”; “vamos mudar a instituição […] precisaremos
-                          observar também o padrão visual da PMDF”
-                        </td>
                       </tr>
                       <tr>
                         <th scope="row">Pacote para o GitHub (3.0.0)</th>
                         <td>Divisão do código em módulos, testes, integração contínua, documentação, licenças</td>
-                        <td>
-                          “faça o pacote completo para eu colocar no github, com leia-me e etc. precisa ser
-                          reprodutível, com rigor técnico-científico, acadêmico e jurídico-legal”
-                        </td>
                       </tr>
                       <tr>
                         <th scope="row">Boas práticas do gov.br DS (3.1.0)</th>
@@ -377,11 +363,6 @@
                           Leitura dos guias de boas práticas do gov.br DS 3.7 e do ferramental da v4; reescrita dos
                           estilos em Sass, das classes e do JavaScript; testes de boas práticas e de acessibilidade;
                           regressão visual
-                        </td>
-                        <td>
-                          “vamos aplicar o Design System do governo federal porque acho que o design da PMDF não
-                          contempla tudo que o DS do gov.br contempla, então podemos pegar o DS do gov.br e adaptar a
-                          partir das orientações da PMDF. vamos começar com as boas práticas”
                         </td>
                       </tr>
                       <tr>
@@ -393,11 +374,6 @@
                           <i lang="en">tokens</i> semânticos e Modo Contraste; teste dos fundamentos, com cálculo de
                           contraste; revisão visual dos estados de interação
                         </td>
-                        <td>
-                          Continuação do pedido anterior (“vamos aplicar o Design System do governo federal […] vamos
-                          começar com as boas práticas”), com a orientação “Continue” para a etapa seguinte, a dos
-                          fundamentos
-                        </td>
                       </tr>
                       <tr>
                         <th scope="row">Componentes do gov.br DS (3.3.0)</th>
@@ -407,10 +383,6 @@
                           <i lang="en">tokens</i> de componente oficiais e os valores dos componentes da PMDF;
                           inventário e registro da decisão (ADR-0008); teste dos componentes; revisão visual dos estados
                           e da composição (véu dos atalhos, botão flutuante sobre o rodapé)
-                        </td>
-                        <td>
-                          Continuação do mesmo pedido, com a orientação “Continue” para a etapa seguinte, a dos
-                          componentes
                         </td>
                       </tr>
                       <tr>
@@ -422,10 +394,6 @@
                           depender do mouse, elevação do menu preso ao topo); documentação e testes, inclusive de
                           acessibilidade na leitura ao vivo
                         </td>
-                        <td>
-                          Envio das páginas de fundamentos visuais e de utilitários do gov.br DS 3.7.0, como continuação
-                          do pedido de aplicar o Design System do governo federal adaptado pela PMDF
-                        </td>
                       </tr>
                       <tr>
                         <th scope="row">Padrões, <i lang="en">templates</i> e escrita (3.5.0)</th>
@@ -436,11 +404,6 @@
                           para conferência), com destaque para o <i lang="en">template</i> de
                           <i lang="en">dashboard</i>; divisão das funções complexas com os resultados conferidos bit a
                           bit; documentação, ADRs e testes
-                        </td>
-                        <td>
-                          Pedido de resolver as pendências e conferir os padrões, <i lang="en">templates</i>, escrita,
-                          desenvolvimento <i lang="en">mobile</i> e acessibilidade do gov.br DS 3.7.0, e envio dos
-                          modelos XD, do pacote <code>core</code> 3.7.0 e das ilustrações, “principalmente o dashboard”
                         </td>
                       </tr>
                       <tr>
@@ -454,12 +417,16 @@
                           navegação, prateleira do rodapé em lista, dica com largura máxima; matriz de conformidade,
                           ADRs e testes
                         </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Dados reais, Libras e leitura (3.7.0)</th>
                         <td>
-                          “Cada um desses menus poderia virar uma página, como ‘Acessibilidade’ é atualmente […], ao
-                          invés de abrir um arquivo ou baixar um arquivo. Em paralelo, veja os componentes do gov.br e
-                          veja o que se aplica ao painel à luz do DS da PMDF. Considere os elementos obrigatórios e
-                          opcionais do gov.br”; “Continue e já comece a rever os itens da versão 4 do DS do gov.br,
-                          sempre à luz do DS do PMDF”
+                          <i lang="en">Script</i> de publicação ligado à estrutura real do formulário pelo título das
+                          perguntas, sem ler e-mail, unidade, posto ou graduação nem natureza da atividade; publicação a
+                          cada envio do formulário, configuração em um passo e recusa de publicar com a planilha de
+                          respostas aberta; <i lang="en">widget</i> do VLibras; blocos recolhíveis fechados por padrão;
+                          texto na largura da tela; atualização da seção de dados da página de privacidade; documentação
+                          e testes
                         </td>
                       </tr>
                       <tr>
@@ -469,7 +436,6 @@
                           computador e celular, comparação pixel a pixel antes e depois de cada etapa, cálculo do
                           contraste dos pares de cor
                         </td>
-                        <td>Pedido de rigor técnico-científico</td>
                       </tr>
                       <tr>
                         <th scope="row">Privacidade</th>
@@ -477,13 +443,11 @@
                           Identificação de riscos de reidentificação e desenho das proteções (k-anonimato, lotes,
                           evolução em blocos)
                         </td>
-                        <td>Pedido de rigor jurídico-legal</td>
                       </tr>
                     </tbody>
                   </table>
                 </section>
               </div>
-              <p>Os trechos entre aspas reproduzem, com correção ortográfica, os pedidos do autor.</p>
             </div>
           </div>
         </section>
@@ -612,7 +576,7 @@
               </p>
               <p>
                 Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
-                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.6.0</span>
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.7.0</span>
               </p>
               <p class="painel-rodape-aviso">
                 A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de
@@ -629,5 +593,6 @@
     <script src="assets/js/formato.js"></script>
     <script src="assets/js/componentes.js"></script>
     <script src="assets/js/pagina.js"></script>
+    <script src="assets/js/libras.js"></script>
   </body>
 </html>

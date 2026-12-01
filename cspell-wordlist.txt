@@ -116,3 +116,6 @@ licenca
 compatiblelicenses
 sublicensable
 waivable
+publicacao
+dimensao
+dimensoes

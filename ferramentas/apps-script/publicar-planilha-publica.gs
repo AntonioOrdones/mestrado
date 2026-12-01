@@ -17,7 +17,9 @@
  *  Aba "respostas" — uma linha por participante, nas mesmas 31 colunas (A a AE)
  *  que o painel espera:
  *   1. Minimização (Lei 13.709/2018, art. 6º, III): só as colunas usadas pelo
- *      painel; a coluna AF (e-mail) e qualquer outra nunca são lidas.
+ *      painel, localizadas pelo título da pergunta (CONFIG.CABECALHOS). E-mail,
+ *      Unidade Policial Militar (UPM), posto ou graduação, natureza da atividade
+ *      e qualquer outra coluna nunca são lidas.
  *   2. Sem consentimento, sem dado: a linha de quem não aceitou o TCLE sai só
  *      com a coluna de consentimento (para o funil de qualidade).
  *   3. Sem texto livre: gênero e escolaridade saem nas categorias agregadas do
@@ -42,26 +44,43 @@
  *  de chegada (cada passo soma exatamente K pessoas).
  *
  * Como usar (passo a passo em docs/configurar-planilha.md):
- *  1. Crie uma planilha nova e vazia (a pública) e copie o identificador dela
- *     para CONFIG.ID_PLANILHA_PUBLICA.
- *  2. Confira CONFIG.COLUNAS, CONFIG.DIMENSOES e OPCOES com o formulário.
- *  3. Execute publicarPlanilhaPublica() uma vez e autorize; depois execute
- *     instalarGatilhoDiario().
- *  4. Compartilhe SÓ a planilha pública como "qualquer pessoa com o link pode
- *     ver". A planilha de respostas continua privada.
+ *  1. Na planilha de respostas, abra Extensões > Apps Script e cole este arquivo.
+ *  2. Execute configurarPublicacao() uma vez e autorize. Ela cria a planilha
+ *     pública (ou usa CONFIG.ID_PLANILHA_PUBLICA), compartilha SÓ essa planilha
+ *     para leitura por quem tiver o link, publica a primeira versão e instala os
+ *     gatilhos: a cada envio do formulário e, de reserva, a cada hora.
+ *  3. Copie o identificador mostrado no registro de execução para planilha.id,
+ *     em assets/js/config.js. O painel relê a planilha pública a cada 5 minutos.
+ *  4. A planilha de respostas continua privada: o script recusa publicar se ela
+ *     estiver aberta a qualquer pessoa com o link (ou a todo o domínio).
  *
  * Licença: CC BY-NC-SA 4.0 (ver LICENSE na raiz do repositório).
  */
 
 const CONFIG = {
-  ID_PLANILHA_PUBLICA: '', // planilha separada, só para leitura pública
+  ID_PLANILHA_PUBLICA: '', // planilha separada; vazio = a criada por configurarPublicacao()
   NOME_ABA_RESPOSTAS: '', // aba de respostas do Forms; vazio = primeira aba
   ABAS_PUBLICAS: { respostas: 'respostas', coleta: 'coleta', evolucao: 'evolucao' },
   NOME_ABA_ESTADO: '_estado_publicacao',
   K: 5, // igual a privacidade.minimoGrupo no painel
   LOTE: 5, // respostas válidas por lote liberado
   MINIMO_INICIAL: 20, // nada é publicado antes disso
-  // Posições (base 0) na planilha de respostas, iguais a "colunas" em config.js
+  // Títulos das perguntas na planilha de respostas, comparados sem acento e em
+  // minúsculas. Cada padrão deve achar uma única coluna; o dos itens, as 25, na
+  // ordem dos temas (o número da dimensão vem do próprio título).
+  CABECALHOS: {
+    carimbo: /^carimbo de data/,
+    consentimento: /consentimento/,
+    itens: /^\d+\.\s*dimensao\s*(\d)\b/,
+    idade: /faixa etaria/,
+    genero: /\bgenero\b/,
+    escolaridade: /escolaridade/,
+    tempo: /quanto tempo/,
+  },
+  // Colunas que nunca são lidas, mesmo que um padrão acima coincida por engano
+  NUNCA_LER: /e-?mail|unidade policial|\bupm\b|posto ou graduacao|natureza predominante/,
+  // Posições (base 0) na planilha PÚBLICA, iguais a "colunas" em config.js; o
+  // script monta cada linha nesta ordem a partir das colunas localizadas
   COLUNAS: {
     carimbo: 0,
     consentimento: 1,
@@ -72,7 +91,7 @@ const CONFIG = {
     escolaridade: 29,
     tempo: 30,
   },
-  TOTAL_COLUNAS: 31, // A até AE; a coluna AF (e-mail) nunca é lida
+  TOTAL_COLUNAS: 31, // A até AE na planilha pública
   // Itens de cada tema, como intervalo [início, fim) dentro dos 25 itens
   DIMENSOES: { TDE: [0, 5], REL: [5, 10], CDT: [10, 14], ACD: [14, 19], EIO: [19, 25] },
 };
@@ -189,6 +208,102 @@ function resumo(texto) {
   const s = String(texto);
   for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
   return h.toString(36);
+}
+
+/**
+ * Confere quantidade e ordem dos itens: cada número de dimensão do título, na ordem das
+ * colunas, deve bater com os tamanhos de CONFIG.DIMENSOES (5, 5, 4, 5 e 6 itens).
+ * @param {number[]} porDimensao - número da dimensão de cada coluna de item, em ordem
+ * @param {object} dimensoes - CONFIG.DIMENSOES
+ */
+function conferirItens(porDimensao, dimensoes) {
+  const esperado = [];
+  Object.keys(dimensoes).forEach((tema, d) => {
+    for (let k = dimensoes[tema][0]; k < dimensoes[tema][1]; k++) esperado.push(d + 1);
+  });
+  if (porDimensao.join(',') !== esperado.join(','))
+    throw new Error(
+      `Os itens do formulário não batem com os temas do painel: esperados ${esperado.length} itens ` +
+        `(dimensões ${esperado.join(',')}), encontrados ${porDimensao.length} (${porDimensao.join(',')}).`,
+    );
+}
+
+/**
+ * Localiza, pelo título da pergunta, as colunas que o painel usa na planilha de respostas e
+ * devolve as posições (base 0) na ordem da planilha pública: carimbo, consentimento, os 25
+ * itens, faixa etária, gênero, escolaridade e tempo na instituição. Falha com mensagem clara
+ * se o formulário mudou (pergunta ausente, repetida ou fora de ordem) ou se uma coluna que
+ * nunca pode ser lida (e-mail, UPM, posto ou graduação, natureza da atividade) coincidir.
+ * @param {string[]} cabecalho - primeira linha da planilha de respostas
+ * @param {object} [configuracao] - CONFIG (padrão) ou outra, nos testes
+ * @return {number[]}
+ */
+function localizarColunas(cabecalho, configuracao) {
+  const cfg = configuracao || CONFIG;
+  const titulos = cabecalho.map(normalizar);
+  const unica = (nome) => {
+    const achadas = titulos.reduce((lista, t, i) => (cfg.CABECALHOS[nome].test(t) ? lista.concat(i) : lista), []);
+    if (achadas.length !== 1)
+      throw new Error(
+        `Pergunta "${nome}": ${achadas.length} colunas correspondem a ${cfg.CABECALHOS[nome]} (esperada 1). ` +
+          'Confira CONFIG.CABECALHOS com o formulário.',
+      );
+    return achadas[0];
+  };
+  const itens = [];
+  const porDimensao = [];
+  titulos.forEach((t, i) => {
+    const m = cfg.CABECALHOS.itens.exec(t);
+    if (m) {
+      itens.push(i);
+      porDimensao.push(Number(m[1]));
+    }
+  });
+  conferirItens(porDimensao, cfg.DIMENSOES);
+  const ordem = [unica('carimbo'), unica('consentimento')].concat(itens, [
+    unica('idade'),
+    unica('genero'),
+    unica('escolaridade'),
+    unica('tempo'),
+  ]);
+  ordem.forEach((i) => {
+    if (cfg.NUNCA_LER.test(titulos[i]))
+      throw new Error(`A coluna "${cabecalho[i]}" nunca pode ser lida (dado pessoal ou identificador).`);
+  });
+  return ordem;
+}
+
+/** Agrupa posições de coluna em blocos contíguos [início, quantidade], para ler só o necessário. */
+function blocosContiguos(posicoes) {
+  const ordenadas = posicoes
+    .slice()
+    .sort((a, b) => a - b)
+    .filter((p, i, lista) => i === 0 || p !== lista[i - 1]);
+  const blocos = [];
+  ordenadas.forEach((p) => {
+    const ultimo = blocos[blocos.length - 1];
+    if (ultimo && p === ultimo[0] + ultimo[1]) ultimo[1] += 1;
+    else blocos.push([p, 1]);
+  });
+  return blocos;
+}
+
+/**
+ * Monta as linhas na ordem da planilha pública a partir dos blocos lidos.
+ * @param {number[]} ordem - posições na ordem da planilha pública (localizarColunas)
+ * @param {Array<Array<number>>} blocos - blocos contíguos [início, quantidade]
+ * @param {Array<Array<Array<*>>>} valoresPorBloco - valores de cada bloco (getValues)
+ * @return {Array<Array<*>>}
+ */
+function linhasNaOrdemPublica(ordem, blocos, valoresPorBloco) {
+  const onde = {};
+  blocos.forEach((bloco, b) => {
+    for (let k = 0; k < bloco[1]; k++) onde[bloco[0] + k] = [b, k];
+  });
+  const total = valoresPorBloco.length ? valoresPorBloco[0].length : 0;
+  const linhas = [];
+  for (let r = 0; r < total; r++) linhas.push(ordem.map((p) => valoresPorBloco[onde[p][0]][r][onde[p][1]]));
+  return linhas;
 }
 
 /** Lotes completos, na ordem de chegada; nada antes do mínimo inicial. */
@@ -417,22 +532,78 @@ function montarPlanilhaPublica(linhas, estado, sal, configuracao) {
 
 /* ===================== Ligação com o Google Sheets ===================== */
 
-// biome-ignore lint/correctness/noUnusedVariables: executada pelo Apps Script (menu Executar e gatilho diário)
-function publicarPlanilhaPublica() {
-  if (!CONFIG.ID_PLANILHA_PUBLICA) throw new Error('Informe CONFIG.ID_PLANILHA_PUBLICA (planilha separada e vazia).');
-  const privada = SpreadsheetApp.getActiveSpreadsheet();
-  if (privada.getId() === CONFIG.ID_PLANILHA_PUBLICA)
-    throw new Error('A planilha pública precisa ser OUTRA planilha, não a de respostas.');
-  const aba = CONFIG.NOME_ABA_RESPOSTAS ? privada.getSheetByName(CONFIG.NOME_ABA_RESPOSTAS) : privada.getSheets()[0];
+const PROPRIEDADE_ID = 'ID_PLANILHA_PUBLICA';
+
+/** Identificador da planilha pública: o de CONFIG ou o guardado por configurarPublicacao(). */
+function idPlanilhaPublica() {
+  return CONFIG.ID_PLANILHA_PUBLICA || PropertiesService.getScriptProperties().getProperty(PROPRIEDADE_ID) || '';
+}
+
+/**
+ * Recusa publicar se a planilha de respostas estiver aberta a qualquer pessoa com o link ou a
+ * todo o domínio: ela tem e-mail, carimbo, UPM e posto ou graduação. (A publicação na Web,
+ * em Arquivo > Compartilhar > Publicar na Web, não aparece aqui: confira à mão.)
+ */
+function verificarPrivacidade(privada) {
+  let acesso = null;
+  try {
+    acesso = DriveApp.getFileById(privada.getId()).getSharingAccess();
+  } catch (_erro) {
+    return;
+  }
+  const abertos = [
+    DriveApp.Access.ANYONE,
+    DriveApp.Access.ANYONE_WITH_LINK,
+    DriveApp.Access.DOMAIN,
+    DriveApp.Access.DOMAIN_WITH_LINK,
+  ];
+  if (abertos.indexOf(acesso) !== -1)
+    throw new Error(
+      'A planilha de respostas está aberta a quem tiver o link. Restrinja o acesso (Compartilhar > ' +
+        'Acesso geral: Restrito) e interrompa a publicação na Web (Arquivo > Compartilhar > Publicar na ' +
+        'Web) antes de publicar: ela tem e-mail, carimbo de data e hora, UPM e posto ou graduação.',
+    );
+}
+
+/** Lê o cabeçalho e só as colunas localizadas, em blocos; as demais colunas nunca são lidas. */
+function lerRespostas(aba) {
+  const cabecalho = aba.getRange(1, 1, 1, Math.max(aba.getLastColumn(), 1)).getDisplayValues()[0];
+  const ordem = localizarColunas(cabecalho);
   const total = aba.getLastRow();
-  const cabecalho = aba.getRange(1, 1, 1, CONFIG.TOTAL_COLUNAS).getDisplayValues()[0];
-  const linhas = total > 1 ? aba.getRange(2, 1, total - 1, CONFIG.TOTAL_COLUNAS).getValues() : [];
+  const blocos = blocosContiguos(ordem);
+  const valores =
+    total > 1 ? blocos.map((bloco) => aba.getRange(2, bloco[0] + 1, total - 1, bloco[1]).getValues()) : [];
+  return { cabecalho: ordem.map((p) => cabecalho[p]), linhas: linhasNaOrdemPublica(ordem, blocos, valores) };
+}
+
+/**
+ * Publica a versão atual. Envios quase simultâneos do formulário disparam execuções ao mesmo
+ * tempo: a trava faz uma esperar a outra, e cada uma relê a planilha inteira.
+ */
+function publicarPlanilhaPublica() {
+  const trava = LockService.getScriptLock();
+  trava.waitLock(120000);
+  try {
+    return publicar();
+  } finally {
+    trava.releaseLock();
+  }
+}
+
+function publicar() {
+  const id = idPlanilhaPublica();
+  if (!id) throw new Error('Execute configurarPublicacao() uma vez (ou informe CONFIG.ID_PLANILHA_PUBLICA).');
+  const privada = SpreadsheetApp.getActiveSpreadsheet();
+  if (privada.getId() === id) throw new Error('A planilha pública precisa ser OUTRA planilha, não a de respostas.');
+  verificarPrivacidade(privada);
+  const aba = CONFIG.NOME_ABA_RESPOSTAS ? privada.getSheetByName(CONFIG.NOME_ABA_RESPOSTAS) : privada.getSheets()[0];
+  const lidas = lerRespostas(aba);
 
   const guardado = lerEstado(privada);
-  const r = montarPlanilhaPublica(linhas, guardado.estado, guardado.sal, CONFIG);
+  const r = montarPlanilhaPublica(lidas.linhas, guardado.estado, guardado.sal, CONFIG);
 
-  const publica = SpreadsheetApp.openById(CONFIG.ID_PLANILHA_PUBLICA);
-  escreverAba(publica, CONFIG.ABAS_PUBLICAS.respostas, [cabecalho].concat(r.respostas), CONFIG.TOTAL_COLUNAS);
+  const publica = SpreadsheetApp.openById(id);
+  escreverAba(publica, CONFIG.ABAS_PUBLICAS.respostas, [lidas.cabecalho].concat(r.respostas), CONFIG.TOTAL_COLUNAS);
   escreverAba(
     publica,
     CONFIG.ABAS_PUBLICAS.coleta,
@@ -450,8 +621,24 @@ function publicarPlanilhaPublica() {
   return r.resumo;
 }
 
+/**
+ * Aba de destino. Numa planilha nova, a primeira aba (vazia) vira "respostas", e o painel a lê
+ * pelo gid 0, o padrão de config.js.
+ */
+function abaDeDestino(planilha, nome) {
+  const existente = planilha.getSheetByName(nome);
+  if (existente) return existente;
+  const primeira = planilha.getSheets()[0];
+  const nomesPublicos = Object.keys(CONFIG.ABAS_PUBLICAS).map((k) => CONFIG.ABAS_PUBLICAS[k]);
+  const livre =
+    nome === CONFIG.ABAS_PUBLICAS.respostas &&
+    primeira.getLastRow() === 0 &&
+    nomesPublicos.indexOf(primeira.getName()) === -1;
+  return livre ? primeira.setName(nome) : planilha.insertSheet(nome);
+}
+
 function escreverAba(planilha, nome, valores, colunas) {
-  const aba = planilha.getSheetByName(nome) || planilha.insertSheet(nome);
+  const aba = abaDeDestino(planilha, nome);
   aba.clearContents();
   if (valores.length)
     aba
@@ -482,13 +669,57 @@ function gravarEstado(planilha, estado, sal) {
   aba.hideSheet();
 }
 
-/** Atualiza a planilha pública uma vez por dia, de madrugada. */
-// biome-ignore lint/correctness/noUnusedVariables: executada uma vez pelo menu Executar do Apps Script
-function instalarGatilhoDiario() {
+/**
+ * Atualiza a planilha pública a cada envio do formulário e, de reserva, a cada hora (pega
+ * edições e exclusões na planilha de respostas, como a retirada de um consentimento).
+ */
+function instalarGatilhos() {
   ScriptApp.getProjectTriggers().forEach((g) => {
     if (g.getHandlerFunction() === 'publicarPlanilhaPublica') ScriptApp.deleteTrigger(g);
   });
-  ScriptApp.newTrigger('publicarPlanilhaPublica').timeBased().everyDays(1).atHour(5).create();
+  ScriptApp.newTrigger('publicarPlanilhaPublica')
+    .forSpreadsheet(SpreadsheetApp.getActiveSpreadsheet())
+    .onFormSubmit()
+    .create();
+  ScriptApp.newTrigger('publicarPlanilhaPublica').timeBased().everyHours(1).create();
+}
+
+/** Compartilha a planilha pública para leitura por quem tiver o link (se a organização permitir). */
+function compartilharParaLeitura(id) {
+  try {
+    DriveApp.getFileById(id).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    return true;
+  } catch (erro) {
+    Logger.log(
+      `Não foi possível compartilhar a planilha pública automaticamente (${erro.message}). Compartilhe-a ` +
+        'à mão: Compartilhar > Acesso geral > Qualquer pessoa com o link > Leitor.',
+    );
+    return false;
+  }
+}
+
+/**
+ * Configuração em um passo: confere a privacidade da planilha de respostas, cria a planilha
+ * pública (se ainda não houver), compartilha só ela para leitura, publica a primeira versão e
+ * instala os gatilhos. O registro de execução mostra o identificador para assets/js/config.js.
+ */
+// biome-ignore lint/correctness/noUnusedVariables: executada uma vez pelo menu Executar do Apps Script
+function configurarPublicacao() {
+  verificarPrivacidade(SpreadsheetApp.getActiveSpreadsheet());
+  let id = idPlanilhaPublica();
+  if (!id) {
+    id = SpreadsheetApp.create('Painel People Analytics — respostas anonimizadas (pública)').getId();
+    PropertiesService.getScriptProperties().setProperty(PROPRIEDADE_ID, id);
+  }
+  const compartilhada = compartilharParaLeitura(id);
+  const resumo = publicarPlanilhaPublica();
+  instalarGatilhos();
+  Logger.log(
+    `Planilha pública: ${id}. Em assets/js/config.js, preencha planilha.id com esse identificador ` +
+      `(planilha.gid: '0'). Compartilhada para leitura: ${compartilhada ? 'sim' : 'não; veja a mensagem acima'}. ` +
+      'Gatilhos instalados: a cada envio do formulário e a cada hora.',
+  );
+  return { id, compartilhada, resumo };
 }
 
 if (typeof module === 'object' && module.exports) {
@@ -507,5 +738,9 @@ if (typeof module === 'object' && module.exports) {
     anonimizar,
     menorClasse,
     montarPlanilhaPublica,
+    conferirItens,
+    localizarColunas,
+    blocosContiguos,
+    linhasNaOrdemPublica,
   };
 }

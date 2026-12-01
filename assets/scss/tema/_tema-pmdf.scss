@@ -198,10 +198,7 @@
   // Grid: pontos de quebra, margens e medianizes do gov.br; a PMDF define a largura útil
   // máxima e a densidade (medianiz de 16 px no celular e de 24 px no computador).
   --pmdf-espaco-minimo: 2px; // PMDF space-0-5 (a escala do gov.br começa em 4 px)
-  --pmdf-container-maximo: 1440px;
-  --pmdf-medida-texto: 75ch;
-  --pmdf-medida-mensagem: 90ch;
-  --pmdf-medida-nota: 95ch;
+  --pmdf-container-maximo: 1440px; // sem medida máxima de linha: o texto acompanha a tela
 
   // Folga do botão flutuante no canto inferior (44 px de altura, 16 px de margem e 16 px de
   // respiro): o fim da página e a rolagem até um elemento em foco reservam essa faixa, para

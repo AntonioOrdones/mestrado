@@ -49,7 +49,7 @@ Situações usadas nas tabelas:
 
 | Padrão | Elementos e regras da v4 | No painel | Situação |
 | --- | --- | --- | --- |
-| Collapse | Acionador, identificador e conteúdo (obrigatórios); até dois ou três níveis | “Como ler” e “Ver dados em tabela” (`details` e `summary`), com a seta à direita do rótulo; um nível | Atende, com valores da PMDF |
+| Collapse | Acionador, identificador e conteúdo (obrigatórios); até dois ou três níveis | “Como ler” e “Ver dados em tabela” (`details` e `summary`), com a seta à direita do rótulo, todos recolhidos por padrão (os gráficos ficam à vista); um nível; na impressão, todos se abrem | Atende, com valores da PMDF |
 | Content Overflow | Sombra na borda com conteúdo escondido; barra de rolagem nativa; nada cortado | Tabelas, menu de seções no celular e fórmulas da metodologia; sombra em gradiente na cor de sombra da PMDF | Atende, com valores da PMDF |
 | Dados Ausentes | Mensagem (obrigatória); título (condicional); apoio visual e ações (opcionais); recomenda um único estado quando toda a tela está vazia | Estado da PMDF em cada bloco (carregando, sem respostas, sem resultado, oculto, erro, fonte não configurada), com ícone, título e próximo passo; explicação única da tela na mensagem do topo e no status do cabeçalho. O estado por bloco é desvio consciente ([ADR-0014](adr/0014-revisao-govbr-v4.md)) | Atende, com valores da PMDF |
 | Dropdown | Acionador e conteúdo flutuante | Não se aplica: sem menus suspensos (os campos de seleção são nativos) | Não se aplica |

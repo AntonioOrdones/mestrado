@@ -2,6 +2,30 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [3.7.0] — 2026-11-30
+
+### Acrescentou
+
+- **Atualização a cada resposta do formulário** ([ADR-0016](docs/adr/0016-publicacao-a-cada-envio.md)): o *script* de publicação ganhou o gatilho de envio do formulário e, de reserva, um a cada hora, com uma trava para envios quase simultâneos; `configurarPublicacao()` cria e compartilha a planilha pública, publica e instala os gatilhos em um passo e mostra o identificador para `config.js`. O painel continua relendo a planilha pública a cada 5 minutos.
+- **Colunas pelo título das perguntas**: o *script* acha as colunas do formulário aplicado na PMDF (35 colunas) pelo título, confere os 25 itens pelas dimensões e lê só o necessário, em blocos; e-mail, Unidade Policial Militar, posto ou graduação e natureza da atividade nunca são lidos. Se o formulário mudar, o *script* para e diz qual pergunta não encontrou.
+- **Recusa de publicar com a planilha de respostas aberta** a qualquer pessoa com o *link* ou a todo o domínio.
+- **Tradutor de Libras** ([ADR-0015](docs/adr/0015-widget-vlibras.md)): *widget* do VLibras em todas as páginas, iniciado por [`assets/js/libras.js`](assets/js/libras.js), sem *script* embutido; sem acesso ao serviço, a área do *widget* some e a página continua igual.
+- Testes: leitura pelo título com a linha de cabeçalho do formulário real (só os títulos), formulário diferente do esperado, colunas nunca lidas, montagem das linhas a partir dos blocos, blocos recolhidos, política de segurança só com o Google e o VLibras e *widget* ausente sem o serviço.
+
+### Mudou
+
+- **Blocos recolhíveis fechados por padrão**: “Como ler” passa a começar recolhido, como “Ver dados em tabela”; os gráficos ficam sempre à vista. Na impressão, todos se abrem.
+- **Texto na largura da tela**: sem a medida máxima de 75 caracteres nas páginas de documentação, na introdução, nas mensagens, nas notas e na página de erro; o texto ocupa a largura do cartão e acompanha o tamanho da janela.
+- **Privacidade e ética**: a seção “Que dados circulam” descreve a planilha de respostas com as sete perguntas de perfil e o e-mail, o *script* (o que lê e o que nunca lê), a planilha pública, o painel e o VLibras; o modelo de ameaça e a lista de verificação tratam da publicação na Web.
+- **Integridade e uso de IA**: sem a coluna “Principais comandos do autor”; a declaração registra que, na 3.7.0, a cópia da planilha de respostas anexada para mostrar a estrutura foi carregada na sessão da ferramenta e que só a linha de cabeçalho foi usada.
+- Política de segurança: libera só o VLibras além do Google, com `'unsafe-eval'`, `'wasm-unsafe-eval'` e estilo embutido, que o *widget* exige.
+- Documentação: [`configurar-planilha.md`](docs/configurar-planilha.md) e [`dicionario-de-dados.md`](docs/dicionario-de-dados.md) com a estrutura real do formulário e a configuração em um passo.
+
+### Decidiu
+
+- Não apontar o painel para a planilha do formulário nem gravar o identificador dela no repositório: ela tem e-mail, unidade e posto ou graduação. O painel lê a planilha pública gerada pelo *script*.
+- Não publicar natureza da atividade, unidade nem posto ou graduação (identificação e k-anonimato com amostra pequena).
+
 ## [3.6.0] — 2026-11-30
 
 ### Acrescentou
