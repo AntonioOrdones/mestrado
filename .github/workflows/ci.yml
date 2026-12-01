@@ -36,6 +36,8 @@ jobs:
         run: |
           npm run build:css
           git diff --exit-code -- assets/css
+      - name: Páginas da documentação em dia com o Markdown e com as partes comuns do painel
+        run: npm run paginas:verificar
       - name: Testes (node:test)
         run: npm test
 

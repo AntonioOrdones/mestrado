@@ -1,8 +1,8 @@
 /**
- * Partes comuns a todas as páginas do painel (o painel, a página de acessibilidade e a de
- * erro): os textos institucionais que vêm de config.js (barra institucional, rodapé,
- * versão e links do repositório) e, nas páginas auxiliares, os componentes da barra de
- * acessibilidade e as ações da página de erro.
+ * Partes comuns a todas as páginas do painel (o painel e as páginas auxiliares: documentação,
+ * acessibilidade e erro): os textos institucionais que vêm de config.js (barra institucional,
+ * rodapé, versão e links do repositório) e, nas páginas auxiliares, os componentes (barra de
+ * acessibilidade, dicas e rolagens) e as ações da página de erro.
  *
  * O painel chama preencherTextos() a partir de assets/js/interface.js. As páginas auxiliares
  * (body com data-pagina="auxiliar") se iniciam sozinhas, sem carregar os gráficos.
@@ -61,8 +61,9 @@
   }
 
   /**
-   * Com o endereço do repositório em config.js, o link do código-fonte aparece e os links
-   * de documentação (data-doc) passam a abrir os arquivos renderizados no GitHub.
+   * Com o endereço do repositório em config.js, o item do código-fonte aparece na prateleira
+   * do rodapé e os links para arquivos do repositório (data-doc) passam a abrir os arquivos
+   * renderizados no GitHub.
    * @param {string} repositorio
    */
   function ligarRepositorio(repositorio) {
@@ -71,7 +72,7 @@
     const repo = $('link-repositorio');
     if (repo) {
       repo.href = base;
-      repo.hidden = false;
+      (repo.closest('li') || repo).hidden = false;
     }
     document.querySelectorAll('[data-doc]').forEach((a) => {
       a.href = `${base}/blob/main/${a.getAttribute('data-doc')}`;

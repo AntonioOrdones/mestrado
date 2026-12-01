@@ -154,21 +154,31 @@
       </symbol>
     </svg>
 
-    <!-- Atalhos de teclado (eMAG 3.1, recomendação 1.5): 1 conteúdo, 2 menu, 4 rodapé; o 3 é da busca, que o painel não tem -->
-    <nav class="painel-atalhos" aria-label="Atalhos de teclado">
-      <a class="painel-atalhos-item" href="#conteudo" accesskey="1">
-        Ir para o conteúdo
-        <span class="painel-atalhos-tecla" aria-hidden="true">1</span>
-      </a>
-      <a class="painel-atalhos-item" href="#menu-secoes" accesskey="2">
-        Ir para o menu
-        <span class="painel-atalhos-tecla" aria-hidden="true">2</span>
-      </a>
-      <a class="painel-atalhos-item" href="#rodape" accesskey="4">
-        Ir para o rodapé
-        <span class="painel-atalhos-tecla" aria-hidden="true">4</span>
-      </a>
-    </nav>
+    <!-- gov.br DS v4 · Skip Link com os atalhos de teclado do eMAG 3.1 (recomendação 1.5): 1
+         conteúdo, 2 menu, 4 rodapé; o 3 é da busca, que o painel não tem. Grupo de itens em
+         lista, sem marco de navegação (a v4 pede que o componente não seja uma região) -->
+    <div class="painel-atalhos">
+      <ul class="painel-atalhos-lista">
+        <li>
+          <a class="painel-atalhos-item" href="#conteudo" accesskey="1">
+            Ir para o conteúdo
+            <span class="painel-atalhos-tecla" aria-hidden="true">1</span>
+          </a>
+        </li>
+        <li>
+          <a class="painel-atalhos-item" href="#menu-secoes" accesskey="2">
+            Ir para o menu
+            <span class="painel-atalhos-tecla" aria-hidden="true">2</span>
+          </a>
+        </li>
+        <li>
+          <a class="painel-atalhos-item" href="#rodape" accesskey="4">
+            Ir para o rodapé
+            <span class="painel-atalhos-tecla" aria-hidden="true">4</span>
+          </a>
+        </li>
+      </ul>
+    </div>
 
     <!-- gov.br DS v4 · Institutional Bar (formato texto) com a barra de acessibilidade do eMAG
          (seção 4.3): página de recursos, alto contraste e sem animações. Os botões de
@@ -1237,14 +1247,19 @@
       <div class="painel-rodape-suporte">
         <div class="painel-container">
           <nav class="painel-rodape-prateleira" aria-label="Informações institucionais">
-            <a data-doc="docs/metodologia.md" href="docs/metodologia.md">Metodologia</a>
-            <a data-doc="docs/privacidade-e-etica.md" href="docs/privacidade-e-etica.md">Privacidade e ética</a>
-            <a href="acessibilidade.html" id="acessibilidade">Acessibilidade</a>
-            <a data-doc="docs/uso-de-ia.md" href="docs/uso-de-ia.md">Integridade e uso de IA</a>
-            <a data-doc="LICENSE" href="LICENSE">Licença</a>
-            <a id="link-repositorio" href="#" hidden
-              >Código-fonte <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
-            ></a>
+            <ul>
+              <li><a href="metodologia.html">Metodologia</a></li>
+              <li><a href="privacidade-e-etica.html">Privacidade e ética</a></li>
+              <li><a href="acessibilidade.html" id="acessibilidade">Acessibilidade</a></li>
+              <li><a href="uso-de-ia.html">Integridade e uso de IA</a></li>
+              <li><a href="licenca.html">Licença</a></li>
+              <li hidden>
+                <a id="link-repositorio" href="#"
+                  >Código-fonte <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
+                  ><span class="painel-visualmente-oculto">(abre em outro site)</span></a
+                >
+              </li>
+            </ul>
           </nav>
           <div class="painel-rodape-identificacao">
             <div class="painel-licenca">
@@ -1275,7 +1290,7 @@
               </p>
               <p>
                 Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
-                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.5.0</span>
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.6.0</span>
               </p>
               <p class="painel-rodape-aviso">
                 A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de

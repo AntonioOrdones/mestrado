@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Metodologia · Painel People Analytics · PMDF</title>
+    <meta
+      name="description"
+      content="Metodologia do Painel People Analytics da PMDF: instrumentos, preparação dos dados, fórmulas, faixas de leitura, confiabilidade, correlações, matriz de prioridade e verificação."
+    />
+    <meta name="author" content="Antonio Ordones Neto" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#071d49" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Política de segurança: só scripts locais e o endpoint de planilhas do Google (ver SECURITY.md) -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; img-src 'self' file: data:; style-src 'self' file:; font-src 'self' file:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <!-- Ícones: o atributo type indica o formato e evita baixar o SVG em navegador que não o aceita -->
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+
+    <!-- Camada 1: tokens do Padrão Digital de Governo (gov.br DS v4, MIT/SERPRO) -->
+    <link rel="stylesheet" href="assets/vendor/govbr-ds-tokens-4.0.0-next.39/govbr-ds-tokens.css" />
+    <!-- Camadas 2 e 3: tema PMDF e componentes do painel, compilados de assets/scss/ -->
+    <link rel="stylesheet" href="assets/css/painel.min.css" />
+    <!-- Modo Contraste do gov.br DS v4 (áreas com data-contrast="enabled"): sempre o último estilo -->
+    <link rel="stylesheet" href="assets/vendor/govbr-ds-tokens-4.0.0-next.39/govbr-ds-contraste.css" />
+    <!-- Preferências de acessibilidade (alto contraste, sem animações): antes da primeira pintura -->
+    <script src="assets/js/preferencias.js"></script>
+  </head>
+  <body data-pagina="auxiliar">
+    <!-- Página gerada por ferramentas/gerar-paginas.mjs a partir de docs/metodologia.md: edite o Markdown e rode "npm run paginas" -->
+    <svg class="painel-sprite-icones" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ícones Lucide (licença ISC) -->
+      <symbol id="i-acessibilidade" viewBox="0 0 24 24">
+        <circle cx="16" cy="4" r="1" />
+        <path d="m18 19 1-7-6 1" />
+        <path d="m5 8 3-3 5.5 3-2.36 3.5" />
+        <path d="M4.24 14.5a5 5 0 0 0 6.88 6" />
+        <path d="M13.76 17.5a5 5 0 0 0-6.88-6" />
+      </symbol>
+      <symbol id="i-contraste" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 18a6 6 0 0 0 0-12v12z" />
+      </symbol>
+      <symbol id="i-movimento" viewBox="0 0 24 24">
+        <path d="M2 13c2.5.5 5 4 5 8 0-2.16 1.813-7.536 6-11.293" />
+        <circle cx="19" cy="6" r="3" />
+      </symbol>
+      <symbol id="i-inicio" viewBox="0 0 24 24">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+        <path
+          d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+        />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 16v-4" />
+        <path d="M12 8h.01" />
+      </symbol>
+      <symbol id="i-externo" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+      <symbol id="i-topo" viewBox="0 0 24 24">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </symbol>
+    </svg>
+    <!-- gov.br DS v4 · Skip Link com os atalhos de teclado do eMAG 3.1 (recomendação 1.5): 1
+         conteúdo e 4 rodapé; o 2 é o menu de seções do painel e o 3, a busca, que as páginas
+         auxiliares não têm. Grupo de itens em lista, sem marco de navegação -->
+    <div class="painel-atalhos">
+      <ul class="painel-atalhos-lista">
+        <li>
+          <a class="painel-atalhos-item" href="#conteudo" accesskey="1">
+            Ir para o conteúdo
+            <span class="painel-atalhos-tecla" aria-hidden="true">1</span>
+          </a>
+        </li>
+        <li>
+          <a class="painel-atalhos-item" href="#rodape" accesskey="4">
+            Ir para o rodapé
+            <span class="painel-atalhos-tecla" aria-hidden="true">4</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <!-- gov.br DS v4 · Institutional Bar (formato texto) com a barra de acessibilidade do eMAG
+         (seção 4.3): página de recursos, alto contraste e sem animações. Os botões de
+         preferência aparecem quando o script assets/js/preferencias.js está ativo. -->
+    <section class="painel-barra-institucional" aria-label="Identificação institucional e acessibilidade">
+      <div class="painel-container painel-barra-institucional-interno">
+        <p class="painel-barra-institucional-identificacao">
+          <span data-texto="instituicao.nome">Polícia Militar do Distrito Federal</span>
+          <span class="painel-barra-institucional-separador" aria-hidden="true"></span>
+          <span class="painel-barra-institucional-complemento" data-texto="instituicao.vinculo"
+            >Governo do Distrito Federal</span
+          >
+        </p>
+        <ul class="painel-barra-acessibilidade" aria-label="Acessibilidade">
+          <li>
+            <a class="painel-barra-acessibilidade-item simbolo" href="acessibilidade.html">
+              <svg class="painel-icone" aria-hidden="true"><use href="#i-acessibilidade" /></svg>
+              Acessibilidade
+            </a>
+          </li>
+          <li hidden>
+            <button
+              type="button"
+              class="painel-barra-acessibilidade-item"
+              data-preferencia="contraste"
+              aria-pressed="false"
+            >
+              <svg class="painel-icone" aria-hidden="true"><use href="#i-contraste" /></svg>
+              Alto contraste
+            </button>
+          </li>
+          <li hidden>
+            <button
+              type="button"
+              class="painel-barra-acessibilidade-item"
+              data-preferencia="movimento"
+              aria-pressed="false"
+            >
+              <svg class="painel-icone" aria-hidden="true"><use href="#i-movimento" /></svg>
+              Sem animações
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- gov.br DS v4 · Header: identificação do produto (o nome leva de volta ao painel) -->
+    <header class="painel-cabecalho">
+      <div class="painel-container painel-cabecalho-interno">
+        <div class="painel-cabecalho-identificacao">
+          <p class="painel-cabecalho-produto">
+            <a href="index.html">Painel <i lang="en">People Analytics</i></a>
+          </p>
+          <p class="painel-cabecalho-subtitulo">
+            Gestão de pessoas e identidade organizacional · <span data-texto="instituicao.sigla">PMDF</span>
+          </p>
+        </div>
+      </div>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      <!-- gov.br DS v4 · Breadcrumbs (3.7.0 subsidiário) com os valores do PMDF DS: botão
+           Página Inicial (o painel), separador e página atual -->
+      <nav class="painel-trilha" aria-label="Trilha de navegação">
+        <div class="painel-container">
+          <ol>
+            <li class="painel-trilha-inicio">
+              <a
+                class="painel-botao terciario icone painel-dica abaixo"
+                href="index.html"
+                aria-label="Página inicial do painel"
+                data-dica="Página inicial"
+                ><svg class="painel-icone" aria-hidden="true"><use href="#i-inicio" /></svg
+              ></a>
+            </li>
+            <li aria-current="page">Metodologia</li>
+          </ol>
+        </div>
+      </nav>
+      <!-- PMDF DS · Cabeçalho de página (variante hero) com a marca oficial (RIV, item 1.1) -->
+      <section class="painel-hero" aria-labelledby="titulo-pagina">
+        <div class="painel-quadriculado" aria-hidden="true"></div>
+        <div class="painel-container painel-hero-interno">
+          <div class="painel-hero-marca">
+            <img
+              src="assets/img/pmdf-marca-vertical-240.png"
+              width="102"
+              height="120"
+              alt="Marca da Polícia Militar do Distrito Federal: símbolo e logotipo"
+            />
+          </div>
+          <div class="painel-hero-texto">
+            <p class="painel-sobretitulo">Painel <i lang="en">People Analytics</i></p>
+            <h1 id="titulo-pagina" class="painel-titulo-pagina">Metodologia</h1>
+            <p class="painel-hero-meta">
+              Fórmulas, regras de leitura e referências de tudo o que o painel calcula, recalculado no navegador a cada
+              leitura da planilha
+            </p>
+          </div>
+        </div>
+      </section>
+      <div class="painel-container painel-conteudo">
+        <div class="painel-cartao painel-texto-corrido painel-documento painel-documento-introducao">
+          <p>
+            Este documento descreve, com fórmulas e referências, tudo o que o painel calcula. Os números são
+            recalculados no navegador a cada leitura da planilha; nada fica gravado no código. A implementação está em
+            <a href="assets/js/estatistica.js" data-doc="assets/js/estatistica.js"
+              ><code>assets/js/estatistica.js</code></a
+            >
+            e <a href="assets/js/analise.js" data-doc="assets/js/analise.js"><code>assets/js/analise.js</code></a> e é
+            conferida, nos testes automáticos, contra uma implementação independente em NumPy 2.5.3 e SciPy 1.18.1 (<a
+              href="ferramentas/gerar_referencias.py"
+              data-doc="ferramentas/gerar_referencias.py"
+              ><code>ferramentas/gerar_referencias.py</code></a
+            >).
+          </p>
+          <nav class="painel-documento-sumario" aria-labelledby="sumario-titulo">
+            <h2 class="painel-sobretitulo" id="sumario-titulo">Nesta página</h2>
+            <ol>
+              <li><a href="#sec-instrumentos">Instrumentos</a></li>
+              <li><a href="#sec-preparacao-dos-dados">Preparação dos dados</a></li>
+              <li><a href="#sec-estatisticas-descritivas">Estatísticas descritivas</a></li>
+              <li><a href="#sec-faixas-de-leitura">Faixas de leitura</a></li>
+              <li><a href="#sec-confiabilidade-de-cronbach">Confiabilidade: α de Cronbach</a></li>
+              <li><a href="#sec-relacoes-entre-temas">Relações entre temas</a></li>
+              <li><a href="#sec-matriz-de-prioridade-e-plano-de-acao">Matriz de prioridade e plano de ação</a></li>
+              <li><a href="#sec-evolucao-da-coleta">Evolução da coleta</a></li>
+              <li><a href="#sec-tamanho-da-amostra">Tamanho da amostra</a></li>
+              <li><a href="#sec-protecao-do-anonimato">Proteção do anonimato</a></li>
+              <li><a href="#sec-verificacao">Verificação</a></li>
+              <li><a href="#sec-referencias">Referências</a></li>
+            </ol>
+          </nav>
+        </div>
+        <!-- 01 -->
+        <section class="painel-secao" id="sec-instrumentos" aria-labelledby="sec-instrumentos-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-instrumentos-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">01</span>
+            <span class="painel-secao-titulo">Instrumentos</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <div class="painel-rolagem painel-tabela-rolagem">
+                <section
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  aria-label="Temas da pesquisa, siglas, número de itens e instrumento de origem"
+                >
+                  <table class="painel-tabela">
+                    <caption>
+                      Temas da pesquisa, siglas, número de itens e instrumento de origem
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Tema</th>
+                        <th scope="col">Sigla</th>
+                        <th scope="col">Itens</th>
+                        <th scope="col">Fonte</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Treinamento, Desenvolvimento e Educação</th>
+                        <td>TD&amp;E</td>
+                        <td>5</td>
+                        <td><i lang="en">public</i> HRMPS (Demo; Costa; Coura, 2024)</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Relacionamento</th>
+                        <td>REL</td>
+                        <td>5</td>
+                        <td><i lang="en">public</i> HRMPS</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Condições de Trabalho</th>
+                        <td>CDT</td>
+                        <td>4</td>
+                        <td><i lang="en">public</i> HRMPS</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Avaliação de Competências e Desempenho</th>
+                        <td>ACD</td>
+                        <td>5</td>
+                        <td><i lang="en">public</i> HRMPS</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Identidade Organizacional</th>
+                        <td>EIO</td>
+                        <td>6</td>
+                        <td>Escala de Identidade Organizacional (Nascimento, 2014)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+              <p>
+                A <i lang="en">public</i> HRMPS foi desenvolvida e validada para o serviço público brasileiro, com 19
+                itens em 4 fatores (Demo; Costa; Coura, 2024). A EIO, desenvolvida em pesquisa com policiais militares,
+                é unidimensional e mede a identificação da pessoa com a organização (Nascimento, 2014). Os textos
+                integrais estão em
+                <a href="docs/dicionario-de-dados.md" data-doc="docs/dicionario-de-dados.md"
+                  ><code>dicionario-de-dados.md</code></a
+                >
+                e em
+                <a href="assets/js/instrumento.js" data-doc="assets/js/instrumento.js"
+                  ><code>assets/js/instrumento.js</code></a
+                >.
+              </p>
+              <p>
+                <strong>Escala</strong>: 1 = discordo totalmente; 2 = discordo; 3 = nem concordo, nem discordo; 4 =
+                concordo; 5 = concordo totalmente.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- 02 -->
+        <section class="painel-secao" id="sec-preparacao-dos-dados" aria-labelledby="sec-preparacao-dos-dados-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-preparacao-dos-dados-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">02</span>
+            <span class="painel-secao-titulo">Preparação dos dados</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <ol>
+                <li>
+                  <strong>Consentimento</strong>: entram só as linhas com aceite do TCLE (texto que contém “concordo em
+                  participar” e não começa por “não”).
+                </li>
+                <li>
+                  <strong>Leitura da escala</strong>: aceita o texto das opções (sem diferenciar maiúsculas, acentos e
+                  pontuação), números de 1 a 5 e formatos como “4 - Concordo”. Qualquer outro valor é tratado como
+                  ausente.
+                </li>
+                <li>
+                  <strong>Perfil</strong>: gênero e escolaridade são agregados (escolaridade em três níveis), e texto
+                  livre nunca é exibido.
+                </li>
+                <li>
+                  <strong>Nota da pessoa num tema</strong>: média aritmética dos itens do tema que ela respondeu (itens
+                  em branco não entram).
+                </li>
+                <li>
+                  <strong>Funil de qualidade</strong>: conta as linhas recebidas, as com consentimento, as com todas as
+                  perguntas de gestão de pessoas respondidas e as que também responderam todas as de identidade.
+                </li>
+              </ol>
+              <div class="painel-mensagem informacao">
+                <svg class="painel-icone painel-mensagem-icone" aria-hidden="true"><use href="#i-info" /></svg>
+                <div class="painel-mensagem-conteudo">
+                  <p>
+                    <strong>Limitação</strong>: a nota da pessoa usa todos os itens respondidos, sem número mínimo. O
+                    funil mostra quantas respostas são incompletas, para que o leitor avalie o efeito.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 03 -->
+        <section
+          class="painel-secao"
+          id="sec-estatisticas-descritivas"
+          aria-labelledby="sec-estatisticas-descritivas-titulo"
+        >
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-estatisticas-descritivas-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">03</span>
+            <span class="painel-secao-titulo">Estatísticas descritivas</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <p><strong>Média do tema</strong>: média das notas das pessoas que têm nota no tema.</p>
+              <div class="painel-rolagem painel-documento-formula">
+                <div
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  role="group"
+                  aria-label="Fórmula: Média do tema"
+                >
+                  <math display="block"
+                    ><mrow
+                      ><mover><mi>x</mi><mo stretchy="false">‾</mo></mover
+                      ><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac
+                      ><mrow
+                        ><munderover
+                          ><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow
+                          ><mi>n</mi></munderover
+                        ></mrow
+                      ><msub><mi>x</mi><mi>i</mi></msub></mrow
+                    ></math
+                  >
+                </div>
+              </div>
+              <p><strong>Desvio-padrão amostral</strong> (divisor n − 1):</p>
+              <div class="painel-rolagem painel-documento-formula">
+                <div
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  role="group"
+                  aria-label="Fórmula: Desvio-padrão amostral"
+                >
+                  <math display="block"
+                    ><mrow
+                      ><mi>s</mi><mo>=</mo
+                      ><msqrt
+                        ><mrow
+                          ><mfrac
+                            ><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac
+                          ><mrow
+                            ><munderover
+                              ><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow
+                              ><mi>n</mi></munderover
+                            ></mrow
+                          ><msup
+                            ><mrow
+                              ><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub
+                              ><mo>−</mo><mover><mi>x</mi><mo stretchy="false">‾</mo></mover
+                              ><mo fence="true" form="postfix" stretchy="false">)</mo></mrow
+                            ><mn>2</mn></msup
+                          ></mrow
+                        ></msqrt
+                      ></mrow
+                    ></math
+                  >
+                </div>
+              </div>
+              <p>
+                <strong>Quantis</strong>: método do tipo 7 de Hyndman e Fan (1996), o padrão do R e do NumPy. Para a
+                proporção <math><mi>p</mi></math> e os valores ordenados
+                <math
+                  ><mrow
+                    ><msub
+                      ><mi>x</mi
+                      ><mrow
+                        ><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn
+                        ><mo fence="true" form="postfix" stretchy="false">)</mo></mrow
+                      ></msub
+                    ><mo>≤</mo><mi>⋯</mi><mo>≤</mo
+                    ><msub
+                      ><mi>x</mi
+                      ><mrow
+                        ><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi
+                        ><mo fence="true" form="postfix" stretchy="false">)</mo></mrow
+                      ></msub
+                    ></mrow
+                  ></math
+                >, com
+                <math
+                  ><mrow
+                    ><mi>h</mi><mo>=</mo
+                    ><mrow
+                      ><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn
+                      ><mo fence="true" form="postfix" stretchy="false">)</mo></mrow
+                    ><mi>p</mi></mrow
+                  ></math
+                >:
+              </p>
+              <div class="painel-rolagem painel-documento-formula">
+                <div
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  role="group"
+                  aria-label="Fórmula: Quantis"
+                >
+                  <math display="block"
+                    ><mrow
+                      ><mi>Q</mi><mo form="prefix" stretchy="false">(</mo><mi>p</mi
+                      ><mo form="postfix" stretchy="false">)</mo><mo>=</mo
+                      ><msub
+                        ><mi>x</mi
+                        ><mrow
+                          ><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">(</mo
+                          ><mo form="prefix" stretchy="false">⌊</mo><mi>h</mi><mo form="postfix" stretchy="false">⌋</mo
+                          ><mo>+</mo><mn>1</mn
+                          ><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow
+                        ></msub
+                      ><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mi>h</mi><mo>−</mo
+                      ><mo form="prefix" stretchy="false">⌊</mo><mi>h</mi><mo form="postfix" stretchy="false">⌋</mo
+                      ><mo form="postfix" stretchy="false">)</mo><mspace width="0.1667em"></mspace
+                      ><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">(</mo
+                      ><msub
+                        ><mi>x</mi
+                        ><mrow
+                          ><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">(</mo
+                          ><mo form="prefix" stretchy="false">⌈</mo><mi>h</mi><mo form="postfix" stretchy="false">⌉</mo
+                          ><mo>+</mo><mn>1</mn
+                          ><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow
+                        ></msub
+                      ><mo>−</mo
+                      ><msub
+                        ><mi>x</mi
+                        ><mrow
+                          ><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">(</mo
+                          ><mo form="prefix" stretchy="false">⌊</mo><mi>h</mi><mo form="postfix" stretchy="false">⌋</mo
+                          ><mo>+</mo><mn>1</mn
+                          ><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">)</mo></mrow
+                        ></msub
+                      ><mo fence="true" symmetric="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow
+                    ></math
+                  >
+                </div>
+              </div>
+              <p>
+                <i lang="en"><strong>Box plot</strong></i
+                >: caixa do 1º ao 3º quartil, traço na mediana, bolinha na média. As hastes vão até o valor mais
+                distante dentro de
+                <math
+                  ><mrow
+                    ><mo fence="true" form="prefix" stretchy="false">[</mo><msub><mi>Q</mi><mn>1</mn></msub
+                    ><mo>−</mo><mn>1,5</mn><mspace width="0.1667em"></mspace><mpadded lspace="0"><mi>IIQ</mi></mpadded
+                    ><mo separator="true">;</mo><mtext> </mtext><msub><mi>Q</mi><mn>3</mn></msub
+                    ><mo>+</mo><mn>1,5</mn><mspace width="0.1667em"></mspace><mpadded lspace="0"><mi>IIQ</mi></mpadded
+                    ><mo fence="true" form="postfix" stretchy="false">]</mo></mrow
+                  ></math
+                >, com
+                <math
+                  ><mrow
+                    ><mpadded lspace="0"><mi>IIQ</mi></mpadded
+                    ><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub
+                    ><mo>−</mo><msub><mi>Q</mi><mn>1</mn></msub></mrow
+                  ></math
+                >; valores fora desse intervalo são discrepantes (Tukey, 1977).
+              </p>
+              <p>
+                <strong>Concordância</strong>: proporção, entre todas as respostas dadas aos itens do tema (pessoas ×
+                itens), das notas 4 e 5 (concordam), 3 (neutros) e 1 e 2 (discordam).
+              </p>
+              <p>
+                <strong>Clima geral</strong>: a mesma proporção de concordância, sobre todas as respostas de todos os 25
+                itens.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- 04 -->
+        <section class="painel-secao" id="sec-faixas-de-leitura" aria-labelledby="sec-faixas-de-leitura-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-faixas-de-leitura-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">04</span>
+            <span class="painel-secao-titulo">Faixas de leitura</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <div class="painel-rolagem painel-tabela-rolagem">
+                <section
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  aria-label="Faixas de leitura das notas e da concordância"
+                >
+                  <table class="painel-tabela">
+                    <caption>
+                      Faixas de leitura das notas e da concordância
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Situação</th>
+                        <th scope="col">Nota do tema ou da pergunta</th>
+                        <th scope="col">Concordância (termômetro)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Meta atingida</th>
+                        <td>≥ 3,50</td>
+                        <td>≥ 70 %</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Atenção</th>
+                        <td>de 2,50 a 3,49</td>
+                        <td>de 50 % a 69 %</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Crítico</th>
+                        <td>&lt; 2,50</td>
+                        <td>&lt; 50 %</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+              <p>
+                Ponto neutro: 3,00. Os limites são parâmetros de gestão definidos pela pesquisa (configuráveis em
+                <code>limiares</code>, em <code>assets/js/config.js</code>) e servem para orientar a leitura; não são
+                testes estatísticos.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- 05 -->
+        <section
+          class="painel-secao"
+          id="sec-confiabilidade-de-cronbach"
+          aria-labelledby="sec-confiabilidade-de-cronbach-titulo"
+        >
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-confiabilidade-de-cronbach-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">05</span>
+            <span class="painel-secao-titulo">Confiabilidade: α de Cronbach</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <p>
+                Para um tema com <math><mi>k</mi></math> itens, com exclusão <i lang="en">listwise</i> (só pessoas que
+                responderam todos os itens):
+              </p>
+              <div class="painel-rolagem painel-documento-formula">
+                <div
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  role="group"
+                  aria-label="Fórmula da seção Confiabilidade: α de Cronbach"
+                >
+                  <math display="block"
+                    ><mrow
+                      ><mi>α</mi><mo>=</mo
+                      ><mfrac
+                        ><mi>k</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac
+                      ><mrow
+                        ><mo fence="true" form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo
+                        ><mfrac
+                          ><mrow
+                            ><msubsup
+                              ><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow
+                              ><mi>k</mi></msubsup
+                            ><msubsup><mi>s</mi><mi>j</mi><mn>2</mn></msubsup></mrow
+                          ><msubsup><mi>s</mi><mi>T</mi><mn>2</mn></msubsup></mfrac
+                        ><mo fence="true" form="postfix" stretchy="true">)</mo></mrow
+                      ></mrow
+                    ></math
+                  >
+                </div>
+              </div>
+              <p>
+                em que
+                <math
+                  ><msubsup><mi>s</mi><mi>j</mi><mn>2</mn></msubsup></math
+                >
+                é a variância do item <math><mi>j</mi></math> e
+                <math
+                  ><msubsup><mi>s</mi><mi>T</mi><mn>2</mn></msubsup></math
+                >, a variância da soma dos itens (Cronbach, 1951). Referência de leitura: α ≥ 0,70 aceitável (Nunnally,
+                1978); α ≥ 0,90 excelente. O α só é exibido com 10 ou mais respostas completas no recorte.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- 06 -->
+        <section class="painel-secao" id="sec-relacoes-entre-temas" aria-labelledby="sec-relacoes-entre-temas-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-relacoes-entre-temas-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">06</span>
+            <span class="painel-secao-titulo">Relações entre temas</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <p>
+                <strong>Correlação de Pearson</strong> (Pearson, 1895), com exclusão par a par (cada par de temas usa as
+                pessoas que têm nota nos dois):
+              </p>
+              <div class="painel-rolagem painel-documento-formula">
+                <div
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  role="group"
+                  aria-label="Fórmula: Correlação de Pearson"
+                >
+                  <math display="block"
+                    ><mrow
+                      ><mi>r</mi><mo>=</mo
+                      ><mfrac
+                        ><mrow
+                          ><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub
+                          ><mrow
+                            ><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub
+                            ><mo>−</mo><mover><mi>x</mi><mo stretchy="false">‾</mo></mover
+                            ><mo fence="true" form="postfix" stretchy="false">)</mo></mrow
+                          ><mrow
+                            ><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub
+                            ><mo>−</mo><mover><mi>y</mi><mo stretchy="false">‾</mo></mover
+                            ><mo fence="true" form="postfix" stretchy="false">)</mo></mrow
+                          ></mrow
+                        ><mrow
+                          ><msqrt
+                            ><mrow
+                              ><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub
+                              ><msup
+                                ><mrow
+                                  ><mo fence="true" form="prefix" stretchy="false">(</mo
+                                  ><msub><mi>x</mi><mi>i</mi></msub
+                                  ><mo>−</mo><mover><mi>x</mi><mo stretchy="false">‾</mo></mover
+                                  ><mo fence="true" form="postfix" stretchy="false">)</mo></mrow
+                                ><mn>2</mn></msup
+                              ></mrow
+                            ></msqrt
+                          ><mtext> </mtext
+                          ><msqrt
+                            ><mrow
+                              ><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub
+                              ><msup
+                                ><mrow
+                                  ><mo fence="true" form="prefix" stretchy="false">(</mo
+                                  ><msub><mi>y</mi><mi>i</mi></msub
+                                  ><mo>−</mo><mover><mi>y</mi><mo stretchy="false">‾</mo></mover
+                                  ><mo fence="true" form="postfix" stretchy="false">)</mo></mrow
+                                ><mn>2</mn></msup
+                              ></mrow
+                            ></msqrt
+                          ></mrow
+                        ></mfrac
+                      ></mrow
+                    ></math
+                  >
+                </div>
+              </div>
+              <p>Exige n ≥ 3 e variância diferente de zero nos dois temas.</p>
+              <p>
+                <strong>Teste de significância</strong> (bicaudal, H₀: ρ = 0), com
+                <math
+                  ><mrow><mi>ν</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>2</mn></mrow></math
+                >
+                graus de liberdade:
+              </p>
+              <div class="painel-rolagem painel-documento-formula">
+                <div
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  role="group"
+                  aria-label="Fórmula: Teste de significância"
+                >
+                  <math display="block"
+                    ><mrow
+                      ><mi>t</mi><mo>=</mo><mi>r</mi
+                      ><msqrt
+                        ><mfrac
+                          ><mi>ν</mi
+                          ><mrow
+                            ><mn>1</mn><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup></mrow
+                          ></mfrac
+                        ></msqrt
+                      ><mo separator="true">,</mo><mspace width="2em"></mspace><mi>p</mi><mo>=</mo
+                      ><msub
+                        ><mi>I</mi
+                        ><mrow
+                          ><mi>ν</mi><mi>/</mi
+                          ><mrow
+                            ><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ν</mi><mo>+</mo
+                            ><msup><mi>t</mi><mn>2</mn></msup
+                            ><mo fence="true" form="postfix" stretchy="false">)</mo></mrow
+                          ></mrow
+                        ></msub
+                      ><mrow></mrow
+                      ><mrow
+                        ><mo fence="true" form="prefix" stretchy="true">(</mo
+                        ><mstyle displaystyle="false" scriptlevel="0"
+                          ><mfrac><mi>ν</mi><mn>2</mn></mfrac></mstyle
+                        ><mo separator="true">,</mo
+                        ><mstyle displaystyle="false" scriptlevel="0"
+                          ><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle
+                        ><mo fence="true" form="postfix" stretchy="true">)</mo></mrow
+                      ></mrow
+                    ></math
+                  >
+                </div>
+              </div>
+              <p>
+                em que
+                <math
+                  ><mrow
+                    ><msub><mi>I</mi><mi>x</mi></msub
+                    ><mrow
+                      ><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo
+                      ><mi>b</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow
+                    ></mrow
+                  ></math
+                >
+                é a função beta incompleta regularizada, calculada pela fração continuada de Lentz, com
+                <math
+                  ><mrow
+                    ><mrow><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow
+                    ><mrow><mi mathvariant="normal">Γ</mi><mspace></mspace></mrow></mrow
+                ></math>
+                pela aproximação de Lanczos (Press et al., 2007). O símbolo † marca p &lt; 0,05.
+              </p>
+              <p><strong>Intervalo de confiança de 95 %</strong> pela transformação z de Fisher (1921), com n ≥ 4:</p>
+              <div class="painel-rolagem painel-documento-formula">
+                <div
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  role="group"
+                  aria-label="Fórmula: Intervalo de confiança de 95 %"
+                >
+                  <math display="block"
+                    ><mrow
+                      ><mi>z</mi><mo>=</mo><mi>artanh</mi><mo>⁡</mo
+                      ><mrow
+                        ><mo fence="true" form="prefix" stretchy="false">(</mo><mi>r</mi
+                        ><mo fence="true" form="postfix" stretchy="false">)</mo></mrow
+                      ><mo separator="true">,</mo><mspace width="2em"></mspace><mpadded lspace="0"><mi>IC</mi></mpadded
+                      ><mo>=</mo><mrow><mi>tanh</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mrow></mrow
+                      ><mrow
+                        ><mo fence="true" form="prefix" stretchy="true">(</mo><mi>z</mi><mo>±</mo
+                        ><mfrac
+                          ><mn>1,959964</mn
+                          ><msqrt
+                            ><mrow><mi>n</mi><mo>−</mo><mn>3</mn></mrow></msqrt
+                          ></mfrac
+                        ><mo fence="true" form="postfix" stretchy="true">)</mo></mrow
+                      ></mrow
+                    ></math
+                  >
+                </div>
+              </div>
+              <p>
+                <strong>Leitura da intensidade</strong> (matriz de correlações): |r| de 0,00 a 0,29, desprezível; de
+                0,30 a 0,49, fraca; de 0,50 a 0,69, moderada; 0,70 ou mais, forte (Hinkle; Wiersma; Jurs, 2003).
+                Correlações negativas são destacadas à parte.
+              </p>
+              <p>
+                <strong>Diagrama de Venn</strong>: entre as quatro práticas, as duas com mais pessoas em situação
+                crítica (nota &lt; 2,50; empate pela menor média); conta quantas pessoas estão críticas em uma, na
+                outra, nas duas ou em nenhuma.
+              </p>
+              <p>
+                <strong>Dispersão</strong>: prática com maior correlação com a identidade; cada ponto é uma pessoa; a
+                linha é a reta de mínimos quadrados de <math><mi>y</mi></math> (identidade) sobre
+                <math><mi>x</mi></math> (prática).
+              </p>
+              <div class="painel-mensagem informacao">
+                <svg class="painel-icone painel-mensagem-icone" aria-hidden="true"><use href="#i-info" /></svg>
+                <div class="painel-mensagem-conteudo"><p>Correlação indica associação, não causalidade.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 07 -->
+        <section
+          class="painel-secao"
+          id="sec-matriz-de-prioridade-e-plano-de-acao"
+          aria-labelledby="sec-matriz-de-prioridade-e-plano-de-acao-titulo"
+        >
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-matriz-de-prioridade-e-plano-de-acao-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">07</span>
+            <span class="painel-secao-titulo">Matriz de prioridade e plano de ação</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <p>
+                A matriz adapta a análise importância-desempenho (Martilla; James, 1977): o desempenho é a nota média da
+                prática; a importância é aproximada pela correlação da prática com a identidade organizacional.
+              </p>
+              <div class="painel-rolagem painel-tabela-rolagem">
+                <section
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  aria-label="Quadrantes da matriz de prioridade e regras do plano de ação"
+                >
+                  <table class="painel-tabela">
+                    <caption>
+                      Quadrantes da matriz de prioridade e regras do plano de ação
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Quadrante</th>
+                        <th scope="col">Regra</th>
+                        <th scope="col">Prioridade no plano</th>
+                        <th scope="col">Janela sugerida</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Agir agora</th>
+                        <td>nota &lt; 3,50 e r ≥ 0,50</td>
+                        <td>Prioridade máxima</td>
+                        <td>meses 0 a 8</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Observar</th>
+                        <td>nota &lt; 3,50 e r &lt; 0,50</td>
+                        <td>Prioridade alta</td>
+                        <td>meses 1 a 9</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Manter</th>
+                        <td>nota ≥ 3,50 e r &lt; 0,50</td>
+                        <td>Prioridade média</td>
+                        <td>meses 2 a 8</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Ponto forte</th>
+                        <td>nota ≥ 3,50 e r ≥ 0,50</td>
+                        <td>Consolidar</td>
+                        <td>meses 0 a 12</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+              <p>
+                O plano é uma <strong>regra de decisão</strong> aplicada à matriz, não um resultado medido; os meses
+                contam a partir da aprovação pelo Comando. Encerra sempre com o monitoramento contínuo pelo painel. A
+                regra está em <code>REGRAS_PLANO</code> (<code>assets/js/analise.js</code>) e é verificada nos testes.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- 08 -->
+        <section class="painel-secao" id="sec-evolucao-da-coleta" aria-labelledby="sec-evolucao-da-coleta-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-evolucao-da-coleta-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">08</span>
+            <span class="painel-secao-titulo">Evolução da coleta</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <ul>
+                <li>
+                  <strong>Respostas por dia</strong>: contagem diária das respostas liberadas (aba “coleta” da planilha
+                  pública, ou carimbo de data, nos dados de demonstração).
+                </li>
+                <li>
+                  <strong>Evolução das médias</strong>: média acumulada de cada tema calculada nos pontos
+                  <math
+                    ><mrow
+                      ><mi>n</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo separator="true">,</mo
+                      ><mi>n</mi><mo>−</mo><mn>2</mn><mi>k</mi><mo separator="true">,</mo><mi>…</mi></mrow
+                    ></math
+                  >
+                  (com
+                  <math
+                    ><mrow><mi>k</mi><mo>=</mo><mn>5</mn></mrow></math
+                  >), na ordem de chegada. Entre dois pontos entram exatamente <math><mi>k</mi></math> pessoas, de modo
+                  que a diferença entre pontos nunca revela a nota de uma única pessoa (ver
+                  <a href="docs/adr/0004-protecao-do-anonimato.md" data-doc="docs/adr/0004-protecao-do-anonimato.md"
+                    >ADR-0004</a
+                  >).
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <!-- 09 -->
+        <section class="painel-secao" id="sec-tamanho-da-amostra" aria-labelledby="sec-tamanho-da-amostra-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-tamanho-da-amostra-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">09</span>
+            <span class="painel-secao-titulo">Tamanho da amostra</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <p>Fórmula para população finita de Barbetta (2007), com 95 % de confiança e proporção conservadora:</p>
+              <div class="painel-rolagem painel-documento-formula">
+                <div
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  role="group"
+                  aria-label="Fórmula da seção Tamanho da amostra"
+                >
+                  <math display="block"
+                    ><mrow
+                      ><msub><mi>n</mi><mn>0</mn></msub
+                      ><mo>=</mo
+                      ><mfrac
+                        ><mn>1</mn><msubsup><mi>E</mi><mn>0</mn><mn>2</mn></msubsup></mfrac
+                      ><mo separator="true">,</mo><mspace width="2em"></mspace><mi>n</mi><mo>=</mo
+                      ><mrow
+                        ><mo fence="true" form="prefix" stretchy="true">⌈</mo
+                        ><mfrac
+                          ><mrow
+                            ><mi>N</mi><mspace width="0.1667em"></mspace><msub><mi>n</mi><mn>0</mn></msub></mrow
+                          ><mrow
+                            ><mi>N</mi><mo>+</mo><msub><mi>n</mi><mn>0</mn></msub></mrow
+                          ></mfrac
+                        ><mo fence="true" form="postfix" stretchy="true">⌉</mo></mrow
+                      ></mrow
+                    ></math
+                  >
+                </div>
+              </div>
+              <div class="painel-rolagem painel-tabela-rolagem">
+                <section
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  aria-label="Tamanho mínimo da amostra por população e margem de erro, com 95 % de confiança"
+                >
+                  <table class="painel-tabela">
+                    <caption>
+                      Tamanho mínimo da amostra por população e margem de erro, com 95 % de confiança
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">População (N)</th>
+                        <th scope="col">E₀ = 5 %</th>
+                        <th scope="col">E₀ = 10 %</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">11.300 (efetivo de referência da PMDF)</th>
+                        <td>387</td>
+                        <td>100</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">146 (cálculo original da TCB, para conferência)</th>
+                        <td>107</td>
+                        <td>60</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+              <p>
+                O efetivo de referência (11.300 policiais militares da ativa) vem do número informado pelo Comando-Geral
+                no início de 2026 e deve ser substituído pelo efetivo oficial na data da coleta
+                (<code>populacao.N</code>). Margem de erro e nível de confiança são parâmetros independentes: relaxar a
+                margem não muda a confiança, só a precisão aceita. Enquanto a coleta não alcança o mínimo planejado, o
+                painel avisa que os resultados indicam tendências.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- 10 -->
+        <section class="painel-secao" id="sec-protecao-do-anonimato" aria-labelledby="sec-protecao-do-anonimato-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-protecao-do-anonimato-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">10</span>
+            <span class="painel-secao-titulo">Proteção do anonimato</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <p>
+                Recortes com menos de 5 respostas não são exibidos; visões que mostram pessoas uma a uma exigem ao menos
+                10; os dados publicados passam por k-anonimato (k = 5). Detalhes em
+                <a href="privacidade-e-etica.html"><code>privacidade-e-etica.md</code></a> e no
+                <a href="docs/adr/0004-protecao-do-anonimato.md" data-doc="docs/adr/0004-protecao-do-anonimato.md"
+                  >ADR-0004</a
+                >.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- 11 -->
+        <section class="painel-secao" id="sec-verificacao" aria-labelledby="sec-verificacao-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-verificacao-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">11</span>
+            <span class="painel-secao-titulo">Verificação</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <div class="painel-rolagem painel-tabela-rolagem">
+                <section
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  aria-label="Conferência dos cálculos com uma implementação independente em Python"
+                >
+                  <table class="painel-tabela">
+                    <caption>
+                      Conferência dos cálculos com uma implementação independente em Python
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">O que</th>
+                        <th scope="col">Como</th>
+                        <th scope="col">Tolerância</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Médias, desvios, distribuições, n</th>
+                        <td>NumPy (<code>mean</code>, <code>std(ddof=1)</code>)</td>
+                        <td>10⁻¹²</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Quartis e hastes</th>
+                        <td><code>numpy.percentile</code> (linear = tipo 7)</td>
+                        <td>10⁻¹²</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">α de Cronbach</th>
+                        <td>Fórmula em NumPy</td>
+                        <td>10⁻¹²</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">r, valor-p</th>
+                        <td><code>scipy.stats.pearsonr</code></td>
+                        <td>10⁻¹² (r) e 10⁻⁹ (p)</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Valor-p em casos-limite</th>
+                        <td><code>scipy.stats.t.sf</code></td>
+                        <td>10⁻¹⁰</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">IC de Fisher</th>
+                        <td><code>math.atanh</code>/<code>math.tanh</code></td>
+                        <td>10⁻¹²</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Tamanho de amostra</th>
+                        <td>Fórmula de Barbetta em Python</td>
+                        <td>exata</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 12 -->
+        <section class="painel-secao" id="sec-referencias" aria-labelledby="sec-referencias-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-referencias-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">12</span>
+            <span class="painel-secao-titulo">Referências</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <p>
+                BARBETTA, Pedro Alberto. <strong>Estatística aplicada às ciências sociais</strong>. 7. ed.
+                Florianópolis: Ed. da UFSC, 2007.
+              </p>
+              <p>
+                CRONBACH, Lee J. <span lang="en">Coefficient alpha and the internal structure of tests</span>.
+                <strong>Psychometrika</strong>, v. 16, n. 3, p. 297-334, 1951.
+              </p>
+              <p>
+                DEMO, Gisela; COSTA, Ana Carolina Rezende; COURA, Karla Veloso.
+                <span lang="en">HRM practices in the public service: a measurement model</span>.
+                <strong>RAUSP Management Journal</strong>, v. 59, n. 1, p. 50-66, 2024. DOI:
+                <a href="https://doi.org/10.1108/RAUSP-01-2023-0005"
+                  >https://doi.org/10.1108/RAUSP-01-2023-0005
+                  <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
+                  ><span class="painel-visualmente-oculto">(abre em outro site)</span></a
+                >.
+              </p>
+              <p>
+                FISHER, Ronald A.
+                <span lang="en"
+                  >On the “probable error” of a coefficient of correlation deduced from a small sample</span
+                >. <strong>Metron</strong>, v. 1, p. 3-32, 1921.
+              </p>
+              <p>
+                HINKLE, Dennis E.; WIERSMA, William; JURS, Stephen G.
+                <strong><span lang="en">Applied statistics for the behavioral sciences</span></strong
+                >. 5. ed. Boston: Houghton Mifflin, 2003.
+              </p>
+              <p>
+                HYNDMAN, Rob J.; FAN, Yanan. <span lang="en">Sample quantiles in statistical packages</span>.
+                <strong>The American Statistician</strong>, v. 50, n. 4, p. 361-365, 1996.
+              </p>
+              <p>
+                MARTILLA, John A.; JAMES, John C. <span lang="en">Importance-performance analysis</span>.
+                <strong>Journal of Marketing</strong>, v. 41, n. 1, p. 77-79, 1977.
+              </p>
+              <p>
+                NASCIMENTO, Thiago Gomes. <strong>Desempenho profissional</strong>: relações com valores, práticas e
+                identidade no serviço policial. 2014. Tese (Doutorado em Administração) – Universidade de Brasília,
+                Brasília; Université d'Aix-Marseille, Marselha, 2014. Tese em cotutela.
+              </p>
+              <p>
+                NUNNALLY, Jum C. <strong><span lang="en">Psychometric theory</span></strong
+                >. 2. ed. New York: McGraw-Hill, 1978.
+              </p>
+              <p>
+                PEARSON, Karl. <span lang="en">Notes on regression and inheritance in the case of two parents</span>.
+                <strong>Proceedings of the Royal Society of London</strong>, v. 58, p. 240-242, 1895.
+              </p>
+              <p>
+                PRESS, William H. et al. <strong><span lang="en">Numerical recipes</span></strong
+                >: <span lang="en">the art of scientific computing</span>. 3. ed. Cambridge: Cambridge University Press,
+                2007.
+              </p>
+              <p>
+                TUKEY, John W. <strong><span lang="en">Exploratory data analysis</span></strong
+                >. Reading: Addison-Wesley, 1977.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <a
+        class="painel-botao primario icone painel-voltar-topo painel-dica"
+        href="#conteudo"
+        aria-label="Voltar ao início do conteúdo"
+        data-dica="Voltar ao início"
+        ><svg class="painel-icone" aria-hidden="true"><use href="#i-topo" /></svg
+      ></a>
+    </main>
+    <!-- gov.br DS v4 · Footer: minimapa e suporte institucional -->
+    <footer class="painel-rodape" id="rodape" tabindex="-1" data-contrast="enabled">
+      <div class="painel-rodape-minimapa">
+        <div class="painel-container painel-rodape-grade">
+          <section aria-labelledby="rodape-organizacao">
+            <h2 class="painel-rodape-titulo" id="rodape-organizacao">Organização pesquisada</h2>
+            <p>
+              <strong
+                ><span data-texto="instituicao.nome">Polícia Militar do Distrito Federal</span> (<span
+                  data-texto="instituicao.sigla"
+                  >PMDF</span
+                >)</strong
+              >
+            </p>
+            <p>CNPJ: <span data-texto="instituicao.cnpj">08.942.610/0001-16</span></p>
+            <p id="rodape-endereco"></p>
+            <p data-texto="instituicao.subordinacao"></p>
+          </section>
+          <section aria-labelledby="rodape-apoio">
+            <h2 class="painel-rodape-titulo" id="rodape-apoio">Instituições de apoio</h2>
+            <p><strong>Universidade de Brasília (UnB)</strong></p>
+            <p>Faculdade de Administração, Contabilidade, Economia e Gestão de Políticas Públicas (FACE)</p>
+            <p>Departamento de Administração (ADM)</p>
+            <p>Programa de Pós-Graduação em Administração Pública (PGAP)</p>
+            <p>Mestrado Profissional em Administração Pública (MPA)</p>
+          </section>
+          <section aria-labelledby="rodape-equipe">
+            <h2 class="painel-rodape-titulo" id="rodape-equipe">Equipe e contato</h2>
+            <p><strong>Autor:</strong> <span data-texto="pesquisa.autor">Antonio Ordones Neto</span></p>
+            <p>
+              <strong>Orientador:</strong>
+              <span data-texto="pesquisa.orientador">Professor Doutor Thiago Gomes Nascimento</span>
+            </p>
+            <p>
+              <a id="rodape-email" data-contato="email" href="mailto:neto.antonio@aluno.unb.br"
+                >neto.antonio@aluno.unb.br</a
+              >
+            </p>
+            <p><a id="rodape-telefone" href="tel:+5562981062212">+55&nbsp;(62)&nbsp;9&nbsp;8106&#8209;2212</a></p>
+            <p class="painel-rodape-escalas">
+              <strong>Escalas utilizadas:</strong><br /><i lang="en"
+                >public Human Resource Management Practices Scale</i
+              >
+              (Demo e colaboradores, 2024)<br />Escala de Identidade Organizacional (Nascimento, 2014)
+            </p>
+          </section>
+        </div>
+      </div>
+      <div class="painel-rodape-suporte">
+        <div class="painel-container">
+          <nav class="painel-rodape-prateleira" aria-label="Informações institucionais">
+            <ul>
+              <li><a href="metodologia.html">Metodologia</a></li>
+              <li><a href="privacidade-e-etica.html">Privacidade e ética</a></li>
+              <li><a href="acessibilidade.html" id="acessibilidade">Acessibilidade</a></li>
+              <li><a href="uso-de-ia.html">Integridade e uso de IA</a></li>
+              <li><a href="licenca.html">Licença</a></li>
+              <li hidden>
+                <a id="link-repositorio" href="#"
+                  >Código-fonte <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
+                  ><span class="painel-visualmente-oculto">(abre em outro site)</span></a
+                >
+              </li>
+            </ul>
+          </nav>
+          <div class="painel-rodape-identificacao">
+            <div class="painel-licenca">
+              <p class="painel-licenca-selos" aria-hidden="true">
+                <span>CC</span><span>BY</span><span>NC</span><span>SA</span>
+              </p>
+              <p class="painel-licenca-texto">
+                <strong
+                  ><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" rel="license"
+                    >Licença <i lang="en">Creative Commons</i> BY-NC-SA 4.0
+                    <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
+                    ><span class="painel-visualmente-oculto">(abre em outro site)</span></a
+                  ></strong
+                ><br />Você pode usar e adaptar este painel, desde que: cite o autor (BY) · não use para fins comerciais
+                (NC) · compartilhe com a mesma licença (SA)
+              </p>
+            </div>
+            <div class="painel-rodape-creditos">
+              <p>
+                Certificado de Apresentação para Apreciação Ética (CAAE) nº
+                <span data-texto="pesquisa.caae">96439626.2.0000.5540</span>
+              </p>
+              <p>
+                <span data-texto="pesquisa.comite"
+                  >Comitê de Ética em Pesquisa em Ciências Humanas e Sociais da Universidade de Brasília</span
+                >
+                · Parecer nº <span data-texto="pesquisa.parecer">8.456.340</span>
+              </p>
+              <p>
+                Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.6.0</span>
+              </p>
+              <p class="painel-rodape-aviso">
+                A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de
+                Identidade Visual (Portaria PMDF nº 1.299/2022) e não está coberta pela licença acima. Painel
+                desenvolvido com apoio de inteligência artificial generativa, conforme a declaração de integridade do
+                repositório.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/formato.js"></script>
+    <script src="assets/js/componentes.js"></script>
+    <script src="assets/js/pagina.js"></script>
+  </body>
+</html>

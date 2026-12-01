@@ -44,6 +44,9 @@ const EQUIVALENTES = [
   ['organismos/atalhos', 'Skip Link', '--br-skip-link-', 3],
   ['moleculas/cartao', 'Card', '--br-card-', 4],
   ['atomos/campo', 'Form Label', '--br-form-label-', 1],
+  ['moleculas/dica', 'Tooltip', '--br-tooltip-', 6],
+  // Os tokens do Breadcrumbs ainda não estão no pacote (só na documentação da v4)
+  ['moleculas/trilha', 'Breadcrumbs', '--br-breadcrumbs-', 0],
 ];
 
 test('componentes com equivalente no gov.br v4 consomem os tokens de componente oficiais', () => {
@@ -157,4 +160,97 @@ test('docs/componentes.md inventaria todos os componentes do painel', () => {
       assert.match(doc, new RegExp(`\`painel-${nome}\``), `componente ${camada}/${nome} no inventário`);
     }
   }
+});
+
+// ---- Elementos obrigatórios da v4 na marcação (docs/conformidade-govbr-v4.md) -------------
+
+const PAGINAS = ['index.html', 'acessibilidade.html', '404.html', 'metodologia.html', 'licenca.html'];
+
+test('Skip Link (v4): grupo de itens em lista, sem marco de navegação, com o véu obrigatório', () => {
+  for (const pagina of PAGINAS) {
+    const fonte = ler(pagina);
+    assert.doesNotMatch(fonte, /<nav class="painel-atalhos"/, `${pagina}: o Skip Link não é região de navegação`);
+    assert.match(
+      fonte,
+      /<div class="painel-atalhos">\s*<ul class="painel-atalhos-lista">\s*<li>\s*<a class="painel-atalhos-item"/,
+    );
+    for (const m of fonte.matchAll(/<a class="painel-atalhos-item"[^>]*>\s*([^<]+?)\s*</g))
+      assert.match(m[1], /^Ir para (o|a) /, `${pagina}: rótulo "Ir para + destino"`);
+  }
+  assert.match(css, /\.painel-atalhos::before \{[^}]*background: var\(--br-skip-link-color-scrim\)/, 'véu');
+  assert.match(css, /\.painel-atalhos:focus-within \.painel-atalhos-lista \{[^}]*transform: translate\(-50%, 0\)/);
+});
+
+test('Breadcrumbs (v4): botão Página Inicial e página atual obrigatórios, nas páginas auxiliares', () => {
+  for (const pagina of PAGINAS.slice(1)) {
+    const trilha = ler(pagina).match(/<nav class="painel-trilha"[\s\S]*?<\/nav>/)[0];
+    assert.match(
+      trilha,
+      /<li class="painel-trilha-inicio">\s*<a\s+class="painel-botao terciario icone painel-dica abaixo"/,
+    );
+    assert.match(trilha, /href="index\.html"\s+aria-label="Página inicial do painel"\s+data-dica="Página inicial"/);
+    assert.match(trilha, /<use href="#i-inicio" \/>/);
+    assert.match(trilha, /<li aria-current="page">[^<]+<\/li>\s*<\/ol>/, `${pagina}: página atual por último`);
+  }
+});
+
+test('Institutional Bar e Footer (v4): região com nome e prateleira institucional em lista de 3 a 7 itens', () => {
+  assert.match(html, /<section class="painel-barra-institucional" aria-label="[^"]+">/);
+  const prateleira = html.match(/<nav class="painel-rodape-prateleira" aria-label="[^"]+">\s*<ul>([\s\S]*?)<\/ul>/);
+  assert.ok(prateleira, 'prateleira em lista');
+  const itens = (prateleira[1].match(/<li[\s>]/g) || []).length;
+  assert.ok(itens >= 3 && itens <= 7, `${itens} itens`);
+});
+
+test('Tooltip (v4): largura máxima de 256 px, com quebra de linha', () => {
+  assert.match(tema, /--pmdf-dica-largura-maxima:\s*16rem;/);
+  const dica = semComentarios(ler('assets/scss/moleculas/dica/_mixins.scss'));
+  assert.match(dica, /max-width: var\(--pmdf-dica-largura-maxima\)/);
+  assert.doesNotMatch(dica, /white-space: nowrap/);
+});
+
+test('a matriz de conformidade cita todos os componentes e padrões da v4', () => {
+  const matriz = ler('docs/conformidade-govbr-v4.md');
+  for (const nome of [
+    'Action Group',
+    'Avatar',
+    'Breadcrumbs',
+    'Button',
+    'Card',
+    'Chat Bubble',
+    'Chat Input',
+    'Checkbox',
+    'Checkbox Group',
+    'Divider',
+    'Footer',
+    'Form Label',
+    'Header',
+    'Icon',
+    'Input',
+    'Institutional Bar',
+    'List',
+    'Loading',
+    'Message',
+    'Radio Group',
+    'Rating',
+    'Select',
+    'Side Menu',
+    'Skip Link',
+    'Tag',
+    'Tag Count',
+    'Tag Status',
+    'Text',
+    'Tooltip',
+    'Collapse',
+    'Content Overflow',
+    'Dados Ausentes',
+    'Dropdown',
+    'Formulário',
+    'Internacionalização',
+    'Sign-in',
+    'Skeleton Screen',
+    'Tema',
+    'Writing',
+  ])
+    assert.match(matriz, new RegExp(`(\\| |, )${nome}[ ,|]`), nome);
 });

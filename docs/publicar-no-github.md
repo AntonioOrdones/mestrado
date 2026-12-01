@@ -16,7 +16,7 @@ Passo a passo para colocar o painel no GitHub e no ar pelo GitHub Pages. Não é
 ```bash
 git init
 git add .
-git commit -m "feat: publica o painel People Analytics PMDF 3.5.0"
+git commit -m "feat: publica o painel People Analytics PMDF 3.6.0"
 git branch -M main
 git remote add origin https://github.com/SEU-USUARIO/painel-people-analytics-pmdf.git
 git push -u origin main
@@ -33,7 +33,7 @@ git push -u origin main
 
 Teste primeiro a demonstração: `https://SEU-USUARIO.github.io/painel-people-analytics-pmdf/?demo=1`.
 
-O fluxo publica as três páginas (`index.html`, `acessibilidade.html` e `404.html`), os arquivos de `assets/` (sem o Sass), os dados de demonstração e a documentação. O GitHub Pages serve a página de erro em qualquer endereço inexistente, em qualquer pasta (por exemplo, `/painel-people-analytics-pmdf/pasta/que-nao-existe`); por isso o fluxo reescreve os caminhos dela a partir da raiz do *site*, com o caminho informado pelo próprio GitHub (`steps.pages.outputs.base_path`). As âncoras da página continuam locais. Um teste confere que a página de erro só usa caminhos que essa reescrita cobre.
+O fluxo confere se as páginas da documentação estão em dia com o Markdown (`npm run paginas:verificar`) e publica as sete páginas (`index.html`, `metodologia.html`, `privacidade-e-etica.html`, `uso-de-ia.html`, `licenca.html`, `acessibilidade.html` e `404.html`), os arquivos de `assets/` (sem o Sass), os dados de demonstração, a documentação, as ferramentas e o `CITATION.cff`, que as páginas citam. Com o endereço do repositório em `repositorio`, no `config.js`, os *links* para arquivos do repositório abrem no GitHub, já formatados, e o item “Código-fonte” aparece no rodapé. O GitHub Pages serve a página de erro em qualquer endereço inexistente, em qualquer pasta (por exemplo, `/painel-people-analytics-pmdf/pasta/que-nao-existe`); por isso o fluxo reescreve os caminhos dela a partir da raiz do *site*, com o caminho informado pelo próprio GitHub (`steps.pages.outputs.base_path`). As âncoras da página continuam locais. Um teste confere que a página de erro só usa caminhos que essa reescrita cobre.
 
 ## 4. Completar a configuração
 
@@ -62,4 +62,4 @@ Se algum teste falhar, o GitHub mostra um “X” vermelho no envio; clique para
 
 ## 7. Versões
 
-Para marcar uma versão: atualize `versao` e `dataVersao` em `config.js`, a versão em `package.json` (`npm version 3.5.0 --no-git-tag-version`), `version` e `date-released` em `CITATION.cff`, o texto do rodapé nas três páginas (`index.html`, `acessibilidade.html` e `404.html`) e o `CHANGELOG.md` (um teste confere a coerência); depois crie uma *tag* (`git tag v3.5.0 && git push --tags`) e uma *release* no GitHub. Para depósito com DOI, a integração do GitHub com o Zenodo arquiva cada *release*.
+Para marcar uma versão: atualize `versao` e `dataVersao` em `config.js`, a versão em `package.json` (`npm version 3.6.0 --no-git-tag-version`), `version` e `date-released` em `CITATION.cff`, o texto do rodapé no `index.html` (depois rode `npm run paginas`, que leva o rodapé às demais páginas) e o `CHANGELOG.md` (um teste confere a coerência); depois crie uma *tag* (`git tag v3.6.0 && git push --tags`) e uma *release* no GitHub. Para depósito com DOI, a integração do GitHub com o Zenodo arquiva cada *release*.

@@ -110,3 +110,9 @@ widget
 wiersma
 yanan
 zenodo
+Temml
+temml
+licenca
+compatiblelicenses
+sublicensable
+waivable

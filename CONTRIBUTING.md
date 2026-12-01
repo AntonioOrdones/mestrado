@@ -29,6 +29,7 @@ Obrigado pelo interesse. Este é um produto acadêmico ligado a uma pesquisa com
 
 O código segue os Guias e Boas Práticas do gov.br DS, adaptados pela PMDF; o detalhe de cada regra está em [`docs/boas-praticas.md`](docs/boas-praticas.md).
 
+- **Páginas da documentação**: `metodologia.html`, `privacidade-e-etica.html`, `uso-de-ia.html` e `licenca.html` são geradas de `docs/*.md` e do `LICENSE`. Edite o Markdown (itálico só para termo em inglês; tabela sempre com o comentário `<!-- legenda: … -->` antes; HTML só `<span lang="en">`) e rode `npm run paginas`. As partes comuns (cabeça, barra institucional, rodapé) se editam no `index.html`, e as das páginas auxiliares (atalhos, cabeçalho, trilha), no `acessibilidade.html`; `npm run paginas` as leva às demais páginas, e a integração contínua falha se alguma ficar para trás.
 - **Estilos em Sass**: edite os fontes em `assets/scss/` e rode `npm run build:css`; nunca edite `assets/css/` à mão. Cada componente tem uma pasta com `_mixins.scss` (blocos `configs`, `tokens`, `default` e variações, documentados com SassDoc `///`) e `_componente.scss`. *Media queries* só *mobile first* (`@include a-partir-de("md")`), no arquivo do próprio componente.
 - **Estados de interação**: use os *mixins* `estado-hover`, `estado-pressionado` e `estado-desabilitado` (regras do gov.br v4); controles azuis que flutuam sobre fundos variados usam `foco-interno`. Áreas de fundo escuro recebem `data-contrast="enabled"` (Modo Contraste do gov.br) e usam os *tokens* principais, nunca cores fixas.
 - **Classes**: prefixo `painel-` (os prefixos `br-` e `pmdf-` são dos design systems), *kebab-case*, elementos com o nome do componente (`painel-secao-corpo`) e variações por classe (`painel-botao primario`). Sem BEM.
@@ -46,7 +47,8 @@ O código segue os Guias e Boas Práticas do gov.br DS, adaptados pela PMDF; o d
 npm run lint       # Prettier, Biome, stylelint, html-validate, markdownlint e cspell
 npm run build:css  # compila assets/scss/ para assets/css/
 npm test           # node --test tests/*.test.mjs (lógica, boas práticas e fundamentos visuais)
-npm run test:a11y  # axe-core em três estados da página (usa o Chrome do Puppeteer)
+npm run paginas    # regera as páginas da documentação e sincroniza as partes comuns
+npm run test:a11y  # axe-core nas sete páginas e nos estados do painel (usa o Chrome do Puppeteer)
 npm run verificar  # tudo acima, em sequência
 ```
 

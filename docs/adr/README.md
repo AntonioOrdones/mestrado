@@ -16,5 +16,7 @@ Cada registro descreve uma decisão relevante, o contexto em que foi tomada, as 
 | [0010](0010-barra-de-acessibilidade-alto-contraste-e-movimento.md) | Barra de acessibilidade do eMAG, alto contraste como camada de *tokens* e controle de animações, com a escolha no endereço (nada gravado no navegador) | Aceita |
 | [0011](0011-vlibras.md) | Libras pelo VLibras do usuário (extensão, programa ou aplicativo), sem o *widget* na página | Aceita |
 | [0012](0012-templates-e-dashboard.md) | *Templates* Base, Erro e *dashboard* do gov.br: três páginas com as mesmas partes, página de erro, estados sem dados, rolagem com sombra e dica; sem personalização de painéis | Aceita |
+| [0013](0013-paginas-de-documentacao.md) | Páginas de documentação (metodologia, privacidade e ética, uso de IA e licença) geradas do Markdown, com as partes comuns do painel e fórmulas em MathML | Aceita |
+| [0014](0014-revisao-govbr-v4.md) | Revisão dos fundamentos, padrões e componentes do gov.br DS v4 (elementos obrigatórios, condicionais e opcionais) à luz do PMDF DS, com a 3.7.0 subsidiária | Aceita |
 
 Para propor uma nova decisão, copie um registro existente, use o próximo número e abra um *pull request*.

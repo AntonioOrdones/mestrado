@@ -21,7 +21,7 @@ Os arquivos XD foram lidos como dados (o JSON das pranchetas, desenhado em SVG p
 
 | Item | Situação | Onde |
 | --- | --- | --- |
-| *Template* Base | Atendido: barra institucional, cabeçalho, conteúdo, rodapé completo; trilha nas páginas abaixo da inicial | `index.html`, `acessibilidade.html`, `404.html` |
+| *Template* Base | Atendido: barra institucional, cabeçalho, conteúdo, rodapé completo; trilha nas páginas abaixo da inicial | `index.html`, as quatro páginas de documentação ([ADR-0013](adr/0013-paginas-de-documentacao.md)), `acessibilidade.html` e `404.html` |
 | *Template* Erro | Atendido: página de erro com fato, próximo passo e três ações, sem busca (o painel não tem busca) | [`404.html`](../404.html) |
 | *Template* de *dashboard* | Atendido no que se aplica a um painel público de resultados; a personalização de painéis não se aplica | [Template de dashboard](#template-de-dashboard) |
 | Padrão Gráfico | Atendido: cabeçalho com título, área principal, rodapé com descrição e **fonte** (novo), títulos dos eixos, tabela de dados | `graficos.js`, `interface.js` |
@@ -48,9 +48,9 @@ O *template* Base do gov.br organiza a página em cabeçalho, menu, trilha, cont
 | Barra institucional e “assinatura” | Barra institucional em texto (a marca ficaria abaixo do mínimo digital, RIV 1.4), agora com a barra de acessibilidade do eMAG |
 | Cabeçalho (título, subtítulo, funcionalidades) | Nome do produto, subtítulo, status e ações (pausar, atualizar, imprimir). Nas páginas auxiliares, o nome do produto leva de volta ao painel |
 | Menu | Menu de seções por âncoras (o painel é uma página só) |
-| Trilha (*breadcrumb*) | Só nas páginas auxiliares, “Painel › página atual”; a página inicial não tem trilha (PMDF DS, Breadcrumb). No celular, só o nível anterior |
+| Trilha (*breadcrumb*) | Só nas páginas auxiliares: botão Página Inicial (ícone de casa, obrigatório no Breadcrumbs da v4), separador e página atual, em qualquer largura de tela; a página inicial não tem trilha (PMDF DS, Breadcrumb) |
 | Título da página e ações | Cabeçalho de página da PMDF (variante *hero*) com a marca oficial; as ações ficam no cabeçalho do sistema (gov.br DS, Header: funcionalidades) |
-| Rodapé | Completo e igual nas três páginas (teste automático) |
+| Rodapé | Completo e igual nas sete páginas (teste automático); prateleira institucional em lista, com as páginas da documentação |
 
 ### Erro
 
@@ -128,26 +128,27 @@ O gov.br pede voz neutra, formal, direta e desburocratizada e cinco princípios 
 
 | Regra | Origem | No painel |
 | --- | --- | --- |
-| Frases com a primeira letra maiúscula, não *Title Case* | PMDF DS (caixa só onde a tipografia manda) | Títulos, botões e rótulos; teste de auditoria |
+| Frases com a primeira letra maiúscula, não *Title Case* | PMDF DS, Conteúdo e voz (prevalece sobre o *Writing* da v4, que pede iniciais maiúsculas em botões e títulos) | Títulos, botões e rótulos; teste de auditoria |
 | Sem exclamação, sem “nós”, sem “você” em título | PMDF DS, Conteúdo e voz | O *template* de erro do gov.br (“Procuramos esta página em todos os lugares!”) virou “Página não encontrada” |
 | Verbo no imperativo nos botões, um verbo por ação | PMDF DS; gov.br, *microcopy* de interação | “Atualizar dados”, “Imprimir”, “Limpar filtros”, “Tentar novamente”, “Ir para o painel” |
 | Estado vazio: fato e próximo passo | PMDF DS e gov.br, *Empty states* | Tipos acima |
 | *Link* que diz o destino, sem “clique aqui” | gov.br, *microcopy* de *hiperlink* | “Acessibilidade”, “Ver dados em tabela”, “Relatar o problema”; *link* para outro *site* com ícone e aviso para leitor de tela |
 | Sem jargão; termo técnico explicado | gov.br, clareza; PMDF DS | Sem código HTTP na página de erro; α, r e valor-p explicados em “Como ler” |
 | Siglas com o nome por extenso | eMAG 3.1, recomendação 3.12 | `abbr` em UnB, WCAG e nos temas da matriz |
+| Grafia das siglas | v4, *Writing* (até três letras em maiúsculas; quatro ou mais só com a inicial), para siglas lidas como palavra; as soletradas em maiúsculas (Manual de Comunicação do Senado Federal) | PMDF, TCLE, LGPD, CAAE e HRMPS em maiúsculas; UnB e FACE na forma oficial |
 | Linguagem inclusiva | gov.br, *writing* | “Pessoas”, “participantes”, “quem respondeu”; nenhum masculino genérico nos textos da interface |
 | Termos estrangeiros marcados | eMAG; regra do repositório | Itálico com `lang="en"` |
 | Texto que não depende da cor nem do tema | WCAG 1.4.1 | “Pontos de cor mais intensa” (antes, “mais escuros”, que não vale no alto contraste) |
 
 ## Desenvolvimento *mobile*
 
-O painel é *web* responsiva; a tabela comparativa do gov.br pede, nesse caso, todos os fundamentos do DS. Atende com *mobile first* (Sass), alvos de 44 px, uma coluna abaixo de 576 px, trilha reduzida ao nível anterior, barra de acessibilidade quebrando em duas linhas, menu de seções com rolagem e sombra, dicas também no foco (nada depende só do *hover*) e refluxo até 400 % de ampliação, exceto nas tabelas largas (WCAG 1.4.10).
+O painel é *web* responsiva; a tabela comparativa do gov.br pede, nesse caso, todos os fundamentos do DS. Atende com *mobile first* (Sass), alvos de 44 px, uma coluna abaixo de 576 px, trilha com o botão Página Inicial e a página atual (que quebra linha alinhada ao botão), atalhos em coluna, barra de acessibilidade quebrando em duas linhas, menu de seções com rolagem e sombra, dicas também no foco (nada depende só do *hover*) e refluxo até 400 % de ampliação, exceto nas tabelas largas (WCAG 1.4.10).
 
 ## Introdução, princípios e Padrão Mínimo
 
 | Princípio do gov.br | No painel |
 | --- | --- |
-| Experiência única | Mesmos componentes, *tokens* e textos nas três páginas; barra e rodapé idênticos (teste) |
+| Experiência única | Mesmos componentes, *tokens* e textos nas sete páginas; cabeça, atalhos, barra, cabeçalho, trilha e rodapé idênticos (gerador e teste) |
 | Eficiência e clareza | Resumo primeiro, leitura em texto de cada bloco, estados sem dados explicativos |
 | Acessibilidade | eMAG 3.1, WCAG 2.2 AA e LBI art. 63; barra, alto contraste, controle de animações e página de recursos |
 | Reutilização | Componentes por *tokens* (v4) e páginas auxiliares geradas das mesmas partes |
@@ -157,7 +158,8 @@ O Padrão Mínimo do gov.br (identificação institucional, acessibilidade, cód
 
 ## Verificação
 
-- `tests/formato-e-estrutura.test.mjs`: as três páginas existem, têm um `h1`, idioma, arquivos locais existentes, barra e rodapé idênticos e a mesma versão; a página de erro só usa caminhos que a publicação sabe reescrever.
+- `tests/formato-e-estrutura.test.mjs`: as sete páginas existem, têm um `h1`, idioma, arquivos locais existentes, barra, rodapé, atalhos e cabeçalho idênticos e a mesma versão; a página de erro só usa caminhos que a publicação sabe reescrever.
+- `tests/paginas.test.mjs`: páginas da documentação em dia com o Markdown, tabelas com legenda e cabeçalhos, fórmulas em MathML e texto integral da licença.
 - `tests/componentes.test.mjs` e `tests/boas-praticas.test.mjs`: inventário de componentes, classes e componentes JavaScript.
 - `tests/fundamentos.test.mjs`: contraste do alto contraste (7:1), movimento reduzido pelas duas vias e grade de ícones da PMDF.
-- `tests/acessibilidade/axe.test.mjs`: axe nas três páginas, no tema claro, no alto contraste e sem animações.
+- `tests/acessibilidade/axe.test.mjs`: axe nas sete páginas, no tema claro, no alto contraste e sem animações, e o grupo de atalhos no primeiro Tab.

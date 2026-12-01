@@ -4,11 +4,13 @@ Este documento explica que dados o painel usa, como o anonimato dos participante
 
 ## 1. Contexto
 
-- **Pesquisa**: survey com participantes voluntários (policiais militares da ativa), que respondem a 25 itens em escala de 1 a 5 e a quatro perguntas de perfil (faixa etária, gênero, escolaridade e tempo na instituição).
+- **Pesquisa**: *survey* com participantes voluntários (policiais militares da ativa), que respondem a 25 itens em escala de 1 a 5 e a quatro perguntas de perfil (faixa etária, gênero, escolaridade e tempo na instituição).
 - **Base normativa**: Resolução CNS nº 510/2016 (pesquisas em Ciências Humanas e Sociais); Norma Operacional CNS nº 001/2013 (tramitação de protocolos e emendas); Lei nº 13.709/2018 (LGPD).
 - **Por que o cuidado é maior aqui**: numa instituição militar, hierarquizada, a possibilidade de um superior descobrir a opinião de um subordinado sobre chefia, avaliação de desempenho ou condições de trabalho é um dano real. O desenho do painel parte desse risco.
 
 ## 2. Que dados circulam
+
+<!-- legenda: Onde os dados da pesquisa circulam, o que contêm e quem os acessa -->
 
 | Onde | Conteúdo | Quem acessa |
 | --- | --- | --- |
@@ -16,7 +18,7 @@ Este documento explica que dados o painel usa, como o anonimato dos participante
 | Planilha pública (gerada pelo *script*) | Consentimento, 25 respostas e perfil generalizado, **sem e-mail, sem data, sem texto livre, em ordem embaralhada e com k-anonimato**; contagem diária e médias por bloco em abas separadas | Qualquer pessoa com o identificador |
 | Painel (navegador de quem acessa) | Os dados da planilha pública, só em memória, durante a visita | Quem abre o painel |
 
-O painel **não usa *cookies*, não armazena nada no navegador, não tem ferramentas de rastreamento ou estatística de acesso** e só se comunica com o endpoint de planilhas do Google (ou, no modo intranet, com o próprio servidor). A política de segurança de conteúdo (`Content-Security-Policy`) da página bloqueia qualquer outro destino.
+O painel **não usa *cookies*, não armazena nada no navegador, não tem ferramentas de rastreamento ou estatística de acesso** e só se comunica com o *endpoint* de planilhas do Google (ou, no modo intranet, com o próprio servidor). A política de segurança de conteúdo (`Content-Security-Policy`) da página bloqueia qualquer outro destino.
 
 As escolhas da barra de acessibilidade (alto contraste e sem animações) ficam só no endereço da página (`?contraste=alto`, `?movimento=reduzido`), que o próprio navegador mostra e que vai junto nos *links* entre as páginas do painel; nada é gravado no computador, e o endereço não identifica ninguém. Pelo mesmo motivo, o tradutor de Libras (VLibras) não é embutido: o *widget* carregaria código de terceiros com coleta de métricas de uso a cada visita ([ADR-0011](adr/0011-vlibras.md)).
 
@@ -52,6 +54,8 @@ As respostas da pesquisa (percepções sobre práticas de gestão e identificaç
 ## 4. Modelo de ameaça
 
 A pergunta que orienta o desenho: **alguém que conhece um colega (sua idade, gênero, escolaridade, tempo de serviço e quando ele respondeu) consegue descobrir as respostas dele?**
+
+<!-- legenda: Vias de ataque à identificação dos participantes e proteção correspondente -->
 
 | Via de ataque | Proteção |
 | --- | --- |
@@ -94,8 +98,8 @@ CONSELHO NACIONAL DE SAÚDE (Brasil). Resolução nº 510, de 7 de abril de 2016
 
 CONSELHO NACIONAL DE SAÚDE (Brasil). **Norma Operacional nº 001/2013**. Dispõe sobre a organização e funcionamento do Sistema CEP/CONEP e sobre os procedimentos para submissão, avaliação e acompanhamento da pesquisa envolvendo seres humanos no Brasil. Brasília: CNS, 2013.
 
-HUNDEPOOL, Anco et al. **Statistical disclosure control**. Chichester: Wiley, 2012.
+HUNDEPOOL, Anco et al. **<span lang="en">Statistical disclosure control</span>**. Chichester: Wiley, 2012.
 
-SAMARATI, Pierangela; SWEENEY, Latanya. **Protecting privacy when disclosing information**: k-anonymity and its enforcement through generalization and suppression. Menlo Park: SRI International, 1998. (Technical Report SRI-CSL-98-04).
+SAMARATI, Pierangela; SWEENEY, Latanya. **<span lang="en">Protecting privacy when disclosing information</span>**: <span lang="en">k-anonymity and its enforcement through generalization and suppression</span>. Menlo Park: SRI International, 1998. (<span lang="en">Technical Report</span> SRI-CSL-98-04).
 
-SWEENEY, Latanya. k-anonymity: a model for protecting privacy. **International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems**, v. 10, n. 5, p. 557-570, 2002.
+SWEENEY, Latanya. <span lang="en">k-anonymity: a model for protecting privacy</span>. **International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems**, v. 10, n. 5, p. 557-570, 2002.

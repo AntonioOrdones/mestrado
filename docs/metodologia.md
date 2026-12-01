@@ -4,6 +4,8 @@ Este documento descreve, com fórmulas e referências, tudo o que o painel calcu
 
 ## 1. Instrumentos
 
+<!-- legenda: Temas da pesquisa, siglas, número de itens e instrumento de origem -->
+
 | Tema | Sigla | Itens | Fonte |
 | --- | --- | --- | --- |
 | Treinamento, Desenvolvimento e Educação | TD&E | 5 | *public* HRMPS (Demo; Costa; Coura, 2024) |
@@ -47,6 +49,8 @@ $$Q(p) = x_{(\lfloor h \rfloor + 1)} + (h - \lfloor h \rfloor)\,\bigl(x_{(\lceil
 **Clima geral**: a mesma proporção de concordância, sobre todas as respostas de todos os 25 itens.
 
 ## 4. Faixas de leitura
+
+<!-- legenda: Faixas de leitura das notas e da concordância -->
 
 | Situação | Nota do tema ou da pergunta | Concordância (termômetro) |
 | --- | --- | --- |
@@ -94,6 +98,8 @@ $$z = \operatorname{artanh}(r), \qquad \mathrm{IC} = \tanh\!\left(z \pm \frac{1{
 
 A matriz adapta a análise importância-desempenho (Martilla; James, 1977): o desempenho é a nota média da prática; a importância é aproximada pela correlação da prática com a identidade organizacional.
 
+<!-- legenda: Quadrantes da matriz de prioridade e regras do plano de ação -->
+
 | Quadrante | Regra | Prioridade no plano | Janela sugerida |
 | --- | --- | --- | --- |
 | Agir agora | nota < 3,50 e r ≥ 0,50 | Prioridade máxima | meses 0 a 8 |
@@ -114,6 +120,8 @@ Fórmula para população finita de Barbetta (2007), com 95 % de confiança e pr
 
 $$n_0 = \frac{1}{E_0^2}, \qquad n = \left\lceil \frac{N\,n_0}{N+n_0} \right\rceil$$
 
+<!-- legenda: Tamanho mínimo da amostra por população e margem de erro, com 95 % de confiança -->
+
 | População (N) | E₀ = 5 % | E₀ = 10 % |
 | --- | --- | --- |
 | 11.300 (efetivo de referência da PMDF) | 387 | 100 |
@@ -126,6 +134,8 @@ O efetivo de referência (11.300 policiais militares da ativa) vem do número in
 Recortes com menos de 5 respostas não são exibidos; visões que mostram pessoas uma a uma exigem ao menos 10; os dados publicados passam por k-anonimato (k = 5). Detalhes em [`privacidade-e-etica.md`](privacidade-e-etica.md) e no [ADR-0004](adr/0004-protecao-do-anonimato.md).
 
 ## 11. Verificação
+
+<!-- legenda: Conferência dos cálculos com uma implementação independente em Python -->
 
 | O que | Como | Tolerância |
 | --- | --- | --- |
@@ -141,24 +151,24 @@ Recortes com menos de 5 respostas não são exibidos; visões que mostram pessoa
 
 BARBETTA, Pedro Alberto. **Estatística aplicada às ciências sociais**. 7. ed. Florianópolis: Ed. da UFSC, 2007.
 
-CRONBACH, Lee J. Coefficient alpha and the internal structure of tests. **Psychometrika**, v. 16, n. 3, p. 297-334, 1951.
+CRONBACH, Lee J. <span lang="en">Coefficient alpha and the internal structure of tests</span>. **Psychometrika**, v. 16, n. 3, p. 297-334, 1951.
 
-DEMO, Gisela; COSTA, Ana Carolina Rezende; COURA, Karla Veloso. HRM practices in the public service: a measurement model. **RAUSP Management Journal**, v. 59, n. 1, p. 50-66, 2024. DOI: <https://doi.org/10.1108/RAUSP-01-2023-0005>.
+DEMO, Gisela; COSTA, Ana Carolina Rezende; COURA, Karla Veloso. <span lang="en">HRM practices in the public service: a measurement model</span>. **RAUSP Management Journal**, v. 59, n. 1, p. 50-66, 2024. DOI: <https://doi.org/10.1108/RAUSP-01-2023-0005>.
 
-FISHER, Ronald A. On the “probable error” of a coefficient of correlation deduced from a small sample. **Metron**, v. 1, p. 3-32, 1921.
+FISHER, Ronald A. <span lang="en">On the “probable error” of a coefficient of correlation deduced from a small sample</span>. **Metron**, v. 1, p. 3-32, 1921.
 
-HINKLE, Dennis E.; WIERSMA, William; JURS, Stephen G. **Applied statistics for the behavioral sciences**. 5. ed. Boston: Houghton Mifflin, 2003.
+HINKLE, Dennis E.; WIERSMA, William; JURS, Stephen G. **<span lang="en">Applied statistics for the behavioral sciences</span>**. 5. ed. Boston: Houghton Mifflin, 2003.
 
-HYNDMAN, Rob J.; FAN, Yanan. Sample quantiles in statistical packages. **The American Statistician**, v. 50, n. 4, p. 361-365, 1996.
+HYNDMAN, Rob J.; FAN, Yanan. <span lang="en">Sample quantiles in statistical packages</span>. **The American Statistician**, v. 50, n. 4, p. 361-365, 1996.
 
-MARTILLA, John A.; JAMES, John C. Importance-performance analysis. **Journal of Marketing**, v. 41, n. 1, p. 77-79, 1977.
+MARTILLA, John A.; JAMES, John C. <span lang="en">Importance-performance analysis</span>. **Journal of Marketing**, v. 41, n. 1, p. 77-79, 1977.
 
 NASCIMENTO, Thiago Gomes. **Desempenho profissional**: relações com valores, práticas e identidade no serviço policial. 2014. Tese (Doutorado em Administração) – Universidade de Brasília, Brasília; Université d'Aix-Marseille, Marselha, 2014. Tese em cotutela.
 
-NUNNALLY, Jum C. **Psychometric theory**. 2. ed. New York: McGraw-Hill, 1978.
+NUNNALLY, Jum C. **<span lang="en">Psychometric theory</span>**. 2. ed. New York: McGraw-Hill, 1978.
 
-PEARSON, Karl. Notes on regression and inheritance in the case of two parents. **Proceedings of the Royal Society of London**, v. 58, p. 240-242, 1895.
+PEARSON, Karl. <span lang="en">Notes on regression and inheritance in the case of two parents</span>. **Proceedings of the Royal Society of London**, v. 58, p. 240-242, 1895.
 
-PRESS, William H. et al. **Numerical recipes**: the art of scientific computing. 3. ed. Cambridge: Cambridge University Press, 2007.
+PRESS, William H. et al. **<span lang="en">Numerical recipes</span>**: <span lang="en">the art of scientific computing</span>. 3. ed. Cambridge: Cambridge University Press, 2007.
 
-TUKEY, John W. **Exploratory data analysis**. Reading: Addison-Wesley, 1977.
+TUKEY, John W. **<span lang="en">Exploratory data analysis</span>**. Reading: Addison-Wesley, 1977.

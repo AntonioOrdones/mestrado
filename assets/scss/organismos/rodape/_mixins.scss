@@ -70,16 +70,24 @@
     background: var(--br-footer-color-background-contrast-secondary);
   }
 
+  // Prateleira institucional (gov.br DS v4, Footer, elemento 8): lista de destinos legais e
+  // institucionais, de 3 a 7 itens, com rótulos que se entendem sozinhos. Separador (elemento
+  // 10, condicional): sólido e fino, como o token br.footer.borderStyle.default (a anatomia
+  // da v4 fala em tracejado; o token publicado é sólido)
   &-prateleira {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--br-spacing-layout-1) var(--br-spacing-layout-3);
     margin-bottom: var(--br-spacing-layout-2);
     padding-bottom: var(--br-spacing-layout-2);
 
-    // Separador. A borda é declarada aqui, e não pelo token --br-footer-border-style-default:
-    // tokens de componente são resolvidos na raiz e não acompanhariam o Modo Contraste
+    // A borda é declarada aqui, e não pelo token --br-footer-border-style-default: tokens de
+    // componente são resolvidos na raiz e não acompanhariam o Modo Contraste
     border-bottom: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--br-spacing-layout-1) var(--br-spacing-layout-3);
+      list-style: none;
+    }
   }
 
   &-identificacao {

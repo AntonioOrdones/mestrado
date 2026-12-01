@@ -33,9 +33,10 @@ jobs:
           cache: npm
       - name: Instalar dependências
         run: npm ci
-      - name: Compilar o CSS e testar antes de publicar
+      - name: Compilar o CSS, conferir as páginas da documentação e testar antes de publicar
         run: |
           npm run build:css
+          npm run paginas:verificar
           npm test
       - id: pages
         uses: actions/configure-pages@v5
@@ -45,11 +46,13 @@ jobs:
           BASE: ${{ steps.pages.outputs.base_path }}
         run: |
           mkdir -p _site
-          cp -r index.html acessibilidade.html 404.html assets dados docs LICENSE README.md AVISOS-DE-TERCEIROS.md _site/
+          # Todas as páginas (painel, documentação, acessibilidade e erro) e os arquivos que a
+          # documentação cita (com o repositório configurado em config.js, os links vão ao GitHub)
+          cp -r *.html assets dados docs ferramentas LICENSE README.md AVISOS-DE-TERCEIROS.md CITATION.cff _site/
           rm -rf _site/assets/scss
           # A página de erro é servida em qualquer endereço inexistente, em qualquer pasta: os
           # caminhos dela passam a partir da raiz do site (as âncoras da página continuam locais)
-          sed -i -E "s#(href|src)=\"(assets/|index\.html|acessibilidade\.html|docs/|LICENSE)#\1=\"${BASE}/\2#g" _site/404.html
+          sed -i -E "s#(href|src)=\"(assets/|[a-z0-9-]+\.html|docs/|LICENSE)#\1=\"${BASE}/\2#g" _site/404.html
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
