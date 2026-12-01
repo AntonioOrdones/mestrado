@@ -1,0 +1,155 @@
+@use "../../configuracoes" as *;
+@use "../../ferramentas" as *;
+
+/// Texto das páginas de documentação (metodologia, privacidade e ética, uso de IA e licença),
+/// geradas dos arquivos Markdown por ferramentas/gerar-paginas.mjs, dentro do cartão de texto
+/// corrido: medida de leitura da PMDF (75 caracteres), subtítulos, sumário ("Nesta página"),
+/// fórmulas em MathML numa rolagem horizontal, lista de verificação e texto integral da
+/// licença com os marcadores do original (a., 1., A., i.).
+/// @group 04
+@mixin documento-configs {
+  @include documento-default;
+  @include documento-sumario;
+  @include documento-formula;
+  @include documento-verificacao;
+  @include documento-licenca;
+  @include documento-impressao;
+}
+
+/// Palavras longas (endereços e nomes de arquivo) quebram para não estourar a largura do
+/// celular (WCAG 1.4.10).
+/// @group 04
+@mixin documento-default {
+  overflow-wrap: break-word;
+
+  > p,
+  > ul,
+  > ol,
+  li > p {
+    max-width: var(--pmdf-medida-texto);
+  }
+
+  // Subtítulo depois de um bloco: o respiro marca o começo de outro assunto
+  * + .#{$prefixo}titulo-cartao {
+    margin-top: var(--br-spacing-layout-3);
+  }
+
+  .#{$prefixo}mensagem,
+  .#{$prefixo}tabela-rolagem {
+    margin-block: var(--br-spacing-layout-2);
+  }
+}
+
+/// Sumário da página: links para as seções, em duas colunas quando há espaço.
+/// @group 04
+@mixin documento-sumario {
+  &-introducao {
+    margin-bottom: var(--br-spacing-layout-4);
+  }
+
+  &-sumario {
+    margin-top: var(--br-spacing-layout-3);
+    padding-top: var(--br-spacing-layout-2);
+    border-top: var(--br-surface-border-width-sm) solid var(--br-color-border-primary);
+
+    ol {
+      columns: 2 16rem;
+      column-gap: var(--br-spacing-layout-4);
+    }
+
+    li {
+      break-inside: avoid;
+    }
+  }
+}
+
+/// Fórmula em bloco: centralizada, em 18 px (um degrau acima do texto), numa área que rola
+/// sem rolar a página quando a fórmula não cabe (celular).
+/// @group 04
+@mixin documento-formula {
+  // Na mesma medida do texto, para a fórmula ficar centrada sob o parágrafo que a apresenta
+  &-formula {
+    max-width: var(--pmdf-medida-texto);
+    margin-block: var(--br-spacing-layout-2);
+
+    .#{$prefixo}rolagem-area {
+      padding-block: var(--br-spacing-layout-1);
+      font-size: var(--pmdf-fonte-tamanho-xl);
+      border-radius: var(--pmdf-raio-controle);
+    }
+  }
+}
+
+/// Lista de verificação (decisões que cabem ao pesquisador): caixa vazia desenhada antes de
+/// cada item, sem caixa de seleção (a página não guarda respostas).
+/// @group 04
+@mixin documento-verificacao {
+  // A caixa fica fora do fluxo, para o texto do item (com código e itálico) seguir em linha
+  &-verificacao {
+    padding-left: 0;
+    list-style: none;
+
+    li {
+      position: relative;
+      padding-left: calc(var(--pmdf-icone-p) + var(--br-spacing-layout-1));
+    }
+
+    li::before {
+      content: "";
+      position: absolute;
+      top: var(--br-spacing-adjust-1);
+      left: 0;
+      width: var(--pmdf-icone-p);
+      height: var(--pmdf-icone-p);
+      border: var(--br-surface-border-width-md) solid var(--br-color-border-secondary);
+      border-radius: var(--br-surface-rounder-sm);
+    }
+  }
+}
+
+/// Texto integral da licença: marcadores do original e recuo por nível.
+/// @group 04
+@mixin documento-licenca {
+  &-licenca {
+    h4 {
+      margin: var(--br-spacing-layout-3) 0 var(--br-spacing-adjust-2);
+      font-size: var(--pmdf-fonte-tamanho-md);
+      font-weight: var(--br-typography-font-weight-bold);
+      color: var(--pmdf-cor-titulo);
+    }
+
+    ol {
+      margin-top: var(--br-spacing-adjust-2);
+    }
+
+    ol[type="a"] {
+      list-style-type: lower-alpha;
+    }
+
+    ol[type="1"] {
+      list-style-type: decimal;
+    }
+
+    ol[type="A"] {
+      list-style-type: upper-alpha;
+    }
+
+    ol[type="i"] {
+      list-style-type: lower-roman;
+    }
+
+    li > p {
+      margin-top: var(--br-spacing-adjust-2);
+    }
+  }
+}
+
+/// No papel: o sumário numa coluna só (a rolagem das fórmulas já some na impressão).
+/// @group 04
+@mixin documento-impressao {
+  @include impressao {
+    &-sumario ol {
+      columns: auto;
+    }
+  }
+}
