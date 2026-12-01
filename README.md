@@ -222,17 +222,17 @@ O painel foi desenvolvido com apoio de inteligência artificial generativa. A de
 
 Este repositório documenta o **Produto Técnico-Tecnológico** desenvolvido no Mestrado Profissional em Administração Pública (PGAP/UnB). O [dossiê de entrega à PMDF e à banca](ENTREGA-ACADEMICA.md) reúne identificação do produto, autoria, orientação, funcionamento, acesso, evidências de validação, fonte de referência populacional, citação, salvaguardas de dados e registros éticos.
 
-**Demonstração com dados sintéticos:** https://antonioordones.github.io/mestrado/?demo=1. A demonstração não representa resultados reais da PMDF. A operação com dados reais utiliza as salvaguardas descritas em `docs/privacidade-e-etica.md` e se vincula aos instrumentos oficiais de pesquisa.
+**Demonstração com dados sintéticos:** <https://antonioordones.github.io/mestrado/?demo=1>. A demonstração não representa resultados reais da PMDF. A operação com dados reais utiliza as salvaguardas descritas em `docs/privacidade-e-etica.md` e se vincula aos instrumentos oficiais de pesquisa.
 
 ## Como citar
 
 ### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.7.1. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: https://github.com/AntonioOrdones/mestrado. Acesso em: 1 dez. 2026.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.7.1. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: 1 dez. 2026.
 
 ### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.7.1) [Software]. Universidade de Brasília. https://github.com/AntonioOrdones/mestrado
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.7.1) [Software]. Universidade de Brasília. <https://github.com/AntonioOrdones/mestrado>
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 
