@@ -37,4 +37,4 @@ A 3.7.0 é a fonte subsidiária do painel: vale onde a v4 não orienta. A v4 pub
 - O painel atende à WCAG 2.2.2 (pausar, parar, ocultar) também na leitura ao vivo, e o teste de acessibilidade passa a cobrir esse modo (CSV sintético do próprio servidor, sem rede externa).
 - O cabeçalho ganha um terceiro botão na leitura ao vivo; no celular, as ações ocupam duas linhas.
 - A matriz de correlações tem a mesma alternativa em tabela que os demais gráficos.
-- Ficam registrados como pendentes: o controle de animações na própria página (a 3.7.0 o recomenda; hoje vale a preferência do sistema), que entra com a barra de acessibilidade na etapa de padrões.
+- **Resolvido na ADR-0010**: o controle para desativar animações integra a barra de acessibilidade de todas as páginas, além do respeito a `prefers-reduced-motion`.

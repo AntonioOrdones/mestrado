@@ -2,6 +2,16 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [3.7.1] — 2026-12-01
+
+### Entrega à PMDF e à banca do mestrado
+
+- Dossiê de entrega institucional e acadêmica consolidado em `ENTREGA-ACADEMICA.md`, com autoria, orientação, finalidade, acesso, metodologia, ética e referência para citação.
+- Documentação pública revisada para apresentar o produto e os registros oficiais sem listas abertas de preparação ou afirmações não comprovadas sobre emendas e autorizações.
+- População de referência histórica atualizada para **10.476 policiais militares**, segundo dados datados de **02/02/2026** (1.230 oficiais e 9.246 praças); dimensionamento correspondente de **386 respostas** para erro de 5% e **100** para 10%.
+- Teste de regressão acrescentado para comparar integralmente os **25 itens** do painel aos títulos do formulário aplicado na PMDF, usando apenas o cabeçalho sem dados de participantes.
+- Identificação da versão, metadados de citação, documentação da metodologia e exemplos numéricos sincronizados; registro de metadados meramente sugeridos retirado do projeto final.
+
 ## [3.7.0] — 2026-11-30
 
 ### Acrescentou

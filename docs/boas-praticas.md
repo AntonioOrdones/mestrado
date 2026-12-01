@@ -82,7 +82,7 @@ O gov.br DS v4 usa pnpm e Jest; aqui são usados npm e `node:test`, por serem na
 | Alternativa em texto para imagens | `alt` na marca; `role="img"` com `aria-label` descritivo em cada gráfico (gerado a partir dos dados); tabela de dados em cada figura |
 | Rótulos nos campos de formulário | `label for` em todos os filtros |
 | Atalhos de teclado (rec. 1.5; seção 4.1) | “Ir para o conteúdo” (1), “Ir para o menu” (2) e “Ir para o rodapé” (4), com `accesskey`, visíveis ao receber o foco. O atalho 3 é da busca, que o painel não tem; a numeração do eMAG foi mantida para não confundir quem já usa os atalhos |
-| Barra de acessibilidade com alto contraste (seções 4.2 e 4.3) | **Pendente** para a etapa de padrões. O Modo Contraste do gov.br v4, aplicado na versão 3.2.0 às áreas de fundo escuro (faixas e rodapé), não substitui a escolha de alto contraste do usuário para a página inteira, que exige 7:1 ([`fundamentos.md`](fundamentos.md#modo-contraste)) |
+| Barra de acessibilidade com alto contraste (seções 4.2 e 4.3) | **Atendido** pela barra de acessibilidade e pela opção de alto contraste integral, com meta de 7:1 ([`fundamentos.md`](fundamentos.md#modo-contraste) e ADR-0010) |
 | Avaliação automática e manual | Automática: html-validate (*preset* `a11y`) e axe-core (`npm run test:a11y`). Manual: roteiro em [`acessibilidade.md`](acessibilidade.md) |
 
 ## Boas práticas de CSS

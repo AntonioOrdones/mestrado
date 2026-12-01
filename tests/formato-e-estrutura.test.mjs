@@ -14,7 +14,7 @@ const ler = (rel) => readFileSync(path.join(RAIZ, rel), 'utf8');
 
 test('números, percentuais e datas no padrão pt-BR', () => {
   assert.equal(F.nota(3.456), '3,46');
-  assert.equal(F.inteiro(11300), '11.300');
+  assert.equal(F.inteiro(10476), '10.476');
   assert.equal(F.correlacao(-0.4), '−0,40', 'sinal de menos tipográfico');
   assert.equal(F.numero(-0.001, 2), '0,00', 'zero sem sinal');
   assert.equal(F.percentual(75), '75 %', 'espaço fino antes do %');

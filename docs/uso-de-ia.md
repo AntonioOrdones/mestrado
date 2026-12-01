@@ -8,7 +8,7 @@ Declaração elaborada nos termos da **Resolução PGAP nº 04/2026** (Programa 
 - **Autoria (inciso II)**: o painel não é apresentado como produção exclusivamente humana; o rodapé do painel e o README informam o apoio de IA generativa. O autor revisou o produto e responde por ele.
 - **Responsabilidade (inciso III)**: o autor responde integralmente pelo conteúdo, inclusive por eventuais imprecisões. Os cálculos são verificáveis pelos testes automáticos, que comparam o painel com uma implementação independente em NumPy e SciPy.
 - **Gestão de dados (inciso IV)**: na construção das versões 3.0.0 a 3.6.0, a ferramenta de IA trabalhou apenas com o código, os textos do painel, documentos públicos de referência (regulamentos da PMDF fornecidos pelo autor, documentação do gov.br DS e normas) e **dados sintéticos**. Na versão 3.7.0, para mostrar a estrutura do formulário, o autor anexou à conversa uma cópia da planilha de respostas, que foi carregada na sessão da ferramenta; dela, foi usada só a linha de cabeçalho (os títulos das perguntas). Nenhuma resposta foi analisada, copiada para o repositório ou usada nos testes, que continuam com dados sintéticos.
-- **Vedações de dados (inciso V)**: até a versão 3.6.0, nenhum dado pessoal, sigiloso ou institucional restrito foi submetido à ferramenta. A cópia da planilha anexada na versão 3.7.0 continha respostas e e-mails de participantes; o autor deve avaliar esse envio à luz do inciso V e do protocolo aprovado no Comitê de Ética.
+- **Vedações de dados (inciso V)**: até a versão 3.6.0, nenhum dado pessoal, sigiloso ou institucional restrito foi submetido à ferramenta. A cópia da planilha anexada na versão 3.7.0 continha respostas e e-mails de participantes. Este registro documenta o compartilhamento ocorrido e distingue esse material da base sintética usada no produto; não constitui declaração de conformidade ética ou jurídica sobre o envio.
 - **Referências (parágrafo único)**: as referências citadas na documentação foram conferidas nas fontes originais (artigos, normas e regulamentos), e o resultado dessa conferência está registrado no próprio texto quando algum dado precisou de ajuste.
 
 ## Ferramentas (art. 3º, I)
@@ -44,4 +44,4 @@ Os dados de treinamento do modelo não são conhecidos em detalhe pelo autor. A 
 
 ## Revisão humana
 
-O autor deve revisar, antes da publicação: os textos institucionais e da pesquisa (`assets/js/config.js`), os itens do instrumento (`assets/js/instrumento.js`), a lista de verificação do [README](../README.md#antes-de-publicar-lista-de-verificação) e esta declaração, completando-a com o que tiver ocorrido em versões anteriores.
+A identificação institucional e os dados documentais estão em `assets/js/config.js`. A correspondência textual dos itens com os títulos do formulário é verificada automaticamente em `tests/instrumento-formulario.test.mjs`; o histórico e o contexto de uso de IA estão registrados nesta declaração e no `CHANGELOG.md`.

@@ -1,15 +1,13 @@
 /**
- * CONFIGURAÇÃO DO PAINEL — único arquivo que precisa ser editado.
+ * PARÂMETROS DO PAINEL — versão institucional e acadêmica.
  *
- * Aqui ficam só PARÂMETROS (de onde ler, população de referência, limiares,
- * créditos). Nenhum resultado da pesquisa é gravado neste arquivo nem em
- * qualquer outro: o painel lê a planilha ao vivo e calcula tudo na hora.
- *
- * Antes de publicar, leia docs/configurar-planilha.md.
+ * Fonte de dados, população de referência, limiares e identificação da pesquisa.
+ * Nenhum resultado é gravado no código: as métricas são calculadas no navegador
+ * a partir da planilha pública. Integração documentada em docs/configurar-planilha.md.
  */
 window.PAINEL_CONFIG = {
-  versao: '3.7.0',
-  dataVersao: '2026-11-30',
+  versao: '3.7.1',
+  dataVersao: '2026-12-01',
 
   instituicao: {
     nome: 'Polícia Militar do Distrito Federal',
@@ -61,10 +59,10 @@ window.PAINEL_CONFIG = {
 
   /* População de referência para o cálculo amostral (Barbetta, 2007). */
   populacao: {
-    N: 11300,
-    descricao: 'policiais militares da ativa',
-    fonte: 'Comando-Geral da PMDF, efetivo informado no início de 2026 (Itatiaia, 18/02/2026)',
-    observacao: 'Substitua pelo efetivo oficial informado pela PMDF na data da coleta.',
+    N: 10476,
+    descricao: 'policiais militares da ativa (referência em 02/02/2026)',
+    fonte: 'Portal da PMDF, Perguntas Frequentes, referência de 02/02/2026: 1.230 oficiais e 9.246 praças',
+    observacao: 'Referência histórica de 02/02/2026. O efetivo do portal é atualizado periodicamente.',
   },
 
   amostra: {
@@ -90,10 +88,11 @@ window.PAINEL_CONFIG = {
   },
 
   /*
-   * Identificação da pesquisa. CAAE e parecer referem-se ao protocolo aprovado
-   * no CEP/CHS-UnB. A coleta na PMDF exige emenda aprovada (com a PMDF como
-   * instituição coparticipante e termo de anuência): depois da aprovação,
-   * atualize `parecer` com o número do parecer da emenda.
+   * Identificação documental do protocolo registrado no CEP/CHS-UnB.
+   * A tramitação, os pareceres, as emendas e os documentos institucionais
+   * são consultados na Plataforma Brasil, conforme o acesso de cada usuário.
+   * O número abaixo é o parecer já registrado no projeto, sem atribuição
+   * automática a emendas ou decisões não identificadas neste repositório.
    */
   pesquisa: {
     autor: 'Antonio Ordones Neto',

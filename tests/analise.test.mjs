@@ -24,7 +24,7 @@ const PARAMS = {
     significancia: 0.05,
   },
   privacidade: { minimoGrupo: 5, minimoIndividual: 10 },
-  populacao: { N: 11300 },
+  populacao: { N: 10476 },
   amostra: { margensErro: [0.05, 0.1], margemMeta: 0.1 },
 };
 const perto = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: esperado ${b}, obtido ${a}`);
@@ -92,7 +92,7 @@ test('amostra e progresso usam Barbetta (2007)', () => {
   assert.equal(ctx.amostra.nMeta, 100);
   assert.deepEqual(
     ctx.amostra.alvos.map((a) => a.n),
-    [387, 100],
+    [386, 100],
   );
   perto(ctx.amostra.progresso, ctx.n / 100, 1e-12, 'progresso');
   assert.equal(ctx.amostra.atingida, false);

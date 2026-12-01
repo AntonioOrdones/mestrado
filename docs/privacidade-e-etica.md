@@ -1,6 +1,6 @@
 # Privacidade, ética em pesquisa e proteção de dados
 
-Este documento explica que dados o painel usa, como o anonimato dos participantes é protegido, quais são os riscos que permanecem e o que precisa ser resolvido junto ao Comitê de Ética e à PMDF antes da publicação com dados reais. Não é parecer jurídico: é a fundamentação técnica das escolhas do produto, para apoiar a decisão do pesquisador responsável e das instituições.
+Este documento apresenta os dados utilizados, as salvaguardas de anonimato, os riscos residuais, os fundamentos normativos e a referência aos registros oficiais da pesquisa. É documentação técnica do produto, não parecer jurídico nem substituto dos atos constantes da Plataforma Brasil.
 
 ## 1. Contexto
 
@@ -40,7 +40,7 @@ As escolhas da barra de acessibilidade (alto contraste e sem animações) ficam 
 - Item 2.1, H: “Emenda é toda proposta de modificação ao projeto original, apresentada com a justificativa que a motivou”, a ser apresentada ao CEP de forma clara, identificando a parte modificada.
 - Item 3.4.2, c, ii: protocolos com centros coparticipantes devem elencá-los.
 
-**Consequência**: o CAAE e o parecer que constam em `assets/js/config.js` referem-se ao protocolo aprovado no CEP/CHS-UnB. A coleta na PMDF exige **emenda aprovada** que inclua a corporação como instituição coparticipante, com o termo de anuência institucional da PMDF (e as autorizações internas que a corporação exigir). Após a aprovação, o número do parecer da emenda deve substituir o atual em `pesquisa.parecer`.
+**Registro do protocolo**: o CAAE e o número do parecer já informados em `assets/js/config.js` identificam documentos da pesquisa no CEP/CHS-UnB. A tramitação de emendas, as versões de termos, as instituições coparticipantes e os pareceres posteriores são controlados na [Plataforma Brasil](https://plataformabrasil.saude.gov.br/), de acordo com os perfis de acesso. O número exibido no painel não é apresentado como número de parecer de emenda posterior.
 
 ### 3.3 Lei Geral de Proteção de Dados (Lei nº 13.709/2018)
 
@@ -78,14 +78,14 @@ A pergunta que orienta o desenho: **alguém que conhece um colega (sua idade, g�
 4. **Amostras pequenas.** No início da coleta, a proteção apaga muitos campos de perfil e os filtros ficam pouco úteis. É o comportamento esperado.
 5. **Configuração indevida.** Todas as proteções dependem de o painel ler a planilha gerada pelo *script*. Apontar o painel para a planilha do formulário, compartilhá-la por *link* ou publicá-la na Web anula as garantias: ela tem e-mail, unidade e posto ou graduação, que identificam a pessoa.
 
-## 6. Decisões de publicação que cabem ao pesquisador
+## 6. Rastreabilidade ética e institucional
 
-- [ ] O TCLE autoriza a divulgação pública das respostas anonimizadas? Se não, modo intranet.
-- [ ] A emenda ao protocolo (PMDF como coparticipante) foi aprovada? O parecer em `config.js` foi atualizado?
-- [ ] A PMDF concedeu anuência à pesquisa e ao uso de sua marca no painel?
-- [ ] A planilha pública é a gerada pelo *script* e só ela está compartilhada?
-- [ ] A planilha do formulário está com acesso restrito e **sem publicação na Web** (Arquivo > Compartilhar > Publicar na Web)?
-- [ ] O valor de k (padrão 5) foi mantido igual no *script* (`CONFIG.K`) e no painel (`privacidade.minimoGrupo`)?
+- **Protocolo**: CAAE 96439626.2.0000.5540, Comitê de Ética em Pesquisa em Ciências Humanas e Sociais da Universidade de Brasília.
+- **Parecer informado no produto**: nº 8.456.340. Os registros oficiais identificam o alcance e a natureza de cada decisão.
+- **Documentação e histórico**: submissões, emendas, termos e pareceres são registrados na [Plataforma Brasil](https://plataformabrasil.saude.gov.br/), observados os direitos de acesso aplicáveis.
+- **Proteções técnicas**: a planilha do formulário permanece privada, e o *script* só publica os campos minimizados e generalizados; os parâmetros de anonimato usados pelo painel e pelo publicador são iguais (k = 5).
+
+A divulgação de resultados de participantes deve observar os instrumentos éticos e institucionais pertinentes. O repositório descreve o produto e referencia os registros, mas não atribui aprovação ou anuência que não possa ser identificada documentalmente.
 
 ## 7. Direitos dos participantes e contato
 

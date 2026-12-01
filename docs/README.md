@@ -5,7 +5,7 @@
 | [metodologia.md](metodologia.md) | Pesquisadores, banca, auditoria | Instrumentos, fórmulas, faixas de leitura, regras e verificação (também na página `metodologia.html`) |
 | [dicionario-de-dados.md](dicionario-de-dados.md) | Quem configura a planilha | Colunas, itens, valores aceitos e categorias |
 | [configurar-planilha.md](configurar-planilha.md) | Quem liga o painel aos dados reais | Planilha pública, *script* de publicação, modo intranet |
-| [privacidade-e-etica.md](privacidade-e-etica.md) | Pesquisador, CEP, PMDF | Fundamentos legais, modelo de ameaça, riscos residuais, pendências (também na página `privacidade-e-etica.html`) |
+| [privacidade-e-etica.md](privacidade-e-etica.md) | Pesquisador, CEP, PMDF | Fundamentos legais, modelo de ameaça, riscos residuais e rastreabilidade ética (também em `privacidade-e-etica.html`) |
 | [acessibilidade.md](acessibilidade.md) | Gestores e auditoria | Critérios WCAG 2.2 AA, resultados e limites |
 | [design-system.md](design-system.md) | Quem mantém o visual | Precedência gov.br DS × PMDF, arquitetura de estilos, desvios e gráficos |
 | [fundamentos.md](fundamentos.md) | Quem mantém o visual | Fundamentos visuais do gov.br DS v4 com os valores da PMDF: cor, Modo Contraste, tipografia, espaçamento, *grid*, elevação, superfície, movimento, estado e iconografia |
