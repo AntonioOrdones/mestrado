@@ -52,6 +52,10 @@
       "ignoreRegExpList": ["/<\\/?[a-zA-Z][^>\\r\\n]*>/g"]
     },
     {
+      "languageId": "html",
+      "ignoreRegExpList": ["/<math[\\s\\S]*?<\\/math>/g", "/<code>[\\s\\S]*?<\\/code>/g"]
+    },
+    {
       "languageId": "javascript,scss,css,python,shellscript",
       "patterns": [
         {

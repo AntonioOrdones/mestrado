@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Integridade e uso de IA · Painel People Analytics · PMDF</title>
+    <meta
+      name="description"
+      content="Declaração de integridade e uso de inteligência artificial no Painel People Analytics da PMDF, nos termos da Resolução PGAP nº 04/2026."
+    />
+    <meta name="author" content="Antonio Ordones Neto" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#071d49" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Política de segurança: só scripts locais e o endpoint de planilhas do Google (ver SECURITY.md) -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; img-src 'self' file: data:; style-src 'self' file:; font-src 'self' file:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <!-- Ícones: o atributo type indica o formato e evita baixar o SVG em navegador que não o aceita -->
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+
+    <!-- Camada 1: tokens do Padrão Digital de Governo (gov.br DS v4, MIT/SERPRO) -->
+    <link rel="stylesheet" href="assets/vendor/govbr-ds-tokens-4.0.0-next.39/govbr-ds-tokens.css" />
+    <!-- Camadas 2 e 3: tema PMDF e componentes do painel, compilados de assets/scss/ -->
+    <link rel="stylesheet" href="assets/css/painel.min.css" />
+    <!-- Modo Contraste do gov.br DS v4 (áreas com data-contrast="enabled"): sempre o último estilo -->
+    <link rel="stylesheet" href="assets/vendor/govbr-ds-tokens-4.0.0-next.39/govbr-ds-contraste.css" />
+    <!-- Preferências de acessibilidade (alto contraste, sem animações): antes da primeira pintura -->
+    <script src="assets/js/preferencias.js"></script>
+  </head>
+  <body data-pagina="auxiliar">
+    <!-- Página gerada por ferramentas/gerar-paginas.mjs a partir de docs/uso-de-ia.md: edite o Markdown e rode "npm run paginas" -->
+    <svg class="painel-sprite-icones" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ícones Lucide (licença ISC) -->
+      <symbol id="i-acessibilidade" viewBox="0 0 24 24">
+        <circle cx="16" cy="4" r="1" />
+        <path d="m18 19 1-7-6 1" />
+        <path d="m5 8 3-3 5.5 3-2.36 3.5" />
+        <path d="M4.24 14.5a5 5 0 0 0 6.88 6" />
+        <path d="M13.76 17.5a5 5 0 0 0-6.88-6" />
+      </symbol>
+      <symbol id="i-contraste" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 18a6 6 0 0 0 0-12v12z" />
+      </symbol>
+      <symbol id="i-movimento" viewBox="0 0 24 24">
+        <path d="M2 13c2.5.5 5 4 5 8 0-2.16 1.813-7.536 6-11.293" />
+        <circle cx="19" cy="6" r="3" />
+      </symbol>
+      <symbol id="i-inicio" viewBox="0 0 24 24">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+        <path
+          d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+        />
+      </symbol>
+      <symbol id="i-topo" viewBox="0 0 24 24">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </symbol>
+      <symbol id="i-externo" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+    </svg>
+    <!-- gov.br DS v4 · Skip Link com os atalhos de teclado do eMAG 3.1 (recomendação 1.5): 1
+         conteúdo e 4 rodapé; o 2 é o menu de seções do painel e o 3, a busca, que as páginas
+         auxiliares não têm. Grupo de itens em lista, sem marco de navegação -->
+    <div class="painel-atalhos">
+      <ul class="painel-atalhos-lista">
+        <li>
+          <a class="painel-atalhos-item" href="#conteudo" accesskey="1">
+            Ir para o conteúdo
+            <span class="painel-atalhos-tecla" aria-hidden="true">1</span>
+          </a>
+        </li>
+        <li>
+          <a class="painel-atalhos-item" href="#rodape" accesskey="4">
+            Ir para o rodapé
+            <span class="painel-atalhos-tecla" aria-hidden="true">4</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <!-- gov.br DS v4 · Institutional Bar (formato texto) com a barra de acessibilidade do eMAG
+         (seção 4.3): página de recursos, alto contraste e sem animações. Os botões de
+         preferência aparecem quando o script assets/js/preferencias.js está ativo. -->
+    <section class="painel-barra-institucional" aria-label="Identificação institucional e acessibilidade">
+      <div class="painel-container painel-barra-institucional-interno">
+        <p class="painel-barra-institucional-identificacao">
+          <span data-texto="instituicao.nome">Polícia Militar do Distrito Federal</span>
+          <span class="painel-barra-institucional-separador" aria-hidden="true"></span>
+          <span class="painel-barra-institucional-complemento" data-texto="instituicao.vinculo"
+            >Governo do Distrito Federal</span
+          >
+        </p>
+        <ul class="painel-barra-acessibilidade" aria-label="Acessibilidade">
+          <li>
+            <a class="painel-barra-acessibilidade-item simbolo" href="acessibilidade.html">
+              <svg class="painel-icone" aria-hidden="true"><use href="#i-acessibilidade" /></svg>
+              Acessibilidade
+            </a>
+          </li>
+          <li hidden>
+            <button
+              type="button"
+              class="painel-barra-acessibilidade-item"
+              data-preferencia="contraste"
+              aria-pressed="false"
+            >
+              <svg class="painel-icone" aria-hidden="true"><use href="#i-contraste" /></svg>
+              Alto contraste
+            </button>
+          </li>
+          <li hidden>
+            <button
+              type="button"
+              class="painel-barra-acessibilidade-item"
+              data-preferencia="movimento"
+              aria-pressed="false"
+            >
+              <svg class="painel-icone" aria-hidden="true"><use href="#i-movimento" /></svg>
+              Sem animações
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- gov.br DS v4 · Header: identificação do produto (o nome leva de volta ao painel) -->
+    <header class="painel-cabecalho">
+      <div class="painel-container painel-cabecalho-interno">
+        <div class="painel-cabecalho-identificacao">
+          <p class="painel-cabecalho-produto">
+            <a href="index.html">Painel <i lang="en">People Analytics</i></a>
+          </p>
+          <p class="painel-cabecalho-subtitulo">
+            Gestão de pessoas e identidade organizacional · <span data-texto="instituicao.sigla">PMDF</span>
+          </p>
+        </div>
+      </div>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      <!-- gov.br DS v4 · Breadcrumbs (3.7.0 subsidiário) com os valores do PMDF DS: botão
+           Página Inicial (o painel), separador e página atual -->
+      <nav class="painel-trilha" aria-label="Trilha de navegação">
+        <div class="painel-container">
+          <ol>
+            <li class="painel-trilha-inicio">
+              <a
+                class="painel-botao terciario icone painel-dica abaixo"
+                href="index.html"
+                aria-label="Página inicial do painel"
+                data-dica="Página inicial"
+                ><svg class="painel-icone" aria-hidden="true"><use href="#i-inicio" /></svg
+              ></a>
+            </li>
+            <li aria-current="page">Integridade e uso de IA</li>
+          </ol>
+        </div>
+      </nav>
+      <!-- PMDF DS · Cabeçalho de página (variante hero) com a marca oficial (RIV, item 1.1) -->
+      <section class="painel-hero" aria-labelledby="titulo-pagina">
+        <div class="painel-quadriculado" aria-hidden="true"></div>
+        <div class="painel-container painel-hero-interno">
+          <div class="painel-hero-marca">
+            <img
+              src="assets/img/pmdf-marca-vertical-240.png"
+              width="102"
+              height="120"
+              alt="Marca da Polícia Militar do Distrito Federal: símbolo e logotipo"
+            />
+          </div>
+          <div class="painel-hero-texto">
+            <p class="painel-sobretitulo">Painel <i lang="en">People Analytics</i></p>
+            <h1 id="titulo-pagina" class="painel-titulo-pagina">Integridade e uso de IA</h1>
+            <p class="painel-hero-meta">
+              Declaração nos termos da Resolução PGAP nº 04/2026: diretrizes, ferramentas, dados de treinamento e apoio
+              da IA em cada fase
+            </p>
+          </div>
+        </div>
+      </section>
+      <div class="painel-container painel-conteudo">
+        <div class="painel-cartao painel-texto-corrido painel-documento painel-documento-introducao">
+          <p>
+            Declaração elaborada nos termos da <strong>Resolução PGAP nº 04/2026</strong> (Programa de Pós-Graduação
+            Profissional em Administração Pública da UnB), que exige, numa seção própria intitulada “Integridade e Uso
+            de IA”, a confirmação das diretrizes do art. 2º e, havendo uso de IA, a indicação das ferramentas, dos dados
+            de treinamento (quando conhecidos) e de como elas apoiaram cada fase, com os principais comandos (art. 3º).
+          </p>
+          <nav class="painel-documento-sumario" aria-labelledby="sumario-titulo">
+            <h2 class="painel-sobretitulo" id="sumario-titulo">Nesta página</h2>
+            <ol>
+              <li><a href="#sec-confirmacao-das-diretrizes-art-2">Confirmação das diretrizes (art. 2º)</a></li>
+              <li><a href="#sec-ferramentas-art-3-i">Ferramentas (art. 3º, I)</a></li>
+              <li><a href="#sec-dados-de-treinamento-art-3-ii">Dados de treinamento (art. 3º, II)</a></li>
+              <li>
+                <a href="#sec-fases-e-principais-comandos-art-3-iii">Fases e principais comandos (art. 3º, III)</a>
+              </li>
+              <li><a href="#sec-revisao-humana">Revisão humana</a></li>
+            </ol>
+          </nav>
+        </div>
+        <!-- 01 -->
+        <section
+          class="painel-secao"
+          id="sec-confirmacao-das-diretrizes-art-2"
+          aria-labelledby="sec-confirmacao-das-diretrizes-art-2-titulo"
+        >
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-confirmacao-das-diretrizes-art-2-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">01</span>
+            <span class="painel-secao-titulo">Confirmação das diretrizes (art. 2º)</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <ul>
+                <li>
+                  <strong>Transparência (inciso I)</strong>: o uso de IA neste produto está descrito abaixo, por fase.
+                </li>
+                <li>
+                  <strong>Autoria (inciso II)</strong>: o painel não é apresentado como produção exclusivamente humana;
+                  o rodapé do painel e o README informam o apoio de IA generativa. O autor revisou o produto e responde
+                  por ele.
+                </li>
+                <li>
+                  <strong>Responsabilidade (inciso III)</strong>: o autor responde integralmente pelo conteúdo,
+                  inclusive por eventuais imprecisões. Os cálculos são verificáveis pelos testes automáticos, que
+                  comparam o painel com uma implementação independente em NumPy e SciPy.
+                </li>
+                <li>
+                  <strong>Gestão de dados (inciso IV)</strong>: na construção das versões 3.0.0 a 3.6.0, a ferramenta de
+                  IA trabalhou apenas com o código, os textos do painel, documentos públicos de referência (regulamentos
+                  da PMDF fornecidos pelo autor, documentação do gov.br DS e normas) e
+                  <strong>dados sintéticos</strong>. Nenhuma resposta real de participante foi lida, processada ou
+                  enviada à ferramenta.
+                </li>
+                <li>
+                  <strong>Vedações de dados (inciso V)</strong>: nenhum dado pessoal, sigiloso ou institucional restrito
+                  foi submetido à ferramenta.
+                </li>
+                <li>
+                  <strong>Referências (parágrafo único)</strong>: as referências citadas na documentação foram
+                  conferidas nas fontes originais (artigos, normas e regulamentos), e o resultado dessa conferência está
+                  registrado no próprio texto quando algum dado precisou de ajuste.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <!-- 02 -->
+        <section class="painel-secao" id="sec-ferramentas-art-3-i" aria-labelledby="sec-ferramentas-art-3-i-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-ferramentas-art-3-i-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">02</span>
+            <span class="painel-secao-titulo">Ferramentas (art. 3º, I)</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <div class="painel-rolagem painel-tabela-rolagem">
+                <section
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  aria-label="Ferramenta de inteligência artificial usada, fornecedor e uso"
+                >
+                  <table class="painel-tabela">
+                    <caption>
+                      Ferramenta de inteligência artificial usada, fornecedor e uso
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Ferramenta</th>
+                        <th scope="col">Fornecedor</th>
+                        <th scope="col">Uso</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">
+                          Claude (modelo configurado na sessão: Claude Opus 5.5), em ambiente de trabalho com execução
+                          de código
+                        </th>
+                        <td>Anthropic</td>
+                        <td>Programação, testes, revisão visual e de acessibilidade, redação da documentação</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 03 -->
+        <section
+          class="painel-secao"
+          id="sec-dados-de-treinamento-art-3-ii"
+          aria-labelledby="sec-dados-de-treinamento-art-3-ii-titulo"
+        >
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-dados-de-treinamento-art-3-ii-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">03</span>
+            <span class="painel-secao-titulo">Dados de treinamento (art. 3º, II)</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <p>
+                Os dados de treinamento do modelo não são conhecidos em detalhe pelo autor. A Anthropic descreve, em
+                termos gerais, o uso de dados públicos da internet, dados licenciados e outros conjuntos em suas
+                publicações sobre os modelos. O modelo não foi treinado nem ajustado com dados desta pesquisa.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- 04 -->
+        <section
+          class="painel-secao"
+          id="sec-fases-e-principais-comandos-art-3-iii"
+          aria-labelledby="sec-fases-e-principais-comandos-art-3-iii-titulo"
+        >
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-fases-e-principais-comandos-art-3-iii-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">04</span>
+            <span class="painel-secao-titulo">Fases e principais comandos (art. 3º, III)</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <div class="painel-rolagem painel-tabela-rolagem">
+                <section
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  aria-label="Apoio da inteligência artificial e principais comandos do autor em cada fase"
+                >
+                  <table class="painel-tabela">
+                    <caption>
+                      Apoio da inteligência artificial e principais comandos do autor em cada fase
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Fase</th>
+                        <th scope="col">Apoio da IA</th>
+                        <th scope="col">Principais comandos do autor</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Versão 2.0 (TCB, 2026)</th>
+                        <td>Construção do painel em arquivo único, gráficos e textos explicativos</td>
+                        <td>
+                          Pedidos de gráficos autoexplicativos, válidos com dados futuros; sem dados fixos no código
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Mudança de instituição e de padrão visual (3.0.0)</th>
+                        <td>
+                          Leitura do RIV, do RIB e do PMDF Design System; aplicação do gov.br DS v4 (v3 subsidiária);
+                          extração da marca oficial
+                        </td>
+                        <td>
+                          “vamos aplicar o padrão digital do governo federal, o Design System versão mais atual […]
+                          Aplique a versão 3 apenas subsidiariamente”; “vamos mudar a instituição […] precisaremos
+                          observar também o padrão visual da PMDF”
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Pacote para o GitHub (3.0.0)</th>
+                        <td>Divisão do código em módulos, testes, integração contínua, documentação, licenças</td>
+                        <td>
+                          “faça o pacote completo para eu colocar no github, com leia-me e etc. precisa ser
+                          reprodutível, com rigor técnico-científico, acadêmico e jurídico-legal”
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Boas práticas do gov.br DS (3.1.0)</th>
+                        <td>
+                          Leitura dos guias de boas práticas do gov.br DS 3.7 e do ferramental da v4; reescrita dos
+                          estilos em Sass, das classes e do JavaScript; testes de boas práticas e de acessibilidade;
+                          regressão visual
+                        </td>
+                        <td>
+                          “vamos aplicar o Design System do governo federal porque acho que o design da PMDF não
+                          contempla tudo que o DS do gov.br contempla, então podemos pegar o DS do gov.br e adaptar a
+                          partir das orientações da PMDF. vamos começar com as boas práticas”
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Fundamentos visuais do gov.br DS (3.2.0)</th>
+                        <td>
+                          Leitura dos fundamentos e dos <i lang="en">tokens</i> da v4 (cor, tipografia, espaçamento,
+                          <i lang="en">grid</i>, elevação, superfície, movimento, estado, iconografia) e das orientações
+                          correspondentes da PMDF; reescrita do tema e dos componentes com
+                          <i lang="en">tokens</i> semânticos e Modo Contraste; teste dos fundamentos, com cálculo de
+                          contraste; revisão visual dos estados de interação
+                        </td>
+                        <td>
+                          Continuação do pedido anterior (“vamos aplicar o Design System do governo federal […] vamos
+                          começar com as boas práticas”), com a orientação “Continue” para a etapa seguinte, a dos
+                          fundamentos
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Componentes do gov.br DS (3.3.0)</th>
+                        <td>
+                          Levantamento do que a v4 publica para componentes (diretrizes e <i lang="en">tokens</i>, sem
+                          código) e do código da v3; adaptação dos componentes do painel às diretrizes da v4, com os
+                          <i lang="en">tokens</i> de componente oficiais e os valores dos componentes da PMDF;
+                          inventário e registro da decisão (ADR-0008); teste dos componentes; revisão visual dos estados
+                          e da composição (véu dos atalhos, botão flutuante sobre o rodapé)
+                        </td>
+                        <td>
+                          Continuação do mesmo pedido, com a orientação “Continue” para a etapa seguinte, a dos
+                          componentes
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Conferência com o gov.br DS 3.7.0 (3.4.0)</th>
+                        <td>
+                          Conferência regra a regra dos fundamentos visuais e dos utilitários CSS e JavaScript da versão
+                          3.7.0 com o painel, na precedência já definida (v4, 3.7.0 subsidiária, valores da PMDF);
+                          correção das lacunas (pausa da atualização automática, pulso finito, matriz de correlações sem
+                          depender do mouse, elevação do menu preso ao topo); documentação e testes, inclusive de
+                          acessibilidade na leitura ao vivo
+                        </td>
+                        <td>
+                          Envio das páginas de fundamentos visuais e de utilitários do gov.br DS 3.7.0, como continuação
+                          do pedido de aplicar o Design System do governo federal adaptado pela PMDF
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Padrões, <i lang="en">templates</i> e escrita (3.5.0)</th>
+                        <td>
+                          Barra de acessibilidade do eMAG com alto contraste e controle de animações; página de recursos
+                          de acessibilidade e página de erro; estados sem dados, fonte dos gráficos, sombra das rolagens
+                          internas e dica do botão só com ícone; leitura dos modelos em Adobe XD (desenhados em SVG só
+                          para conferência), com destaque para o <i lang="en">template</i> de
+                          <i lang="en">dashboard</i>; divisão das funções complexas com os resultados conferidos bit a
+                          bit; documentação, ADRs e testes
+                        </td>
+                        <td>
+                          Pedido de resolver as pendências e conferir os padrões, <i lang="en">templates</i>, escrita,
+                          desenvolvimento <i lang="en">mobile</i> e acessibilidade do gov.br DS 3.7.0, e envio dos
+                          modelos XD, do pacote <code>core</code> 3.7.0 e das ilustrações, “principalmente o dashboard”
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Páginas de documentação e revisão do gov.br DS v4 (3.6.0)</th>
+                        <td>
+                          Geração das páginas de Metodologia, Privacidade e ética, Integridade e uso de IA e Licença a
+                          partir dos arquivos Markdown, com as fórmulas em MathML, no lugar dos links que abriam ou
+                          baixavam arquivos; revisão dos fundamentos, padrões e componentes da versão 4 do gov.br DS
+                          (elementos obrigatórios, condicionais e opcionais) à luz do PMDF DS, com a 3.7.0 como
+                          subsidiária: botão Página Inicial na trilha, atalhos em grupo com véu e sem marco de
+                          navegação, prateleira do rodapé em lista, dica com largura máxima; matriz de conformidade,
+                          ADRs e testes
+                        </td>
+                        <td>
+                          “Cada um desses menus poderia virar uma página, como ‘Acessibilidade’ é atualmente […], ao
+                          invés de abrir um arquivo ou baixar um arquivo. Em paralelo, veja os componentes do gov.br e
+                          veja o que se aplica ao painel à luz do DS da PMDF. Considere os elementos obrigatórios e
+                          opcionais do gov.br”; “Continue e já comece a rever os itens da versão 4 do DS do gov.br,
+                          sempre à luz do DS do PMDF”
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Verificação</th>
+                        <td>
+                          Comparação com NumPy/SciPy, auditoria com axe-core e html-validate, inspeção visual em
+                          computador e celular, comparação pixel a pixel antes e depois de cada etapa, cálculo do
+                          contraste dos pares de cor
+                        </td>
+                        <td>Pedido de rigor técnico-científico</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Privacidade</th>
+                        <td>
+                          Identificação de riscos de reidentificação e desenho das proteções (k-anonimato, lotes,
+                          evolução em blocos)
+                        </td>
+                        <td>Pedido de rigor jurídico-legal</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+              <p>Os trechos entre aspas reproduzem, com correção ortográfica, os pedidos do autor.</p>
+            </div>
+          </div>
+        </section>
+        <!-- 05 -->
+        <section class="painel-secao" id="sec-revisao-humana" aria-labelledby="sec-revisao-humana-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-revisao-humana-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">05</span>
+            <span class="painel-secao-titulo">Revisão humana</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <p>
+                O autor deve revisar, antes da publicação: os textos institucionais e da pesquisa
+                (<code>assets/js/config.js</code>), os itens do instrumento (<code>assets/js/instrumento.js</code>), a
+                lista de verificação do
+                <a
+                  href="README.md#antes-de-publicar-lista-de-verificação"
+                  data-doc="README.md#antes-de-publicar-lista-de-verificação"
+                  >README</a
+                >
+                e esta declaração, completando-a com o que tiver ocorrido em versões anteriores.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <a
+        class="painel-botao primario icone painel-voltar-topo painel-dica"
+        href="#conteudo"
+        aria-label="Voltar ao início do conteúdo"
+        data-dica="Voltar ao início"
+        ><svg class="painel-icone" aria-hidden="true"><use href="#i-topo" /></svg
+      ></a>
+    </main>
+    <!-- gov.br DS v4 · Footer: minimapa e suporte institucional -->
+    <footer class="painel-rodape" id="rodape" tabindex="-1" data-contrast="enabled">
+      <div class="painel-rodape-minimapa">
+        <div class="painel-container painel-rodape-grade">
+          <section aria-labelledby="rodape-organizacao">
+            <h2 class="painel-rodape-titulo" id="rodape-organizacao">Organização pesquisada</h2>
+            <p>
+              <strong
+                ><span data-texto="instituicao.nome">Polícia Militar do Distrito Federal</span> (<span
+                  data-texto="instituicao.sigla"
+                  >PMDF</span
+                >)</strong
+              >
+            </p>
+            <p>CNPJ: <span data-texto="instituicao.cnpj">08.942.610/0001-16</span></p>
+            <p id="rodape-endereco"></p>
+            <p data-texto="instituicao.subordinacao"></p>
+          </section>
+          <section aria-labelledby="rodape-apoio">
+            <h2 class="painel-rodape-titulo" id="rodape-apoio">Instituições de apoio</h2>
+            <p><strong>Universidade de Brasília (UnB)</strong></p>
+            <p>Faculdade de Administração, Contabilidade, Economia e Gestão de Políticas Públicas (FACE)</p>
+            <p>Departamento de Administração (ADM)</p>
+            <p>Programa de Pós-Graduação em Administração Pública (PGAP)</p>
+            <p>Mestrado Profissional em Administração Pública (MPA)</p>
+          </section>
+          <section aria-labelledby="rodape-equipe">
+            <h2 class="painel-rodape-titulo" id="rodape-equipe">Equipe e contato</h2>
+            <p><strong>Autor:</strong> <span data-texto="pesquisa.autor">Antonio Ordones Neto</span></p>
+            <p>
+              <strong>Orientador:</strong>
+              <span data-texto="pesquisa.orientador">Professor Doutor Thiago Gomes Nascimento</span>
+            </p>
+            <p>
+              <a id="rodape-email" data-contato="email" href="mailto:neto.antonio@aluno.unb.br"
+                >neto.antonio@aluno.unb.br</a
+              >
+            </p>
+            <p><a id="rodape-telefone" href="tel:+5562981062212">+55&nbsp;(62)&nbsp;9&nbsp;8106&#8209;2212</a></p>
+            <p class="painel-rodape-escalas">
+              <strong>Escalas utilizadas:</strong><br /><i lang="en"
+                >public Human Resource Management Practices Scale</i
+              >
+              (Demo e colaboradores, 2024)<br />Escala de Identidade Organizacional (Nascimento, 2014)
+            </p>
+          </section>
+        </div>
+      </div>
+      <div class="painel-rodape-suporte">
+        <div class="painel-container">
+          <nav class="painel-rodape-prateleira" aria-label="Informações institucionais">
+            <ul>
+              <li><a href="metodologia.html">Metodologia</a></li>
+              <li><a href="privacidade-e-etica.html">Privacidade e ética</a></li>
+              <li><a href="acessibilidade.html" id="acessibilidade">Acessibilidade</a></li>
+              <li><a href="uso-de-ia.html">Integridade e uso de IA</a></li>
+              <li><a href="licenca.html">Licença</a></li>
+              <li hidden>
+                <a id="link-repositorio" href="#"
+                  >Código-fonte <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
+                  ><span class="painel-visualmente-oculto">(abre em outro site)</span></a
+                >
+              </li>
+            </ul>
+          </nav>
+          <div class="painel-rodape-identificacao">
+            <div class="painel-licenca">
+              <p class="painel-licenca-selos" aria-hidden="true">
+                <span>CC</span><span>BY</span><span>NC</span><span>SA</span>
+              </p>
+              <p class="painel-licenca-texto">
+                <strong
+                  ><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" rel="license"
+                    >Licença <i lang="en">Creative Commons</i> BY-NC-SA 4.0
+                    <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
+                    ><span class="painel-visualmente-oculto">(abre em outro site)</span></a
+                  ></strong
+                ><br />Você pode usar e adaptar este painel, desde que: cite o autor (BY) · não use para fins comerciais
+                (NC) · compartilhe com a mesma licença (SA)
+              </p>
+            </div>
+            <div class="painel-rodape-creditos">
+              <p>
+                Certificado de Apresentação para Apreciação Ética (CAAE) nº
+                <span data-texto="pesquisa.caae">96439626.2.0000.5540</span>
+              </p>
+              <p>
+                <span data-texto="pesquisa.comite"
+                  >Comitê de Ética em Pesquisa em Ciências Humanas e Sociais da Universidade de Brasília</span
+                >
+                · Parecer nº <span data-texto="pesquisa.parecer">8.456.340</span>
+              </p>
+              <p>
+                Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.6.0</span>
+              </p>
+              <p class="painel-rodape-aviso">
+                A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de
+                Identidade Visual (Portaria PMDF nº 1.299/2022) e não está coberta pela licença acima. Painel
+                desenvolvido com apoio de inteligência artificial generativa, conforme a declaração de integridade do
+                repositório.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/formato.js"></script>
+    <script src="assets/js/componentes.js"></script>
+    <script src="assets/js/pagina.js"></script>
+  </body>
+</html>

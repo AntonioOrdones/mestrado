@@ -5,7 +5,7 @@
 Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as notas de quatro práticas de gestão de pessoas e da identidade organizacional, com explicações para gestores não especialistas. É o Produto Técnico-Tecnológico da pesquisa de Mestrado Profissional em Administração Pública da Universidade de Brasília (PGAP/UnB).
 
 [![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
-![Versão 3.5.0](https://img.shields.io/badge/vers%C3%A3o-3.5.0-071d49.svg)
+![Versão 3.6.0](https://img.shields.io/badge/vers%C3%A3o-3.6.0-071d49.svg)
 ![WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-009966.svg)
 
 > **Antes de publicar com dados reais, leia a seção [Antes de publicar](#antes-de-publicar-lista-de-verificação).** Há pendências éticas e jurídicas que só o pesquisador responsável pode resolver.
@@ -88,6 +88,8 @@ Google Forms ──► planilha PRIVADA de respostas (com e-mail; nunca é publi
 - **Conferido com o gov.br DS 3.7.0**: fundamentos visuais e utilitários conferidos regra a regra; a leitura ao vivo pode ser pausada (WCAG 2.2.2), nenhuma animação se repete por 5 s ou mais e nenhuma informação depende do mouse. Ver [`docs/fundamentos.md`](docs/fundamentos.md#conferência-com-o-govbr-ds-370) e [`docs/utilitarios.md`](docs/utilitarios.md).
 - **Barra de acessibilidade do eMAG**: em todas as páginas, *link* para a [página de recursos de acessibilidade](acessibilidade.html) e botões de **alto contraste** (fundo preto, texto branco, *links* amarelos, 7:1) e **sem animações**; a escolha fica no endereço, sem nada gravado no navegador. Ver [ADR-0010](docs/adr/0010-barra-de-acessibilidade-alto-contraste-e-movimento.md).
 - **Padrões e *templates* do gov.br**: página de erro, trilha nas páginas auxiliares, estados sem dados que dizem o motivo, fonte dos dados em cada gráfico, sombra nas rolagens internas e conferência com o *template* de *dashboard*. Ver [`docs/padroes.md`](docs/padroes.md).
+- **Páginas de documentação**: Metodologia, Privacidade e ética, Integridade e uso de IA e Licença são páginas do painel, com a mesma barra, trilha e rodapé, geradas dos arquivos Markdown (fórmulas em MathML, tabelas acessíveis e o texto integral da licença); o rodapé não abre nem baixa arquivos. Ver [ADR-0013](docs/adr/0013-paginas-de-documentacao.md).
+- **Revisão com o gov.br DS v4**: cada componente, padrão e fundamento da documentação da v4 conferido elemento a elemento (obrigatórios, condicionais e opcionais), à luz do PMDF DS: botão Página Inicial na trilha, atalhos em grupo com véu, prateleira do rodapé em lista. Ver [`docs/conformidade-govbr-v4.md`](docs/conformidade-govbr-v4.md).
 - **Módulos testáveis** (`assets/js/`): os mesmos arquivos rodam no navegador e no Node.js, onde são conferidos contra NumPy e SciPy.
 - **Sem dependências externas em tempo de execução**: Chart.js, fontes e *tokens* do gov.br DS estão no próprio repositório, com versões fixas.
 - **Sem *cookies*, sem rastreamento e sem armazenamento local.** A única comunicação externa é a leitura da planilha pública.
@@ -111,8 +113,9 @@ python3 -m http.server 8000
 
 # Desenvolvimento: instala as ferramentas nas versões travadas e confere tudo
 npm ci
-npm run verificar      # lint, compilação do CSS, testes e acessibilidade
+npm run verificar      # lint, compilação do CSS, páginas em dia, testes e acessibilidade
 npm run build:css      # depois de mudar os estilos em assets/scss/
+npm run paginas        # depois de mudar docs/*.md, o LICENSE ou as partes comuns do index.html
 ```
 
 ## Usar com dados reais
@@ -135,6 +138,8 @@ Passo a passo em [`docs/publicar-no-github.md`](docs/publicar-no-github.md). O f
 ```text
 .
 ├── index.html                  página do painel (16 seções)
+├── metodologia.html · privacidade-e-etica.html · uso-de-ia.html · licenca.html
+│                               páginas da documentação, geradas de docs/*.md (npm run paginas)
 ├── acessibilidade.html         página de recursos de acessibilidade (eMAG 3.1, seção 4.5)
 ├── 404.html                    página de erro (template Erro do gov.br DS)
 ├── assets/
@@ -154,11 +159,13 @@ Passo a passo em [`docs/publicar-no-github.md`](docs/publicar-no-github.md). O f
 │   ├── gerar_referencias.py    valores de referência dos testes (NumPy/SciPy)
 │   ├── extrair_marca_riv.py    extração da marca oficial a partir do RIV
 │   ├── verificar-apps-script.mjs   lint do script do Apps Script com o Biome
+│   ├── gerar-paginas.mjs       páginas da documentação a partir do Markdown e partes comuns
 │   └── atualizar_tokens_govbr.sh
 ├── tests/                      testes automáticos (node:test) e de acessibilidade (axe-core)
 ├── docs/                       metodologia, dados, configuração, privacidade, acessibilidade,
-│                               design system, fundamentos visuais, componentes, padrões e
-│                               templates, boas práticas, marca, uso de IA, publicação e ADRs
+│                               design system, fundamentos visuais, componentes, conformidade
+│                               com o gov.br DS v4, padrões e templates, boas práticas, marca,
+│                               licença, uso de IA, publicação e ADRs
 ├── .github/                    integração contínua, GitHub Pages e modelos de contribuição
 ├── biome.json · .prettierrc.yml · .stylelintrc.json · .htmlvalidate.json · cspell.json
 │   .markdownlint.yml · postcss.config.cjs · .browserslistrc · commitlint e lint-staged
@@ -198,7 +205,7 @@ Ordem de precedência: (1) exigências legais e de acessibilidade; (2) Padrão D
 
 ## Reprodutibilidade e testes
 
-- **Testes**: `npm test` (equivale a `node --test tests/*.test.mjs`) confere estatística, leitura da planilha, análise completa, formatação, integridade do HTML, o *script* de publicação, as regras de boas práticas do gov.br DS que dá para verificar por programa, os fundamentos visuais (inclusive o contraste de 42 pares de cor, calculado a partir do tema) e os componentes (*tokens* de componente oficiais, valores da PMDF no tema e inventário). `npm run test:a11y` audita a página com axe-core em quatro estados, inclusive a leitura ao vivo com a atualização automática pausada.
+- **Testes**: `npm test` (equivale a `node --test tests/*.test.mjs`) confere estatística, leitura da planilha, análise completa, formatação, integridade do HTML, o *script* de publicação, as regras de boas práticas do gov.br DS que dá para verificar por programa, os fundamentos visuais (inclusive o contraste de 42 pares de cor, calculado a partir do tema) e os componentes (*tokens* de componente oficiais, valores da PMDF no tema e inventário). `npm run test:a11y` audita as sete páginas com axe-core, o painel em quatro estados (inclusive a leitura ao vivo com a atualização automática pausada) e as demais nos dois temas. `npm run paginas:verificar` confere se as páginas da documentação estão em dia com o Markdown.
 - **Referências independentes**: `python3 ferramentas/gerar_referencias.py` recalcula com NumPy e SciPy os valores esperados (`tests/referencias.json`). As médias, os desvios, os quartis, o α, as correlações, os valores-p e os intervalos coincidem com tolerância entre 10⁻¹² e 10⁻⁹.
 - **Dados sintéticos**: `python3 ferramentas/gerar_dados_sinteticos.py` regera `dados/` com semente fixa (2026).
 - **Versões fixas**: bibliotecas de terceiros copiadas para `assets/vendor/` com a versão no nome da pasta; nada é baixado de CDN.
@@ -212,11 +219,11 @@ O painel foi desenvolvido com apoio de inteligência artificial generativa. A de
 
 ### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.5.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: ENDEREÇO-DO-REPOSITÓRIO. Acesso em: dia mês ano.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.6.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: ENDEREÇO-DO-REPOSITÓRIO. Acesso em: dia mês ano.
 
 ### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.5.0) [Software]. Universidade de Brasília. ENDEREÇO-DO-REPOSITÓRIO
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.6.0) [Software]. Universidade de Brasília. ENDEREÇO-DO-REPOSITÓRIO
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 
@@ -224,6 +231,7 @@ O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (bo
 
 - **Código, textos e documentação** deste repositório: [Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0)](LICENSE). Você pode usar e adaptar, desde que cite o autor, não use para fins comerciais e compartilhe com a mesma licença. Observação: a Creative Commons não recomenda suas licenças para *software*, e a cláusula NC faz com que este não seja um *software* livre no sentido da Open Source Initiative; a licença foi escolhida para manter o produto alinhado aos demais materiais da pesquisa.
 - **Componentes de terceiros** (Chart.js, plugin de *box plot*, *tokens* do gov.br DS, ícones Lucide e fontes) seguem suas próprias licenças, listadas em [`AVISOS-DE-TERCEIROS.md`](AVISOS-DE-TERCEIROS.md).
+- **Resumo em português**, com o que a licença não cobre e como citar: [`docs/licenca.md`](docs/licenca.md) (no site, a página `licenca.html`, com o texto integral).
 - **Marca da PMDF**: não é coberta pela licença acima. Seu uso é regido pelo Regulamento de Identidade Visual da corporação; veja [`docs/marca-e-direitos.md`](docs/marca-e-direitos.md).
 
 ## Antes de publicar: lista de verificação
@@ -235,7 +243,7 @@ Itens que dependem do pesquisador e das instituições (fundamentos em [`docs/pr
 - [ ] **Planilha pública gerada pelo *script***, nunca a do formulário; confira se as listas de opções do *script* batem com o formulário.
 - [ ] **Efetivo de referência** (`populacao.N`): substitua pelo número oficial informado pela PMDF na data da coleta.
 - [ ] **Marca**: confirme com o Centro de Comunicação Social da PMDF o uso da marca no painel (RIV, Portaria PMDF nº 1.299/2022).
-- [ ] **Repositório**: preencha `repositorio` em `config.js` e o endereço nas citações acima.
+- [ ] **Repositório**: preencha `repositorio` em `config.js` (o rodapé ganha o item “Código-fonte” e os *links* das páginas de documentação para arquivos do repositório passam a abrir no GitHub) e o endereço nas citações acima.
 - [ ] **Textos do instrumento**: confira se os itens em `assets/js/instrumento.js` são os mesmos do formulário aplicado.
 - [ ] **Verificação técnica**: rode `npm ci` e `npm run verificar` (ou confira o selo verde da integração contínua) depois de qualquer mudança.
 

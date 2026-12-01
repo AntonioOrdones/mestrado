@@ -2,6 +2,31 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [3.6.0] — 2026-11-30
+
+### Acrescentou
+
+- **Páginas da documentação**: Metodologia, Privacidade e ética, Integridade e uso de IA e Licença viraram páginas do painel ([`metodologia.html`](metodologia.html), [`privacidade-e-etica.html`](privacidade-e-etica.html), [`uso-de-ia.html`](uso-de-ia.html) e [`licenca.html`](licenca.html)), com a mesma barra institucional, cabeçalho, trilha e rodapé; os *links* do rodapé não abrem mais o Markdown cru nem baixam o `LICENSE` ([ADR-0013](docs/adr/0013-paginas-de-documentacao.md)).
+- **Gerador das páginas** ([`ferramentas/gerar-paginas.mjs`](ferramentas/gerar-paginas.mjs), `npm run paginas`): converte os arquivos Markdown com tabelas acessíveis (legenda, cabeçalho de coluna e de linha, rolagem focável), citações como mensagens, termos em inglês com `lang="en"`, *links* para as páginas ou para o repositório e fórmulas em MathML, sem estilo embutido; sincroniza as partes comuns nas páginas escritas à mão. `npm run paginas:verificar` roda na integração contínua e antes da publicação.
+- **Licença**: resumo em português ([`docs/licenca.md`](docs/licenca.md)), o que a licença não cobre, como citar e o texto integral do `LICENSE`, palavra por palavra, em inglês, com *links* para o resumo e a tradução da Creative Commons.
+- **Conformidade com o gov.br DS v4** ([`docs/conformidade-govbr-v4.md`](docs/conformidade-govbr-v4.md), [ADR-0014](docs/adr/0014-revisao-govbr-v4.md)): os 29 componentes, os 10 padrões e os fundamentos da documentação da v4, com o uso de cada elemento (obrigatório, condicional ou opcional), à luz do PMDF DS e com a 3.7.0 subsidiária.
+- Testes: páginas da documentação em dia com o Markdown, legendas e cabeçalhos das tabelas, fórmulas em MathML, fidelidade do texto da licença, elementos obrigatórios da v4 na marcação, axe nas sete páginas e o grupo de atalhos no primeiro Tab.
+
+### Mudou
+
+- **Trilha** (gov.br DS v4, Breadcrumbs): começa pelo botão Página Inicial (ícone de casa, ênfase terciária, com dica), obrigatório na v4, seguido do separador e da página atual; a mesma trilha em qualquer largura de tela, com a página atual quebrando linha alinhada ao botão.
+- **Atalhos** (gov.br DS v4, Skip Link): grupo de itens em lista, sem marco de navegação, que aparece inteiro no topo e ao centro no primeiro Tab, com o véu atrás; em coluna no celular; entrada com a atenuação da PMDF, sem salto.
+- **Prateleira do rodapé** em lista (`ul`), com as páginas novas; o item “Código-fonte” aparece quando o repositório está configurado.
+- **Dica** (gov.br DS v4, Tooltip): largura máxima de 256 px, com quebra de linha, e posição pelo lado livre do botão.
+- Documentação: termos em inglês em itálico (*survey*, *endpoint*) e títulos de obras em inglês marcados com `lang="en"` nas referências; legendas das tabelas.
+- Publicação: o GitHub Pages recebe todas as páginas, as ferramentas e o `CITATION.cff`, e a página de erro reescreve os caminhos de qualquer página.
+
+### Decidiu
+
+- Manter a trilha, embora a v4 a recomende para sites com mais de dois níveis: o *template* Base e o *template* de erro a incluem, o PMDF DS a pede nas páginas abaixo da inicial e ela atende ao critério 2.4.8 da WCAG.
+- Manter os valores da PMDF onde a v4 diverge da identidade: sem *bounce* nem entrada elástica, frases em caixa normal em botões e títulos, Lucide, raios e fontes da PMDF; siglas soletradas em maiúsculas.
+- Manter o estado sem dados em cada bloco (padrão Dashboard da PMDF), com a explicação única da tela na mensagem do topo e no status do cabeçalho.
+
 ## [3.5.0] — 2026-11-29
 
 ### Acrescentou

@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Privacidade e ética · Painel People Analytics · PMDF</title>
+    <meta
+      name="description"
+      content="Privacidade, ética em pesquisa e proteção de dados no Painel People Analytics da PMDF: dados usados, proteção do anonimato, fundamentos legais, riscos e decisões de publicação."
+    />
+    <meta name="author" content="Antonio Ordones Neto" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#071d49" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Política de segurança: só scripts locais e o endpoint de planilhas do Google (ver SECURITY.md) -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' file:; script-src 'self' file: https://docs.google.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; img-src 'self' file: data:; style-src 'self' file:; font-src 'self' file:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <!-- Ícones: o atributo type indica o formato e evita baixar o SVG em navegador que não o aceita -->
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+
+    <!-- Camada 1: tokens do Padrão Digital de Governo (gov.br DS v4, MIT/SERPRO) -->
+    <link rel="stylesheet" href="assets/vendor/govbr-ds-tokens-4.0.0-next.39/govbr-ds-tokens.css" />
+    <!-- Camadas 2 e 3: tema PMDF e componentes do painel, compilados de assets/scss/ -->
+    <link rel="stylesheet" href="assets/css/painel.min.css" />
+    <!-- Modo Contraste do gov.br DS v4 (áreas com data-contrast="enabled"): sempre o último estilo -->
+    <link rel="stylesheet" href="assets/vendor/govbr-ds-tokens-4.0.0-next.39/govbr-ds-contraste.css" />
+    <!-- Preferências de acessibilidade (alto contraste, sem animações): antes da primeira pintura -->
+    <script src="assets/js/preferencias.js"></script>
+  </head>
+  <body data-pagina="auxiliar">
+    <!-- Página gerada por ferramentas/gerar-paginas.mjs a partir de docs/privacidade-e-etica.md: edite o Markdown e rode "npm run paginas" -->
+    <svg class="painel-sprite-icones" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ícones Lucide (licença ISC) -->
+      <symbol id="i-acessibilidade" viewBox="0 0 24 24">
+        <circle cx="16" cy="4" r="1" />
+        <path d="m18 19 1-7-6 1" />
+        <path d="m5 8 3-3 5.5 3-2.36 3.5" />
+        <path d="M4.24 14.5a5 5 0 0 0 6.88 6" />
+        <path d="M13.76 17.5a5 5 0 0 0-6.88-6" />
+      </symbol>
+      <symbol id="i-contraste" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 18a6 6 0 0 0 0-12v12z" />
+      </symbol>
+      <symbol id="i-movimento" viewBox="0 0 24 24">
+        <path d="M2 13c2.5.5 5 4 5 8 0-2.16 1.813-7.536 6-11.293" />
+        <circle cx="19" cy="6" r="3" />
+      </symbol>
+      <symbol id="i-inicio" viewBox="0 0 24 24">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+        <path
+          d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+        />
+      </symbol>
+      <symbol id="i-topo" viewBox="0 0 24 24">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </symbol>
+      <symbol id="i-externo" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+    </svg>
+    <!-- gov.br DS v4 · Skip Link com os atalhos de teclado do eMAG 3.1 (recomendação 1.5): 1
+         conteúdo e 4 rodapé; o 2 é o menu de seções do painel e o 3, a busca, que as páginas
+         auxiliares não têm. Grupo de itens em lista, sem marco de navegação -->
+    <div class="painel-atalhos">
+      <ul class="painel-atalhos-lista">
+        <li>
+          <a class="painel-atalhos-item" href="#conteudo" accesskey="1">
+            Ir para o conteúdo
+            <span class="painel-atalhos-tecla" aria-hidden="true">1</span>
+          </a>
+        </li>
+        <li>
+          <a class="painel-atalhos-item" href="#rodape" accesskey="4">
+            Ir para o rodapé
+            <span class="painel-atalhos-tecla" aria-hidden="true">4</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <!-- gov.br DS v4 · Institutional Bar (formato texto) com a barra de acessibilidade do eMAG
+         (seção 4.3): página de recursos, alto contraste e sem animações. Os botões de
+         preferência aparecem quando o script assets/js/preferencias.js está ativo. -->
+    <section class="painel-barra-institucional" aria-label="Identificação institucional e acessibilidade">
+      <div class="painel-container painel-barra-institucional-interno">
+        <p class="painel-barra-institucional-identificacao">
+          <span data-texto="instituicao.nome">Polícia Militar do Distrito Federal</span>
+          <span class="painel-barra-institucional-separador" aria-hidden="true"></span>
+          <span class="painel-barra-institucional-complemento" data-texto="instituicao.vinculo"
+            >Governo do Distrito Federal</span
+          >
+        </p>
+        <ul class="painel-barra-acessibilidade" aria-label="Acessibilidade">
+          <li>
+            <a class="painel-barra-acessibilidade-item simbolo" href="acessibilidade.html">
+              <svg class="painel-icone" aria-hidden="true"><use href="#i-acessibilidade" /></svg>
+              Acessibilidade
+            </a>
+          </li>
+          <li hidden>
+            <button
+              type="button"
+              class="painel-barra-acessibilidade-item"
+              data-preferencia="contraste"
+              aria-pressed="false"
+            >
+              <svg class="painel-icone" aria-hidden="true"><use href="#i-contraste" /></svg>
+              Alto contraste
+            </button>
+          </li>
+          <li hidden>
+            <button
+              type="button"
+              class="painel-barra-acessibilidade-item"
+              data-preferencia="movimento"
+              aria-pressed="false"
+            >
+              <svg class="painel-icone" aria-hidden="true"><use href="#i-movimento" /></svg>
+              Sem animações
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- gov.br DS v4 · Header: identificação do produto (o nome leva de volta ao painel) -->
+    <header class="painel-cabecalho">
+      <div class="painel-container painel-cabecalho-interno">
+        <div class="painel-cabecalho-identificacao">
+          <p class="painel-cabecalho-produto">
+            <a href="index.html">Painel <i lang="en">People Analytics</i></a>
+          </p>
+          <p class="painel-cabecalho-subtitulo">
+            Gestão de pessoas e identidade organizacional · <span data-texto="instituicao.sigla">PMDF</span>
+          </p>
+        </div>
+      </div>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      <!-- gov.br DS v4 · Breadcrumbs (3.7.0 subsidiário) com os valores do PMDF DS: botão
+           Página Inicial (o painel), separador e página atual -->
+      <nav class="painel-trilha" aria-label="Trilha de navegação">
+        <div class="painel-container">
+          <ol>
+            <li class="painel-trilha-inicio">
+              <a
+                class="painel-botao terciario icone painel-dica abaixo"
+                href="index.html"
+                aria-label="Página inicial do painel"
+                data-dica="Página inicial"
+                ><svg class="painel-icone" aria-hidden="true"><use href="#i-inicio" /></svg
+              ></a>
+            </li>
+            <li aria-current="page">Privacidade e ética</li>
+          </ol>
+        </div>
+      </nav>
+      <!-- PMDF DS · Cabeçalho de página (variante hero) com a marca oficial (RIV, item 1.1) -->
+      <section class="painel-hero" aria-labelledby="titulo-pagina">
+        <div class="painel-quadriculado" aria-hidden="true"></div>
+        <div class="painel-container painel-hero-interno">
+          <div class="painel-hero-marca">
+            <img
+              src="assets/img/pmdf-marca-vertical-240.png"
+              width="102"
+              height="120"
+              alt="Marca da Polícia Militar do Distrito Federal: símbolo e logotipo"
+            />
+          </div>
+          <div class="painel-hero-texto">
+            <p class="painel-sobretitulo">Painel <i lang="en">People Analytics</i></p>
+            <h1 id="titulo-pagina" class="painel-titulo-pagina">Privacidade, ética em pesquisa e proteção de dados</h1>
+            <p class="painel-hero-meta">
+              Que dados o painel usa, como o anonimato é protegido, o que diz a norma e o que cabe ao pesquisador
+              decidir antes da publicação
+            </p>
+          </div>
+        </div>
+      </section>
+      <div class="painel-container painel-conteudo">
+        <div class="painel-cartao painel-texto-corrido painel-documento painel-documento-introducao">
+          <p>
+            Este documento explica que dados o painel usa, como o anonimato dos participantes é protegido, quais são os
+            riscos que permanecem e o que precisa ser resolvido junto ao Comitê de Ética e à PMDF antes da publicação
+            com dados reais. Não é parecer jurídico: é a fundamentação técnica das escolhas do produto, para apoiar a
+            decisão do pesquisador responsável e das instituições.
+          </p>
+          <nav class="painel-documento-sumario" aria-labelledby="sumario-titulo">
+            <h2 class="painel-sobretitulo" id="sumario-titulo">Nesta página</h2>
+            <ol>
+              <li><a href="#sec-contexto">Contexto</a></li>
+              <li><a href="#sec-que-dados-circulam">Que dados circulam</a></li>
+              <li><a href="#sec-fundamentos-legais-e-eticos">Fundamentos legais e éticos</a></li>
+              <li><a href="#sec-modelo-de-ameaca">Modelo de ameaça</a></li>
+              <li>
+                <a href="#sec-riscos-residuais-o-que-as-protecoes-nao-eliminam"
+                  >Riscos residuais (o que as proteções não eliminam)</a
+                >
+              </li>
+              <li>
+                <a href="#sec-decisoes-de-publicacao-que-cabem-ao-pesquisador"
+                  >Decisões de publicação que cabem ao pesquisador</a
+                >
+              </li>
+              <li><a href="#sec-direitos-dos-participantes-e-contato">Direitos dos participantes e contato</a></li>
+              <li><a href="#sec-referencias">Referências</a></li>
+            </ol>
+          </nav>
+        </div>
+        <!-- 01 -->
+        <section class="painel-secao" id="sec-contexto" aria-labelledby="sec-contexto-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-contexto-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">01</span>
+            <span class="painel-secao-titulo">Contexto</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <ul>
+                <li>
+                  <strong>Pesquisa</strong>: <i lang="en">survey</i> com participantes voluntários (policiais militares
+                  da ativa), que respondem a 25 itens em escala de 1 a 5 e a quatro perguntas de perfil (faixa etária,
+                  gênero, escolaridade e tempo na instituição).
+                </li>
+                <li>
+                  <strong>Base normativa</strong>: Resolução CNS nº 510/2016 (pesquisas em Ciências Humanas e Sociais);
+                  Norma Operacional CNS nº 001/2013 (tramitação de protocolos e emendas); Lei nº 13.709/2018 (LGPD).
+                </li>
+                <li>
+                  <strong>Por que o cuidado é maior aqui</strong>: numa instituição militar, hierarquizada, a
+                  possibilidade de um superior descobrir a opinião de um subordinado sobre chefia, avaliação de
+                  desempenho ou condições de trabalho é um dano real. O desenho do painel parte desse risco.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <!-- 02 -->
+        <section class="painel-secao" id="sec-que-dados-circulam" aria-labelledby="sec-que-dados-circulam-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-que-dados-circulam-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">02</span>
+            <span class="painel-secao-titulo">Que dados circulam</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <div class="painel-rolagem painel-tabela-rolagem">
+                <section
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  aria-label="Onde os dados da pesquisa circulam, o que contêm e quem os acessa"
+                >
+                  <table class="painel-tabela">
+                    <caption>
+                      Onde os dados da pesquisa circulam, o que contêm e quem os acessa
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Onde</th>
+                        <th scope="col">Conteúdo</th>
+                        <th scope="col">Quem acessa</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Planilha de respostas do Google Forms</th>
+                        <td>
+                          Carimbo de data e hora, consentimento, 25 respostas, perfil e, se o formulário coletar, e-mail
+                        </td>
+                        <td>Só a equipe de pesquisa (planilha privada)</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Planilha pública (gerada pelo <i lang="en">script</i>)</th>
+                        <td>
+                          Consentimento, 25 respostas e perfil generalizado,
+                          <strong>sem e-mail, sem data, sem texto livre, em ordem embaralhada e com k-anonimato</strong
+                          >; contagem diária e médias por bloco em abas separadas
+                        </td>
+                        <td>Qualquer pessoa com o identificador</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Painel (navegador de quem acessa)</th>
+                        <td>Os dados da planilha pública, só em memória, durante a visita</td>
+                        <td>Quem abre o painel</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+              <p>
+                O painel
+                <strong
+                  >não usa <i lang="en">cookies</i>, não armazena nada no navegador, não tem ferramentas de rastreamento
+                  ou estatística de acesso</strong
+                >
+                e só se comunica com o <i lang="en">endpoint</i> de planilhas do Google (ou, no modo intranet, com o
+                próprio servidor). A política de segurança de conteúdo (<code>Content-Security-Policy</code>) da página
+                bloqueia qualquer outro destino.
+              </p>
+              <p>
+                As escolhas da barra de acessibilidade (alto contraste e sem animações) ficam só no endereço da página
+                (<code>?contraste=alto</code>, <code>?movimento=reduzido</code>), que o próprio navegador mostra e que
+                vai junto nos <i lang="en">links</i> entre as páginas do painel; nada é gravado no computador, e o
+                endereço não identifica ninguém. Pelo mesmo motivo, o tradutor de Libras (VLibras) não é embutido: o
+                <i lang="en">widget</i> carregaria código de terceiros com coleta de métricas de uso a cada visita (<a
+                  href="docs/adr/0011-vlibras.md"
+                  data-doc="docs/adr/0011-vlibras.md"
+                  >ADR-0011</a
+                >).
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- 03 -->
+        <section
+          class="painel-secao"
+          id="sec-fundamentos-legais-e-eticos"
+          aria-labelledby="sec-fundamentos-legais-e-eticos-titulo"
+        >
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-fundamentos-legais-e-eticos-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">03</span>
+            <span class="painel-secao-titulo">Fundamentos legais e éticos</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <h3 class="painel-titulo-cartao">3.1 Resolução CNS nº 510/2016</h3>
+              <ul>
+                <li>
+                  Art. 2º, IV (confidencialidade) e XIX (privacidade): o participante tem direito ao resguardo das
+                  informações dadas em confiança e ao controle sobre suas informações pessoais, inclusive contra “a
+                  reprovação social a partir das características ou dos resultados da pesquisa”.
+                </li>
+                <li>
+                  Art. 3º, VII: princípio da “garantia da confidencialidade das informações, da privacidade dos
+                  participantes e da proteção de sua identidade”.
+                </li>
+                <li>
+                  Art. 9º, III a V: direitos de ter a privacidade respeitada, de ter garantida a confidencialidade das
+                  informações pessoais e de “decidir se sua identidade será divulgada e quais são, dentre as informações
+                  que forneceu, as que podem ser tratadas de forma pública”.
+                </li>
+                <li>
+                  Art. 17, IV e VI: o registro do consentimento deve garantir sigilo e privacidade em todas as fases e
+                  acesso aos resultados.
+                </li>
+              </ul>
+              <p>
+                <strong>Consequência para o painel</strong>: a publicação das respostas anonimizadas numa planilha
+                aberta só é compatível com a Resolução se o TCLE informar essa forma de divulgação. Se o termo prever
+                apenas “resultados consolidados”, publique o painel em ambiente restrito (modo intranet, em
+                <a href="docs/configurar-planilha.md" data-doc="docs/configurar-planilha.md"
+                  ><code>configurar-planilha.md</code></a
+                >).
+              </p>
+              <h3 class="painel-titulo-cartao">3.2 Norma Operacional CNS nº 001/2013</h3>
+              <ul>
+                <li>
+                  Item 2.1, H: “Emenda é toda proposta de modificação ao projeto original, apresentada com a
+                  justificativa que a motivou”, a ser apresentada ao CEP de forma clara, identificando a parte
+                  modificada.
+                </li>
+                <li>Item 3.4.2, c, ii: protocolos com centros coparticipantes devem elencá-los.</li>
+              </ul>
+              <p>
+                <strong>Consequência</strong>: o CAAE e o parecer que constam em
+                <code>assets/js/config.js</code> referem-se ao protocolo aprovado no CEP/CHS-UnB. A coleta na PMDF exige
+                <strong>emenda aprovada</strong> que inclua a corporação como instituição coparticipante, com o termo de
+                anuência institucional da PMDF (e as autorizações internas que a corporação exigir). Após a aprovação, o
+                número do parecer da emenda deve substituir o atual em <code>pesquisa.parecer</code>.
+              </p>
+              <h3 class="painel-titulo-cartao">3.3 Lei Geral de Proteção de Dados (Lei nº 13.709/2018)</h3>
+              <ul>
+                <li>
+                  Art. 5º, III e XI: dado anonimizado é o relativo a titular que não possa ser identificado,
+                  “considerando a utilização de meios técnicos razoáveis e disponíveis na ocasião de seu tratamento”;
+                  anonimização é a utilização desses meios para que o dado perca a possibilidade de associação a um
+                  indivíduo.
+                </li>
+                <li>Art. 5º, XVIII: a Universidade de Brasília enquadra-se como órgão de pesquisa.</li>
+                <li>
+                  Art. 6º, III (necessidade): tratamento limitado ao mínimo necessário — base da seleção de colunas.
+                </li>
+                <li>
+                  Art. 7º, IV: hipótese de tratamento “para a realização de estudos por órgão de pesquisa, garantida,
+                  sempre que possível, a anonimização dos dados pessoais”.
+                </li>
+                <li>
+                  Art. 12: dados anonimizados não são dados pessoais, salvo quando a anonimização puder ser revertida
+                  “com esforços razoáveis”, considerados custo, tempo e tecnologia disponível (§ 1º).
+                </li>
+                <li>Art. 46: dever de adotar medidas de segurança técnicas e administrativas.</li>
+              </ul>
+              <p>
+                As respostas da pesquisa (percepções sobre práticas de gestão e identificação com a organização) não se
+                enquadram como dados pessoais sensíveis (art. 5º, II). A Autoridade Nacional de Proteção de Dados
+                publicou, em 2023, um guia orientativo sobre o tratamento de dados pessoais para fins acadêmicos e para
+                estudos por órgão de pesquisa, útil como referência complementar.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- 04 -->
+        <section class="painel-secao" id="sec-modelo-de-ameaca" aria-labelledby="sec-modelo-de-ameaca-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-modelo-de-ameaca-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">04</span>
+            <span class="painel-secao-titulo">Modelo de ameaça</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <p>
+                A pergunta que orienta o desenho:
+                <strong
+                  >alguém que conhece um colega (sua idade, gênero, escolaridade, tempo de serviço e quando ele
+                  respondeu) consegue descobrir as respostas dele?</strong
+                >
+              </p>
+              <div class="painel-rolagem painel-tabela-rolagem">
+                <section
+                  class="painel-rolagem-area"
+                  data-rolagem-area
+                  tabindex="0"
+                  aria-label="Vias de ataque à identificação dos participantes e proteção correspondente"
+                >
+                  <table class="painel-tabela">
+                    <caption>
+                      Vias de ataque à identificação dos participantes e proteção correspondente
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Via de ataque</th>
+                        <th scope="col">Proteção</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Baixar a planilha pública e procurar a combinação de perfil do colega</th>
+                        <td>
+                          k-anonimato (k = 5): toda combinação publicada tem ao menos 5 pessoas; valores raros ficam em
+                          branco
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Usar a data ou a ordem da linha</th>
+                        <td>Aba “respostas” sem data e em ordem embaralhada; contagem diária só em agregado</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Comparar duas versões da planilha publicada</th>
+                        <td>Liberação em lotes de 5, nada antes de 20 respostas e supressão monotônica</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Ler texto livre (“Outro: …”)</th>
+                        <td>Texto livre nunca é publicado</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Filtrar o painel até isolar uma pessoa</th>
+                        <td>Recortes com menos de 5 respostas não são exibidos</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Ler pontos individuais em gráficos</th>
+                        <td>
+                          Dispersão, extremos do <i lang="en">box plot</i>, Venn e evolução só com 10 ou mais respostas
+                          no recorte
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Diferença entre pontos da evolução das médias</th>
+                        <td>Médias calculadas só a cada bloco de 5 respostas</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">E-mail na planilha</th>
+                        <td>A coluna AF nunca é lida; a planilha do formulário nunca é compartilhada</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 05 -->
+        <section
+          class="painel-secao"
+          id="sec-riscos-residuais-o-que-as-protecoes-nao-eliminam"
+          aria-labelledby="sec-riscos-residuais-o-que-as-protecoes-nao-eliminam-titulo"
+        >
+          <h2
+            class="painel-secao-faixa"
+            data-contrast="enabled"
+            id="sec-riscos-residuais-o-que-as-protecoes-nao-eliminam-titulo"
+          >
+            <span class="painel-secao-numeral" aria-hidden="true">05</span>
+            <span class="painel-secao-titulo">Riscos residuais (o que as proteções não eliminam)</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <ol>
+                <li>
+                  <strong>Atributos dos grupos.</strong> Se todas as pessoas de uma combinação de perfil derem a mesma
+                  resposta, saber que alguém pertence ao grupo revela a resposta (homogeneidade). Com escala de 5 pontos
+                  e 25 itens, o risco é pequeno, mas existe.
+                </li>
+                <li>
+                  <strong>Subtração entre recortes.</strong> Comparar o total com recortes complementares pode revelar a
+                  média das pessoas que ficaram com determinado campo em branco. Esse grupo é sempre uma união de
+                  combinações de perfil com ao menos 5 pessoas e de registros sem nenhuma característica de perfil
+                  publicada; por isso o resultado não se associa a uma pessoa identificável.
+                </li>
+                <li>
+                  <strong>Conhecimento externo forte.</strong> Quem souber de antemão várias respostas de um colega pode
+                  reconhecer a linha dele pelo padrão de respostas. Nenhuma técnica de anonimização de microdados
+                  elimina esse cenário; ele é mitigado pela ausência de data e ordem.
+                </li>
+                <li>
+                  <strong>Amostras pequenas.</strong> No início da coleta, a proteção apaga muitos campos de perfil e os
+                  filtros ficam pouco úteis. É o comportamento esperado.
+                </li>
+                <li>
+                  <strong>Configuração indevida.</strong> Todas as proteções dependem de o painel ler a planilha gerada
+                  pelo <i lang="en">script</i>. Apontar o painel para a planilha do formulário, ou compartilhá-la, anula
+                  as garantias.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+        <!-- 06 -->
+        <section
+          class="painel-secao"
+          id="sec-decisoes-de-publicacao-que-cabem-ao-pesquisador"
+          aria-labelledby="sec-decisoes-de-publicacao-que-cabem-ao-pesquisador-titulo"
+        >
+          <h2
+            class="painel-secao-faixa"
+            data-contrast="enabled"
+            id="sec-decisoes-de-publicacao-que-cabem-ao-pesquisador-titulo"
+          >
+            <span class="painel-secao-numeral" aria-hidden="true">06</span>
+            <span class="painel-secao-titulo">Decisões de publicação que cabem ao pesquisador</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <ul class="painel-documento-verificacao">
+                <li>O TCLE autoriza a divulgação pública das respostas anonimizadas? Se não, modo intranet.</li>
+                <li>
+                  A emenda ao protocolo (PMDF como coparticipante) foi aprovada? O parecer em <code>config.js</code> foi
+                  atualizado?
+                </li>
+                <li>A PMDF concedeu anuência à pesquisa e ao uso de sua marca no painel?</li>
+                <li>A planilha pública é a gerada pelo <i lang="en">script</i> e só ela está compartilhada?</li>
+                <li>
+                  O valor de k (padrão 5) foi mantido igual no <i lang="en">script</i> (<code>CONFIG.K</code>) e no
+                  painel (<code>privacidade.minimoGrupo</code>)?
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <!-- 07 -->
+        <section
+          class="painel-secao"
+          id="sec-direitos-dos-participantes-e-contato"
+          aria-labelledby="sec-direitos-dos-participantes-e-contato-titulo"
+        >
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-direitos-dos-participantes-e-contato-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">07</span>
+            <span class="painel-secao-titulo">Direitos dos participantes e contato</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <p>
+                Pedidos de participantes (acesso, retirada do consentimento, dúvidas) devem ser dirigidos ao pesquisador
+                responsável, cujo contato está no rodapé do painel, e ao Comitê de Ética indicado no TCLE. A retirada do
+                consentimento é atendida excluindo-se a resposta na planilha privada; a planilha pública é refeita na
+                execução seguinte do <i lang="en">script</i>.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- 08 -->
+        <section class="painel-secao" id="sec-referencias" aria-labelledby="sec-referencias-titulo">
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-referencias-titulo">
+            <span class="painel-secao-numeral" aria-hidden="true">08</span>
+            <span class="painel-secao-titulo">Referências</span>
+          </h2>
+          <div class="painel-secao-corpo">
+            <div class="painel-cartao painel-texto-corrido painel-documento">
+              <p>
+                AUTORIDADE NACIONAL DE PROTEÇÃO DE DADOS (Brasil).
+                <strong
+                  >Tratamento de dados pessoais para fins acadêmicos e para a realização de estudos por órgão de
+                  pesquisa</strong
+                >: guia orientativo. Brasília: ANPD, 2023.
+              </p>
+              <p>
+                BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD).
+                <strong>Diário Oficial da União</strong>, Brasília, 15 ago. 2018.
+              </p>
+              <p>
+                CONSELHO NACIONAL DE SAÚDE (Brasil). Resolução nº 510, de 7 de abril de 2016. Dispõe sobre as normas
+                aplicáveis a pesquisas em Ciências Humanas e Sociais. <strong>Diário Oficial da União</strong>,
+                Brasília, 24 maio 2016.
+              </p>
+              <p>
+                CONSELHO NACIONAL DE SAÚDE (Brasil). <strong>Norma Operacional nº 001/2013</strong>. Dispõe sobre a
+                organização e funcionamento do Sistema CEP/CONEP e sobre os procedimentos para submissão, avaliação e
+                acompanhamento da pesquisa envolvendo seres humanos no Brasil. Brasília: CNS, 2013.
+              </p>
+              <p>
+                HUNDEPOOL, Anco et al. <strong><span lang="en">Statistical disclosure control</span></strong
+                >. Chichester: Wiley, 2012.
+              </p>
+              <p>
+                SAMARATI, Pierangela; SWEENEY, Latanya.
+                <strong><span lang="en">Protecting privacy when disclosing information</span></strong
+                >: <span lang="en">k-anonymity and its enforcement through generalization and suppression</span>. Menlo
+                Park: SRI International, 1998. (<span lang="en">Technical Report</span> SRI-CSL-98-04).
+              </p>
+              <p>
+                SWEENEY, Latanya. <span lang="en">k-anonymity: a model for protecting privacy</span>.
+                <strong>International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems</strong>, v. 10, n.
+                5, p. 557-570, 2002.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <a
+        class="painel-botao primario icone painel-voltar-topo painel-dica"
+        href="#conteudo"
+        aria-label="Voltar ao início do conteúdo"
+        data-dica="Voltar ao início"
+        ><svg class="painel-icone" aria-hidden="true"><use href="#i-topo" /></svg
+      ></a>
+    </main>
+    <!-- gov.br DS v4 · Footer: minimapa e suporte institucional -->
+    <footer class="painel-rodape" id="rodape" tabindex="-1" data-contrast="enabled">
+      <div class="painel-rodape-minimapa">
+        <div class="painel-container painel-rodape-grade">
+          <section aria-labelledby="rodape-organizacao">
+            <h2 class="painel-rodape-titulo" id="rodape-organizacao">Organização pesquisada</h2>
+            <p>
+              <strong
+                ><span data-texto="instituicao.nome">Polícia Militar do Distrito Federal</span> (<span
+                  data-texto="instituicao.sigla"
+                  >PMDF</span
+                >)</strong
+              >
+            </p>
+            <p>CNPJ: <span data-texto="instituicao.cnpj">08.942.610/0001-16</span></p>
+            <p id="rodape-endereco"></p>
+            <p data-texto="instituicao.subordinacao"></p>
+          </section>
+          <section aria-labelledby="rodape-apoio">
+            <h2 class="painel-rodape-titulo" id="rodape-apoio">Instituições de apoio</h2>
+            <p><strong>Universidade de Brasília (UnB)</strong></p>
+            <p>Faculdade de Administração, Contabilidade, Economia e Gestão de Políticas Públicas (FACE)</p>
+            <p>Departamento de Administração (ADM)</p>
+            <p>Programa de Pós-Graduação em Administração Pública (PGAP)</p>
+            <p>Mestrado Profissional em Administração Pública (MPA)</p>
+          </section>
+          <section aria-labelledby="rodape-equipe">
+            <h2 class="painel-rodape-titulo" id="rodape-equipe">Equipe e contato</h2>
+            <p><strong>Autor:</strong> <span data-texto="pesquisa.autor">Antonio Ordones Neto</span></p>
+            <p>
+              <strong>Orientador:</strong>
+              <span data-texto="pesquisa.orientador">Professor Doutor Thiago Gomes Nascimento</span>
+            </p>
+            <p>
+              <a id="rodape-email" data-contato="email" href="mailto:neto.antonio@aluno.unb.br"
+                >neto.antonio@aluno.unb.br</a
+              >
+            </p>
+            <p><a id="rodape-telefone" href="tel:+5562981062212">+55&nbsp;(62)&nbsp;9&nbsp;8106&#8209;2212</a></p>
+            <p class="painel-rodape-escalas">
+              <strong>Escalas utilizadas:</strong><br /><i lang="en"
+                >public Human Resource Management Practices Scale</i
+              >
+              (Demo e colaboradores, 2024)<br />Escala de Identidade Organizacional (Nascimento, 2014)
+            </p>
+          </section>
+        </div>
+      </div>
+      <div class="painel-rodape-suporte">
+        <div class="painel-container">
+          <nav class="painel-rodape-prateleira" aria-label="Informações institucionais">
+            <ul>
+              <li><a href="metodologia.html">Metodologia</a></li>
+              <li><a href="privacidade-e-etica.html">Privacidade e ética</a></li>
+              <li><a href="acessibilidade.html" id="acessibilidade">Acessibilidade</a></li>
+              <li><a href="uso-de-ia.html">Integridade e uso de IA</a></li>
+              <li><a href="licenca.html">Licença</a></li>
+              <li hidden>
+                <a id="link-repositorio" href="#"
+                  >Código-fonte <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
+                  ><span class="painel-visualmente-oculto">(abre em outro site)</span></a
+                >
+              </li>
+            </ul>
+          </nav>
+          <div class="painel-rodape-identificacao">
+            <div class="painel-licenca">
+              <p class="painel-licenca-selos" aria-hidden="true">
+                <span>CC</span><span>BY</span><span>NC</span><span>SA</span>
+              </p>
+              <p class="painel-licenca-texto">
+                <strong
+                  ><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" rel="license"
+                    >Licença <i lang="en">Creative Commons</i> BY-NC-SA 4.0
+                    <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
+                    ><span class="painel-visualmente-oculto">(abre em outro site)</span></a
+                  ></strong
+                ><br />Você pode usar e adaptar este painel, desde que: cite o autor (BY) · não use para fins comerciais
+                (NC) · compartilhe com a mesma licença (SA)
+              </p>
+            </div>
+            <div class="painel-rodape-creditos">
+              <p>
+                Certificado de Apresentação para Apreciação Ética (CAAE) nº
+                <span data-texto="pesquisa.caae">96439626.2.0000.5540</span>
+              </p>
+              <p>
+                <span data-texto="pesquisa.comite"
+                  >Comitê de Ética em Pesquisa em Ciências Humanas e Sociais da Universidade de Brasília</span
+                >
+                · Parecer nº <span data-texto="pesquisa.parecer">8.456.340</span>
+              </p>
+              <p>
+                Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.6.0</span>
+              </p>
+              <p class="painel-rodape-aviso">
+                A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de
+                Identidade Visual (Portaria PMDF nº 1.299/2022) e não está coberta pela licença acima. Painel
+                desenvolvido com apoio de inteligência artificial generativa, conforme a declaração de integridade do
+                repositório.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/formato.js"></script>
+    <script src="assets/js/componentes.js"></script>
+    <script src="assets/js/pagina.js"></script>
+  </body>
+</html>
