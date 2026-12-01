@@ -58,14 +58,14 @@
           d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
         />
       </symbol>
-      <symbol id="i-topo" viewBox="0 0 24 24">
-        <path d="m5 12 7-7 7 7" />
-        <path d="M12 19V5" />
-      </symbol>
       <symbol id="i-externo" viewBox="0 0 24 24">
         <path d="M15 3h6v6" />
         <path d="M10 14 21 3" />
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+      <symbol id="i-topo" viewBox="0 0 24 24">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
       </symbol>
     </svg>
     <!-- gov.br DS v4 · Skip Link com os atalhos de teclado do eMAG 3.1 (recomendação 1.5): 1
@@ -188,10 +188,9 @@
       <div class="painel-container painel-conteudo">
         <div class="painel-cartao painel-texto-corrido painel-documento painel-documento-introducao">
           <p>
-            Este documento explica que dados o painel usa, como o anonimato dos participantes é protegido, quais são os
-            riscos que permanecem e o que precisa ser resolvido junto ao Comitê de Ética e à PMDF antes da publicação
-            com dados reais. Não é parecer jurídico: é a fundamentação técnica das escolhas do produto, para apoiar a
-            decisão do pesquisador responsável e das instituições.
+            Este documento apresenta os dados utilizados, as salvaguardas de anonimato, os riscos residuais, os
+            fundamentos normativos e a referência aos registros oficiais da pesquisa. É documentação técnica do produto,
+            não parecer jurídico nem substituto dos atos constantes da Plataforma Brasil.
           </p>
           <nav class="painel-documento-sumario" aria-labelledby="sumario-titulo">
             <h2 class="painel-sobretitulo" id="sumario-titulo">Nesta página</h2>
@@ -205,11 +204,7 @@
                   >Riscos residuais (o que as proteções não eliminam)</a
                 >
               </li>
-              <li>
-                <a href="#sec-decisoes-de-publicacao-que-cabem-ao-pesquisador"
-                  >Decisões de publicação que cabem ao pesquisador</a
-                >
-              </li>
+              <li><a href="#sec-rastreabilidade-etica-e-institucional">Rastreabilidade ética e institucional</a></li>
               <li><a href="#sec-direitos-dos-participantes-e-contato">Direitos dos participantes e contato</a></li>
               <li><a href="#sec-referencias">Referências</a></li>
             </ol>
@@ -406,11 +401,15 @@
                 <li>Item 3.4.2, c, ii: protocolos com centros coparticipantes devem elencá-los.</li>
               </ul>
               <p>
-                <strong>Consequência</strong>: o CAAE e o parecer que constam em
-                <code>assets/js/config.js</code> referem-se ao protocolo aprovado no CEP/CHS-UnB. A coleta na PMDF exige
-                <strong>emenda aprovada</strong> que inclua a corporação como instituição coparticipante, com o termo de
-                anuência institucional da PMDF (e as autorizações internas que a corporação exigir). Após a aprovação, o
-                número do parecer da emenda deve substituir o atual em <code>pesquisa.parecer</code>.
+                <strong>Registro do protocolo</strong>: o CAAE e o número do parecer já informados em
+                <code>assets/js/config.js</code> identificam documentos da pesquisa no CEP/CHS-UnB. A tramitação de
+                emendas, as versões de termos, as instituições coparticipantes e os pareceres posteriores são
+                controlados na
+                <a href="https://plataformabrasil.saude.gov.br/"
+                  >Plataforma Brasil <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
+                  ><span class="painel-visualmente-oculto">(abre em outro site)</span></a
+                >, de acordo com os perfis de acesso. O número exibido no painel não é apresentado como número de
+                parecer de emenda posterior.
               </p>
               <h3 class="painel-titulo-cartao">3.3 Lei Geral de Proteção de Dados (Lei nº 13.709/2018)</h3>
               <ul>
@@ -576,36 +575,43 @@
         <!-- 06 -->
         <section
           class="painel-secao"
-          id="sec-decisoes-de-publicacao-que-cabem-ao-pesquisador"
-          aria-labelledby="sec-decisoes-de-publicacao-que-cabem-ao-pesquisador-titulo"
+          id="sec-rastreabilidade-etica-e-institucional"
+          aria-labelledby="sec-rastreabilidade-etica-e-institucional-titulo"
         >
-          <h2
-            class="painel-secao-faixa"
-            data-contrast="enabled"
-            id="sec-decisoes-de-publicacao-que-cabem-ao-pesquisador-titulo"
-          >
+          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-rastreabilidade-etica-e-institucional-titulo">
             <span class="painel-secao-numeral" aria-hidden="true">06</span>
-            <span class="painel-secao-titulo">Decisões de publicação que cabem ao pesquisador</span>
+            <span class="painel-secao-titulo">Rastreabilidade ética e institucional</span>
           </h2>
           <div class="painel-secao-corpo">
             <div class="painel-cartao painel-texto-corrido painel-documento">
-              <ul class="painel-documento-verificacao">
-                <li>O TCLE autoriza a divulgação pública das respostas anonimizadas? Se não, modo intranet.</li>
+              <ul>
                 <li>
-                  A emenda ao protocolo (PMDF como coparticipante) foi aprovada? O parecer em <code>config.js</code> foi
-                  atualizado?
-                </li>
-                <li>A PMDF concedeu anuência à pesquisa e ao uso de sua marca no painel?</li>
-                <li>A planilha pública é a gerada pelo <i lang="en">script</i> e só ela está compartilhada?</li>
-                <li>
-                  A planilha do formulário está com acesso restrito e <strong>sem publicação na Web</strong> (Arquivo
-                  &gt; Compartilhar &gt; Publicar na Web)?
+                  <strong>Protocolo</strong>: CAAE 96439626.2.0000.5540, Comitê de Ética em Pesquisa em Ciências Humanas
+                  e Sociais da Universidade de Brasília.
                 </li>
                 <li>
-                  O valor de k (padrão 5) foi mantido igual no <i lang="en">script</i> (<code>CONFIG.K</code>) e no
-                  painel (<code>privacidade.minimoGrupo</code>)?
+                  <strong>Parecer informado no produto</strong>: nº 8.456.340. Os registros oficiais identificam o
+                  alcance e a natureza de cada decisão.
+                </li>
+                <li>
+                  <strong>Documentação e histórico</strong>: submissões, emendas, termos e pareceres são registrados na
+                  <a href="https://plataformabrasil.saude.gov.br/"
+                    >Plataforma Brasil
+                    <svg class="painel-icone pequeno" aria-hidden="true"><use href="#i-externo" /></svg
+                    ><span class="painel-visualmente-oculto">(abre em outro site)</span></a
+                  >, observados os direitos de acesso aplicáveis.
+                </li>
+                <li>
+                  <strong>Proteções técnicas</strong>: a planilha do formulário permanece privada, e o
+                  <i lang="en">script</i> só publica os campos minimizados e generalizados; os parâmetros de anonimato
+                  usados pelo painel e pelo publicador são iguais (k = 5).
                 </li>
               </ul>
+              <p>
+                A divulgação de resultados de participantes deve observar os instrumentos éticos e institucionais
+                pertinentes. O repositório descreve o produto e referencia os registros, mas não atribui aprovação ou
+                anuência que não possa ser identificada documentalmente.
+              </p>
             </div>
           </div>
         </section>
