@@ -365,12 +365,15 @@
   --br-header-color-background-status: var(--br-state-alert-color-default);
   --br-header-color-foreground-status: var(--br-state-alert-color-foreground);
 
-  // Atalhos: véu azul da PMDF atrás do atalho em foco
+  // Atalhos: véu azul da PMDF atrás dos atalhos em foco
   --br-skip-link-color-scrim: var(--pmdf-veu);
 
   // Dica dos gráficos: a borda tem a cor do fundo da dica (invisível); no alto contraste,
   // vira o contorno branco que separa a dica do fundo preto
   --pmdf-dica-borda: var(--br-tooltip-color-background-contrast-primary);
+
+  // Dica: largura máxima do gov.br v4 (Tooltip, 256 px), com quebra de linha
+  --pmdf-dica-largura-maxima: 16rem;
 }
 
 // ==== COMPLEMENTO DO MODO CONTRASTE ======================================================
