@@ -1,15 +1,18 @@
 @use "../../ferramentas" as *;
 
-/// Trilha de navegação (gov.br DS 3.7.0, Breadcrumb; PMDF DS, Breadcrumb), só nas páginas
-/// auxiliares: a página inicial não tem trilha. Itens no estilo meta, separador chevron-right
-/// de 16 px na cor terciária e último item sem link, em negrito, com aria-current="page". No
-/// celular, só o nível anterior, com a seta para a esquerda (PMDF: abaixo de 640 px).
-/// O gov.br DS v4 ainda não publica o componente nem os tokens; a trilha usa os semânticos.
+/// Trilha de navegação (gov.br DS v4, Breadcrumbs, com a 3.7.0 como subsidiária; valores do
+/// PMDF DS, Breadcrumb), só nas páginas auxiliares: a página inicial não tem trilha. Elementos
+/// da v4: botão Página Inicial (obrigatório; só com ícone, ênfase terciária, com dica), separador
+/// (condicional; chevron-right de 16 px na cor terciária da PMDF, decorativo) e página atual
+/// (obrigatória; último item, sem link, com aria-current="page", no peso 600 da PMDF). Com dois
+/// níveis não há página ancestral nem botão de condensação. Os itens ficam em linha (não flex):
+/// só a página atual quebra, e a continuação se alinha ao botão Página Inicial, como pede a v4,
+/// em qualquer largura (a v4 prevalece sobre o "‹ Pai" do celular da PMDF, que supõe páginas
+/// ancestrais). Espaço entre itens de 4 px (token br.breadcrumbs.gap, só na documentação).
 /// @group 04
 @mixin trilha-configs {
   @include trilha-default;
   @include trilha-item;
-  @include trilha-responsivo;
   @include trilha-impressao;
 }
 
@@ -17,13 +20,9 @@
 @mixin trilha-default {
   @include tipografia("meta");
 
-  padding-block: var(--br-spacing-layout-2);
+  padding-block: var(--br-spacing-layout-1);
 
   ol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--br-spacing-adjust-1);
     list-style: none;
   }
 }
@@ -31,61 +30,30 @@
 /// @group 04
 @mixin trilha-item {
   li {
-    display: none;
-    align-items: center;
-    gap: var(--br-spacing-adjust-1);
+    display: inline;
     color: var(--br-color-foreground-main-secondary);
-
-    // Celular: só o nível anterior, com a seta para a esquerda antes do nome
-    &:nth-last-child(2) {
-      display: inline-flex;
-
-      &::before {
-        content: "";
-        width: var(--pmdf-icone-p);
-        height: var(--pmdf-icone-p);
-        background-color: var(--pmdf-cor-terciaria);
-        mask: mascara-seta-lateral("esquerda") center / contain no-repeat;
-      }
-    }
   }
 
-  // Bloco em linha (não flex), para manter o espaço entre "Painel" e o termo em itálico; no
-  // celular, a faixa vertical amplia o alvo de toque
-  a {
+  li + li::before {
+    content: "";
     display: inline-block;
-    padding-block: var(--br-spacing-layout-1);
+    width: var(--pmdf-icone-p);
+    height: var(--pmdf-icone-p);
+    margin-inline: var(--br-spacing-adjust-1);
+    vertical-align: middle;
+    background-color: var(--pmdf-cor-terciaria);
+    mask: mascara-seta-lateral("direita") center / contain no-repeat;
+  }
+
+  // Botão Página Inicial: em linha com o texto e posicionado, para a dica sair dele
+  &-inicio > a {
+    position: relative;
+    vertical-align: middle;
   }
 
   [aria-current="page"] {
     font-weight: var(--br-typography-font-weight-semi-bold);
     color: var(--br-color-foreground-main-primary);
-  }
-}
-
-/// A partir de telas pequenas, a trilha inteira, com o separador entre os níveis.
-/// @group 04
-@mixin trilha-responsivo {
-  @include a-partir-de("sm") {
-    li {
-      display: inline-flex;
-
-      &:nth-last-child(2)::before {
-        content: none;
-      }
-
-      & + li::before {
-        content: "";
-        width: var(--pmdf-icone-p);
-        height: var(--pmdf-icone-p);
-        background-color: var(--pmdf-cor-terciaria);
-        mask: mascara-seta-lateral("direita") center / contain no-repeat;
-      }
-    }
-
-    a {
-      padding-block: 0;
-    }
   }
 }
 
