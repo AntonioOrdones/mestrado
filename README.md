@@ -221,17 +221,17 @@ O painel foi desenvolvido com apoio de inteligência artificial generativa. A de
 
 Este repositório documenta o **Produto Técnico-Tecnológico** desenvolvido no Mestrado Profissional em Administração Pública (PGAP/UnB). Para conferir autoria, orientação, execução, resultados de validação e cuidados éticos, consulte o [guia de entrega acadêmica](ENTREGA-ACADEMICA.md).
 
-**Demonstração com dados sintéticos:** https://antonioordones.github.io/mestrado/?demo=1. A demonstração não representa resultados reais da PMDF. A disponibilização de dados de participantes está condicionada às autorizações e às salvaguardas descritas na documentação.
+**Demonstração com dados sintéticos:** <https://antonioordones.github.io/mestrado/?demo=1>. A demonstração não representa resultados reais da PMDF. A disponibilização de dados de participantes está condicionada às autorizações e às salvaguardas descritas na documentação.
 
 ## Como citar
 
 ### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.7.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: https://github.com/AntonioOrdones/mestrado. Acesso em: dia mês ano.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.7.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: dia mês ano.
 
 ### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.7.0) [Software]. Universidade de Brasília. https://github.com/AntonioOrdones/mestrado
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.7.0) [Software]. Universidade de Brasília. <https://github.com/AntonioOrdones/mestrado>
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 
