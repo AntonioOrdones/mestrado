@@ -13,8 +13,8 @@
 | Programa | Programa de Pós-Graduação em Administração Pública (PGAP) — Mestrado Profissional em Administração Pública (MPA) |
 | Contexto de aplicação | Polícia Militar do Distrito Federal (PMDF) — organização pesquisada, não coautora do código |
 | Versão do pacote | 3.7.0, datada de 30 de novembro de 2026 |
-| Repositório | https://github.com/AntonioOrdones/mestrado |
-| Demonstração | https://antonioordones.github.io/mestrado/?demo=1 (dados exclusivamente sintéticos) |
+| Repositório | <https://github.com/AntonioOrdones/mestrado> |
+| Demonstração | <https://antonioordones.github.io/mestrado/?demo=1> (dados exclusivamente sintéticos) |
 | Licença | CC BY-NC-SA 4.0 para o conteúdo próprio; componentes de terceiros e marca institucional possuem condições específicas |
 
 ## Finalidade e delimitação
@@ -51,4 +51,4 @@ A referência bibliográfica está disponível no `README.md` e no arquivo `CITA
 
 ## Contato institucional para fins acadêmicos
 
-Antonio Ordones Neto — neto.antonio@aluno.unb.br.
+Antonio Ordones Neto — <neto.antonio@aluno.unb.br>.
