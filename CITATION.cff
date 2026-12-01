@@ -21,10 +21,10 @@ contact:
   - family-names: "Ordones Neto"
     given-names: "Antonio"
     email: "neto.antonio@aluno.unb.br"
-version: "3.7.0"
+version: "3.7.1"
 url: "https://github.com/AntonioOrdones/mestrado"
 repository-code: "https://github.com/AntonioOrdones/mestrado"
-date-released: "2026-11-30"
+date-released: "2026-12-01"
 license: CC-BY-NC-SA-4.0
 keywords:
   - people analytics

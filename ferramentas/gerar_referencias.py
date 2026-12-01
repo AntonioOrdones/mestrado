@@ -122,7 +122,7 @@ def main():
             ref["correlacoes"][a + "-" + b] = {"r": float(r), "p": float(p), "n": n,
                                                "icInferior": math.tanh(z - Z975 * se), "icSuperior": math.tanh(z + Z975 * se)}
 
-    ref["amostra"] = {"N11300_e05": amostra(11300, 0.05), "N11300_e10": amostra(11300, 0.10),
+    ref["amostra"] = {"N10476_e05": amostra(10476, 0.05), "N10476_e10": amostra(10476, 0.10),
                       "N146_e05": amostra(146, 0.05), "N146_e10": amostra(146, 0.10)}
     ref["pValores"] = [{"r": r, "n": n, "p": float(2 * stats.t.sf(abs(r) * math.sqrt((n - 2) / (1 - r * r)), n - 2))}
                        for r, n in [(0.576, 12), (0.3, 30), (-0.45, 20), (0.05, 200), (0.9, 5)]]

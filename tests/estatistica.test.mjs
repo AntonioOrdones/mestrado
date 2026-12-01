@@ -81,8 +81,8 @@ test('α de Cronbach com exclusão listwise', () => {
 });
 
 test('tamanho de amostra de Barbetta (2007) para população finita', () => {
-  assert.equal(Est.tamanhoAmostra(11300, 0.05), REF.amostra.N11300_e05);
-  assert.equal(Est.tamanhoAmostra(11300, 0.1), REF.amostra.N11300_e10);
+  assert.equal(Est.tamanhoAmostra(10476, 0.05), REF.amostra.N10476_e05);
+  assert.equal(Est.tamanhoAmostra(10476, 0.1), REF.amostra.N10476_e10);
   assert.equal(Est.tamanhoAmostra(146, 0.05), REF.amostra.N146_e05);
   assert.equal(Est.tamanhoAmostra(146, 0.1), REF.amostra.N146_e10);
   assert.equal(Est.tamanhoAmostra(146, 0.05), 107, 'valor do cálculo original da TCB');

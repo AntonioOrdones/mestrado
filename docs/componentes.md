@@ -82,7 +82,7 @@ Todos os componentes do painel (pasta em `assets/scss/`, classe `painel-<nome>`)
 | `painel-diagnostico` | Lista de diagnóstico da leitura da planilha | Texto monoespaçado, copiável |
 | `painel-linha-tempo` | Linha do tempo das etapas da pesquisa | Etapa atual com borda e marco em azul |
 | `painel-icone` | Iconografia da PMDF (Lucide, ADR-0002 do PMDF DS) | No lugar do Font Awesome do gov.br |
-| `painel-documento` | Páginas de documentação geradas do Markdown ([ADR-0013](adr/0013-paginas-de-documentacao.md)); tabelas do Table da 3.7.0, mensagens do Message e rolagem do *Content Overflow* | Texto na largura toda do cartão, que acompanha a tela; sumário “Nesta página”; fórmulas em MathML numa rolagem focável; lista de verificação; texto integral da licença com os marcadores do original |
+| `painel-documento` | Páginas de documentação geradas do Markdown ([ADR-0013](adr/0013-paginas-de-documentacao.md)); tabelas do Table da 3.7.0, mensagens do Message e rolagem do *Content Overflow* | Texto na largura toda do cartão, que acompanha a tela; sumário “Nesta página”; fórmulas em MathML numa rolagem focável; rastreabilidade ética; texto integral da licença com os marcadores do original |
 
 ## Desvios conscientes
 

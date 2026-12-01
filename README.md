@@ -5,10 +5,10 @@
 Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as notas de quatro práticas de gestão de pessoas e da identidade organizacional, com explicações para gestores não especialistas. É o Produto Técnico-Tecnológico da pesquisa de Mestrado Profissional em Administração Pública da Universidade de Brasília (PGAP/UnB).
 
 [![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
-![Versão 3.7.0](https://img.shields.io/badge/vers%C3%A3o-3.7.0-071d49.svg)
+![Versão 3.7.1](https://img.shields.io/badge/vers%C3%A3o-3.7.1-071d49.svg)
 ![WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-009966.svg)
 
-> **Antes de publicar com dados reais, leia a seção [Antes de publicar](#antes-de-publicar-lista-de-verificação).** Há pendências éticas e jurídicas que só o pesquisador responsável pode resolver.
+**Entrega institucional e acadêmica:** versão documentada do Produto Técnico-Tecnológico para a PMDF e para a banca do Mestrado Profissional em Administração Pública da UnB. Consulte o [dossiê de entrega](ENTREGA-ACADEMICA.md), a [metodologia](docs/metodologia.md) e a [declaração de integridade e uso de IA](docs/uso-de-ia.md).
 
 ---
 
@@ -29,7 +29,7 @@ Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as no
 - [Integridade e uso de IA](#integridade-e-uso-de-ia)
 - [Como citar](#como-citar)
 - [Licença](#licença)
-- [Antes de publicar: lista de verificação](#antes-de-publicar-lista-de-verificação)
+- [Registros éticos e rastreabilidade](#registros-éticos-e-rastreabilidade)
 - [Créditos e contato](#créditos-e-contato)
 
 ## O que o painel mostra
@@ -59,12 +59,12 @@ Filtros por faixa etária, gênero, escolaridade e tempo na instituição recalc
 
 ## Ver a demonstração
 
-O repositório traz **dados sintéticos** (gerados por computador, sem nenhuma resposta real) para que qualquer pessoa veja o painel funcionando:
+**Demonstração com dados sintéticos:** o repositório inclui uma base gerada por computador, sem respostas de participantes, para que a aplicação possa ser avaliada independentemente da fonte configurada:
 
 - abra `index.html?demo=1` no navegador (funciona até direto do disco, sem servidor); ou
 - depois de publicar no GitHub Pages, acesse `https://antonioordones.github.io/mestrado/?demo=1`.
 
-Sem `?demo=1` e sem planilha configurada, o painel mostra um aviso com o caminho da configuração.
+A versão principal usa a fonte pública identificada em `assets/js/config.js`; o parâmetro `?demo=1` seleciona exclusivamente a base sintética para apresentação e testes.
 
 ## Como funciona
 
@@ -127,7 +127,7 @@ Resumo (passo a passo completo em [`docs/configurar-planilha.md`](docs/configura
 
 1. Deixe a planilha de respostas do formulário **restrita** e **sem publicação na Web** (Arquivo > Compartilhar > Publicar na Web > Interromper publicação).
 2. Nela, em **Extensões > Apps Script**, cole o *script* [`ferramentas/apps-script/publicar-planilha-publica.gs`](ferramentas/apps-script/publicar-planilha-publica.gs) e execute `configurarPublicacao()` uma vez: ele cria e compartilha a planilha pública anonimizada, publica e passa a atualizá-la a cada envio do formulário (e a cada hora).
-3. Em [`assets/js/config.js`](assets/js/config.js), preencha `planilha.id` com o identificador mostrado no registro de execução e confira o efetivo de referência (`populacao.N`). O painel relê a planilha a cada 5 minutos.
+3. Em uma **nova instalação** do painel, registre em [`assets/js/config.js`](assets/js/config.js) o identificador criado pelo script. Neste repositório, a fonte pública e o efetivo histórico de referência já estão informados. O painel relê a fonte a cada 5 minutos.
 
 > **Nunca aponte o painel para a planilha do formulário, nem a publique na Web.** Ela tem o e-mail dos participantes, o carimbo de data e hora, a Unidade Policial Militar (texto livre) e o posto ou graduação. O painel pede ao Google só as colunas que usa, mas isso não protege uma planilha compartilhada ou publicada: qualquer pessoa com o endereço poderia baixá-la inteira.
 
@@ -171,7 +171,8 @@ Passo a passo em [`docs/publicar-no-github.md`](docs/publicar-no-github.md). O f
 ├── .github/                    integração contínua, GitHub Pages e modelos de contribuição
 ├── biome.json · .prettierrc.yml · .stylelintrc.json · .htmlvalidate.json · cspell.json
 │   .markdownlint.yml · postcss.config.cjs · .browserslistrc · commitlint e lint-staged
-├── CITATION.cff · CHANGELOG.md · CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md
+├── CITATION.cff · CHANGELOG.md · ENTREGA-ACADEMICA.md · CONTRIBUTING.md
+│   CODE_OF_CONDUCT.md · SECURITY.md
 └── AVISOS-DE-TERCEIROS.md · LICENSE
 ```
 
@@ -185,7 +186,7 @@ Detalhes, fórmulas e referências em [`docs/metodologia.md`](docs/metodologia.m
 - **Confiabilidade**: α de Cronbach (1951), exibido com 10 ou mais respostas completas; mínimo de referência 0,70 (Nunnally, 1978).
 - **Relações**: correlação de Pearson com exclusão par a par, teste t bicaudal e intervalo de 95 % pela transformação z de Fisher.
 - **Distribuição**: quantis do tipo 7 (Hyndman; Fan, 1996) e hastes de Tukey (1977).
-- **Amostra**: fórmula para população finita de Barbetta (2007): com N = 11.300, 387 respostas para margem de 5 % e 100 para 10 %, com 95 % de confiança.
+- **Amostra**: fórmula para população finita de Barbetta (2007): com N = 10.476 (referência de 02/02/2026), 386 respostas para margem de 5 % e 100 para 10 %, com 95 % de confiança.
 - **Prioridades**: matriz inspirada na análise importância-desempenho (Martilla; James, 1977), com a correlação com a identidade no lugar da importância.
 
 ## Privacidade, ética e LGPD
@@ -219,19 +220,19 @@ O painel foi desenvolvido com apoio de inteligência artificial generativa. A de
 
 ## Entrega acadêmica
 
-Este repositório documenta o **Produto Técnico-Tecnológico** desenvolvido no Mestrado Profissional em Administração Pública (PGAP/UnB). Para conferir autoria, orientação, execução, resultados de validação e cuidados éticos, consulte o [guia de entrega acadêmica](ENTREGA-ACADEMICA.md).
+Este repositório documenta o **Produto Técnico-Tecnológico** desenvolvido no Mestrado Profissional em Administração Pública (PGAP/UnB). O [dossiê de entrega à PMDF e à banca](ENTREGA-ACADEMICA.md) reúne identificação do produto, autoria, orientação, funcionamento, acesso, evidências de validação, fonte de referência populacional, citação, salvaguardas de dados e registros éticos.
 
-**Demonstração com dados sintéticos:** <https://antonioordones.github.io/mestrado/?demo=1>. A demonstração não representa resultados reais da PMDF. A disponibilização de dados de participantes está condicionada às autorizações e às salvaguardas descritas na documentação.
+**Demonstração com dados sintéticos:** https://antonioordones.github.io/mestrado/?demo=1. A demonstração não representa resultados reais da PMDF. A operação com dados reais utiliza as salvaguardas descritas em `docs/privacidade-e-etica.md` e se vincula aos instrumentos oficiais de pesquisa.
 
 ## Como citar
 
 ### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.7.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: dia mês ano.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.7.1. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: https://github.com/AntonioOrdones/mestrado. Acesso em: 1 dez. 2026.
 
 ### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.7.0) [Software]. Universidade de Brasília. <https://github.com/AntonioOrdones/mestrado>
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.7.1) [Software]. Universidade de Brasília. https://github.com/AntonioOrdones/mestrado
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 
@@ -242,18 +243,11 @@ O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (bo
 - **Resumo em português**, com o que a licença não cobre e como citar: [`docs/licenca.md`](docs/licenca.md) (no site, a página `licenca.html`, com o texto integral).
 - **Marca da PMDF**: não é coberta pela licença acima. Seu uso é regido pelo Regulamento de Identidade Visual da corporação; veja [`docs/marca-e-direitos.md`](docs/marca-e-direitos.md).
 
-## Antes de publicar: lista de verificação
+## Registros éticos e rastreabilidade
 
-Itens que dependem do pesquisador e das instituições (fundamentos em [`docs/privacidade-e-etica.md`](docs/privacidade-e-etica.md)):
+O produto identifica o protocolo de pesquisa pelo **CAAE 96439626.2.0000.5540** e pelo **parecer nº 8.456.340**, constantes da configuração. Emendas, decisões posteriores e termos integram o histórico oficial na [Plataforma Brasil](https://plataformabrasil.saude.gov.br/), consultável conforme o perfil de acesso. Os identificadores não devem ser interpretados como prova de decisões posteriores não documentadas neste repositório.
 
-- [ ] **Emenda ao protocolo no CEP** (Plataforma Brasil): o CAAE em `config.js` é o do protocolo aprovado no CEP/CHS-UnB. A coleta na PMDF exige emenda aprovada, com a PMDF como instituição coparticipante e o termo de anuência da corporação; depois, atualize `pesquisa.parecer`.
-- [ ] **TCLE**: confirme que o termo informa a publicação das respostas anonimizadas na planilha pública (Resolução CNS nº 510/2016, art. 9º, V). Se não informar, publique o painel só em ambiente restrito (veja “modo intranet” em `docs/configurar-planilha.md`).
-- [ ] **Planilha pública gerada pelo *script***, nunca a do formulário; confira se as listas de opções do *script* batem com o formulário.
-- [ ] **Efetivo de referência** (`populacao.N`): substitua pelo número oficial informado pela PMDF na data da coleta.
-- [ ] **Marca**: confirme com o Centro de Comunicação Social da PMDF o uso da marca no painel (RIV, Portaria PMDF nº 1.299/2022).
-- [x] **Repositório**: endereço público registrado em `config.js` e nas referências do README.
-- [ ] **Textos do instrumento**: confira se os itens em `assets/js/instrumento.js` são os mesmos do formulário aplicado.
-- [ ] **Verificação técnica**: rode `npm ci` e `npm run verificar` (ou confira o selo verde da integração contínua) depois de qualquer mudança.
+O processo de publicação minimizada de dados e seus mecanismos de anonimato estão descritos em [`docs/privacidade-e-etica.md`](docs/privacidade-e-etica.md). O cotejo dos **25 itens** com o cabeçalho do formulário está automatizado em [`tests/instrumento-formulario.test.mjs`](tests/instrumento-formulario.test.mjs). A execução dos testes, verificações e auditorias pode ser consultada na guia [Actions](https://github.com/AntonioOrdones/mestrado/actions).
 
 ## Créditos e contato
 

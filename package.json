@@ -1,6 +1,6 @@
 {
   "name": "painel-people-analytics-pmdf",
-  "version": "3.7.0",
+  "version": "3.7.1",
   "private": true,
   "description": "Painel People Analytics da PMDF: práticas de gestão de pessoas e identidade organizacional, calculadas ao vivo a partir de uma planilha anonimizada.",
   "license": "CC-BY-NC-SA-4.0",

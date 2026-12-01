@@ -24,7 +24,7 @@ const PARAMS = {
     significancia: 0.05,
   },
   privacidade: { minimoGrupo: 5, minimoIndividual: 10 },
-  populacao: { N: 11300 },
+  populacao: { N: 10476 },
   amostra: { margensErro: [0.05, 0.1], margemMeta: 0.1 },
 };
 const perto = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: esperado ${b}, obtido ${a}`);

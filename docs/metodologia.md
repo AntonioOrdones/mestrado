@@ -124,10 +124,9 @@ $$n_0 = \frac{1}{E_0^2}, \qquad n = \left\lceil \frac{N\,n_0}{N+n_0} \right\rcei
 
 | População (N) | E₀ = 5 % | E₀ = 10 % |
 | --- | --- | --- |
-| 11.300 (efetivo de referência da PMDF) | 387 | 100 |
-| 146 (cálculo original da TCB, para conferência) | 107 | 60 |
+| 10.476 (efetivo da PMDF em 02/02/2026) | 386 | 100 |
 
-O efetivo de referência (11.300 policiais militares da ativa) vem do número informado pelo Comando-Geral no início de 2026 e deve ser substituído pelo efetivo oficial na data da coleta (`populacao.N`). Margem de erro e nível de confiança são parâmetros independentes: relaxar a margem não muda a confiança, só a precisão aceita. Enquanto a coleta não alcança o mínimo planejado, o painel avisa que os resultados indicam tendências.
+A referência histórica de 10.476 policiais militares da ativa (1.230 oficiais e 9.246 praças) corresponde aos dados do [portal da PMDF divulgados em 02/02/2026](https://portal.pm.df.gov.br/perguntas-frequentes-da-pmdf/), reproduzidos à época em [notícia de 15/02/2026](https://bsbtimes.com.br/pmdf-trabalha-com-apenas-56-do-efetivo-determinado-em-lei/). A página institucional é atualizada periodicamente e pode exibir números posteriores. Este é o recorte temporal documentado em `populacao.N`. Margem de erro e nível de confiança são parâmetros distintos; enquanto a coleta não alcança o mínimo calculado, o painel sinaliza a precisão amostral correspondente.
 
 ## 10. Proteção do anonimato
 

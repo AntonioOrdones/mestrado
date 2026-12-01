@@ -41,7 +41,7 @@ Situações usadas nas tabelas:
 | Componente | Motivo |
 | --- | --- |
 | Avatar, Chat Bubble, Chat Input | O painel não identifica quem acessa nem tem conversa |
-| Checkbox, Checkbox Group, Radio Group, Input, Rating | Os filtros são campos de seleção; a página não coleta dados (a lista de verificação da página de privacidade é texto, sem caixas de seleção) |
+| Checkbox, Checkbox Group, Radio Group, Input, Rating | Os filtros são campos de seleção; a página não coleta dados (a seção de rastreabilidade ética é conteúdo documental, sem controles de formulário) |
 | Side Menu | Não há navegação global entre seções do site; o menu de seções é navegação por âncoras dentro da página |
 | Tag Count | Não há contadores em *tags* |
 

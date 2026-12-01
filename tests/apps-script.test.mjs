@@ -138,7 +138,7 @@ test('abas "coleta" e "evolucao" conferem com o cálculo do painel', () => {
       significancia: 0.05,
     },
     privacidade: { minimoGrupo: 5, minimoIndividual: 10 },
-    populacao: { N: 11300 },
+    populacao: { N: 10476 },
     amostra: { margensErro: [0.05, 0.1], margemMeta: 0.1 },
   });
   const final = resultado.evolucao[resultado.evolucao.length - 1];
