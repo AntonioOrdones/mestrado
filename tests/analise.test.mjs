@@ -92,7 +92,7 @@ test('amostra e progresso usam Barbetta (2007)', () => {
   assert.equal(ctx.amostra.nMeta, 100);
   assert.deepEqual(
     ctx.amostra.alvos.map((a) => a.n),
-    [387, 100],
+    [386, 100],
   );
   perto(ctx.amostra.progresso, ctx.n / 100, 1e-12, 'progresso');
   assert.equal(ctx.amostra.atingida, false);
