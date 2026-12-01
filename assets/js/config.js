@@ -8,8 +8,8 @@
  * Antes de publicar, leia docs/configurar-planilha.md.
  */
 window.PAINEL_CONFIG = {
-  versao: '3.5.0',
-  dataVersao: '2026-11-29',
+  versao: '3.6.0',
+  dataVersao: '2026-11-30',
 
   instituicao: {
     nome: 'Polícia Militar do Distrito Federal',
