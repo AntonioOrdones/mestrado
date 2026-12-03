@@ -62,7 +62,8 @@ window.PAINEL_CONFIG = {
     N: 11075,
     descricao: 'policiais militares da ativa',
     fonte: 'PMDF (2026), Perguntas frequentes da PMDF: Almanaque de 10/11/2026, 1.242 oficiais e 9.833 praças',
-    observacao: 'Portal atualizado em 10/11/2026, às 16h04; consultado em 03/12/2026. https://portal.pm.df.gov.br/perguntas-frequentes-da-pmdf/',
+    observacao:
+      'Portal atualizado em 10/11/2026, às 16h04; consultado em 03/12/2026. https://portal.pm.df.gov.br/perguntas-frequentes-da-pmdf/',
   },
 
   /*
