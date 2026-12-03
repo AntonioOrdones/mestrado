@@ -40,7 +40,7 @@ jobs:
           Aplicacao: https://antonioordones.github.io/mestrado/
           Demonstracao com dados sinteticos: https://antonioordones.github.io/mestrado/?demo=1
           Dossie de entrega: ENTREGA-ACADEMICA.md
-          Populacao historica de referencia (02/02/2026): 10.476 policiais, sendo 1.230 oficiais e 9.246 pracas.
+          Populacao de referencia: 11.075 policiais, sendo 1.242 oficiais e 9.833 pracas (Almanaque de 10/11/2026; acesso em 03/12/2026): https://portal.pm.df.gov.br/perguntas-frequentes-da-pmdf/.
 
           A demonstracao utiliza exclusivamente dados sinteticos; os resultados demonstrativos nao representam a PMDF. A documentacao de etica, privacidade e dos instrumentos oficiais da pesquisa integra o repositorio." \
             --latest

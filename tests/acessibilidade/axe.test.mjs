@@ -65,10 +65,30 @@ async function novaPagina() {
   return pagina;
 }
 
-async function avaliar(consulta, largura, abrirDetalhes, arquivo = 'index.html') {
+/**
+ * Serve config.js com ajustes (sem a planilha pública, ou com o CSV sintético do próprio
+ * servidor), sem tocar no arquivo do repositório.
+ * @param {object} pagina - Página do Puppeteer
+ * @param {(config: string) => string} ajustar - Troca aplicada ao texto de config.js
+ */
+async function ajustarConfig(pagina, ajustar) {
+  await pagina.setRequestInterception(true);
+  pagina.on('request', (pedido) => {
+    if (new URL(pedido.url()).pathname === '/assets/js/config.js') {
+      const config = ajustar(readFileSync(path.join(RAIZ, 'assets/js/config.js'), 'utf8'));
+      pedido.respond({ status: 200, contentType: TIPOS['.js'], body: config });
+    } else pedido.continue();
+  });
+}
+
+/** config.js sem a planilha pública: o painel mostra o aviso de configuração. */
+const semPlanilha = (config) => config.replace(/\bid: '[^']*'/, "id: ''");
+
+async function avaliar(consulta, largura, abrirDetalhes, arquivo = 'index.html', ajustar = null) {
   const pagina = await novaPagina();
   await pagina.setBypassCSP(true); // só para injetar o axe; a política da página fica valendo no uso real
   await pagina.setViewport({ width: largura, height: 900 });
+  if (ajustar) await ajustarConfig(pagina, ajustar);
   await pagina.goto(base + arquivo + consulta, { waitUntil: 'networkidle0' });
   await pagina.waitForFunction(() => !document.querySelector('.painel-status.carregando'));
   if (abrirDetalhes) {
@@ -90,7 +110,7 @@ test('demonstração no celular (390 px): nenhuma violação', async () => {
 });
 
 test('planilha não configurada: nenhuma violação', async () => {
-  assert.deepEqual(await avaliar('', 1440, false), []);
+  assert.deepEqual(await avaliar('', 1440, false, 'index.html', semPlanilha), []);
 });
 
 // Barra de acessibilidade (eMAG 3.1, seções 4.2 e 4.3): alto contraste e sem animações, que
@@ -169,15 +189,9 @@ test('leitura ao vivo (CSV do próprio servidor): nenhuma violação, e a atuali
   const pagina = await novaPagina();
   await pagina.setBypassCSP(true);
   await pagina.setViewport({ width: 1440, height: 900 });
-  await pagina.setRequestInterception(true);
-  pagina.on('request', (pedido) => {
-    if (new URL(pedido.url()).pathname === '/assets/js/config.js') {
-      const config = readFileSync(path.join(RAIZ, 'assets/js/config.js'), 'utf8')
-        .replace("urlPublicadaCsv: ''", "urlPublicadaCsv: 'dados/demonstracao.csv'")
-        .replace(/\bid: '[^']*'/, "id: ''");
-      pedido.respond({ status: 200, contentType: TIPOS['.js'], body: config });
-    } else pedido.continue();
-  });
+  await ajustarConfig(pagina, (config) =>
+    semPlanilha(config).replace("urlPublicadaCsv: ''", "urlPublicadaCsv: 'dados/demonstracao.csv'"),
+  );
   await pagina.goto(`${base}index.html`, { waitUntil: 'networkidle0' });
   await pagina.waitForFunction(() => document.querySelector('.painel-status.ao-vivo'));
   const botao = '[data-acao="pausar-atualizacao"]';

@@ -236,8 +236,10 @@
                   da PMDF fornecidos pelo autor, documentação do gov.br DS e normas) e
                   <strong>dados sintéticos</strong>. Na versão 3.7.0, para mostrar a estrutura do formulário, o autor
                   anexou à conversa uma cópia da planilha de respostas, que foi carregada na sessão da ferramenta; dela,
-                  foi usada só a linha de cabeçalho (os títulos das perguntas). Nenhuma resposta foi analisada, copiada
-                  para o repositório ou usada nos testes, que continuam com dados sintéticos.
+                  foi usada só a linha de cabeçalho (os títulos das perguntas). Em 01/12/2026, o autor anexou uma
+                  exportação da planilha pública (anonimizada, sem e-mail e já publicada), usada só para conferir as
+                  colunas e a contagem de linhas. Nenhuma resposta foi analisada, copiada para o repositório ou usada
+                  nos testes, que continuam com dados sintéticos.
                 </li>
                 <li>
                   <strong>Vedações de dados (inciso V)</strong>: até a versão 3.6.0, nenhum dado pessoal, sigiloso ou
@@ -290,6 +292,11 @@
                         <td>Anthropic</td>
                         <td>Programação, testes, revisão visual e de acessibilidade, redação da documentação</td>
                       </tr>
+                      <tr>
+                        <th scope="row">ChatGPT (GPT-6.2)</th>
+                        <td>OpenAI</td>
+                        <td>Integração das versões, revisão documental, testes e publicação no GitHub</td>
+                      </tr>
                     </tbody>
                   </table>
                 </section>
@@ -312,7 +319,8 @@
               <p>
                 Os dados de treinamento do modelo não são conhecidos em detalhe pelo autor. A Anthropic descreve, em
                 termos gerais, o uso de dados públicos da internet, dados licenciados e outros conjuntos em suas
-                publicações sobre os modelos. O modelo não foi treinado nem ajustado com dados desta pesquisa.
+                publicações sobre os modelos. Os detalhes dos conjuntos de treinamento do ChatGPT não são conhecidos
+                pelo autor. Nenhum modelo foi treinado ou ajustado pelo autor com dados desta pesquisa.
               </p>
             </div>
           </div>
@@ -428,6 +436,24 @@
                           respostas aberta; <i lang="en">widget</i> do VLibras; blocos recolhíveis fechados por padrão;
                           texto na largura da tela; atualização da seção de dados da página de privacidade; documentação
                           e testes
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Meta de respostas pela análise de poder (3.8.0)</th>
+                        <td>
+                          Conferência numérica, com a SciPy, do dimensionamento decidido pelo autor (191 respostas, com
+                          poder de 95,05 %); implementação no painel do quantil da F central, da F não central e da
+                          busca do tamanho mínimo, com testes contra valores de referência independentes; troca da meta
+                          pela fórmula de Barbetta (2007) pela análise de poder nos avisos, no gráfico da coleta e no
+                          Método; reescrita da seção de tamanho da amostra da metodologia, ADR e testes
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Integração acadêmica (3.7.1 e 3.8.0)</th>
+                        <td>
+                          Consolidação do dossiê de entrega e da rastreabilidade, preservação da fonte pública e dos
+                          metadados, integração da análise de poder com a versão publicada e verificação dos arquivos e
+                          testes
                         </td>
                       </tr>
                       <tr>
@@ -572,7 +598,7 @@
               </p>
               <p>
                 Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
-                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.7.1</span>
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.8.0</span>
               </p>
               <p class="painel-rodape-aviso">
                 A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de

@@ -544,12 +544,11 @@
     const valores = serie.map((p) => p.total);
     cheio(id);
     const total = valores[valores.length - 1] || 0;
-    const maximo = Math.max(total, ctx.amostra.nMeta || 0) * 1.12;
-    const referencias = ctx.amostra.alvos
-      .filter((a) => a.n && a.n <= maximo)
-      .map((a, i) =>
-        pluginReferencia(`alvo${i}`, 'y', a.n, `mínimo para ±${F.percentual(a.margem * 100)}: ${F.inteiro(a.n)}`),
-      );
+    const a = ctx.amostra;
+    const maximo = Math.max(total, a.nMeta || 0) * 1.12;
+    const referencias = a.nMeta
+      ? [pluginReferencia('meta', 'y', a.nMeta, `meta: ${F.inteiro(a.nMeta)} respostas`)]
+      : [];
     criar(id, {
       type: 'line',
       data: {
@@ -591,9 +590,10 @@
       },
       plugins: referencias,
     });
+    const minimo = a.nMinimo ? ` (mínimo calculado pela análise de poder: ${F.inteiro(a.nMinimo)})` : '';
     rotular(
       id,
-      `Respostas acumuladas: ${F.inteiro(total)} até agora; mínimo planejado: ${F.inteiro(ctx.amostra.nMeta)}.`,
+      `Respostas acumuladas: ${F.inteiro(total)} até agora; meta: ${F.inteiro(a.nMeta)} questionários válidos${minimo}.`,
     );
   }
   /**

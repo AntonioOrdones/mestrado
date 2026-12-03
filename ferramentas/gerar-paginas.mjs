@@ -36,7 +36,7 @@ export const PAGINAS = [
     rotulo: 'Privacidade e ética',
     descricao:
       'Privacidade, ética em pesquisa e proteção de dados no Painel People Analytics da PMDF: dados usados, proteção do anonimato, fundamentos legais, riscos e decisões de publicação.',
-    meta: 'Que dados o painel usa, como o anonimato é protegido, o que diz a norma e o que cabe ao pesquisador decidir antes da publicação',
+    meta: 'Que dados o painel usa, como o anonimato é protegido, fundamentos legais e rastreabilidade da pesquisa',
   },
   {
     arquivo: 'uso-de-ia.html',

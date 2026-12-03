@@ -5,7 +5,7 @@
 Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as notas de quatro práticas de gestão de pessoas e da identidade organizacional, com explicações para gestores não especialistas. É o Produto Técnico-Tecnológico da pesquisa de Mestrado Profissional em Administração Pública da Universidade de Brasília (PGAP/UnB).
 
 [![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
-![Versão 3.7.1](https://img.shields.io/badge/vers%C3%A3o-3.7.1-071d49.svg)
+![Versão 3.8.0](https://img.shields.io/badge/vers%C3%A3o-3.8.0-071d49.svg)
 ![WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-009966.svg)
 
 **Entrega institucional e acadêmica:** versão documentada do Produto Técnico-Tecnológico para a PMDF e para a banca do Mestrado Profissional em Administração Pública da UnB. Consulte o [dossiê de entrega](ENTREGA-ACADEMICA.md), a [metodologia](docs/metodologia.md) e a [declaração de integridade e uso de IA](docs/uso-de-ia.md).
@@ -27,6 +27,7 @@ Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as no
 - [Identidade visual e padrões](#identidade-visual-e-padrões)
 - [Reprodutibilidade e testes](#reprodutibilidade-e-testes)
 - [Integridade e uso de IA](#integridade-e-uso-de-ia)
+- [Entrega acadêmica](#entrega-acadêmica)
 - [Como citar](#como-citar)
 - [Licença](#licença)
 - [Registros éticos e rastreabilidade](#registros-éticos-e-rastreabilidade)
@@ -62,7 +63,7 @@ Filtros por faixa etária, gênero, escolaridade e tempo na instituição recalc
 **Demonstração com dados sintéticos:** o repositório inclui uma base gerada por computador, sem respostas de participantes, para que a aplicação possa ser avaliada independentemente da fonte configurada:
 
 - abra `index.html?demo=1` no navegador (funciona até direto do disco, sem servidor); ou
-- depois de publicar no GitHub Pages, acesse `https://antonioordones.github.io/mestrado/?demo=1`.
+- depois de publicar no GitHub Pages, acesse <https://antonioordones.github.io/mestrado/?demo=1>.
 
 A versão principal usa a fonte pública identificada em `assets/js/config.js`; o parâmetro `?demo=1` seleciona exclusivamente a base sintética para apresentação e testes.
 
@@ -186,7 +187,8 @@ Detalhes, fórmulas e referências em [`docs/metodologia.md`](docs/metodologia.m
 - **Confiabilidade**: α de Cronbach (1951), exibido com 10 ou mais respostas completas; mínimo de referência 0,70 (Nunnally, 1978).
 - **Relações**: correlação de Pearson com exclusão par a par, teste t bicaudal e intervalo de 95 % pela transformação z de Fisher.
 - **Distribuição**: quantis do tipo 7 (Hyndman; Fan, 1996) e hastes de Tukey (1977).
-- **Amostra**: fórmula para população finita de Barbetta (2007): com N = 10.476 (referência de 02/02/2026), 386 respostas para margem de 5 % e 100 para 10 %, com 95 % de confiança.
+- **População de referência**: 11.075 policiais militares (1.242 oficiais e 9.833 praças), segundo o [portal da PMDF](https://portal.pm.df.gov.br/perguntas-frequentes-da-pmdf/), com dados do Almanaque consultado em 10/11/2026 (PMDF, 2026; acesso em 03/12/2026). O efetivo caracteriza a população e não entra na análise de poder.
+- **Amostra**: análise de poder estatístico (Cohen, 1988, 1992) para o teste F global da regressão linear múltipla, com a distribuição F não central (Faul et al., 2007, 2009). Com 4 preditores (as práticas da *public* HRMPS), f² = 0,10, α = 0,05 e poder de 0,95, o mínimo é de 191 respostas (poder obtido de 95,05 %); a meta operacional é de 200 questionários válidos. A suficiência para a modelagem de equações estruturais depende ainda do modelo e dos instrumentos (Wolf et al., 2013). O painel recalcula o mínimo com os parâmetros de `amostra` em `config.js`.
 - **Prioridades**: matriz inspirada na análise importância-desempenho (Martilla; James, 1977), com a correlação com a identidade no lugar da importância.
 
 ## Privacidade, ética e LGPD
@@ -228,11 +230,11 @@ Este repositório documenta o **Produto Técnico-Tecnológico** desenvolvido no 
 
 ### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.7.1. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: 1 dez. 2026.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.8.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: 3 dez. 2026.
 
 ### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.7.1) [Software]. Universidade de Brasília. <https://github.com/AntonioOrdones/mestrado>
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.8.0) [Software]. Universidade de Brasília. <https://github.com/AntonioOrdones/mestrado>
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 

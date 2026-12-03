@@ -64,7 +64,7 @@ planilha: {
 }
 ```
 
-Confira também `populacao.N` (efetivo oficial na data da coleta) e `pesquisa` (CAAE e parecer).
+Confira também `populacao.N` (efetivo oficial na data da coleta), `pesquisa` (CAAE e parecer) e `amostra` (parâmetros da análise de poder e meta operacional; ver a [seção 9 da metodologia](metodologia.md#9-tamanho-da-amostra)).
 
 ### 6. Teste
 

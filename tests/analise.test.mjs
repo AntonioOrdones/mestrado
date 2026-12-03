@@ -24,8 +24,7 @@ const PARAMS = {
     significancia: 0.05,
   },
   privacidade: { minimoGrupo: 5, minimoIndividual: 10 },
-  populacao: { N: 10476 },
-  amostra: { margensErro: [0.05, 0.1], margemMeta: 0.1 },
+  amostra: { preditores: 4, tamanhoEfeito: 0.1, alfa: 0.05, poder: 0.95, metaOperacional: 200 },
 };
 const perto = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: esperado ${b}, obtido ${a}`);
 
@@ -88,14 +87,36 @@ test('médias por pergunta conferem', () => {
   });
 });
 
-test('amostra e progresso usam Barbetta (2007)', () => {
-  assert.equal(ctx.amostra.nMeta, 100);
-  assert.deepEqual(
-    ctx.amostra.alvos.map((a) => a.n),
-    [386, 100],
-  );
-  perto(ctx.amostra.progresso, ctx.n / 100, 1e-12, 'progresso');
-  assert.equal(ctx.amostra.atingida, false);
+test('meta de respostas pela análise de poder: mínimo calculado, meta operacional e progresso', () => {
+  const a = ctx.amostra;
+  const [pesquisa] = REF.tamanhoMinimo;
+  assert.equal(a.nMinimo, pesquisa.n, 'mínimo calculado (191)');
+  perto(a.poderNoMinimo, pesquisa.poder, 1e-9, 'poder no mínimo');
+  assert.equal(a.nMeta, 200, 'meta operacional acima do mínimo');
+  perto(a.progresso, ctx.n / 200, 1e-12, 'progresso');
+  assert.equal(a.minimoAtingido, false);
+  assert.equal(a.atingida, false);
+  assert.equal(ctx.n, REF.poderDemonstracao.n);
+  perto(a.poderAtual, REF.poderDemonstracao.poder, 1e-9, 'poder com as respostas atuais');
+  assert.equal(a.preditoresSaoAsPraticas, true);
+  assert.deepEqual(a.efeitoCohen, { relacao: 'abaixo', referencia: 'medio', valor: 0.15 });
+});
+
+test('meta: nunca abaixo do mínimo calculado; marcos de mínimo e meta; parâmetros inválidos', () => {
+  const pAmostra = PARAMS.amostra;
+  const baixa = Analise.planoAmostral(10, Object.assign({}, pAmostra, { metaOperacional: 150 }));
+  assert.equal(baixa.nMeta, baixa.nMinimo, 'meta operacional menor que o mínimo vira o mínimo');
+  const entre = Analise.planoAmostral(195, pAmostra);
+  assert.equal(entre.minimoAtingido, true);
+  assert.equal(entre.atingida, false);
+  const cheia = Analise.planoAmostral(250, pAmostra);
+  assert.equal(cheia.atingida, true);
+  assert.equal(cheia.progresso, 1);
+  const invalida = Analise.planoAmostral(10, Object.assign({}, pAmostra, { poder: 95 }));
+  assert.equal(invalida.nMinimo, null);
+  assert.equal(invalida.nMeta, 200, 'sem mínimo, vale a meta operacional');
+  assert.equal(invalida.minimoAtingido, false);
+  assert.equal(Analise.planoAmostral(0, pAmostra).poderAtual, null, 'sem graus de liberdade');
 });
 
 test('destaques e escolhas automáticas são coerentes com as correlações', () => {

@@ -119,3 +119,16 @@ waivable
 publicacao
 dimensao
 dimensoes
+bissecção
+faul
+erdfelder
+georg
+kotz
+balakrishnan
+narayanaswamy
+hillsdale
+erlbaum
+shaunna
+infty
+medio
+relacao
