@@ -12,7 +12,6 @@
 
   const CFG = window.PAINEL_CONFIG;
   const Inst = window.PainelInstrumento;
-  const Est = window.PainelEstatistica;
   const Dados = window.PainelDados;
   const Analise = window.PainelAnalise;
   const UI = window.PainelInterface;
@@ -52,15 +51,6 @@
     return Boolean(CFG.planilha.id || CFG.planilha.urlPublicadaCsv);
   }
 
-  function amostraTotal(n) {
-    const alvos = CFG.amostra.margensErro.map((e) => ({
-      margem: e,
-      n: Est.tamanhoAmostra(CFG.populacao.N, e),
-    }));
-    const nMeta = Est.tamanhoAmostra(CFG.populacao.N, CFG.amostra.margemMeta);
-    return { alvos, nMeta, progresso: nMeta ? Math.min(1, n / nMeta) : 0, atingida: nMeta ? n >= nMeta : false };
-  }
-
   function filtrar(respostas, f) {
     return respostas.filter(
       (r) =>
@@ -79,7 +69,6 @@
       dims: estado.dims,
       limiares: CFG.limiares,
       privacidade: CFG.privacidade,
-      populacao: CFG.populacao,
       amostra: CFG.amostra,
       auxiliares: estado.auxiliares,
     });
@@ -88,7 +77,7 @@
       nTotal: estado.respostas.length,
       funil: estado.funil,
       filtros: f,
-      amostraTotal: amostraTotal(estado.respostas.length),
+      amostraTotal: Analise.planoAmostral(estado.respostas.length, CFG.amostra),
       modo: estado.modo,
       status: estado.status,
       hora: estado.ultimaHora,

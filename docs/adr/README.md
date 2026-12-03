@@ -20,5 +20,6 @@ Cada registro descreve uma decisão relevante, o contexto em que foi tomada, as 
 | [0014](0014-revisao-govbr-v4.md) | Revisão dos fundamentos, padrões e componentes do gov.br DS v4 (elementos obrigatórios, condicionais e opcionais) à luz do PMDF DS, com a 3.7.0 subsidiária | Aceita |
 | [0015](0015-widget-vlibras.md) | *Widget* do VLibras em todas as páginas, carregado de `vlibras.gov.br` por um arquivo local, com a política de segurança aberta só a esse serviço | Aceita |
 | [0016](0016-publicacao-a-cada-envio.md) | Publicação da planilha pública a cada envio do formulário, com as colunas localizadas pelo título das perguntas, configuração em um passo e recusa de publicar com a planilha de respostas aberta | Aceita |
+| [0017](0017-meta-por-analise-de-poder.md) | Meta de respostas pela análise de poder estatístico (teste F global da regressão linear múltipla, F não central), calculada no navegador com os parâmetros de `config.js` | Aceita |
 
 Para propor uma nova decisão, copie um registro existente, use o próximo número e abra um *pull request*.

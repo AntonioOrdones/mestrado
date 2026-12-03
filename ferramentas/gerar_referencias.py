@@ -60,9 +60,24 @@ def alfa(matriz):
     return {"alfa": float(k / (k - 1) * (1 - m.var(axis=0, ddof=1).sum() / m.sum(axis=1).var(ddof=1))), "n": int(m.shape[0]), "k": int(k)}
 
 
-def amostra(N, e):
-    n0 = 1 / e ** 2
-    return math.ceil(N * n0 / (N + n0) - 1e-9)
+def poder(n, u, f2, alfa):
+    """Poder do teste F global da regressão linear múltipla: λ = f²·n, gl = (u, n − u − 1)."""
+    gl1, gl2 = u, n - u - 1
+    f_critico = stats.f.ppf(1 - alfa, gl1, gl2)
+    return float(stats.ncf.sf(f_critico, gl1, gl2, f2 * n)), float(f_critico)
+
+
+def tamanho_minimo(u, f2, alfa, alvo):
+    """Menor n com poder ≥ alvo, por busca linear (independente da bissecção do painel)."""
+    n = u + 2
+    while poder(n, u, f2, alfa)[0] < alvo:
+        n += 1
+    return n
+
+
+def sobrevivencia_f_nao_central(f, gl1, gl2, lam):
+    """P(F' > f). Com λ = 0 usa a F central: scipy.stats.ncf.sf erra esse caso (SciPy 1.18.1)."""
+    return float(stats.f.sf(f, gl1, gl2) if lam == 0 else stats.ncf.sf(f, gl1, gl2, lam))
 
 
 def main():
@@ -122,8 +137,29 @@ def main():
             ref["correlacoes"][a + "-" + b] = {"r": float(r), "p": float(p), "n": n,
                                                "icInferior": math.tanh(z - Z975 * se), "icSuperior": math.tanh(z + Z975 * se)}
 
-    ref["amostra"] = {"N10476_e05": amostra(10476, 0.05), "N10476_e10": amostra(10476, 0.10),
-                      "N146_e05": amostra(146, 0.05), "N146_e10": amostra(146, 0.10)}
+    # Análise de poder (Cohen, 1988; Faul et al., 2007, 2009). O primeiro caso de
+    # tamanhoMinimo é o da pesquisa: 4 preditores, f² = 0,10, α = 0,05, poder 0,95.
+    ref["poder"] = [{"n": n, "preditores": u, "f2": f2, "alfa": a, "poder": p, "fCritico": fc}
+                    for n, u, f2, a in [(191, 4, 0.10, 0.05), (190, 4, 0.10, 0.05), (200, 4, 0.10, 0.05),
+                                        (31, 4, 0.10, 0.05), (6, 4, 0.10, 0.05), (129, 4, 0.15, 0.05),
+                                        (50, 1, 0.35, 0.01), (1000, 10, 0.02, 0.05), (400, 3, 0.05, 0.10),
+                                        (3000, 4, 0.10, 0.05)]
+                    for p, fc in [poder(n, u, f2, a)]]
+    ref["tamanhoMinimo"] = [{"preditores": u, "f2": f2, "alfa": a, "poderPretendido": alvo, "n": n,
+                             "poder": poder(n, u, f2, a)[0], "poderAnterior": poder(n - 1, u, f2, a)[0]}
+                            for u, f2, a, alvo in [(4, 0.10, 0.05, 0.95), (4, 0.15, 0.05, 0.80), (4, 0.15, 0.05, 0.95),
+                                                   (4, 0.02, 0.05, 0.80), (4, 0.35, 0.05, 0.95), (1, 0.10, 0.05, 0.80),
+                                                   (10, 0.10, 0.01, 0.90)]
+                            for n in [tamanho_minimo(u, f2, a, alvo)]]
+    ref["sobrevivenciaFNaoCentral"] = [{"f": f, "gl1": g1, "gl2": g2, "lambda": lam,
+                                        "p": sobrevivencia_f_nao_central(f, g1, g2, lam)}
+                                       for f, g1, g2, lam in [(1.0, 2, 10, 0.0), (5.0, 4, 100, 15.0), (3.0, 5, 2000, 15.0),
+                                                              (1.6, 4, 3000, 12.0), (150.0, 10, 5000, 1500.0),
+                                                              (501.0, 4, 4000, 2000.0)]]
+    ref["quantisF"] = [{"p": p, "gl1": g1, "gl2": g2, "f": float(stats.f.ppf(p, g1, g2))}
+                       for p, g1, g2 in [(0.95, 4, 186), (0.95, 1, 1), (0.99, 10, 50), (0.5, 3, 20), (0.999, 2, 5)]]
+    ref["poderDemonstracao"] = {"n": len(respostas), "preditores": 4, "f2": 0.10, "alfa": 0.05,
+                                "poder": poder(len(respostas), 4, 0.10, 0.05)[0]}
     ref["pValores"] = [{"r": r, "n": n, "p": float(2 * stats.t.sf(abs(r) * math.sqrt((n - 2) / (1 - r * r)), n - 2))}
                        for r, n in [(0.576, 12), (0.3, 30), (-0.45, 20), (0.05, 200), (0.9, 5)]]
     SAIDA.write_text(json.dumps(ref, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -84,20 +84,51 @@
 
   /* ---------- Partes da análise (funções puras, chamadas por analisar) ---------- */
 
-  /** Amostra planejada (Barbetta, 2007) e progresso da coleta. */
-  function resumoAmostra(n, p) {
-    const alvos = p.amostra.margensErro.map((e) => ({
-      margem: e,
-      n: Est.tamanhoAmostra(p.populacao.N, e),
-    }));
-    const nMeta = Est.tamanhoAmostra(p.populacao.N, p.amostra.margemMeta);
+  /** Meta da coleta: o maior valor entre o mínimo calculado e a meta operacional (null sem os dois). */
+  function metaDaColeta(nMinimo, metaOperacional) {
+    const operacional = Number(metaOperacional) > 0 ? Math.ceil(Number(metaOperacional)) : 0;
+    return Math.max(nMinimo || 0, operacional) || null;
+  }
+
+  /** Progresso da coleta e marcos alcançados com n respostas. */
+  function marcosDaColeta(n, nMinimo, nMeta) {
     return {
-      N: p.populacao.N,
-      alvos,
-      nMeta,
       progresso: nMeta ? Math.min(1, n / nMeta) : null,
+      minimoAtingido: nMinimo ? n >= nMinimo : false,
       atingida: nMeta ? n >= nMeta : false,
     };
+  }
+
+  /**
+   * Meta de respostas pela análise de poder (teste F global da regressão linear múltipla;
+   * Cohen, 1988, 1992; Faul et al., 2007, 2009) e progresso da coleta com n respostas.
+   * O mínimo é calculado com os parâmetros de config.js; a meta é o maior valor entre esse
+   * mínimo e a meta operacional. Com parâmetros inválidos, nMinimo fica null.
+   * @param {number} n - Respostas válidas
+   * @param {object} a - config.amostra {preditores, tamanhoEfeito, alfa, poder, metaOperacional}
+   */
+  function planoAmostral(n, a) {
+    const p = a || {};
+    const minimo = Est.tamanhoAmostraRegressao(p.preditores, p.tamanhoEfeito, p.alfa, p.poder) || {
+      n: null,
+      poder: null,
+    };
+    const nMeta = metaDaColeta(minimo.n, p.metaOperacional);
+    return Object.assign(
+      {
+        preditores: p.preditores,
+        preditoresSaoAsPraticas: p.preditores === Instrumento.PRATICAS.length,
+        tamanhoEfeito: p.tamanhoEfeito,
+        efeitoCohen: Est.compararEfeitoF2(p.tamanhoEfeito),
+        alfa: p.alfa,
+        poderPretendido: p.poder,
+        nMinimo: minimo.n,
+        poderNoMinimo: minimo.poder,
+        nMeta,
+        poderAtual: Est.poderRegressao(n, p.preditores, p.tamanhoEfeito, p.alfa),
+      },
+      marcosDaColeta(n, minimo.n, nMeta),
+    );
   }
 
   /** Nota de cada respondente em cada tema (null quando faltam respostas). */
@@ -391,7 +422,7 @@
 
   /**
    * @param {Array} respostas  saída de PainelDados.interpretar(...).respostas (já filtrada)
-   * @param {object} p  { dims, limiares, privacidade, populacao, amostra }
+   * @param {object} p  { dims, limiares, privacidade, amostra, auxiliares }
    */
   function analisar(respostas, p) {
     const dims = p.dims;
@@ -410,7 +441,7 @@
       dimensoes: {},
       ordemDimensoes: dims.map((d) => d.codigo),
     };
-    r.amostra = resumoAmostra(n, p);
+    r.amostra = planoAmostral(n, p.amostra);
 
     const notas = notasPorDimensao(respostas, dims);
     dims.forEach((d) => {
@@ -459,6 +490,7 @@
     ACOES,
     REGRAS_PLANO,
     pontosDeControle,
+    planoAmostral,
     analisar,
   };
 });

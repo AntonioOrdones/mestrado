@@ -2,6 +2,30 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [3.8.0] — 2026-12-02
+
+### Mudou
+
+- **Meta de respostas pela análise de poder estatístico** ([ADR-0017](docs/adr/0017-meta-por-analise-de-poder.md)): no lugar da fórmula para população finita de Barbetta (2007), o painel usa o teste F global da regressão linear múltipla, com a distribuição F não central (Cohen, 1988, 1992; Faul et al., 2007, 2009). Com 4 preditores, f² = 0,10, α = 0,05 e poder de 0,95, o mínimo é de 191 respostas (poder de 95,05 %); a meta operacional é de 200 questionários válidos. Os números são calculados no navegador com os parâmetros de `amostra` em [`config.js`](assets/js/config.js).
+- **Dois marcos na coleta**: o aviso “Leia como tendência” vale abaixo do mínimo calculado; entre o mínimo e a meta, o aviso diz quanto falta para a meta. O cartão de progresso e a linha tracejada do gráfico da coleta usam a meta.
+- **Método da pesquisa**: população-alvo, parâmetros e resultado da análise de poder, ressalva sobre a modelagem de equações estruturais (Wolf et al., 2013) e poder do teste com o número atual de respostas.
+- **Metodologia**: seção 9 reescrita, com as fórmulas, os parâmetros, a sensibilidade do tamanho mínimo ao efeito e ao poder e as novas referências; resumo no README.
+- `config.js` traz o identificador da planilha pública anonimizada (`planilha.id`), já usada na publicação. A planilha de respostas do formulário continua fora do repositório.
+
+### Acrescentou
+
+- Preservação do dossiê de entrega, do endereço público do repositório, da referência oficial atualizada de 11.075 policiais militares (Almanaque de 10/11/2026; 1.242 oficiais e 9.833 praças), da rastreabilidade ética e do teste dos 25 itens da versão 3.7.1. A população não entra no dimensionamento por análise de poder.
+- Em [`estatistica.js`](assets/js/estatistica.js): quantil da F central, F não central (mistura de Poisson de funções beta incompletas, somada a partir da moda), poder do teste F global, tamanho mínimo da amostra e comparação do efeito com as convenções de Cohen (1992). Em [`analise.js`](assets/js/analise.js): `planoAmostral`, usado pelo recorte e pelo total.
+- Testes: quantis, F não central (inclusive com λ grande) e poder conferidos com a SciPy; tamanhos mínimos conferidos com uma busca linear independente; marcos de mínimo e meta; meta operacional nunca abaixo do mínimo; metodologia e README coerentes com os parâmetros de `config.js`.
+
+### Removeu
+
+- O cálculo de Barbetta (2007) (`tamanhoAmostra`) e os parâmetros `margensErro` e `margemMeta`.
+
+### Corrigiu
+
+- Concordância no aviso da coleta: “falta 1 resposta” no singular.
+
 ## [3.7.1] — 2026-12-01
 
 ### Entrega à PMDF e à banca do mestrado

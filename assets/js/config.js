@@ -6,8 +6,8 @@
  * a partir da planilha pública. Integração documentada em docs/configurar-planilha.md.
  */
 window.PAINEL_CONFIG = {
-  versao: '3.7.1',
-  dataVersao: '2026-12-01',
+  versao: '3.8.0',
+  dataVersao: '2026-12-02',
 
   instituicao: {
     nome: 'Polícia Militar do Distrito Federal',
@@ -57,17 +57,26 @@ window.PAINEL_CONFIG = {
     tempo: 30, // AE — tempo na instituição
   },
 
-  /* População de referência para o cálculo amostral (Barbetta, 2007). */
+  /* População-alvo da pesquisa (descrita no Método; a meta de respostas não depende dela). */
   populacao: {
-    N: 10476,
-    descricao: 'policiais militares da ativa (referência em 02/02/2026)',
-    fonte: 'Portal da PMDF, Perguntas Frequentes, referência de 02/02/2026: 1.230 oficiais e 9.246 praças',
-    observacao: 'Referência histórica de 02/02/2026. O efetivo do portal é atualizado periodicamente.',
+    N: 11075,
+    descricao: 'policiais militares da ativa',
+    fonte: 'PMDF (2026), Perguntas frequentes da PMDF: Almanaque de 10/11/2026, 1.242 oficiais e 9.833 praças',
+    observacao: 'Portal atualizado em 10/11/2026, às 16h04; consultado em 03/12/2026. https://portal.pm.df.gov.br/perguntas-frequentes-da-pmdf/',
   },
 
+  /*
+   * Meta de respostas pela análise de poder estatístico (Cohen, 1988, 1992): teste F global
+   * da regressão linear múltipla, com a distribuição F não central (Faul et al., 2007, 2009).
+   * O painel calcula o tamanho mínimo com estes parâmetros (docs/metodologia.md, seção 9);
+   * a meta operacional é decisão da pesquisa e só vale quando passa do mínimo calculado.
+   */
   amostra: {
-    margensErro: [0.05, 0.1], // margens exibidas no Método
-    margemMeta: 0.1, // margem usada como meta no cartão de progresso
+    preditores: 4, // temas de gestão de pessoas da public HRMPS (TD&E, REL, CDT e ACD)
+    tamanhoEfeito: 0.1, // f² de Cohen; abaixo do efeito médio (0,15)
+    alfa: 0.05, // nível de significância
+    poder: 0.95, // poder estatístico pretendido (1 − β)
+    metaOperacional: 200, // questionários válidos a buscar
   },
 
   limiares: {

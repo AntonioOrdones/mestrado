@@ -9,12 +9,13 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const F = require('../assets/js/formato.js');
+const Est = require('../assets/js/estatistica.js');
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ler = (rel) => readFileSync(path.join(RAIZ, rel), 'utf8');
 
 test('números, percentuais e datas no padrão pt-BR', () => {
   assert.equal(F.nota(3.456), '3,46');
-  assert.equal(F.inteiro(10476), '10.476');
+  assert.equal(F.inteiro(11075), '11.075');
   assert.equal(F.correlacao(-0.4), '−0,40', 'sinal de menos tipográfico');
   assert.equal(F.numero(-0.001, 2), '0,00', 'zero sem sinal');
   assert.equal(F.percentual(75), '75 %', 'espaço fino antes do %');
@@ -118,7 +119,8 @@ test('escrita: sem exclamação, sem "clique aqui" e sem "você" nos títulos (P
       .replace(/<!--[\s\S]*?-->/g, '')
       .replace(/<(script|style)[\s\S]*?<\/\1>/g, '')
       .replace(/<!doctype[^>]*>/i, '');
-    const visivel = texto.replace(/<[^>]+>/g, ' ');
+    // Fórmulas em MathML ficam fora da regra de escrita: o fatorial usa "!".
+    const visivel = texto.replace(/<math[\s\S]*?<\/math>/g, ' ').replace(/<[^>]+>/g, ' ');
     assert.doesNotMatch(visivel, /!/, `${pagina}: exclamação`);
     assert.doesNotMatch(visivel, /clique aqui|por favor/i, pagina);
     for (const m of texto.matchAll(/<(h[1-3]|figcaption|summary|button)\b[^>]*>([\s\S]*?)<\/\1>/g))
@@ -138,15 +140,63 @@ test('todo canvas tem papel de imagem e rótulo acessível', () => {
   }
 });
 
-test('config.js não traz resultados e tem os campos obrigatórios', () => {
+/** Configuração do painel (assets/js/config.js), lida como no navegador. */
+function lerConfig() {
   globalThis.window = {};
   new Function('window', ler('assets/js/config.js'))(globalThis.window);
-  const cfg = globalThis.window.PAINEL_CONFIG;
+  return globalThis.window.PAINEL_CONFIG;
+}
+
+test('config.js não traz resultados e tem os campos obrigatórios', () => {
+  const cfg = lerConfig();
   for (const k of ['instituicao', 'planilha', 'colunas', 'populacao', 'amostra', 'limiares', 'privacidade', 'pesquisa'])
     assert.ok(cfg[k], k);
   assert.ok(cfg.privacidade.minimoGrupo >= 3, 'mínimo de anonimato');
   assert.equal(typeof cfg.populacao.N, 'number');
   assert.doesNotMatch(ler('assets/js/config.js'), /media|alfa\s*:\s*['"]?0,/i, 'nenhum resultado gravado');
+  assert.doesNotMatch(ler('assets/js/config.js'), /nMinimo|\b191\b/, 'o mínimo é calculado, não gravado');
+});
+
+test('meta de respostas: parâmetros válidos e meta operacional acima do mínimo calculado', () => {
+  const a = lerConfig().amostra;
+  assert.ok(Number.isInteger(a.preditores) && a.preditores >= 1, 'preditores');
+  assert.ok(a.tamanhoEfeito > 0, 'tamanho de efeito');
+  assert.ok(a.alfa > 0 && a.alfa < 1 && a.poder > a.alfa && a.poder < 1, 'α e poder');
+  const minimo = Est.tamanhoAmostraRegressao(a.preditores, a.tamanhoEfeito, a.alfa, a.poder);
+  assert.ok(minimo, 'mínimo calculável');
+  assert.ok(a.metaOperacional >= minimo.n, `meta operacional ${a.metaOperacional} abaixo do mínimo ${minimo.n}`);
+});
+
+test('metodologia e README trazem a meta calculada com os parâmetros de config.js', () => {
+  const a = lerConfig().amostra;
+  const minimo = Est.tamanhoAmostraRegressao(a.preditores, a.tamanhoEfeito, a.alfa, a.poder);
+  const decimal = (v) => v.toFixed(2).replace('.', ',');
+  const esperado = [
+    `${minimo.n} respostas`,
+    `${decimal(minimo.poder * 100)} %`,
+    `${a.metaOperacional} questionários válidos`,
+    `f² = ${decimal(a.tamanhoEfeito)}`,
+    `α = ${decimal(a.alfa)}`,
+  ];
+  for (const f of ['docs/metodologia.md', 'README.md', 'ENTREGA-ACADEMICA.md']) {
+    const t = ler(f).replace(/\*\*/g, '');
+    for (const e of esperado) assert.ok(t.includes(e), `${f}: falta "${e}"`);
+    assert.doesNotMatch(t, /Barbetta/, `${f}: cálculo antigo`);
+  }
+});
+
+test('a entrega preserva o endereço público, a população de referência e a fonte pública configurada', () => {
+  const cfg = lerConfig();
+  assert.equal(cfg.repositorio, 'https://github.com/AntonioOrdones/mestrado');
+  assert.ok(cfg.planilha.id, 'fonte pública configurada');
+  assert.ok(cfg.populacao.fonte && cfg.populacao.observacao, 'referência datada');
+  const populacao = F.inteiro(cfg.populacao.N);
+  const dossie = ler('ENTREGA-ACADEMICA.md');
+  assert.ok(dossie.includes(cfg.versao));
+  assert.ok(dossie.includes(populacao));
+  assert.ok(ler('docs/metodologia.md').includes(populacao));
+  assert.ok(ler('CITATION.cff').includes(cfg.repositorio));
+  assert.doesNotMatch(ler('README.md'), /Antes de publicar: lista de verificação/);
 });
 
 test('arquivos de governança, documentação e licença presentes', () => {

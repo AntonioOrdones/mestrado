@@ -693,13 +693,19 @@
     const a = extra.amostraTotal;
     const algumFiltro = FILTROS.some((c) => extra.filtros[c]);
     const noRecorte = algumFiltro ? ` · ${F.inteiro(ctx.n)} no recorte` : '';
+    const meta = a.nMeta
+      ? {
+          dica: `respostas de uma meta de ${F.inteiro(a.nMeta)} (${F.percentual(a.progresso * 100)})${noRecorte}`,
+          rotuloAcessivel: `Progresso da coleta: ${extra.nTotal} respostas de uma meta de ${a.nMeta}`,
+        }
+      : { dica: `respostas válidas${noRecorte}`, rotuloAcessivel: `Progresso da coleta: ${extra.nTotal} respostas` };
     alvo.appendChild(
       kpi({
         rotulo: 'Progresso da coleta',
         valor: F.inteiro(extra.nTotal),
         progresso: a.progresso,
-        dica: `respostas de ${F.inteiro(a.nMeta)} planejadas (${F.percentual(a.progresso * 100)})${noRecorte}`,
-        rotuloAcessivel: `Progresso da coleta: ${extra.nTotal} respostas de ${a.nMeta} planejadas`,
+        dica: meta.dica,
+        rotuloAcessivel: meta.rotuloAcessivel,
       }),
     );
     const m = ctx.melhorDimensao;
@@ -717,20 +723,38 @@
     );
   }
 
+  /** "falta 1 resposta" ou "faltam N respostas". */
+  function faltam(n) {
+    return `${n === 1 ? 'falta' : 'faltam'} ${F.plural(n, 'resposta', 'respostas')}`;
+  }
+
+  /**
+   * Aviso da meta de respostas: tendência antes do mínimo calculado pela análise de poder,
+   * mínimo atingido antes da meta operacional e meta atingida.
+   * @param {object} extra - {nTotal, amostraTotal}
+   */
   function avisoAmostra(extra) {
     const alvo = $('aviso-amostra');
     alvo.textContent = '';
     const a = extra.amostraTotal;
+    if (!a.nMinimo) return;
+    const minimo = `${F.inteiro(a.nMinimo)} respostas calculado pela análise de poder estatístico`;
     if (a.atingida) {
       alvo.appendChild(
-        mensagem('sucesso', 'i-ok', 'Amostra mínima atingida', [
-          `A coleta já alcançou o mínimo planejado de ${F.inteiro(a.nMeta)} respostas (margem de erro de ${F.percentual(extra.cfg.amostra.margemMeta * 100)}, 95 % de confiança).`,
+        mensagem('sucesso', 'i-ok', 'Meta de respostas atingida', [
+          `A coleta alcançou a meta de ${F.inteiro(a.nMeta)} questionários válidos. O mínimo de ${minimo} já foi superado.`,
+        ]),
+      );
+    } else if (a.minimoAtingido) {
+      alvo.appendChild(
+        mensagem('sucesso', 'i-ok', 'Mínimo de respostas atingido', [
+          `A coleta já tem o mínimo de ${minimo}. Para a meta de ${F.inteiro(a.nMeta)} questionários válidos, ${faltam(a.nMeta - extra.nTotal)}.`,
         ]),
       );
     } else {
       alvo.appendChild(
         mensagem('alerta', 'i-alerta', 'Leia como tendência', [
-          `A coleta ainda não alcançou o mínimo planejado: faltam ${F.plural(a.nMeta - extra.nTotal, 'resposta', 'respostas')} para ${F.inteiro(a.nMeta)}. Até lá, os resultados mostram tendências, não conclusões definitivas.`,
+          `A coleta ainda não alcançou o mínimo de ${minimo}: ${faltam(a.nMinimo - extra.nTotal)}. Até lá, os resultados mostram tendências, não conclusões definitivas. A meta da coleta é de ${F.inteiro(a.nMeta)} questionários válidos.`,
         ]),
       );
     }
@@ -1142,7 +1166,8 @@
     const nomes = { meta: 'meta atingida', atencao: 'atenção', critico: 'crítico' };
     let t = `Com ${F.plural(ctx.n, 'resposta', 'respostas')} no recorte, o tema com maior nota é ${m.nome} (${F.nota(m.media)}, ${nomes[m.situacao]}) e o de menor nota é ${p.nome} (${F.nota(p.media)}, ${nomes[p.situacao]}).`;
     if (it) t += ` A pergunta de menor nota é “${it.rotulo}” (${F.nota(it.media)}).`;
-    if (!extra.amostraTotal.atingida) t += ' Como a coleta ainda não alcançou o mínimo planejado, leia como tendência.';
+    if (!extra.amostraTotal.minimoAtingido)
+      t += ' Como a coleta ainda não alcançou o mínimo de respostas, leia como tendência.';
     $('leitura-resumo').textContent = t;
   }
 
@@ -1210,32 +1235,107 @@
       : 'Nova rodada de coleta após o início das ações do plano, para verificar os primeiros sinais de mudança.';
   }
 
+  /**
+   * Parágrafo montado com textos e elementos (negrito, termos em inglês).
+   * @param {Array<string|HTMLElement>} partes
+   * @returns {HTMLElement}
+   */
+  function paragrafo(partes) {
+    const p = criar('p');
+    partes.forEach((x) => {
+      p.appendChild(typeof x === 'string' ? document.createTextNode(x) : x);
+    });
+    return p;
+  }
+
+  /** Termo em inglês, em itálico e marcado para o leitor de tela. */
+  function emIngles(texto) {
+    const i = criar('i', null, texto);
+    i.lang = 'en';
+    return i;
+  }
+
+  /** Nome das convenções de tamanho de efeito de Cohen (1992). */
+  const NOMES_EFEITO = { pequeno: 'pequeno', medio: 'médio', grande: 'grande' };
+
+  /**
+   * Tamanho de efeito da meta, situado nas convenções de Cohen (1992).
+   * @param {number} f2
+   * @param {{relacao: string, referencia: string, valor: number}} c - Est.compararEfeitoF2
+   * @returns {string}
+   */
+  function textoEfeito(f2, c) {
+    const efeito = `tamanho de efeito f² = ${F.numero(f2, 2)}`;
+    if (!c) return efeito;
+    const nome = `efeito ${NOMES_EFEITO[c.referencia]} de Cohen (1992)`;
+    if (c.relacao === 'igual') return `${efeito}, igual ao ${nome}`;
+    return `${efeito}, ${c.relacao} do ${nome}, de ${F.numero(c.valor, 2)}`;
+  }
+
+  /**
+   * Texto do Método sobre a amostra: população-alvo, meta de respostas pela análise de poder
+   * (todos os números calculados com os parâmetros de config.js) e situação atual da coleta.
+   * @param {object} cfg - Configuração
+   * @param {number} nTotal - Respostas válidas
+   * @param {object} a - PainelAnalise.planoAmostral
+   */
   function textoAmostra(cfg, nTotal, a) {
     const alvo = $('texto-amostra');
     alvo.textContent = '';
-    const alvos = a.alvos;
-    const partes = alvos.map(
-      (x) => `${F.inteiro(x.n)} respostas com margem de erro de ${F.percentual(x.margem * 100)}`,
-    );
-    const p1 = criar('p');
-    p1.appendChild(
-      document.createTextNode(
-        `Com base na população de referência (N = ${F.inteiro(cfg.populacao.N)} ${cfg.populacao.descricao} d${cfg.instituicao.artigo} ${cfg.instituicao.sigla}; fonte: ${cfg.populacao.fonte}) e na fórmula de cálculo amostral para populações finitas de Barbetta (2007), seriam necessárias aproximadamente `,
-      ),
-    );
-    const forte = criar('strong', null, partes.join(' ou '));
-    p1.appendChild(forte);
-    p1.appendChild(
-      document.createTextNode(
-        ', sempre com 95 % de confiança (margem de erro e nível de confiança são parâmetros independentes: relaxar a margem não muda a confiança, só a precisão aceita). Até que um desses patamares seja atingido, os resultados mostram tendências, não conclusões definitivas.',
-      ),
-    );
-    alvo.appendChild(p1);
+    const pop = cfg.populacao;
     alvo.appendChild(
       criar(
         'p',
         null,
-        `Situação atual: ${F.plural(nTotal, 'resposta válida', 'respostas válidas')} (${F.percentual(a.progresso * 100)} do mínimo de ${F.inteiro(a.nMeta)}).`,
+        `População de referência: N = ${F.inteiro(pop.N)} ${pop.descricao} d${cfg.instituicao.artigo} ${cfg.instituicao.sigla}; fonte: ${pop.fonte}. ${pop.observacao || ''}`,
+      ),
+    );
+    if (!a.nMinimo) {
+      alvo.appendChild(
+        criar(
+          'p',
+          null,
+          'A meta de respostas não pôde ser calculada: confira os parâmetros da análise de poder (amostra) em config.js.',
+        ),
+      );
+      return;
+    }
+    const preditores = a.preditoresSaoAsPraticas
+      ? [
+          `${F.inteiro(a.preditores)} variáveis preditoras (os temas de gestão de pessoas da `,
+          emIngles('public'),
+          ' HRMPS)',
+        ]
+      : [F.plural(a.preditores, 'variável preditora', 'variáveis preditoras')];
+    alvo.appendChild(
+      paragrafo(
+        [
+          'A meta de respostas vem de uma análise de poder estatístico (Cohen, 1988, 1992), com o teste F global da regressão linear múltipla e a distribuição F não central (Faul et al., 2007, 2009); por isso, não depende do tamanho da população. O cálculo considera ',
+        ].concat(preditores, [
+          `, nível de significância α = ${F.numero(a.alfa, 2)}, poder de ${F.percentual(a.poderPretendido * 100)} e ${textoEfeito(a.tamanhoEfeito, a.efeitoCohen)}. Com esses parâmetros, são necessárias pelo menos `,
+          criar('strong', null, `${F.inteiro(a.nMinimo)} respostas`),
+          ` (poder obtido de ${F.percentual(a.poderNoMinimo * 100, 2)}); a meta operacional é de `,
+          criar('strong', null, `${F.inteiro(a.nMeta)} questionários válidos`),
+          '. Até que o mínimo seja atingido, os resultados mostram tendências, não conclusões definitivas.',
+        ]),
+      ),
+    );
+    alvo.appendChild(
+      criar(
+        'p',
+        null,
+        'A suficiência da amostra para a modelagem de equações estruturais depende também da complexidade do modelo, das propriedades psicométricas dos instrumentos e da magnitude dos parâmetros estruturais (Wolf et al., 2013).',
+      ),
+    );
+    const poderAtual =
+      a.poderAtual == null
+        ? ''
+        : ` Com esse número, o poder do teste para o efeito planejado é de ${F.percentual(a.poderAtual * 100)}.`;
+    alvo.appendChild(
+      criar(
+        'p',
+        null,
+        `Situação atual: ${F.plural(nTotal, 'resposta válida', 'respostas válidas')} (${F.percentual(a.progresso * 100)} da meta de ${F.inteiro(a.nMeta)}).${poderAtual}`,
       ),
     );
   }

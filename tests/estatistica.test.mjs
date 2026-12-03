@@ -80,14 +80,57 @@ test('α de Cronbach com exclusão listwise', () => {
   assert.equal(Est.alfaCronbach([[1, 2]]), null);
 });
 
-test('tamanho de amostra de Barbetta (2007) para população finita', () => {
-  assert.equal(Est.tamanhoAmostra(10476, 0.05), REF.amostra.N10476_e05);
-  assert.equal(Est.tamanhoAmostra(10476, 0.1), REF.amostra.N10476_e10);
-  assert.equal(Est.tamanhoAmostra(146, 0.05), REF.amostra.N146_e05);
-  assert.equal(Est.tamanhoAmostra(146, 0.1), REF.amostra.N146_e10);
-  assert.equal(Est.tamanhoAmostra(146, 0.05), 107, 'valor do cálculo original da TCB');
-  assert.equal(Est.tamanhoAmostra(146, 0.1), 60, 'valor do cálculo original da TCB');
-  assert.equal(Est.tamanhoAmostra(0, 0.05), null);
+test('quantil da F central confere com scipy.stats.f.ppf', () => {
+  for (const c of REF.quantisF) {
+    const q = Est.quantilF(c.p, c.gl1, c.gl2);
+    perto(q / c.f, 1, 1e-10, `F⁻¹(${c.p}; ${c.gl1}, ${c.gl2})`);
+  }
+  assert.equal(Est.quantilF(1, 4, 10), null);
+  assert.equal(Est.quantilF(0.95, 0, 10), null);
+});
+
+test('F não central confere com scipy.stats.ncf.sf, inclusive com λ grande', () => {
+  for (const c of REF.sobrevivenciaFNaoCentral) {
+    perto(Est.sobrevivenciaFNaoCentral(c.f, c.gl1, c.gl2, c.lambda), c.p, 1e-9, `P(F' > ${c.f}; λ = ${c.lambda})`);
+  }
+  assert.equal(Est.sobrevivenciaFNaoCentral(0, 4, 10, 5), 1);
+  assert.equal(Est.sobrevivenciaFNaoCentral(2, 4, 10, -1), null);
+});
+
+test('poder do teste F global da regressão (λ = f²·n) confere com a SciPy', () => {
+  for (const c of REF.poder) {
+    const rotulo = `n = ${c.n}, u = ${c.preditores}, f² = ${c.f2}, α = ${c.alfa}`;
+    perto(Est.poderRegressao(c.n, c.preditores, c.f2, c.alfa), c.poder, 1e-9, rotulo);
+  }
+  assert.equal(Est.poderRegressao(5, 4, 0.1, 0.05), null, 'n ≤ u + 1 não deixa graus de liberdade');
+  assert.equal(Est.poderRegressao(100, 4, 0, 0.05), null);
+  assert.equal(Est.poderRegressao(100, 4, 0.1, 1), null);
+  assert.equal(Est.poderRegressao(100.5, 4, 0.1, 0.05), null);
+});
+
+test('tamanho mínimo: 191 respostas para 4 preditores, f² = 0,10, α = 0,05 e poder de 0,95', () => {
+  const [pesquisa] = REF.tamanhoMinimo;
+  const r = Est.tamanhoAmostraRegressao(4, 0.1, 0.05, 0.95);
+  assert.equal(r.n, pesquisa.n);
+  assert.equal(r.n, 191, 'valor do dimensionamento da pesquisa');
+  perto(r.poder, pesquisa.poder, 1e-9, 'poder obtido');
+  assert.equal(Math.round(r.poder * 10000) / 100, 95.05, 'poder de 95,05 %');
+  for (const c of REF.tamanhoMinimo) {
+    const t = Est.tamanhoAmostraRegressao(c.preditores, c.f2, c.alfa, c.poderPretendido);
+    assert.equal(t.n, c.n, `u = ${c.preditores}, f² = ${c.f2}, α = ${c.alfa}, poder ${c.poderPretendido}`);
+    assert.ok(c.poderAnterior < c.poderPretendido && c.poder >= c.poderPretendido, 'n é o menor que basta');
+  }
+  assert.equal(Est.tamanhoAmostraRegressao(4, 0.1, 0.05, 1), null);
+  assert.equal(Est.tamanhoAmostraRegressao(0, 0.1, 0.05, 0.95), null);
+});
+
+test('tamanho de efeito situado nas convenções de Cohen (1992)', () => {
+  assert.deepEqual(Est.compararEfeitoF2(0.1), { relacao: 'abaixo', referencia: 'medio', valor: 0.15 });
+  assert.deepEqual(Est.compararEfeitoF2(0.15), { relacao: 'igual', referencia: 'medio', valor: 0.15 });
+  assert.deepEqual(Est.compararEfeitoF2(0.2), { relacao: 'acima', referencia: 'medio', valor: 0.15 });
+  assert.deepEqual(Est.compararEfeitoF2(0.01), { relacao: 'abaixo', referencia: 'pequeno', valor: 0.02 });
+  assert.deepEqual(Est.compararEfeitoF2(0.5), { relacao: 'acima', referencia: 'grande', valor: 0.35 });
+  assert.equal(Est.compararEfeitoF2(null), null);
 });
 
 test('faixas de leitura e quadrantes', () => {

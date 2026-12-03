@@ -116,17 +116,49 @@ O plano é uma **regra de decisão** aplicada à matriz, não um resultado medid
 
 ## 9. Tamanho da amostra
 
-Fórmula para população finita de Barbetta (2007), com 95 % de confiança e proporção conservadora:
+A meta de respostas vem de uma análise de poder estatístico (*statistical power analysis*), fundamentada em Cohen (1988, 1992): determina-se o tamanho de amostra necessário para detectar um efeito de dada magnitude, considerados o nível de significância, o poder estatístico pretendido e o número de variáveis preditoras do modelo. Como aproximação para o planejamento, usa-se o teste F global da regressão linear múltipla (H₀: R² = 0), com a distribuição F não central, na formulação de Faul et al. (2007, 2009), a mesma do G\*Power.
 
-$$n_0 = \frac{1}{E_0^2}, \qquad n = \left\lceil \frac{N\,n_0}{N+n_0} \right\rceil$$
+Para $u$ preditores, tamanho de efeito $f^2$, nível de significância $\alpha$ e $N$ respostas:
 
-<!-- legenda: Tamanho mínimo da amostra por população e margem de erro, com 95 % de confiança -->
+$$f^2 = \frac{R^2}{1-R^2}, \qquad \lambda = f^2 N, \qquad \nu_1 = u, \qquad \nu_2 = N - u - 1$$
 
-| População (N) | E₀ = 5 % | E₀ = 10 % |
+O poder é a probabilidade de a estatística do teste superar o valor crítico da F central quando o efeito existe:
+
+$$1-\beta = P\left(F'_{\nu_1,\nu_2,\lambda} > F_{1-\alpha;\,\nu_1,\nu_2}\right)$$
+
+em que $F_{1-\alpha;\,\nu_1,\nu_2}$ é o quantil $1-\alpha$ da F central, obtido pela inversão numérica (bissecção) de $I_x(\nu_1/2,\,\nu_2/2)$, e $F'$ segue a distribuição F não central, calculada como mistura de Poisson de funções beta incompletas regularizadas (Johnson; Kotz; Balakrishnan, 1995):
+
+$$P\left(F'_{\nu_1,\nu_2,\lambda} > f\right) = \sum_{j=0}^{\infty} \frac{e^{-\lambda/2}\,(\lambda/2)^j}{j!}\; I_{\nu_2/(\nu_2+\nu_1 f)}\!\left(\tfrac{\nu_2}{2},\ \tfrac{\nu_1}{2}+j\right)$$
+
+A soma parte da moda da distribuição de Poisson e segue para os dois lados, até que os pesos fiquem abaixo de 10⁻¹⁷. O tamanho mínimo é o menor $N$ inteiro com poder igual ou superior ao pretendido; como o poder cresce com $N$, a busca dobra $N$ até ultrapassar o alvo e depois faz bissecção.
+
+Na pesquisa, com 4 preditores, f² = 0,10, α = 0,05 e poder de 0,95, o tamanho mínimo é de 191 respostas, com poder obtido de 95,05 %; a meta operacional é de 200 questionários válidos.
+
+<!-- legenda: Parâmetros e resultado da análise de poder da pesquisa -->
+
+| Parâmetro | Valor | Origem |
 | --- | --- | --- |
-| 10.476 (efetivo da PMDF em 02/02/2026) | 386 | 100 |
+| Preditores (u) | 4 | temas de gestão de pessoas da *public* HRMPS (Demo; Costa; Coura, 2024) |
+| Tamanho de efeito (f²) | 0,10 | inferior ao efeito médio de Cohen (1992), de 0,15 |
+| Nível de significância (α) | 0,05 | decisão da pesquisa |
+| Poder pretendido (1 − β) | 0,95 | decisão da pesquisa |
+| Tamanho mínimo | 191 | poder obtido de 95,05 %, com λ = 19,1, ν₂ = 186 e F crítico de 2,42 |
+| Meta operacional | 200 | folga sobre o mínimo calculado |
 
-A referência histórica de 10.476 policiais militares da ativa (1.230 oficiais e 9.246 praças) corresponde aos dados do [portal da PMDF divulgados em 02/02/2026](https://portal.pm.df.gov.br/perguntas-frequentes-da-pmdf/), reproduzidos à época em [notícia de 15/02/2026](https://bsbtimes.com.br/pmdf-trabalha-com-apenas-56-do-efetivo-determinado-em-lei/). A página institucional é atualizada periodicamente e pode exibir números posteriores. Este é o recorte temporal documentado em `populacao.N`. Margem de erro e nível de confiança são parâmetros distintos; enquanto a coleta não alcança o mínimo calculado, o painel sinaliza a precisão amostral correspondente.
+<!-- legenda: Tamanho mínimo da amostra por tamanho de efeito e poder, com 4 preditores e α = 0,05 -->
+
+| Tamanho de efeito (f²) | Poder de 0,80 | Poder de 0,90 | Poder de 0,95 |
+| --- | --- | --- | --- |
+| 0,02 (efeito pequeno) | 602 | 776 | 934 |
+| 0,10 (pesquisa) | 125 | 159 | 191 |
+| 0,15 (efeito médio) | 85 | 108 | 129 |
+| 0,35 (efeito grande) | 40 | 50 | 59 |
+
+A suficiência da amostra para a Modelagem de Equações Estruturais (MEE) depende, além disso, da complexidade do modelo, das propriedades psicométricas dos instrumentos e da magnitude dos parâmetros estruturais (Wolf et al., 2013); o teste F global é uma aproximação para o planejamento, não uma garantia para qualquer modelo.
+
+O painel recalcula o mínimo a cada leitura com os parâmetros de `amostra` em `assets/js/config.js` (preditores, tamanho de efeito, α, poder e meta operacional) e usa como meta o maior valor entre o mínimo calculado e a meta operacional. Enquanto a coleta não alcança o mínimo, o painel avisa que os resultados indicam tendências; o progresso é medido em relação à meta. O Método do painel informa também o poder do teste com o número atual de respostas, condicionado ao efeito planejado. A meta não garante representatividade, ajuste do modelo ou suficiência de casos completos para a regressão.
+
+A análise de poder não depende do tamanho da população. A população de referência (`populacao.N`) é de 11.075 policiais militares, dos quais 1.242 são oficiais (11,21 %) e 9.833 são praças (88,79 %), conforme dados disponibilizados no [portal institucional da PMDF](https://portal.pm.df.gov.br/perguntas-frequentes-da-pmdf/), extraídos do Almanaque consultado em 10 de novembro de 2026 (PMDF, 2026). A página foi atualizada nessa data às 16h04 e consultada em 3 de dezembro de 2026. O efetivo caracteriza a população e não entra no dimensionamento pela análise de poder. Com a meta de 200 respostas, a fração amostral é de aproximadamente 1,81 %.
 
 ## 10. Proteção do anonimato
 
@@ -144,21 +176,31 @@ Recortes com menos de 5 respostas não são exibidos; visões que mostram pessoa
 | r, valor-p | `scipy.stats.pearsonr` | 10⁻¹² (r) e 10⁻⁹ (p) |
 | Valor-p em casos-limite | `scipy.stats.t.sf` | 10⁻¹⁰ |
 | IC de Fisher | `math.atanh`/`math.tanh` | 10⁻¹² |
-| Tamanho de amostra | Fórmula de Barbetta em Python | exata |
+| Quantil da F central | `scipy.stats.f.ppf` | 10⁻¹⁰ (relativa) |
+| F não central e poder do teste F global | `scipy.stats.ncf.sf` (com λ = 0, `scipy.stats.f.sf`) | 10⁻⁹ |
+| Tamanho mínimo da amostra | Busca linear em Python, com `scipy.stats.ncf` | exata |
 
 ## Referências
 
-BARBETTA, Pedro Alberto. **Estatística aplicada às ciências sociais**. 7. ed. Florianópolis: Ed. da UFSC, 2007.
+COHEN, Jacob. **<span lang="en">Statistical power analysis for the behavioral sciences</span>**. 2. ed. Hillsdale: Lawrence Erlbaum Associates, 1988.
+
+COHEN, Jacob. <span lang="en">A power primer</span>. **Psychological Bulletin**, v. 112, n. 1, p. 155-159, 1992. DOI: <https://doi.org/10.1037/0033-2909.112.1.155>.
 
 CRONBACH, Lee J. <span lang="en">Coefficient alpha and the internal structure of tests</span>. **Psychometrika**, v. 16, n. 3, p. 297-334, 1951.
 
 DEMO, Gisela; COSTA, Ana Carolina Rezende; COURA, Karla Veloso. <span lang="en">HRM practices in the public service: a measurement model</span>. **RAUSP Management Journal**, v. 59, n. 1, p. 50-66, 2024. DOI: <https://doi.org/10.1108/RAUSP-01-2023-0005>.
+
+FAUL, Franz; ERDFELDER, Edgar; BUCHNER, Axel; LANG, Albert-Georg. <span lang="en">Statistical power analyses using G\*Power 3.1: tests for correlation and regression analyses</span>. **Behavior Research Methods**, v. 41, n. 4, p. 1149-1160, 2009. DOI: <https://doi.org/10.3758/BRM.41.4.1149>.
+
+FAUL, Franz; ERDFELDER, Edgar; LANG, Albert-Georg; BUCHNER, Axel. <span lang="en">G\*Power 3: a flexible statistical power analysis program for the social, behavioral, and biomedical sciences</span>. **Behavior Research Methods**, v. 39, n. 2, p. 175-191, 2007. DOI: <https://doi.org/10.3758/BF03193146>.
 
 FISHER, Ronald A. <span lang="en">On the “probable error” of a coefficient of correlation deduced from a small sample</span>. **Metron**, v. 1, p. 3-32, 1921.
 
 HINKLE, Dennis E.; WIERSMA, William; JURS, Stephen G. **<span lang="en">Applied statistics for the behavioral sciences</span>**. 5. ed. Boston: Houghton Mifflin, 2003.
 
 HYNDMAN, Rob J.; FAN, Yanan. <span lang="en">Sample quantiles in statistical packages</span>. **The American Statistician**, v. 50, n. 4, p. 361-365, 1996.
+
+JOHNSON, Norman L.; KOTZ, Samuel; BALAKRISHNAN, Narayanaswamy. **<span lang="en">Continuous univariate distributions</span>**. 2. ed. New York: Wiley, 1995. v. 2.
 
 MARTILLA, John A.; JAMES, John C. <span lang="en">Importance-performance analysis</span>. **Journal of Marketing**, v. 41, n. 1, p. 77-79, 1977.
 
@@ -168,6 +210,10 @@ NUNNALLY, Jum C. **<span lang="en">Psychometric theory</span>**. 2. ed. New York
 
 PEARSON, Karl. <span lang="en">Notes on regression and inheritance in the case of two parents</span>. **Proceedings of the Royal Society of London**, v. 58, p. 240-242, 1895.
 
+POLÍCIA MILITAR DO DISTRITO FEDERAL (PMDF). **Perguntas frequentes da PMDF**. Brasília, DF: PMDF, 10 nov. 2026. Disponível em: <https://portal.pm.df.gov.br/perguntas-frequentes-da-pmdf/>. Acesso em: 3 dez. 2026.
+
 PRESS, William H. et al. **<span lang="en">Numerical recipes</span>**: <span lang="en">the art of scientific computing</span>. 3. ed. Cambridge: Cambridge University Press, 2007.
 
 TUKEY, John W. **<span lang="en">Exploratory data analysis</span>**. Reading: Addison-Wesley, 1977.
+
+WOLF, Erika J.; HARRINGTON, Kelly M.; CLARK, Shaunna L.; MILLER, Mark W. <span lang="en">Sample size requirements for structural equation models: an evaluation of power, bias, and solution propriety</span>. **Educational and Psychological Measurement**, v. 73, n. 6, p. 913-934, 2013. DOI: <https://doi.org/10.1177/0013164413495237>.

@@ -12,7 +12,7 @@
 | Unidade acadêmica | Faculdade de Administração, Contabilidade, Economia e Gestão de Políticas Públicas (FACE); Departamento de Administração (ADM) |
 | Programa | Programa de Pós-Graduação em Administração Pública (PGAP) — Mestrado Profissional em Administração Pública (MPA) |
 | Organização pesquisada | Polícia Militar do Distrito Federal (PMDF) |
-| Versão de entrega | 3.7.1 — 1º de dezembro de 2026 |
+| Versão de entrega | 3.8.0 — 2 de dezembro de 2026 |
 | Código e documentação | <https://github.com/AntonioOrdones/mestrado> |
 | Aplicação | <https://antonioordones.github.io/mestrado/> |
 | Demonstração com dados sintéticos | <https://antonioordones.github.io/mestrado/?demo=1> |
@@ -39,7 +39,7 @@ As fórmulas, regras de agregação, limites de leitura, distribuição, correla
 
 ### População de referência
 
-A configuração utiliza **N = 10.476 policiais militares**, conforme o registro do portal da PMDF referente a **2 de fevereiro de 2026**: **1.230 oficiais** e **9.246 praças**. Trata-se de uma referência temporal histórica, não do efetivo atualizado na data de acesso ao repositório. Pela fórmula de Barbetta (2007), o dimensionamento apresentado é de **386 respostas** para erro de 5% e **100 respostas** para erro de 10%, mantendo o nível de confiança adotado no método. O [portal oficial](https://portal.pm.df.gov.br/perguntas-frequentes-da-pmdf/) é atualizado periodicamente; o número de 02/02/2026 também foi [reproduzido em publicação contemporânea](https://bsbtimes.com.br/pmdf-trabalha-com-apenas-56-do-efetivo-determinado-em-lei/).
+A população de referência é de **11.075 policiais militares**, dos quais **1.242 são oficiais (11,21 %)** e **9.833 são praças (88,79 %)**, conforme o Almanaque consultado pela PMDF em **10 de novembro de 2026**, na página institucional atualizada nessa data às 16h04 (PMDF, 2026). O efetivo tem função exclusivamente descritiva; não entra na análise de poder estatístico. Com quatro preditores, f² = 0,10, α = 0,05 e poder pretendido de 0,95, o mínimo calculado é de **191 respostas** (95,05 % de poder) e a meta operacional é de **200 questionários válidos** (95,98 % de poder). O teste F global da regressão múltipla orienta o planejamento; não garante, por si só, a suficiência para a modelagem de equações estruturais. A fundamentação e os parâmetros estão em `docs/metodologia.md` e `assets/js/config.js`. POLÍCIA MILITAR DO DISTRITO FEDERAL (PMDF). **Perguntas frequentes da PMDF**. Brasília, DF: PMDF, 10 nov. 2026. Disponível em: <https://portal.pm.df.gov.br/perguntas-frequentes-da-pmdf/>. Acesso em: 3 dez. 2026.
 
 ## Proteção de dados e registros de pesquisa
 

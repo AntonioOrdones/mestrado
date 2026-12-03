@@ -11,8 +11,12 @@
  * - Fisher, R. A. (1921). On the "probable error" of a coefficient of correlation deduced from a small sample.
  * - Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests.
  * - Hyndman, R. J. & Fan, Y. (1996). Sample quantiles in statistical packages (quantil tipo 7).
- * - Barbetta, P. A. (2007). Estatística aplicada às ciências sociais (amostra para população finita).
  * - Press, W. H. et al. (2007). Numerical Recipes, 3. ed. (função beta incompleta regularizada).
+ * - Cohen, J. (1988). Statistical power analysis for the behavioral sciences, 2. ed. (λ = f²·N).
+ * - Cohen, J. (1992). A power primer (efeitos f² pequeno, médio e grande).
+ * - Faul, F. et al. (2007, 2009). G*Power 3 e 3.1 (teste F global da regressão linear múltipla).
+ * - Johnson, N. L., Kotz, S. & Balakrishnan, N. (1995). Continuous univariate distributions, v. 2
+ *   (F não central como mistura de Poisson de funções beta incompletas).
  */
 ((raiz, fabrica) => {
   'use strict';
@@ -266,17 +270,154 @@
     return { alfa: (k / (k - 1)) * (1 - somaVariancias / varTotal), n, k };
   }
 
+  /* ---------- Análise de poder: teste F global da regressão linear múltipla ---------- */
+
+  /** Tamanhos de efeito f² de Cohen (1992) para a regressão múltipla. */
+  const EFEITOS_F2_COHEN = { pequeno: 0.02, medio: 0.15, grande: 0.35 };
+
+  /** Peso de Poisson abaixo do qual a série da F não central para (o resto fica abaixo de 10⁻¹⁶). */
+  const PESO_MINIMO = 1e-17;
+
+  /** Máximo de termos somados de cada lado da moda da Poisson. */
+  const MAXIMO_TERMOS = 100000;
+
+  /** Maior tamanho de amostra examinado na busca do tamanho mínimo. */
+  const AMOSTRA_MAXIMA = 1e7;
+
+  function todosNumeros(lista) {
+    return lista.every(ehNumero);
+  }
+
   /**
-   * Tamanho de amostra para população finita (Barbetta, 2007):
-   * n0 = 1/E0²  e  n = N·n0/(N + n0), arredondado para cima.
-   * A fórmula equivale a z²·p(1−p)/E² com z ≈ 2 e p = 0,5 — por isso corresponde
-   * a cerca de 95 % de confiança no cenário de máxima variabilidade.
+   * Quantil da distribuição F central: o valor f com P(F ≤ f) = p, com gl1 e gl2 graus de
+   * liberdade. Inverte I_y(gl1/2, gl2/2) = p por bissecção em y ∈ (0, 1), até a precisão
+   * da máquina, e converte com f = gl2·y / [gl1·(1 − y)].
+   * @returns {number|null}
    */
-  function tamanhoAmostra(N, margemErro) {
-    if (!ehNumero(N) || N <= 0 || !ehNumero(margemErro) || margemErro <= 0) return null;
-    const n0 = 1 / (margemErro * margemErro);
-    const n = (N * n0) / (N + n0);
-    return Math.ceil(n - 1e-9);
+  function quantilF(p, gl1, gl2) {
+    if (!todosNumeros([p, gl1, gl2]) || p <= 0 || p >= 1 || gl1 <= 0 || gl2 <= 0) return null;
+    const a = gl1 / 2;
+    const b = gl2 / 2;
+    let baixo = 0;
+    let alto = 1;
+    for (let i = 0; i < 200; i++) {
+      const meio = (baixo + alto) / 2;
+      if (meio === baixo || meio === alto) break;
+      if (betaIncompletaRegularizada(a, b, meio) < p) baixo = meio;
+      else alto = meio;
+    }
+    const y = (baixo + alto) / 2;
+    return (gl2 * y) / (gl1 * (1 - y));
+  }
+
+  /**
+   * P(F' > f) na distribuição F não central com gl1 e gl2 graus de liberdade e parâmetro de
+   * não centralidade λ, como mistura de Poisson (Johnson; Kotz; Balakrishnan, 1995):
+   *   P(F' > f) = Σ_j e^(−λ/2)·(λ/2)^j / j! · I_x(gl2/2, gl1/2 + j),  x = gl2 / (gl2 + gl1·f).
+   * A soma parte da moda da Poisson e segue para os dois lados, com os pesos por recorrência,
+   * o que evita o estouro de e^(−λ/2) quando λ é grande.
+   * @returns {number|null}
+   */
+  function sobrevivenciaFNaoCentral(f, gl1, gl2, lambda) {
+    if (!todosNumeros([f, gl1, gl2, lambda]) || gl1 <= 0 || gl2 <= 0 || lambda < 0) return null;
+    if (f <= 0) return 1;
+    const x = gl2 / (gl2 + gl1 * f);
+    const a = gl1 / 2;
+    const b = gl2 / 2;
+    const m = lambda / 2;
+    if (m === 0) return betaIncompletaRegularizada(b, a, x);
+    const moda = Math.floor(m);
+    const pesoModa = Math.exp(-m + moda * Math.log(m) - lnGama(moda + 1));
+    let soma = pesoModa * betaIncompletaRegularizada(b, a + moda, x);
+    let peso = pesoModa;
+    for (let j = moda + 1; peso >= PESO_MINIMO && j <= moda + MAXIMO_TERMOS; j++) {
+      peso *= m / j;
+      soma += peso * betaIncompletaRegularizada(b, a + j, x);
+    }
+    peso = pesoModa;
+    for (let j = moda - 1; j >= 0 && peso >= PESO_MINIMO; j--) {
+      peso *= (j + 1) / m;
+      soma += peso * betaIncompletaRegularizada(b, a + j, x);
+    }
+    return Math.min(1, Math.max(0, soma));
+  }
+
+  /**
+   * Poder do teste F global da regressão linear múltipla (H0: R² = 0) com n respostas e
+   * u preditores, para o tamanho de efeito f² e o nível de significância α (Cohen, 1988;
+   * Faul et al., 2007, 2009): λ = f²·n, gl = (u, n − u − 1) e
+   * poder = P(F' > F_crítico), em que F_crítico é o quantil 1 − α da F central.
+   * @returns {number|null} null com parâmetros inválidos ou n ≤ u + 1.
+   */
+  function poderRegressao(n, preditores, f2, alfa) {
+    if (!todosNumeros([n, preditores, f2, alfa])) return null;
+    if (!Number.isInteger(n) || !Number.isInteger(preditores) || preditores < 1) return null;
+    if (f2 <= 0 || alfa <= 0 || alfa >= 1 || n <= preditores + 1) return null;
+    const gl2 = n - preditores - 1;
+    const fCritico = quantilF(1 - alfa, preditores, gl2);
+    return sobrevivenciaFNaoCentral(fCritico, preditores, gl2, f2 * n);
+  }
+
+  /**
+   * Primeira faixa (baixo, alto] em que o poder alcança o alvo, dobrando n a partir de u + 2.
+   * @param {(n: number) => number|null} poderCom - Poder com n respostas
+   * @returns {{baixo: number, alto: number, poderAlto: number}|null}
+   */
+  function faixaDoAlvo(poderCom, preditores, poder) {
+    let baixo = preditores + 1;
+    let alto = preditores + 2;
+    let poderAlto = poderCom(alto);
+    while (poderAlto != null && poderAlto < poder) {
+      baixo = alto;
+      alto *= 2;
+      poderAlto = alto > AMOSTRA_MAXIMA ? null : poderCom(alto);
+    }
+    return poderAlto == null ? null : { baixo, alto, poderAlto };
+  }
+
+  /**
+   * Tamanho mínimo de amostra para o teste F global da regressão linear múltipla: o menor
+   * n com poder igual ou maior que o pretendido. Como o poder cresce com n, a busca dobra n
+   * até passar do alvo e depois faz bissecção.
+   * @returns {{n: number, poder: number}|null} n e o poder obtido com ele.
+   */
+  function tamanhoAmostraRegressao(preditores, f2, alfa, poder) {
+    if (!ehNumero(poder) || poder <= 0 || poder >= 1) return null;
+    const poderCom = (n) => poderRegressao(n, preditores, f2, alfa);
+    const faixa = faixaDoAlvo(poderCom, preditores, poder);
+    if (!faixa) return null;
+    let baixo = faixa.baixo;
+    let alto = faixa.alto;
+    let poderAlto = faixa.poderAlto;
+    while (alto - baixo > 1) {
+      const meio = Math.floor((baixo + alto) / 2);
+      const poderMeio = poderCom(meio);
+      if (poderMeio >= poder) {
+        alto = meio;
+        poderAlto = poderMeio;
+      } else {
+        baixo = meio;
+      }
+    }
+    return { n: alto, poder: poderAlto };
+  }
+
+  /**
+   * Situa um f² nas convenções de Cohen (1992): a convenção de referência ('pequeno',
+   * 'medio' ou 'grande'), o valor dela e a relação ('abaixo', 'igual' ou 'acima').
+   * @returns {{relacao: string, referencia: string, valor: number}|null}
+   */
+  function compararEfeitoF2(f2) {
+    if (!ehNumero(f2) || f2 < 0) return null;
+    const c = EFEITOS_F2_COHEN;
+    const com = (relacao, referencia) => ({ relacao, referencia, valor: c[referencia] });
+    if (f2 < c.pequeno) return com('abaixo', 'pequeno');
+    if (f2 === c.pequeno) return com('igual', 'pequeno');
+    if (f2 < c.medio) return com('abaixo', 'medio');
+    if (f2 === c.medio) return com('igual', 'medio');
+    if (f2 < c.grande) return com('acima', 'medio');
+    if (f2 === c.grande) return com('igual', 'grande');
+    return com('acima', 'grande');
   }
 
   /** Contagem das respostas 1 a 5. */
@@ -336,7 +477,12 @@
     pValorPearson,
     intervaloFisher,
     alfaCronbach,
-    tamanhoAmostra,
+    EFEITOS_F2_COHEN,
+    quantilF,
+    sobrevivenciaFNaoCentral,
+    poderRegressao,
+    tamanhoAmostraRegressao,
+    compararEfeitoF2,
     distribuicaoLikert,
     regressaoLinear,
     classificarNota,
