@@ -48,7 +48,10 @@ jobs:
           mkdir -p _site
           # Todas as páginas (painel, documentação, acessibilidade e erro) e os arquivos que a
           # documentação cita (com o repositório configurado em config.js, os links vão ao GitHub)
-          cp -r *.html assets dados docs ferramentas LICENSE README.md AVISOS-DE-TERCEIROS.md CITATION.cff _site/
+          cp -r *.html assets dados docs ferramentas LICENSE README.md ENTREGA-ACADEMICA.md AVISOS-DE-TERCEIROS.md CITATION.cff _site/
+          mkdir -p _site/analises/resultados-referencia
+          cp analises/README.md analises/MEMORIA-DE-CALCULO.md analises/analises_dissertacao.R _site/analises/
+          cp analises/resultados-referencia/*.csv _site/analises/resultados-referencia/
           rm -rf _site/assets/scss
           # A página de erro é servida em qualquer endereço inexistente, em qualquer pasta: os
           # caminhos dela passam a partir da raiz do site (as âncoras da página continuam locais)

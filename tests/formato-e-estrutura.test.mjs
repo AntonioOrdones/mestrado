@@ -329,8 +329,12 @@ test('links relativos da documentação apontam para arquivos existentes', () =>
     'docs/adr/0014-revisao-govbr-v4.md',
     'docs/adr/0015-widget-vlibras.md',
     'docs/adr/0016-publicacao-a-cada-envio.md',
+    'docs/adr/0017-meta-por-analise-de-poder.md',
     'CHANGELOG.md',
+    'ENTREGA-ACADEMICA.md',
     'ferramentas/README.md',
+    'analises/README.md',
+    'analises/MEMORIA-DE-CALCULO.md',
   ];
   for (const doc of docs) {
     const base = path.dirname(path.join(RAIZ, doc));
