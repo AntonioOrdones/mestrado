@@ -27,3 +27,10 @@ respostas*.xlsx
 export*.csv
 dados/privado/
 dados/*.xlsx
+
+# Análises da dissertação: exportações da planilha e saídas locais do roteiro em R
+analises/*.csv
+analises/resultados/
+*.RData
+.Rhistory
+.Rproj.user/

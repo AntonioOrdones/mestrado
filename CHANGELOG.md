@@ -2,6 +2,25 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [3.9.0] — 2026-12-04
+
+### Acrescentou
+
+- **Análises da dissertação** em [`analises/`](analises/README.md): roteiro em R (`analises_dissertacao.R`) que reproduz, a partir das exportações da planilha pública, os resultados estatísticos da dissertação — descritivas, confiabilidade, casos atípicos e normalidade, correlações, matriz de prioridade, regressão com erros-padrão HC3 e intervalos BCa, poder, análise fatorial confirmatória e modelos estruturais —, com instruções de execução, impressões digitais SHA-256 do recorte de 2/12/2026, tabelas de referência e [memória de cálculo](analises/MEMORIA-DE-CALCULO.md), correspondente ao Apêndice F da dissertação.
+- `.gitignore`: exportações da planilha e saídas locais do roteiro em R ficam fora do controle de versão.
+- Testes das análises ([`tests/analises.test.mjs`](tests/analises.test.mjs)): presença do roteiro, do README e da memória de cálculo; tabelas de referência iguais às citadas no README da pasta; conferência, com as funções do painel, das contas que o roteiro e o painel fazem — poder e tamanho mínimo, R² ajustado, F global e valor-p da regressão, valores-p e intervalos de Fisher das correlações, faixas de leitura e matriz de prioridade. Os *links* do README da pasta, da memória de cálculo e do dossiê de entrega passam a ser conferidos.
+
+### Mudou
+
+- README, dossiê de entrega e índice da documentação apontam para a pasta de análises.
+- Metodologia (Markdown e página): aponta para a pasta de análises, onde estão as análises inferenciais que o painel não calcula.
+- Publicação: o GitHub Pages também recebe a pasta `analises/`, que a documentação passa a citar.
+- Integridade e uso de IA: nova linha na tabela de fases, para as análises da dissertação (Markdown e página `uso-de-ia.html`).
+
+### Corrigiu
+
+- Roteiro em R: o quadrante “Ponto forte” tem prioridade “Consolidar”, como no painel e na memória de cálculo (estava “Consolidação”). Nenhuma prática caiu nesse quadrante, e as tabelas não mudam.
+
 ## [3.8.0] — 2026-12-02
 
 ### Mudou

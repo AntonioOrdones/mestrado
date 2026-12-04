@@ -3,6 +3,7 @@
 | Documento | Para quem | Conteúdo |
 | --- | --- | --- |
 | [metodologia.md](metodologia.md) | Pesquisadores, banca, auditoria | Instrumentos, fórmulas, faixas de leitura, regras e verificação (também na página `metodologia.html`) |
+| [analises/](../analises/README.md) | Pesquisadores, banca, auditoria | Roteiro em R das análises estatísticas da dissertação, memória de cálculo e resultados de referência do recorte analisado |
 | [dicionario-de-dados.md](dicionario-de-dados.md) | Quem configura a planilha | Colunas, itens, valores aceitos e categorias |
 | [configurar-planilha.md](configurar-planilha.md) | Quem liga o painel aos dados reais | Planilha pública, *script* de publicação, modo intranet |
 | [privacidade-e-etica.md](privacidade-e-etica.md) | Pesquisador, CEP, PMDF | Fundamentos legais, modelo de ameaça, riscos residuais e rastreabilidade ética (também em `privacidade-e-etica.html`) |

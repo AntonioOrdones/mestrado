@@ -5,7 +5,7 @@
 Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as notas de quatro práticas de gestão de pessoas e da identidade organizacional, com explicações para gestores não especialistas. É o Produto Técnico-Tecnológico da pesquisa de Mestrado Profissional em Administração Pública da Universidade de Brasília (PGAP/UnB).
 
 [![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
-![Versão 3.8.0](https://img.shields.io/badge/vers%C3%A3o-3.8.0-071d49.svg)
+![Versão 3.9.0](https://img.shields.io/badge/vers%C3%A3o-3.9.0-071d49.svg)
 ![WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-009966.svg)
 
 **Entrega institucional e acadêmica:** versão documentada do Produto Técnico-Tecnológico para a PMDF e para a banca do Mestrado Profissional em Administração Pública da UnB. Consulte o [dossiê de entrega](ENTREGA-ACADEMICA.md), a [metodologia](docs/metodologia.md) e a [declaração de integridade e uso de IA](docs/uso-de-ia.md).
@@ -156,6 +156,8 @@ Passo a passo em [`docs/publicar-no-github.md`](docs/publicar-no-github.md). O f
 │   └── vendor/                 Chart.js 4.4.1, chartjs-chart-boxplot 4.4.5, tokens e Modo Contraste
 │                               do gov.br DS 4.0.0-next.39
 ├── dados/                      dados sintéticos de demonstração e modelo de colunas
+├── analises/                   roteiro em R, memória de cálculo e resultados de referência
+│                               das análises estatísticas da dissertação
 ├── ferramentas/
 │   ├── apps-script/            publicação da planilha pública anonimizada (Google Apps Script)
 │   ├── gerar_dados_sinteticos.py
@@ -213,6 +215,7 @@ Ordem de precedência: (1) exigências legais e de acessibilidade; (2) Padrão D
 - **Testes**: `npm test` (equivale a `node --test tests/*.test.mjs`) confere estatística, leitura da planilha, análise completa, formatação, integridade do HTML, o *script* de publicação, as regras de boas práticas do gov.br DS que dá para verificar por programa, os fundamentos visuais (inclusive o contraste de 42 pares de cor, calculado a partir do tema) e os componentes (*tokens* de componente oficiais, valores da PMDF no tema e inventário). `npm run test:a11y` audita as sete páginas com axe-core, o painel em quatro estados (inclusive a leitura ao vivo com a atualização automática pausada) e as demais nos dois temas. `npm run paginas:verificar` confere se as páginas da documentação estão em dia com o Markdown.
 - **Referências independentes**: `python3 ferramentas/gerar_referencias.py` recalcula com NumPy e SciPy os valores esperados (`tests/referencias.json`). As médias, os desvios, os quartis, o α, as correlações, os valores-p e os intervalos coincidem com tolerância entre 10⁻¹² e 10⁻⁹.
 - **Dados sintéticos**: `python3 ferramentas/gerar_dados_sinteticos.py` regera `dados/` com semente fixa (2026).
+- **Análises da dissertação**: [`analises/`](analises/README.md) reúne o roteiro em R que reproduz, a partir das exportações da planilha pública, a análise fatorial confirmatória, a regressão, os modelos estruturais e os demais resultados estatísticos da dissertação, com a [memória de cálculo](analises/MEMORIA-DE-CALCULO.md) e as tabelas de referência do recorte de 2/12/2026. As exportações não são versionadas.
 - **Versões fixas**: bibliotecas de terceiros copiadas para `assets/vendor/` com a versão no nome da pasta; nada é baixado de CDN.
 - **Ferramentas com versões travadas**: `npm ci` instala exatamente as versões de `package-lock.json`; `npm run lint` roda Prettier, Biome, stylelint, html-validate, markdownlint e cspell. A integração contínua repete tudo a cada envio e confere se o CSS compilado corresponde aos fontes Sass.
 
@@ -230,11 +233,11 @@ Este repositório documenta o **Produto Técnico-Tecnológico** desenvolvido no 
 
 ### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.8.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: 3 dez. 2026.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.9.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: 3 dez. 2026.
 
 ### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.8.0) [Software]. Universidade de Brasília. <https://github.com/AntonioOrdones/mestrado>
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.9.0) [Software]. Universidade de Brasília. <https://github.com/AntonioOrdones/mestrado>
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 

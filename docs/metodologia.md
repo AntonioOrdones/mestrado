@@ -2,6 +2,8 @@
 
 Este documento descreve, com fórmulas e referências, tudo o que o painel calcula. Os números são recalculados no navegador a cada leitura da planilha; nada fica gravado no código. A implementação está em [`assets/js/estatistica.js`](../assets/js/estatistica.js) e [`assets/js/analise.js`](../assets/js/analise.js) e é conferida, nos testes automáticos, contra uma implementação independente em NumPy 2.5.3 e SciPy 1.18.1 ([`ferramentas/gerar_referencias.py`](../ferramentas/gerar_referencias.py)).
 
+As análises inferenciais da dissertação — análise fatorial confirmatória, regressão linear múltipla com erros-padrão robustos e intervalos *bootstrap* e modelos de equações estruturais — não são calculadas pelo painel. O roteiro em R que as reproduz a partir das exportações da planilha pública, a memória de cálculo e as tabelas de referência do recorte analisado estão em [`analises/`](../analises/README.md); os testes automáticos conferem essas tabelas com as funções do painel nas contas que os dois fazem.
+
 ## 1. Instrumentos
 
 <!-- legenda: Temas da pesquisa, siglas, número de itens e instrumento de origem -->
