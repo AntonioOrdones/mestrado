@@ -61,7 +61,7 @@ async function novaPagina() {
   const pagina = await navegador.newPage();
   const cdp = await pagina.createCDPSession();
   await cdp.send('Network.enable');
-  await cdp.send('Network.setBlockedURLs', { urls: ['*vlibras.gov.br*'] });
+  await cdp.send('Network.setBlockedURLs', { urls: ['*vlibras.gov.br*', '*cdn.jsdelivr.net/gh/spbgovbr-vlibras/*'] });
   return pagina;
 }
 
@@ -222,4 +222,55 @@ test('VLibras: sem acesso ao serviço, a área do widget some e a página contin
   assert.equal(estado.area, 0, 'sem o serviço, a área do widget é retirada');
   assert.equal(estado.script, 0, 'e o script que falhou também');
   assert.deepEqual(erros, [], 'nenhum erro de script na página');
+});
+
+// Simula o redirecionamento oficial e a inicialização automática do VLibras 7.
+// A política de segurança fica ativa: bloquear o CDN faz este teste falhar.
+test('VLibras: botão inicializado após o redirecionamento oficial', async () => {
+  for (const arquivo of ['index.html?demo=1', 'acessibilidade.html', 'metodologia.html']) {
+    const pagina = await navegador.newPage();
+    try {
+      await pagina.setViewport({ width: arquivo === 'metodologia.html' ? 390 : 1440, height: 900 });
+      await pagina.setRequestInterception(true);
+      const destino = 'https://cdn.jsdelivr.net/gh/spbgovbr-vlibras/vlibras-portal@v7.12.3/app/vlibras-plugin.js';
+      pagina.on('request', (pedido) => {
+        if (pedido.url() === 'https://vlibras.gov.br/app/vlibras-plugin.js') {
+          pedido.respond({ status: 302, headers: { location: destino } });
+        } else if (pedido.url() === destino) {
+          pedido.respond({
+            status: 200,
+            contentType: TIPOS['.js'],
+            body: `
+              const raiz = document.createElement('div');
+              raiz.id = 'vlibras-access-wrapper';
+              const sombra = raiz.attachShadow({ mode: 'open' });
+              const botao = document.createElement('button');
+              botao.textContent = 'Libras';
+              botao.addEventListener('click', () => raiz.dataset.active = 'true');
+              sombra.appendChild(botao);
+              document.body.appendChild(raiz);
+              window.VLibrasWidget = { initBtn: botao };
+            `,
+          });
+        } else pedido.continue();
+      });
+      await pagina.goto(base + arquivo, { waitUntil: 'domcontentloaded' });
+      await pagina.waitForFunction(() => !!window.VLibrasWidget?.initBtn, { timeout: 10000 });
+      const estado = await pagina.evaluate(() => {
+        const botao = window.VLibrasWidget.initBtn;
+        const caixa = botao.getBoundingClientRect();
+        window.PainelLibras.carregar();
+        botao.click();
+        return {
+          visivel: caixa.width > 0 && caixa.height > 0,
+          ativo: document.getElementById('vlibras-access-wrapper').dataset.active,
+          quantidade: document.querySelectorAll('#vlibras-access-wrapper').length,
+          antigo: document.querySelectorAll('[vw]').length,
+        };
+      });
+      assert.deepEqual(estado, { visivel: true, ativo: 'true', quantidade: 1, antigo: 0 }, arquivo);
+    } finally {
+      await pagina.close();
+    }
+  }
 });

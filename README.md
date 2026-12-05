@@ -5,7 +5,7 @@
 Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as notas de quatro práticas de gestão de pessoas e da identidade organizacional, com explicações para gestores não especialistas. É o Produto Técnico-Tecnológico da pesquisa de Mestrado Profissional em Administração Pública da Universidade de Brasília (PGAP/UnB).
 
 [![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
-![Versão 3.9.0](https://img.shields.io/badge/vers%C3%A3o-3.9.0-071d49.svg)
+![Versão 3.9.1](https://img.shields.io/badge/vers%C3%A3o-3.9.1-071d49.svg)
 ![WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-009966.svg)
 
 **Entrega institucional e acadêmica:** versão documentada do Produto Técnico-Tecnológico para a PMDF e para a banca do Mestrado Profissional em Administração Pública da UnB. Consulte o [dossiê de entrega](ENTREGA-ACADEMICA.md), a [metodologia](docs/metodologia.md) e a [declaração de integridade e uso de IA](docs/uso-de-ia.md).
@@ -92,7 +92,7 @@ Google Forms ──► planilha PRIVADA de respostas (com e-mail; nunca é publi
 - **Páginas de documentação**: Metodologia, Privacidade e ética, Integridade e uso de IA e Licença são páginas do painel, com a mesma barra, trilha e rodapé, geradas dos arquivos Markdown (fórmulas em MathML, tabelas acessíveis e o texto integral da licença); o rodapé não abre nem baixa arquivos. Ver [ADR-0013](docs/adr/0013-paginas-de-documentacao.md).
 - **Revisão com o gov.br DS v4**: cada componente, padrão e fundamento da documentação da v4 conferido elemento a elemento (obrigatórios, condicionais e opcionais), à luz do PMDF DS: botão Página Inicial na trilha, atalhos em grupo com véu, prateleira do rodapé em lista. Ver [`docs/conformidade-govbr-v4.md`](docs/conformidade-govbr-v4.md).
 - **Módulos testáveis** (`assets/js/`): os mesmos arquivos rodam no navegador e no Node.js, onde são conferidos contra NumPy e SciPy.
-- **Dependências no próprio repositório**: Chart.js, fontes e *tokens* do gov.br DS, com versões fixas. O único código externo é o *widget* do VLibras, carregado de `vlibras.gov.br` ([ADR-0015](docs/adr/0015-widget-vlibras.md)).
+- **Dependências no próprio repositório**: Chart.js, fontes e *tokens* do gov.br DS, com versões fixas. O único código externo é o *widget* do VLibras, carregado de `vlibras.gov.br` e de seu CDN oficial ([ADR-0015](docs/adr/0015-widget-vlibras.md)).
 - **Sem *cookies*, sem rastreamento e sem armazenamento local no código do painel.** A comunicação externa é a leitura da planilha pública e o tradutor de Libras.
 - **Atualização a cada resposta**: o *script* de publicação roda a cada envio do formulário, lê as colunas pelo título das perguntas e nunca lê e-mail, unidade, posto ou graduação nem natureza da atividade; o painel relê a planilha pública a cada 5 minutos ([ADR-0016](docs/adr/0016-publicacao-a-cada-envio.md)).
 - **Tela limpa**: os blocos “Como ler” e “Ver dados em tabela” começam recolhidos (os gráficos ficam à vista), e o texto ocupa a largura da tela, acompanhando o tamanho da janela.
@@ -233,11 +233,11 @@ Este repositório documenta o **Produto Técnico-Tecnológico** desenvolvido no 
 
 ### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.9.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: 3 dez. 2026.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.9.1. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: 3 dez. 2026.
 
 ### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.9.0) [Software]. Universidade de Brasília. <https://github.com/AntonioOrdones/mestrado>
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.9.1) [Software]. Universidade de Brasília. <https://github.com/AntonioOrdones/mestrado>
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 
