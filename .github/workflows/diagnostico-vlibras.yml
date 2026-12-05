@@ -1,0 +1,44 @@
+name: Diagnostico VLibras
+on:
+  push:
+    branches: [corrigir-vlibras-2026-12-05]
+permissions:
+  contents: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Conferir endereco oficial
+        run: |
+          curl -sSIL --max-time 25 https://vlibras.gov.br/app/vlibras-plugin.js || true
+          curl -sSIL --max-time 25 https://vlibras.gov.br/app/vlibras-plugin-app.js || true
+      - run: npm ci
+      - name: Diagnosticar botao no site publicado
+        run: |
+          node --input-type=module <<'NODE'
+          import puppeteer from 'puppeteer';
+          const browser = await puppeteer.launch({args:['--no-sandbox']});
+          const page = await browser.newPage();
+          await page.setViewport({width: 1440,height: 900});
+          page.on('console', msg => { if (msg.type() === 'error' || msg.type() === 'warning') console.log(msg.type(), msg.text().slice(0,500)); });
+          page.on('pageerror', e => console.log('PAGEERROR', e.message));
+          page.on('requestfailed', r => { if (/vlibras|jsdelivr/i.test(r.url())) console.log('FAILED', r.failure()?.errorText, r.url()); });
+          page.on('response', r => { if (/vlibras|jsdelivr/i.test(r.url())) console.log('HTTP', r.status(), r.url()); });
+          try {
+            await page.goto('https://antonioordones.github.io/mestrado/?demo=1',{waitUntil:'domcontentloaded',timeout:30000});
+            await new Promise(r=>setTimeout(r,5000));
+            console.log('ESTADO', await page.evaluate(() => {
+              const b = window.VLibrasWidget?.initBtn || document.querySelector('[vw-access-button]');
+              const rect = b?.getBoundingClientRect();
+              return {loader:typeof window.PainelLibras,legacy:!!document.querySelector('[vw]'),global:typeof window.VLibrasWidget,btn:!!b,visible:!!rect && rect.width>0 && rect.height>0,host:!!document.getElementById('vlibras-access-wrapper'),scripts:[...document.scripts].map(s=>s.src).filter(s=>s.includes('vlibras'))};
+            }));
+          } catch(e) { console.log('ERRO',e.message); }
+          await browser.close();
+          NODE
