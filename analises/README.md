@@ -67,22 +67,22 @@ Com 80 participantes, a matriz de covariâncias robusta (sanduíche) do estimado
 
 | Tabela | Conteúdo | Na dissertação |
 | --- | --- | --- |
-| `perfil.csv` | Frequências das variáveis de perfil publicadas | Tabela 3 |
-| `itens_descritivas.csv` | n, média, desvio-padrão, mediana, assimetria, curtose e proporções de discordância, neutralidade e concordância por item | Tabela 4 |
-| `dimensoes_descritivas.csv` | Estatísticas das dimensões, situação de leitura, concordância, α com intervalo de Feldt e participantes em situação crítica | Tabela 5 |
+| `perfil.csv` | Frequências das variáveis de perfil publicadas | Tabela 7 |
+| `itens_descritivas.csv` | n, média, desvio-padrão, mediana, assimetria, curtose e proporções de discordância, neutralidade e concordância por item | Tabela 8 |
+| `dimensoes_descritivas.csv` | Estatísticas das dimensões, situação de leitura, concordância, α com intervalo de Feldt e participantes em situação crítica | Tabela 9 |
 | `normalidade.csv` | Testes de Lilliefors e de Shapiro-Wilk dos escores | Seção 4.2.3 |
-| `afc_ajuste.csv` | Índices de ajuste da análise fatorial confirmatória, inclusive as versões robustas | Tabela 6 |
-| `afc_cargas.csv` | Cargas fatoriais padronizadas | Tabela 7 |
-| `afc_confiabilidade.csv` | Confiabilidade composta, variância média extraída, sua raiz quadrada e ω de McDonald | Tabelas 7 e 13 |
-| `afc_correlacoes_latentes.csv` e `htmt.csv` | Correlações latentes e razão heterotraço-monotraço | Tabela 8 |
-| `correlacoes.csv` | Correlações de Pearson (com intervalo de 95 %) e de Spearman entre as dimensões | Tabela 9 |
-| `regressao.csv` e `regressao_diagnosticos.csv` | Coeficientes, erros-padrão HC3, intervalos BCa, VIF e diagnósticos da regressão | Tabela 10 |
-| `mee_modelo1.csv`, `mee_modelo2.csv` e `mee_comparacao.csv` | Coeficientes padronizados, ajuste, R², diferença escalonada de Satorra e Bentler, AIC e BIC | Tabelas 6 e 11 |
-| `prioridades.csv` | Quadrante, prioridade e janela do plano de ação de cada prática | Tabela 12 |
-| `poder.csv` | Tamanho mínimo da amostra e poder com o número de respostas analisado | Seções 3.1 e 4.6.1 |
+| `afc_ajuste.csv` | Índices de ajuste da análise fatorial confirmatória, inclusive as versões robustas | Tabela 10 |
+| `afc_cargas.csv` | Cargas fatoriais padronizadas | Tabela 11 |
+| `afc_confiabilidade.csv` | Confiabilidade composta, variância média extraída, sua raiz quadrada e ω de McDonald | Tabelas 11 e F1 |
+| `afc_correlacoes_latentes.csv` e `htmt.csv` | Correlações latentes e razão heterotraço-monotraço | Tabela 12 |
+| `correlacoes.csv` | Correlações de Pearson (com intervalo de 95 %) e de Spearman entre as dimensões | Tabela 13 |
+| `regressao.csv` e `regressao_diagnosticos.csv` | Coeficientes, erros-padrão HC3, intervalos BCa, VIF e diagnósticos da regressão | Tabela 14 |
+| `mee_modelo1.csv`, `mee_modelo2.csv` e `mee_comparacao.csv` | Coeficientes padronizados, ajuste, R², diferença escalonada de Satorra e Bentler, AIC e BIC | Tabelas 10 e 15 |
+| `prioridades.csv` | Quadrante, prioridade e janela do plano de ação de cada prática | Tabela 16 |
+| `poder.csv` | Tamanho mínimo da amostra e poder com o número de respostas analisado | Seções 3.2 e 4.6.1 |
 | `estabilidade.csv` | Amplitude das médias acumuladas nos quatro últimos blocos e variação entre a metade e o total de respostas | Figura 14 |
 
-A numeração de tabelas e figuras corresponde à versão da dissertação utilizada neste recorte, de dezembro de 2026.
+A numeração de tabelas e figuras é a da versão da dissertação depositada em dezembro de 2026.
 
 ## Resultados de referência
 
