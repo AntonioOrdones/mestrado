@@ -209,7 +209,9 @@ a:not(.painel-botao) {
 
 // Tradutor de Libras (VLibras Widget, montado por assets/js/libras.js): some no papel
 @include impressao {
-  [vw] {
+  [vw],
+  #vlibras-access-wrapper,
+  #vlibras-app-root {
     display: none !important;
   }
 }

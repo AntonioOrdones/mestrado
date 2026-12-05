@@ -11,7 +11,7 @@
 | Primeira folha de contraste | 4.2 | Fundo preto, texto branco, *links* amarelos (#FFF333) e sublinhados, ícones e contornos brancos, 7:1 ou mais (teste automático); os gráficos se redesenham nas cores do alto contraste; a impressão usa sempre o tema claro |
 | Página de recursos de acessibilidade | 4.5 | [`acessibilidade.html`](../acessibilidade.html): atalhos por navegador, alto contraste, animações, atualização automática, gráficos e tabelas, ampliação, Libras, testes feitos, limites e contato |
 | Mapa do sítio | 4.4 | Não se aplica a um *site* de sete páginas em dois níveis: o rodapé de todas as páginas leva a cada uma delas (metodologia, privacidade e ética, acessibilidade, integridade e uso de IA, licença), o botão Página Inicial da trilha e o nome do produto levam ao painel, e o menu de seções leva a cada bloco do painel |
-| Libras | — | *Widget* do VLibras, do Governo Federal, em todas as páginas: botão na lateral direita da tela ([ADR-0015](adr/0015-widget-vlibras.md)); o VLibras também existe como extensão, programa e aplicativo |
+| Libras | — | *Widget* do VLibras, do Governo Federal, em todas as páginas: botão na lateral direita da tela, iniciado pelo próprio VLibras 7 ([ADR-0015](adr/0015-widget-vlibras.md)); o VLibras também existe como extensão, programa e aplicativo |
 
 As escolhas de alto contraste e de animações ficam no endereço da página (`?contraste=alto`, `?movimento=reduzido`) e acompanham os *links* entre as páginas; o painel não grava nada no navegador (o *widget* do VLibras, que é de terceiros, pode guardar as preferências do tradutor).
 

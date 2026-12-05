@@ -360,7 +360,7 @@ test('blocos recolhíveis começam fechados (os gráficos ficam à vista) e o te
   assert.doesNotMatch(ler('assets/css/painel.css'), /pmdf-medida-/, 'sem medida máxima de linha no texto');
 });
 
-test('VLibras: carregador local em todas as páginas e política de segurança só com o Google e o VLibras', () => {
+test('VLibras: carregador local em todas as páginas e política de segurança com Google, VLibras e CDN oficial', () => {
   for (const pagina of PAGINAS) {
     const html = ler(pagina);
     assert.match(html, /<script src="assets\/js\/libras\.js"><\/script>/, pagina);
@@ -368,7 +368,7 @@ test('VLibras: carregador local em todas as páginas e política de segurança s
     const destinos = [...new Set([...csp.matchAll(/https:\/\/([^\s;]+)/g)].map((m) => m[1]))].sort();
     assert.deepEqual(
       destinos,
-      ['*.googleusercontent.com', '*.vlibras.gov.br', 'docs.google.com', 'vlibras.gov.br'],
+      ['*.googleusercontent.com', '*.vlibras.gov.br', 'cdn.jsdelivr.net/gh/spbgovbr-vlibras/', 'docs.google.com', 'vlibras.gov.br'],
       pagina,
     );
     assert.match(csp, /object-src 'none'/);

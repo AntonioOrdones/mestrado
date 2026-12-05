@@ -12,7 +12,7 @@
 | Unidade acadêmica | Faculdade de Administração, Contabilidade, Economia e Gestão de Políticas Públicas (FACE); Departamento de Administração (ADM) |
 | Programa | Programa de Pós-Graduação em Administração Pública (PGAP) — Mestrado Profissional em Administração Pública (MPA) |
 | Organização pesquisada | Polícia Militar do Distrito Federal (PMDF) |
-| Versão de entrega | 3.9.0 — 4 de dezembro de 2026 |
+| Versão de entrega | 3.9.1 — 5 de dezembro de 2026 |
 | Código e documentação | <https://github.com/AntonioOrdones/mestrado> |
 | Aplicação | <https://antonioordones.github.io/mestrado/> |
 | Demonstração com dados sintéticos | <https://antonioordones.github.io/mestrado/?demo=1> |
@@ -53,7 +53,7 @@ O código adota minimização dos campos, separação entre a planilha privada d
 
 ## Acessibilidade, integridade e auditabilidade
 
-O painel inclui controles de alto contraste e movimento, navegação por teclado, descrições e tabelas para gráficos, páginas documentais acessíveis e versão para impressão. A implementação e os limites das verificações estão descritos em `docs/acessibilidade.md`. O uso de inteligência artificial está declarado em `docs/uso-de-ia.md`, conforme os instrumentos do PGAP/UnB; bibliotecas, fontes e marcas de terceiros estão relacionadas em `AVISOS-DE-TERCEIROS.md` e `docs/marca-e-direitos.md`.
+O painel inclui o tradutor VLibras do Governo Federal em todas as páginas, controles de alto contraste e movimento, navegação por teclado, descrições e tabelas para gráficos, páginas documentais acessíveis e versão para impressão. A implementação e os limites das verificações estão descritos em `docs/acessibilidade.md`. O uso de inteligência artificial está declarado em `docs/uso-de-ia.md`, conforme os instrumentos do PGAP/UnB; bibliotecas, fontes e marcas de terceiros estão relacionadas em `AVISOS-DE-TERCEIROS.md` e `docs/marca-e-direitos.md`.
 
 **Reprodução de verificações** (Node.js 22.12 ou superior):
 

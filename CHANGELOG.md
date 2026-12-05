@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [3.9.1] — 2026-12-05
+
+### Corrigiu
+
+- **VLibras**: o navegador bloqueava os arquivos redirecionados pelo serviço oficial ao CDN do projeto. A política de segurança permite o caminho do projeto oficial no CDN, o carregador usa a inicialização automática do VLibras 7 e um teste verifica o redirecionamento com a política ativa. O recurso permanece em todas as páginas, inclusive no celular, e não aparece na impressão. Documentação de segurança, acessibilidade e privacidade atualizada.
+
 ## [3.9.0] — 2026-12-04
 
 ### Acrescentou
