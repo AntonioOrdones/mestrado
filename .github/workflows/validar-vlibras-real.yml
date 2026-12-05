@@ -1,0 +1,46 @@
+name: Validar VLibras real
+on:
+  push:
+    branches: [validar-vlibras-real-2026-12-05]
+permissions:
+  contents: read
+jobs:
+  navegador:
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Verificar botao e avatar reais em desktop e celular
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/vlibras-http.log 2>&1 &
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import puppeteer from 'puppeteer';
+          const browser=await puppeteer.launch({args:['--no-sandbox']});
+          try {
+            for(const [arquivo, largura] of [['index.html?demo=1',1440],['metodologia.html',390]]) {
+              const page=await browser.newPage();
+              await page.setViewport({width:largura,height:900});
+              page.on('console',msg=>{if(msg.type()==='error'||msg.type()==='warning')console.log(msg.type(),msg.text().slice(0,600));});
+              page.on('requestfailed',r=>{if(/vlibras|jsdelivr/i.test(r.url()))console.log('FAILED',r.failure()?.errorText,r.url());});
+              page.on('response',r=>{if(/vlibras|jsdelivr/i.test(r.url())&&(r.request().resourceType()==='document'||r.status()>=400))console.log('HTTP',r.status(),r.url());});
+              await page.goto('http://127.0.0.1:8000/'+arquivo,{waitUntil:'domcontentloaded',timeout:30000});
+              await page.waitForFunction(()=>{const b=window.VLibrasWidget?.initBtn;const r=b?.getBoundingClientRect();return r&&r.width>0&&r.height>0&&b.querySelector('img')?.naturalWidth>0;},{timeout:30000});
+              console.log('BOTAO VISIVEL',arquivo,largura);
+              await page.evaluate(()=>window.VLibrasWidget.initBtn.click());
+              await page.waitForFunction(()=>document.getElementById('vlibras-app-root')?.dataset.active==='true',{timeout:45000});
+              console.log('TRADUTOR ABERTO',arquivo,largura);
+              const avatar=await page.waitForFrame(f=>f!==page.mainFrame()&&/https:\/\/(?:[^/]+\.)?vlibras\.gov\.br\//.test(f.url())||f!==page.mainFrame()&&f.url().includes('cdn.jsdelivr.net/gh/spbgovbr-vlibras/'),{timeout:60000});
+              await avatar.waitForFunction(()=>document.readyState==='complete',{timeout:60000});
+              console.log('AVATAR CARREGADO',arquivo,largura,avatar.url());
+              assert.ok(avatar.url().includes('vlibras'),'iframe oficial');
+              await page.close();
+            }
+          } finally {await browser.close();}
+          NODE
