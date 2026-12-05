@@ -647,7 +647,9 @@ button:disabled {
   }
 }
 @media print {
-  [vw] {
+  [vw],
+  #vlibras-access-wrapper,
+  #vlibras-app-root {
     display: none !important;
   }
 }

@@ -368,7 +368,13 @@ test('VLibras: carregador local em todas as páginas e política de segurança c
     const destinos = [...new Set([...csp.matchAll(/https:\/\/([^\s;]+)/g)].map((m) => m[1]))].sort();
     assert.deepEqual(
       destinos,
-      ['*.googleusercontent.com', '*.vlibras.gov.br', 'cdn.jsdelivr.net/gh/spbgovbr-vlibras/', 'docs.google.com', 'vlibras.gov.br'],
+      [
+        '*.googleusercontent.com',
+        '*.vlibras.gov.br',
+        'cdn.jsdelivr.net/gh/spbgovbr-vlibras/',
+        'docs.google.com',
+        'vlibras.gov.br',
+      ],
       pagina,
     );
     assert.match(csp, /object-src 'none'/);
