@@ -1,8 +1,8 @@
 # Memória de cálculo — recorte histórico de 80 respostas
 
-Este documento registra as fórmulas, as regras de decisão e os valores intermediários dos cálculos da dissertação, para que possam ser conferidos e refeitos. Corresponde ao Apêndice F da dissertação; os números vêm do roteiro [`analises_dissertacao.R`](analises_dissertacao.R), executado sobre o recorte de 2 de dezembro de 2026 descrito no [README desta pasta](README.md), e as tabelas completas estão em [`resultados-referencia/`](resultados-referencia/).
+Este documento preserva as fórmulas e os valores intermediários do recorte público de 2/12/2026 (80 respostas). Não corresponde aos números finais do Apêndice F. A [memória final](MEMORIA-FINAL.md) transcreve as Tabelas F1 a F11 da dissertação de defesa (179 respostas). O roteiro histórico [`analises_dissertacao.R`](analises_dissertacao.R) e as tabelas em [`resultados-referencia/`](resultados-referencia/) permanecem disponíveis para conferência.
 
-As análises usaram o R 4.5.3 e os pacotes lavaan 0.7-2, semTools 0.5-9, psych 2.6.9, car 3.1-5, boot 1.3-32 e nortest 1.0-4 (R Core Team, 2026; Rosseel, 2012). Os indicadores que o painel também calcula seguem as definições de [`docs/metodologia.md`](../docs/metodologia.md), implementadas em JavaScript e conferidas nos testes automáticos com uma implementação independente em Python. Os valores intermediários têm mais casas decimais que os resultados da dissertação, e as equações são numeradas de F1 a F34, como no apêndice.
+As análises usaram o R 4.5.3 e os pacotes lavaan 0.7-2, semTools 0.5-9, psych 2.6.9, car 3.1-5, boot 1.3-32 e nortest 1.0-4 (R Core Team, 2026; Rosseel, 2012). Os indicadores que o painel também calcula seguem as definições de [`docs/metodologia.md`](../docs/metodologia.md), implementadas em JavaScript e conferidas nos testes automáticos com uma implementação independente em Python. Os valores intermediários têm mais casas decimais que os resultados arredondados do recorte histórico, e as equações são numeradas de F1 a F34, como no apêndice.
 
 ## Sumário
 
@@ -80,7 +80,7 @@ $$\omega = \frac{\left( \sum_i \lambda_i \right)^2 \psi}{\hat{\sigma}_T^2} \qqua
 
 $$\mathrm{CC} = \frac{\left( \sum_i \lambda^s_i \right)^2}{\left( \sum_i \lambda^s_i \right)^2 + \sum_i \left[ 1 - (\lambda^s_i)^2 \right]}, \qquad \mathrm{VME} = \frac{1}{k} \sum_i (\lambda^s_i)^2 \qquad (\mathrm{F13})$$
 
-em que $\lambda_i$ são as cargas não padronizadas, $\psi$ é a variância do fator, $\hat{\sigma}_T^2$ é a variância da soma dos itens estimada sem restrições, como faz a função `compRelSEM` do semTools, e $\lambda^s_i$ são as cargas padronizadas. Na Escala de Identidade Organizacional, a soma das cargas não padronizadas foi 6,4377 e a variância do fator, 0,3190, de modo que o numerador do ômega foi 13,2195; com a variância da soma de 16,5239, ω = 0,800. Esse valor é menor que a confiabilidade composta porque a variância observada da soma supera a reproduzida pelo modelo (15,5023): parte da covariância entre os itens não é explicada pelo fator, padrão compatível com a covariância residual entre EIO1 e EIO3 apontada na dissertação.
+em que $\lambda_i$ são as cargas não padronizadas, $\psi$ é a variância do fator, $\hat{\sigma}_T^2$ é a variância da soma dos itens estimada sem restrições, como faz a função `compRelSEM` do semTools, e $\lambda^s_i$ são as cargas padronizadas. Na Escala de Identidade Organizacional, a soma das cargas não padronizadas foi 6,4377 e a variância do fator, 0,3190, de modo que o numerador do ômega foi 13,2195; com a variância da soma de 16,5239, ω = 0,800. Esse valor é menor que a confiabilidade composta porque a variância observada da soma supera a reproduzida pelo modelo (15,5023): parte da covariância entre os itens não é explicada pelo fator, padrão compatível com a covariância residual entre EIO1 e EIO3 observada na análise histórica.
 
 Com as cargas padronizadas da mesma escala (0,518; 0,684; 0,428; 0,764; 0,889; 0,964), a soma das cargas foi 4,2478, seu quadrado, 18,0436, a soma dos quadrados das cargas, 3,2241, e a soma das variâncias residuais padronizadas, 2,7759. Assim, CC = 18,0436/(18,0436 + 2,7759) = 0,867 e VME = 3,2241/6 = 0,537. A raiz quadrada da VME (0,733) superou todas as correlações latentes da identidade organizacional com as práticas, a maior delas de 0,558, com Treinamento, Desenvolvimento e Educação, o que atende ao critério de Fornell e Larcker (1981). A tabela reúne os componentes desses cálculos:
 
@@ -120,7 +120,7 @@ O SRMR é a raiz quadrada da média dos quadrados das diferenças entre as corre
 - CFI = 1 − 167,343/1.655,919 = 0,899;
 - TLI = (6,5197 − 1,6315)/(6,5197 − 1) = 0,886.
 
-Esses valores usam a estatística de máxima verossimilhança. Os índices reportados na dissertação (CFI = 0,911; TLI = 0,899; RMSEA = 0,084; SRMR = 0,075) são as versões robustas dessas fórmulas, calculadas pelo lavaan com a estatística escalonada do estimador MLR (χ² = 431,670; fator de escala de 1,0016). Com 80 participantes e 85 parâmetros livres, a matriz de covariâncias robusta não tem posto completo (veja o [README](README.md#avisos-do-lavaan)), o que recomenda cautela com os erros-padrão e as correções robustas.
+Esses valores usam a estatística de máxima verossimilhança. Os índices reportados no recorte histórico (CFI = 0,911; TLI = 0,899; RMSEA = 0,084; SRMR = 0,075) são as versões robustas dessas fórmulas, calculadas pelo lavaan com a estatística escalonada do estimador MLR (χ² = 431,670; fator de escala de 1,0016). Com 80 participantes e 85 parâmetros livres, a matriz de covariâncias robusta não tem posto completo (veja o [README](README.md#avisos-do-lavaan)), o que recomenda cautela com os erros-padrão e as correções robustas.
 
 ## 6. Correlações
 

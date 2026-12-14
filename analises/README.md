@@ -2,7 +2,22 @@
 
 Esta pasta reúne os resultados finais da dissertação e, separadamente, o roteiro em R, a memória e as tabelas do recorte histórico associado ao painel — *Políticas e práticas de gestão de pessoas e sua influência na identidade organizacional: percepções dos servidores da Polícia Militar do Distrito Federal* (Ordones Neto, 2026) —, com rastreabilidade de ambos os recortes.
 
-O painel calcula no navegador as estatísticas descritivas, o α de Cronbach, as correlações e a matriz de prioridade, com as fórmulas de [`docs/metodologia.md`](../docs/metodologia.md). A análise fatorial confirmatória, a regressão com erros-padrão robustos e intervalos *bootstrap*, a modelagem de equações estruturais e a análise de poder com o número de respostas obtido foram feitas à parte, com este roteiro, que também recalcula os indicadores descritivos do painel.
+O painel calcula no navegador as estatísticas descritivas, o α de Cronbach, as correlações e a matriz de prioridade, com as fórmulas de [`docs/metodologia.md`](../docs/metodologia.md). As análises inferenciais da versão de defesa foram realizadas fora do painel, com R e Python, sobre os dados privados minimizados da pesquisa.
+
+## Versão de defesa — 179 respostas
+
+A data de corte é 12/12/2026 às 17h00. A planilha privada registrava 183 respostas, 179 válidas e quatro recusas. O painel exibia 175 válidas em 35 lotes; as quatro restantes aguardavam liberação. A análise final usa os 179 casos e os atributos de perfil originais minimizados, não a planilha pública com supressão de perfil.
+
+- [Resultados finais — Tabelas 7 e 9 a 19](RESULTADOS-FINAIS.md).
+- [Memória final — Tabelas F1 a F11](MEMORIA-FINAL.md).
+- [Plano de intervenção — Tabela 23](../docs/plano-de-intervencao.md).
+- [Dissertação e evidências](../docs/dissertacao.md).
+
+Os arquivos finais acima transcrevem resultados agregados da dissertação, sem reexecutar modelos. A Tabela 8 detalhada não foi republicada por proteção de categorias raras. As análises finais incluem Welch, Holm, Brown-Forsythe, Games-Howell, sensibilidade e poder por técnica. O roteiro original completo da execução final, a base de 179 registros e seus resumos criptográficos não foram fornecidos para esta consolidação; sua replicação exata depende do acesso autorizado aos arquivos de pesquisa, não de uma exportação posterior do painel.
+
+## Recorte histórico
+
+Os arquivos a seguir correspondem exclusivamente à execução com 80 respostas públicas válidas, preservada como evidência de desenvolvimento e de conferência do painel. Não reproduzem a versão de defesa.
 
 | Arquivo | Conteúdo |
 | --- | --- |
@@ -17,7 +32,7 @@ O roteiro lê duas exportações CSV da planilha pública anonimizada, a mesma q
 - `respostas.csv`: aba “respostas”, com o consentimento, os 25 itens e as quatro variáveis de perfil publicadas (agregadas e com k-anonimato);
 - `evolucao.csv`: aba “evolucao”, com as médias acumuladas a cada bloco de 5 respostas, usada só na verificação da estabilidade das médias.
 
-Nenhum desses arquivos é versionado (veja o [`.gitignore`](../.gitignore)). A planilha de respostas do formulário, que contém e-mail, unidade e posto ou graduação, nunca é usada. As salvaguardas da publicação estão em [`docs/privacidade-e-etica.md`](../docs/privacidade-e-etica.md).
+Nenhum desses arquivos é versionado (veja o [`.gitignore`](../.gitignore)). A planilha de respostas do formulário, que contém e-mail, unidade e posto ou graduação, não é usada neste roteiro histórico. As salvaguardas da publicação estão em [`docs/privacidade-e-etica.md`](../docs/privacidade-e-etica.md).
 
 O recorte histórico é a base pública de 3 de dezembro de 2026, com as respostas liberadas até 2 de dezembro: 83 registros, dos quais 80 com consentimento e 3 recusas. As exportações usadas têm estas impressões digitais SHA-256:
 
