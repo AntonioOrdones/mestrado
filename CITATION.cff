@@ -21,10 +21,10 @@ contact:
   - family-names: "Ordones Neto"
     given-names: "Antonio"
     email: "neto.antonio@aluno.unb.br"
-version: "3.9.1"
-url: "https://github.com/AntonioOrdones/mestrado"
+version: "3.9.2"
+url: "https://antonioordones.github.io/mestrado/"
 repository-code: "https://github.com/AntonioOrdones/mestrado"
-date-released: "2026-12-05"
+date-released: "2026-12-14"
 license: CC-BY-NC-SA-4.0
 keywords:
   - people analytics
@@ -35,6 +35,15 @@ keywords:
   - painel de indicadores
   - k-anonimato
 references:
+  - type: thesis
+    title: "Políticas e práticas de gestão de pessoas e sua influência na identidade organizacional: percepções dos servidores da Polícia Militar do Distrito Federal"
+    authors:
+      - family-names: "Ordones Neto"
+        given-names: "Antonio"
+    thesis-type: "Dissertação de Mestrado Profissional em Administração Pública (versão de defesa)"
+    institution:
+      name: "Universidade de Brasília"
+    year: 2026
   - type: article
     title: "HRM practices in the public service: a measurement model"
     authors:

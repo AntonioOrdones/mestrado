@@ -1,14 +1,14 @@
 # Análises estatísticas da dissertação
 
-Esta pasta reúne o roteiro em R que reproduz os resultados estatísticos da dissertação associada ao painel — *Políticas e práticas de gestão de pessoas e sua influência na identidade organizacional: percepções dos servidores da Polícia Militar do Distrito Federal* (Ordones Neto, 2026) —, a memória de cálculo e as tabelas de referência do recorte analisado.
+Esta pasta reúne os resultados finais da dissertação e, separadamente, o roteiro em R, a memória e as tabelas do recorte histórico associado ao painel — *Políticas e práticas de gestão de pessoas e sua influência na identidade organizacional: percepções dos servidores da Polícia Militar do Distrito Federal* (Ordones Neto, 2026) —, com rastreabilidade de ambos os recortes.
 
 O painel calcula no navegador as estatísticas descritivas, o α de Cronbach, as correlações e a matriz de prioridade, com as fórmulas de [`docs/metodologia.md`](../docs/metodologia.md). A análise fatorial confirmatória, a regressão com erros-padrão robustos e intervalos *bootstrap*, a modelagem de equações estruturais e a análise de poder com o número de respostas obtido foram feitas à parte, com este roteiro, que também recalcula os indicadores descritivos do painel.
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| [`analises_dissertacao.R`](analises_dissertacao.R) | Roteiro completo: preparação, descritivas, confiabilidade, casos atípicos e normalidade, correlações, matriz de prioridade, regressão, poder, análise fatorial confirmatória e modelos estruturais |
-| [`MEMORIA-DE-CALCULO.md`](MEMORIA-DE-CALCULO.md) | Fórmulas, regras de decisão e valores intermediários de cada cálculo (Apêndice F da dissertação) |
-| [`resultados-referencia/`](resultados-referencia/) | Tabelas geradas pelo roteiro com o recorte analisado na dissertação, para conferência |
+| [`analises_dissertacao.R`](analises_dissertacao.R) | Roteiro histórico: preparação, descritivas, confiabilidade, casos atípicos e normalidade, correlações, matriz de prioridade, regressão, poder, análise fatorial confirmatória e modelos estruturais |
+| [`MEMORIA-DE-CALCULO.md`](MEMORIA-DE-CALCULO.md) | Fórmulas e valores intermediários do recorte histórico |
+| [`resultados-referencia/`](resultados-referencia/) | Tabelas geradas pelo roteiro histórico, para conferência |
 
 ## Dados de entrada
 
@@ -19,14 +19,14 @@ O roteiro lê duas exportações CSV da planilha pública anonimizada, a mesma q
 
 Nenhum desses arquivos é versionado (veja o [`.gitignore`](../.gitignore)). A planilha de respostas do formulário, que contém e-mail, unidade e posto ou graduação, nunca é usada. As salvaguardas da publicação estão em [`docs/privacidade-e-etica.md`](../docs/privacidade-e-etica.md).
 
-O recorte da dissertação é a base pública de 3 de dezembro de 2026, com as respostas liberadas até 2 de dezembro: 83 registros, dos quais 80 com consentimento e 3 recusas. As exportações usadas têm estas impressões digitais SHA-256:
+O recorte histórico é a base pública de 3 de dezembro de 2026, com as respostas liberadas até 2 de dezembro: 83 registros, dos quais 80 com consentimento e 3 recusas. As exportações usadas têm estas impressões digitais SHA-256:
 
 | Arquivo | SHA-256 |
 | --- | --- |
 | `respostas.csv` | `2dc7e277a702ef6a0f6cc603f3428594e3338d5863e14e2ec39f3239a6ceb5c6` |
 | `evolucao.csv` | `91bb339de0103623a83a0d5ca4950307e2fb2ffc120398a3138c1de5d306ee15` |
 
-A coleta continua aberta e a planilha pública é atualizada a cada lote de 5 novas respostas válidas. Uma exportação posterior traz, portanto, mais registros e outros resultados: só arquivos com essas impressões digitais reproduzem exatamente a dissertação. Para conferir a impressão digital de um arquivo, use `sha256sum respostas.csv` (Linux), `shasum -a 256 respostas.csv` (macOS) ou `Get-FileHash respostas.csv` (Windows).
+A coleta continua aberta e a planilha pública é atualizada a cada lote de 5 novas respostas válidas. Uma exportação posterior traz, portanto, mais registros e outros resultados: só arquivos com essas impressões digitais reproduzem exatamente o recorte histórico. Para conferir a impressão digital de um arquivo, use `sha256sum respostas.csv` (Linux), `shasum -a 256 respostas.csv` (macOS) ou `Get-FileHash respostas.csv` (Windows).
 
 ## Como executar
 
@@ -49,7 +49,7 @@ As tabelas são gravadas em `resultados/` (também fora do controle de versão),
 
 ## Versões e parâmetros
 
-Os resultados da dissertação foram obtidos com o R 4.5.3 e os pacotes lavaan 0.7-2, semTools 0.5-9, psych 2.6.9, car 3.1-5, boot 1.3-32 e nortest 1.0-4. Parâmetros fixados no roteiro:
+Os resultados históricos foram obtidos com o R 4.5.3 e os pacotes lavaan 0.7-2, semTools 0.5-9, psych 2.6.9, car 3.1-5, boot 1.3-32 e nortest 1.0-4. Parâmetros fixados no roteiro:
 
 - escala de 1 a 5, com qualquer outro conteúdo tratado como ausente, e escore da pessoa igual à média dos itens respondidos, como no painel;
 - faixas de leitura de 3,50 e 2,50 e cortes da matriz de prioridade de 3,50 na média e de 0,50 na correlação, os mesmos do painel;
@@ -61,32 +61,32 @@ Outras versões dos pacotes podem alterar as últimas casas decimais, sobretudo 
 
 ### Avisos do lavaan
 
-Com 80 participantes, a matriz de covariâncias robusta (sanduíche) do estimador MLR não tem posto completo quando o modelo tem 80 ou mais parâmetros livres — 85 na análise fatorial e no Modelo 1 e 80 no Modelo 2. Por isso o lavaan avisa que a matriz de covariâncias das estimativas não parece positiva definida, com menor autovalor da ordem de 10⁻¹⁷. As estimativas pontuais não são afetadas, mas os erros-padrão e as correções robustas devem ser lidos com cautela, o que reforça a ressalva da dissertação sobre a estabilidade das estimativas multivariadas com a amostra obtida.
+Com 80 participantes, a matriz de covariâncias robusta (sanduíche) do estimador MLR não tem posto completo quando o modelo tem 80 ou mais parâmetros livres — 85 na análise fatorial e no Modelo 1 e 80 no Modelo 2. Por isso o lavaan avisa que a matriz de covariâncias das estimativas não parece positiva definida, com menor autovalor da ordem de 10⁻¹⁷. As estimativas pontuais não são afetadas, mas os erros-padrão e as correções robustas devem ser lidos com cautela, o que recomenda cautela na interpretação das estimativas do recorte histórico.
 
 ## Saídas
 
-| Tabela | Conteúdo | Na dissertação |
+| Tabela | Conteúdo | Correspondência temática na versão de defesa |
 | --- | --- | --- |
-| `perfil.csv` | Frequências das variáveis de perfil publicadas | Tabela 7 |
-| `itens_descritivas.csv` | n, média, desvio-padrão, mediana, assimetria, curtose e proporções de discordância, neutralidade e concordância por item | Tabela 8 |
-| `dimensoes_descritivas.csv` | Estatísticas das dimensões, situação de leitura, concordância, α com intervalo de Feldt e participantes em situação crítica | Tabela 9 |
+| `perfil.csv` | Frequências das variáveis de perfil publicadas | Tabela 8 |
+| `itens_descritivas.csv` | n, média, desvio-padrão, mediana, assimetria, curtose e proporções de discordância, neutralidade e concordância por item | Tabela 9 |
+| `dimensoes_descritivas.csv` | Estatísticas das dimensões, situação de leitura, concordância, α com intervalo de Feldt e participantes em situação crítica | Tabela 10 |
 | `normalidade.csv` | Testes de Lilliefors e de Shapiro-Wilk dos escores | Seção 4.2.3 |
-| `afc_ajuste.csv` | Índices de ajuste da análise fatorial confirmatória, inclusive as versões robustas | Tabela 10 |
-| `afc_cargas.csv` | Cargas fatoriais padronizadas | Tabela 11 |
-| `afc_confiabilidade.csv` | Confiabilidade composta, variância média extraída, sua raiz quadrada e ω de McDonald | Tabelas 11 e F1 |
-| `afc_correlacoes_latentes.csv` e `htmt.csv` | Correlações latentes e razão heterotraço-monotraço | Tabela 12 |
-| `correlacoes.csv` | Correlações de Pearson (com intervalo de 95 %) e de Spearman entre as dimensões | Tabela 13 |
-| `regressao.csv` e `regressao_diagnosticos.csv` | Coeficientes, erros-padrão HC3, intervalos BCa, VIF e diagnósticos da regressão | Tabela 14 |
-| `mee_modelo1.csv`, `mee_modelo2.csv` e `mee_comparacao.csv` | Coeficientes padronizados, ajuste, R², diferença escalonada de Satorra e Bentler, AIC e BIC | Tabelas 10 e 15 |
-| `prioridades.csv` | Quadrante, prioridade e janela do plano de ação de cada prática | Tabela 16 |
-| `poder.csv` | Tamanho mínimo da amostra e poder com o número de respostas analisado | Seções 3.2 e 4.6.1 |
+| `afc_ajuste.csv` | Índices de ajuste da análise fatorial confirmatória, inclusive as versões robustas | Tabela 11 |
+| `afc_cargas.csv` | Cargas fatoriais padronizadas | Tabela 12 |
+| `afc_confiabilidade.csv` | Confiabilidade composta, variância média extraída, sua raiz quadrada e ω de McDonald | Tabelas 12 e F2 |
+| `afc_correlacoes_latentes.csv` e `htmt.csv` | Correlações latentes e razão heterotraço-monotraço | Tabela 13 |
+| `correlacoes.csv` | Correlações de Pearson (com intervalo de 95 %) e de Spearman entre as dimensões | Tabela 14 |
+| `regressao.csv` e `regressao_diagnosticos.csv` | Coeficientes, erros-padrão HC3, intervalos BCa, VIF e diagnósticos da regressão | Tabela 15 |
+| `mee_modelo1.csv`, `mee_modelo2.csv` e `mee_comparacao.csv` | Coeficientes padronizados, ajuste, R², diferença escalonada de Satorra e Bentler, AIC e BIC | Tabelas 11 e 16 |
+| `prioridades.csv` | Quadrante, prioridade e janela do plano de ação de cada prática | Tabela 18 |
+| `poder.csv` | Tamanho mínimo da amostra e poder com o número de respostas analisado | Tabela 7 e F10 |
 | `estabilidade.csv` | Amplitude das médias acumuladas nos quatro últimos blocos e variação entre a metade e o total de respostas | Figura 14 |
 
-A numeração de tabelas e figuras é a da versão da dissertação depositada em dezembro de 2026.
+A numeração indica correspondência temática com a versão de defesa. Os valores CSV são históricos e não coincidem necessariamente com as tabelas finais.
 
 ## Resultados de referência
 
-Principais valores do recorte de 2 de dezembro de 2026 (n = 80), arredondados como na dissertação:
+Principais valores do recorte de 2 de dezembro de 2026 (n = 80), arredondados para conferência histórica:
 
 | Resultado | Valor |
 | --- | --- |
@@ -98,7 +98,7 @@ Principais valores do recorte de 2 de dezembro de 2026 (n = 80), arredondados co
 | Modelo 2 (fator de segunda ordem) | R² = 0,237; diferença escalonada Δχ²(5) = 13,92; p = 0,016 |
 | Poder com 80 respostas (f² = 0,10) | 0,574 |
 
-As tabelas completas estão em [`resultados-referencia/`](resultados-referencia/), com os valores sem arredondamento. As seções e tabelas citadas acima referem-se à dissertação.
+As tabelas completas estão em [`resultados-referencia/`](resultados-referencia/), com os valores sem arredondamento. A versão de defesa está documentada separadamente nos resultados finais e na memória final.
 
 ## Referência
 

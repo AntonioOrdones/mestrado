@@ -1,3 +1,5 @@
+# Recorte historico de 02/12/2026 (80 respostas publicas).
+# Nao reproduz a analise final de 179 respostas; veja README.md.
 # =============================================================================
 # Análises estatísticas da dissertação
 #

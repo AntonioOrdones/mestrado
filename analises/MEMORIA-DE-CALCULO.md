@@ -1,4 +1,4 @@
-# Memória de cálculo das análises da dissertação
+# Memória de cálculo — recorte histórico de 80 respostas
 
 Este documento registra as fórmulas, as regras de decisão e os valores intermediários dos cálculos da dissertação, para que possam ser conferidos e refeitos. Corresponde ao Apêndice F da dissertação; os números vêm do roteiro [`analises_dissertacao.R`](analises_dissertacao.R), executado sobre o recorte de 2 de dezembro de 2026 descrito no [README desta pasta](README.md), e as tabelas completas estão em [`resultados-referencia/`](resultados-referencia/).
 

@@ -128,3 +128,23 @@ test('faixas de leitura e matriz de prioridade do R seguem as regras do painel',
     assert.equal(p.janela, `Meses ${regra.inicio} a ${regra.fim}`, `${p.pratica}: janela`);
   }
 });
+
+
+test('versão de defesa: resultados finais distintos do recorte histórico', () => {
+  const leia = (f) => readFileSync(new URL(f, PASTA), 'utf8');
+  const final = leia('RESULTADOS-FINAIS.md');
+  const memoria = leia('MEMORIA-FINAL.md');
+  const guia = leia('README.md');
+  assert.match(final, /179 respostas válidas/);
+  assert.match(final, /12 de dezembro de 2026/);
+  assert.match(final, /175 respostas válidas/);
+  assert.match(guia, /## Recorte histórico/);
+  assert.match(guia, /80 respostas públicas válidas/);
+  assert.equal(medidas('poder.csv').n_analisado, 80);
+  for (let i = 1; i <= 11; i++) assert.match(memoria, new RegExp(`^## Tabela F${i} —`, 'm'));
+  for (const i of [7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]) {
+    assert.match(final, new RegExp(`^## Tabela ${i} —`, 'm'));
+  }
+  perto(Est.poderRegressao(179, 4, 0.1, 0.05), 0.9353, 0.0001, 'poder no corte final');
+  assert.equal(Est.tamanhoAmostraRegressao(4, 0.1, 0.05, 0.95).n, 191);
+});
