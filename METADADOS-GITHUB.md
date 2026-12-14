@@ -6,7 +6,7 @@
 
 **Website:** <https://antonioordones.github.io/mestrado/>
 
-**Tópicos:** people-analytics, gestao-de-pessoas, identidade-organizacional, administracao-publica, mestrado-profissional, universidade-de-brasilia, pmdf, dashboard, data-visualization, reproducible-research, accessibility, k-anonymity, public-sector, design-science-research, r-statistics, javascript, govbr, produto-tecnico-tecnologico.
+**Tópicos:** `people-analytics`, `gestao-de-pessoas`, `identidade-organizacional`, `administracao-publica`, `mestrado-profissional`, `universidade-de-brasilia`, `pmdf`, `dashboard`, `data-visualization`, `reproducible-research`, `accessibility`, `k-anonymity`, `public-sector`, `design-science-research`, `r-statistics`, `javascript`, `govbr`, `produto-tecnico-tecnologico`.
 
 ## Organização e recursos
 
