@@ -3,7 +3,10 @@
 | Documento | Para quem | Conteúdo |
 | --- | --- | --- |
 | [metodologia.md](metodologia.md) | Pesquisadores, banca, auditoria | Instrumentos, fórmulas, faixas de leitura, regras e verificação (também na página `metodologia.html`) |
-| [analises/](../analises/README.md) | Pesquisadores, banca, auditoria | Roteiro em R das análises estatísticas da dissertação, memória de cálculo e resultados de referência do recorte analisado |
+| [analises/](../analises/README.md) | Pesquisadores, banca, auditoria | Resultados finais, componentes do Apêndice F e roteiro histórico em R |
+| [dissertacao.md](dissertacao.md) | Orientador, banca e PMDF | Identificação, síntese e rastreabilidade por capítulo, critérios de avaliação do PTT |
+| [plano-de-intervencao.md](plano-de-intervencao.md) | Gestores | Tabela 23 e eixos de intervenção propostos |
+| [secoes-analiticas.md](secoes-analiticas.md) | Gestores e avaliadores | Tabela 21 e as 16 seções analíticas |
 | [dicionario-de-dados.md](dicionario-de-dados.md) | Quem configura a planilha | Colunas, itens, valores aceitos e categorias |
 | [configurar-planilha.md](configurar-planilha.md) | Quem liga o painel aos dados reais | Planilha pública, *script* de publicação, modo intranet |
 | [privacidade-e-etica.md](privacidade-e-etica.md) | Pesquisador, CEP, PMDF | Fundamentos legais, modelo de ameaça, riscos residuais e rastreabilidade ética (também em `privacidade-e-etica.html`) |

@@ -5,14 +5,16 @@
 | Campo | Informação |
 | --- | --- |
 | Produto | Painel *People Analytics* PMDF: práticas de gestão de pessoas e identidade organizacional |
-| Natureza | Produto Técnico-Tecnológico (software e painel interativo) associado à pesquisa de mestrado profissional |
+| Natureza | Produto Técnico-Tecnológico (software e painel interativo), Grupo 4 — software, aplicativo e/ou base de dados técnico-científica (Tabela 20 da dissertação) |
+| Dissertação | Políticas e práticas de gestão de pessoas e sua influência na identidade organizacional: percepções dos servidores da Polícia Militar do Distrito Federal |
+| Defesa | 29 de dezembro de 2026 (data indicada na versão de defesa; sem declaração de aprovação) |
 | Autor e responsável | Antonio Ordones Neto |
-| Orientação | Professor Doutor Thiago Gomes Nascimento |
+| Orientação | Professor Doutor Thiago Gomes Leite de Albuquerque Montenegro Nascimento |
 | Universidade | Universidade de Brasília (UnB) |
-| Unidade acadêmica | Faculdade de Administração, Contabilidade, Economia e Gestão de Políticas Públicas (FACE); Departamento de Administração (ADM) |
+| Unidade acadêmica | Faculdade de Economia, Administração, Contabilidade e Gestão de Políticas Públicas (FACE) |
 | Programa | Programa de Pós-Graduação em Administração Pública (PGAP) — Mestrado Profissional em Administração Pública (MPA) |
 | Organização pesquisada | Polícia Militar do Distrito Federal (PMDF) |
-| Versão de entrega | 3.9.1 — 5 de dezembro de 2026 |
+| Versão de entrega | 3.9.2 — 14 de dezembro de 2026 (consolidação documental) |
 | Código e documentação | <https://github.com/AntonioOrdones/mestrado> |
 | Aplicação | <https://antonioordones.github.io/mestrado/> |
 | Demonstração com dados sintéticos | <https://antonioordones.github.io/mestrado/?demo=1> |
@@ -43,13 +45,26 @@ A população de referência é de **11.075 policiais militares**, dos quais **1
 
 ## Análises estatísticas da dissertação
 
-As análises inferenciais da dissertação — análise fatorial confirmatória, regressão linear múltipla com erros-padrão HC3 e intervalos *bootstrap* BCa e modelos de equações estruturais — foram feitas fora do painel, com o roteiro em R de [`analises/`](analises/README.md), que também recalcula os indicadores descritivos exibidos pelo painel. A pasta traz as instruções de execução, as impressões digitais SHA-256 das exportações da planilha pública usadas no recorte de 2 de dezembro de 2026 (80 respostas válidas), as tabelas de referência e a [memória de cálculo](analises/MEMORIA-DE-CALCULO.md), que corresponde ao Apêndice F da dissertação. As exportações não são versionadas. A íntegra do instrumento aplicado, com o Termo de Consentimento Livre e Esclarecido, está reproduzida no Apêndice D da dissertação.
+A versão de defesa analisa **179 respostas válidas** da planilha privada até 12/12/2026, às 17h00 (183 registros, quatro recusas). O painel apresentava 175 respostas válidas, em 35 lotes; as médias por dimensão diferiam em até 0,02 ponto, conforme a Seção 5.2. A supressão de 381 dos 700 valores de perfil publicados explica diferenças nas distribuições. O poder do teste F global para o efeito planejado foi 93,53%, abaixo dos 95% pretendidos. As análises não demonstram causalidade nem representatividade probabilística.
+
+- [Dissertação e rastreabilidade por capítulo](docs/dissertacao.md).
+- [Resultados finais agregados](analises/RESULTADOS-FINAIS.md) — Tabelas 7 e 9 a 19, com numeração definitiva.
+- [Componentes da memória de cálculo final](analises/MEMORIA-FINAL.md) — Tabelas F1 a F11.
+- [Plano de intervenção proposto](docs/plano-de-intervencao.md) — Seção 6.3 e Tabela 23.
+- [Seções analíticas](docs/secoes-analiticas.md) — Tabela 21.
+- [Roteiro e tabelas históricas](analises/README.md) — recorte público de 2/12/2026 (80 respostas), preservado para auditoria; não é a base final.
+
+A versão de defesa documenta AFC, regressão HC3/BCa, MEE, análise de sensibilidade, ANOVA de Welch, correção de Holm, Games-Howell e poder por técnica. O roteiro final integral e as exportações privadas não estão neste repositório; as tabelas finais foram transcritas da dissertação, sem nova estimação. A íntegra do questionário e do TCLE está no Apêndice D original.
 
 ## Proteção de dados e registros de pesquisa
 
 O código adota minimização dos campos, separação entre a planilha privada de respostas e a planilha pública, publicação por lotes, k-anonimato e supressão de recortes pequenos. As decisões técnicas e os riscos residuais são descritos em `docs/privacidade-e-etica.md` e `docs/adr/0004-protecao-do-anonimato.md`. A configuração da fonte pública e do script está registrada em `assets/js/config.js` e `ferramentas/apps-script/publicar-planilha-publica.gs`.
 
-**Protocolo de pesquisa:** CAAE 96439626.2.0000.5540. **Parecer informado no produto:** nº 8.456.340. As submissões, os termos, a tramitação de emendas e os pareceres posteriores são documentados na [Plataforma Brasil](https://plataformabrasil.saude.gov.br/) e podem ser consultados conforme os perfis de acesso. A identificação desses registros não constitui declaração de aprovação adicional ou autorização que não tenha sido confirmada documentalmente.
+**Protocolo de pesquisa:** CAAE 96439626.2.0000.5540. **Parecer informado no produto:** nº 8.456.340. As submissões, os termos, a tramitação de emendas e os pareceres posteriores são documentados na [Plataforma Brasil](https://plataformabrasil.saude.gov.br/) e podem ser consultados conforme os perfis de acesso. A dissertação informa autorização de pesquisa concedida pela chefia do DEC/PMDF (Seção 3.4), arquivada pelo pesquisador, e não publicação de ato de adoção do produto. A identificação desses registros não constitui declaração de aprovação adicional ou autorização que não tenha sido confirmada documentalmente.
+
+## Avaliação e evidências do PTT
+
+A dissertação registra o desenvolvimento pelas seis atividades de Design Science Research, a tipologia do Grupo 4 e os critérios de complexidade e aderência, potencial inovador, aplicabilidade e impacto potencial. O produto foi operado na coleta real e avaliado tecnicamente; não se realizou avaliação de usabilidade com usuários finais, nem se demonstrou adoção formal pela PMDF ou impacto social/econômico posterior à intervenção. A Tabela 20 identifica a versão 3.8.0 à época; as Figuras 17 e 18 registram a 3.9.1. Esta revisão documental preserva essas evidências históricas. Consulte a [rastreabilidade](docs/dissertacao.md) e os [registros de verificação](https://github.com/AntonioOrdones/mestrado/actions).
 
 ## Acessibilidade, integridade e auditabilidade
 

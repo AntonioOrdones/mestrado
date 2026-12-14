@@ -5,10 +5,16 @@
 Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as notas de quatro práticas de gestão de pessoas e da identidade organizacional, com explicações para gestores não especialistas. É o Produto Técnico-Tecnológico da pesquisa de Mestrado Profissional em Administração Pública da Universidade de Brasília (PGAP/UnB).
 
 [![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
-![Versão 3.9.1](https://img.shields.io/badge/vers%C3%A3o-3.9.1-071d49.svg)
-![WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-009966.svg)
+![Versão 3.9.2](https://img.shields.io/badge/vers%C3%A3o-3.9.2-071d49.svg)
+[![WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-009966.svg)](docs/acessibilidade.md)
+[![Verificações](https://github.com/AntonioOrdones/mestrado/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AntonioOrdones/mestrado/actions/workflows/ci.yml)
+[![Publicação](https://github.com/AntonioOrdones/mestrado/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/AntonioOrdones/mestrado/actions/workflows/pages.yml)
 
 **Entrega institucional e acadêmica:** versão documentada do Produto Técnico-Tecnológico para a PMDF e para a banca do Mestrado Profissional em Administração Pública da UnB. Consulte o [dossiê de entrega](ENTREGA-ACADEMICA.md), a [metodologia](docs/metodologia.md) e a [declaração de integridade e uso de IA](docs/uso-de-ia.md).
+
+**Acesso direto:** [Painel ao vivo](https://antonioordones.github.io/mestrado/) · [Demonstração com dados sintéticos](https://antonioordones.github.io/mestrado/?demo=1) · [Dissertação e PTT](docs/dissertacao.md) · [Resultados finais](analises/RESULTADOS-FINAIS.md) · [Memória de cálculo final](analises/MEMORIA-FINAL.md) · [Plano de intervenção](docs/plano-de-intervencao.md) · [Versões publicadas](https://github.com/AntonioOrdones/mestrado/releases).
+
+**Resultados da dissertação:** corte de 12/12/2026 às 17h00: 179 respostas válidas analisadas, 175 liberadas no painel. Identidade organizacional (M = 4,01); TD&E (3,76); Relacionamento (3,19); Condições de Trabalho (3,00); Avaliação de Competências e Desempenho (2,84). A regressão explica 17,8% da variância da identidade. O poder para o efeito planejado foi 93,53%; a meta de 200 e o mínimo de planejamento de 191 permanecem inalterados. A amostragem é não probabilística. A coleta contínua não modifica os resultados fixos da dissertação.
 
 ---
 
@@ -215,7 +221,7 @@ Ordem de precedência: (1) exigências legais e de acessibilidade; (2) Padrão D
 - **Testes**: `npm test` (equivale a `node --test tests/*.test.mjs`) confere estatística, leitura da planilha, análise completa, formatação, integridade do HTML, o *script* de publicação, as regras de boas práticas do gov.br DS que dá para verificar por programa, os fundamentos visuais (inclusive o contraste de 42 pares de cor, calculado a partir do tema) e os componentes (*tokens* de componente oficiais, valores da PMDF no tema e inventário). `npm run test:a11y` audita as sete páginas com axe-core, o painel em quatro estados (inclusive a leitura ao vivo com a atualização automática pausada) e as demais nos dois temas. `npm run paginas:verificar` confere se as páginas da documentação estão em dia com o Markdown.
 - **Referências independentes**: `python3 ferramentas/gerar_referencias.py` recalcula com NumPy e SciPy os valores esperados (`tests/referencias.json`). As médias, os desvios, os quartis, o α, as correlações, os valores-p e os intervalos coincidem com tolerância entre 10⁻¹² e 10⁻⁹.
 - **Dados sintéticos**: `python3 ferramentas/gerar_dados_sinteticos.py` regera `dados/` com semente fixa (2026).
-- **Análises da dissertação**: [`analises/`](analises/README.md) reúne o roteiro em R que reproduz, a partir das exportações da planilha pública, a análise fatorial confirmatória, a regressão, os modelos estruturais e os demais resultados estatísticos da dissertação, com a [memória de cálculo](analises/MEMORIA-DE-CALCULO.md) e as tabelas de referência do recorte de 2/12/2026. As exportações não são versionadas.
+- **Análises da dissertação**: [Resultados finais](analises/RESULTADOS-FINAIS.md), [componentes do Apêndice F](analises/MEMORIA-FINAL.md) e [guia de reprodução](analises/README.md). Os resultados de 179 respostas são transcritos da versão de defesa; o roteiro em R e as 18 tabelas CSV existentes reproduzem o recorte histórico de 80 respostas liberadas em 2/12/2026, não a amostra final. Não são publicados microdados privados.
 - **Versões fixas**: bibliotecas de terceiros copiadas para `assets/vendor/` com a versão no nome da pasta; nada é baixado de CDN.
 - **Ferramentas com versões travadas**: `npm ci` instala exatamente as versões de `package-lock.json`; `npm run lint` roda Prettier, Biome, stylelint, html-validate, markdownlint e cspell. A integração contínua repete tudo a cada envio e confere se o CSS compilado corresponde aos fontes Sass.
 
@@ -233,11 +239,11 @@ Este repositório documenta o **Produto Técnico-Tecnológico** desenvolvido no 
 
 ### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.9.1. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: 3 dez. 2026.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.9.2. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: 14 dez. 2026.
 
 ### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.9.1) [Software]. Universidade de Brasília. <https://github.com/AntonioOrdones/mestrado>
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.9.2) [Software]. Universidade de Brasília. <https://github.com/AntonioOrdones/mestrado>
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 
@@ -257,7 +263,7 @@ O processo de publicação minimizada de dados e seus mecanismos de anonimato es
 ## Créditos e contato
 
 - **Autor**: Antonio Ordones Neto — <neto.antonio@aluno.unb.br>
-- **Orientador**: Professor Doutor Thiago Gomes Nascimento
+- **Orientador**: Professor Doutor Thiago Gomes Leite de Albuquerque Montenegro Nascimento
 - **Instituições**: Universidade de Brasília (UnB) · Faculdade de Administração, Contabilidade, Economia e Gestão de Políticas Públicas (FACE) · Departamento de Administração (ADM) · Programa de Pós-Graduação em Administração Pública (PGAP) · Mestrado Profissional em Administração Pública (MPA)
 - **Organização pesquisada**: Polícia Militar do Distrito Federal (PMDF)
 

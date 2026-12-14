@@ -24,6 +24,10 @@ O painel em si **não usa *cookies*, não armazena nada no navegador e não tem 
 
 As escolhas da barra de acessibilidade (alto contraste e sem animações) ficam só no endereço da página (`?contraste=alto`, `?movimento=reduzido`), que o próprio navegador mostra e que vai junto nos *links* entre as páginas do painel; nada é gravado no computador, e o endereço não identifica ninguém.
 
+## Recorte da dissertação e monitoramento público
+
+A versão de defesa analisou 179 respostas válidas até 12/12/2026 às 17h00, entre 183 registros, enquanto a fonte pública liberava 175 respostas em 35 lotes. As quatro restantes aguardavam a formação de lote. A supressão de perfil aplicada à base pública não foi aplicada à caracterização agregada da amostra privada. Essa diferença explica por que os indicadores ao vivo e as tabelas fixas não são idênticos. A dissertação descreve o tratamento minimizado e a declaração de uso de IA nos Capítulos 3 e 7. As bases privadas, os registros individuais e os documentos restritos não integram o repositório; os resultados finais agregados são apresentados separadamente, sem republicar a tabela detalhada de categorias raras.
+
 ## 3. Fundamentos legais e éticos
 
 ### 3.1 Resolução CNS nº 510/2016

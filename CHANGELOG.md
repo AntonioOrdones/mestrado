@@ -2,6 +2,20 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [3.9.2] — 2026-12-14
+
+### Acrescentou
+
+- Rastreabilidade da versão de defesa da dissertação: identificação, objetivos, critérios CAPES, DSR e evidências do produto.
+- Resultados finais agregados das 179 respostas válidas no corte de 12/12/2026 às 17h00: Tabelas 7 e 9 a 19; componentes da memória final (Tabelas F1 a F11); seções do painel (Tabela 21) e plano de intervenção (Tabela 23). Transcrições da dissertação, sem nova execução dos modelos. A tabela detalhada de perfil com categorias raras não foi republicada.
+- Metadados versionados do GitHub, links de acesso e selos de verificação e publicação.
+
+### Corrigiu
+
+- Distinção entre a amostra final de 179 respostas, as 175 liberadas ao painel no corte e o recorte histórico de 80 respostas. O roteiro em R e as 18 tabelas CSV anteriores continuam preservados e identificados como históricos; não são apresentados como reprodução da versão de defesa.
+- Dossiê, metodologia, documentação de privacidade, declaração de uso de IA, citação e notas de release alinhados à dissertação. A versão 3.9.1 permanece como registro das capturas de tela da dissertação.
+- Testes de consistência da documentação final e do poder estatístico. Nenhuma mudança na fonte pública, nas funções estatísticas, nos instrumentos ou no VLibras.
+
 ## [3.9.1] — 2026-12-05
 
 ### Corrigiu
