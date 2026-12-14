@@ -2,12 +2,11 @@
 
 <!-- cspell:disable -->
 
-Transcrição das tabelas agregadas da versão de defesa de *Políticas e práticas de gestão de pessoas e sua influência na identidade organizacional: percepções dos servidores da Polícia Militar do Distrito Federal* (Ordones Neto, 2026). Data de corte: **12 de dezembro de 2026, às 17h00**. Os valores são os da dissertação, arredondados conforme a fonte; não constituem uma nova execução das análises.
+Transcrição das tabelas agregadas da versão de defesa de *Políticas e práticas de gestão de pessoas e sua influência na identidade organizacional: percepções dos servidores da Polícia Militar do Distrito Federal* (Ordones Neto, 2026). Data de corte: **12 de dezembro de 2026, às 17h00**. Os valores são os da dissertação, arredondados conforme a fonte; não constituem uma nova execução das análises. O travessão em células estruturalmente vazias indica ausência de valor aplicável.
 
 A planilha privada tinha 183 registros, com 179 consentimentos válidos e quatro recusas; o painel público exibia 175 respostas válidas, em 35 lotes completos. Os quatro registros restantes aguardavam a formação do lote seguinte. A amostra não probabilística representa 1,62% do efetivo de referência de 11.075 militares; essa proporção não assegura representatividade estatística. As tabelas não incluem registros individuais. A Tabela 8 de perfil detalhado permanece na dissertação, para evitar republicação de categorias raras e contagens que permitam inferi-las.
 
 A numeração segue a versão de defesa; as notas e os procedimentos completos constam nos Capítulos 3 e 4 e no Apêndice F. A [memória de cálculo final](MEMORIA-FINAL.md) reúne os componentes numéricos. O [recorte histórico de 80 respostas](README.md#recorte-histórico) é distinto.
-
 
 ## Tabela 7 — Tamanho mínimo da amostra e poder estatístico
 
@@ -86,15 +85,15 @@ A numeração segue a versão de defesa; as notas e os procedimentos completos c
 | Dimensão | Item | λ | Item | λ | Item | λ | CC | VME |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | TD&E | TDE1 | 0,783 | TDE2 | 0,869 | TDE3 | 0,854 | 0,896 | 0,634 |
-|  | TDE4 | 0,758 | TDE5 | 0,705 |  |  |  |  |
+| — | TDE4 | 0,758 | TDE5 | 0,705 | — | — | — | — |
 | REL | REL1 | 0,747 | REL2 | 0,852 | REL3 | 0,749 | 0,903 | 0,651 |
-|  | REL4 | 0,837 | REL5 | 0,842 |  |  |  |  |
+| — | REL4 | 0,837 | REL5 | 0,842 | — | — | — | — |
 | CDT | CDT1 | 0,835 | CDT2 | 0,794 | CDT3 | 0,860 | 0,901 | 0,695 |
-|  | CDT4 | 0,846 |  |  |  |  |  |  |
+| — | CDT4 | 0,846 | — | — | — | — | — | — |
 | ACD | ACD1 | 0,876 | ACD2 | 0,890 | ACD3 | 0,887 | 0,949 | 0,788 |
-|  | ACD4 | 0,909 | ACD5 | 0,875 |  |  |  |  |
+| — | ACD4 | 0,909 | ACD5 | 0,875 | — | — | — | — |
 | EIO | EIO1 | 0,441 | EIO2 | 0,567 | EIO3 | 0,650 | 0,871 | 0,544 |
-|  | EIO4 | 0,833 | EIO5 | 0,877 | EIO6 | 0,928 |  |  |
+| — | EIO4 | 0,833 | EIO5 | 0,877 | EIO6 | 0,928 | — | — |
 
 *Nota.* Todas as cargas fatoriais foram significativas (p < 0,001); CC = confiabilidade composta; VME = variância média extraída.
 
@@ -114,9 +113,9 @@ A numeração segue a versão de defesa; as notas e os procedimentos completos c
 
 | Dimensão | M | DP | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1. Treinamento, Desenvolvimento e Educação | 3,76 | 0,82 | — |  |  |  |
-| 2. Relacionamento | 3,19 | 0,95 | 0,606 [0,50; 0,69] | — |  |  |
-| 3. Condições de Trabalho | 3,00 | 1,01 | 0,511 [0,39; 0,61] | 0,636 [0,54; 0,72] | — |  |
+| 1. Treinamento, Desenvolvimento e Educação | 3,76 | 0,82 | — | — | — | — |
+| 2. Relacionamento | 3,19 | 0,95 | 0,606 [0,50; 0,69] | — | — | — |
+| 3. Condições de Trabalho | 3,00 | 1,01 | 0,511 [0,39; 0,61] | 0,636 [0,54; 0,72] | — | — |
 | 4. Avaliação de Competências e Desempenho | 2,84 | 1,00 | 0,502 [0,38; 0,60] | 0,712 [0,63; 0,78] | 0,578 [0,47; 0,67] | — |
 | 5. Identidade Organizacional | 4,01 | 0,71 | 0,374 [0,24; 0,49] | 0,314 [0,18; 0,44] | 0,352 [0,22; 0,47] | 0,303 [0,16; 0,43] |
 
@@ -159,24 +158,24 @@ A numeração segue a versão de defesa; as notas e os procedimentos completos c
 | Até 34 anos | 64 | 3,83 | 3,43 | 3,23 | 3,21 | 3,98 |
 | De 35 a 44 anos | 60 | 3,60 | 2,94 | 2,59 | 2,50 | 3,91 |
 | 45 anos ou mais | 53 | 3,86 | 3,23 | 3,20 | 2,84 | 4,19 |
-| F de Welch |  | 1,52 | 4,78* | 8,40** | 9,37*** | 2,32 |
-| ω² |  | 0,008 | 0,037 | 0,076 | 0,079 | 0,016 |
+| F de Welch | — | 1,52 | 4,78* | 8,40** | 9,37*** | 2,32 |
+| ω² | — | 0,008 | 0,037 | 0,076 | 0,079 | 0,016 |
 | Tempo na instituição | Tempo na instituição | Tempo na instituição | Tempo na instituição | Tempo na instituição | Tempo na instituição | Tempo na instituição |
 | Até 3 anos | 48 | 3,92 | 3,60 | 3,45 | 3,31 | 4,11 |
 | Mais de 3 até 5 anos | 31 | 3,62 | 3,07 | 2,61 | 2,78 | 3,94 |
 | Mais de 5 anos | 99 | 3,72 | 3,04 | 2,91 | 2,65 | 3,98 |
-| F de Welch |  | 1,85 | 7,28** | 9,23** | 7,99** | 0,96 |
-| ω² |  | 0,006 | 0,057 | 0,073 | 0,069 | 0,000 |
+| F de Welch | — | 1,85 | 7,28** | 9,23** | 7,99** | 0,96 |
+| ω² | — | 0,006 | 0,057 | 0,073 | 0,069 | 0,000 |
 | Escolaridade | Escolaridade | Escolaridade | Escolaridade | Escolaridade | Escolaridade | Escolaridade |
 | Até a graduação | 107 | 3,73 | 3,25 | 3,06 | 3,02 | 3,93 |
 | Pós-graduação | 72 | 3,81 | 3,10 | 2,92 | 2,58 | 4,14 |
-| F de Welch |  | 0,40 | 1,26 | 0,91 | 9,38* | 3,99 |
-| ω² |  | 0,000 | 0,001 | 0,000 | 0,041 | 0,016 |
+| F de Welch | — | 0,40 | 1,26 | 0,91 | 9,38* | 3,99 |
+| ω² | — | 0,000 | 0,001 | 0,000 | 0,041 | 0,016 |
 | Gênero | Gênero | Gênero | Gênero | Gênero | Gênero | Gênero |
 | Masculino | 158 | 3,74 | 3,15 | 2,96 | 2,82 | 4,03 |
 | Feminino | 20 | 4,02 | 3,66 | 3,44 | 3,11 | 3,94 |
-| F de Welch |  | 2,43 | 9,24* | 4,22 | 1,63 | 0,42 |
-| ω² |  | 0,006 | 0,025 | 0,017 | 0,003 | 0,000 |
+| F de Welch | — | 2,43 | 9,24* | 4,22 | 1,63 | 0,42 |
+| ω² | — | 0,006 | 0,025 | 0,017 | 0,003 | 0,000 |
 
 *Nota.* Comparações exploratórias, grupos agregados. Um, dois e três asteriscos indicam p < 0,05; p < 0,01 e p < 0,001, respectivamente, após correção de Holm para as cinco dimensões de cada variável. Veja Tabelas F7–F9. Na análise de sensibilidade com Holm para os 20 testes, o resultado de gênero em REL não permanece significativo.
 

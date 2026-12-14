@@ -52,7 +52,6 @@ Os dados de treinamento do modelo não são conhecidos em detalhe pelo autor. A 
 
 A identificação institucional e os dados documentais estão em `assets/js/config.js`. A correspondência textual dos itens com os títulos do formulário é verificada automaticamente em `tests/instrumento-formulario.test.mjs`; o histórico e o contexto de uso de IA estão registrados nesta declaração e no `CHANGELOG.md`.
 
-
 ## Relação com a declaração da dissertação
 
 O Capítulo 7 da versão de defesa registra o uso do Claude nas análises finais (179 respostas válidas no corte de 12/12/2026 às 17h00), inclusive a submissão, pelo autor, de versões da planilha privada em 11 e 12 de dezembro e o descarte de e-mail, unidade, posto ou graduação e natureza da atividade na análise reportada. O carimbo temporal serviu à ordem e à descrição da coleta, e os quatro atributos de perfil, a resultados agregados e à reconstituição da base pública. A declaração original explicita que esses registros não equivalem a declaração de conformidade ética ou jurídica. Esta atualização do PTT utilizou somente a dissertação fornecida, não as planilhas privadas. A documentação do produto complementa, e não substitui, o Capítulo 7.

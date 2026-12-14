@@ -8,7 +8,6 @@ A dissertação informa R 4.5.3, lavaan 0.7-2, semTools 0.5-9, psych 2.6.9, car 
 
 Veja [resultados finais](RESULTADOS-FINAIS.md) e o [guia de reprodução e limites](README.md).
 
-
 ## Tabela F1 — Componentes das estatísticas descritivas das dimensões
 
 | Componente | TD&E | REL | CDT | ACD | EIO |
