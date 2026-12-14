@@ -129,7 +129,6 @@ test('faixas de leitura e matriz de prioridade do R seguem as regras do painel',
   }
 });
 
-
 test('versão de defesa: resultados finais distintos do recorte histórico', () => {
   const leia = (f) => readFileSync(new URL(f, PASTA), 'utf8');
   const final = leia('RESULTADOS-FINAIS.md');
