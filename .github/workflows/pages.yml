@@ -54,6 +54,9 @@ jobs:
           mkdir -p _site/analises/resultados-referencia
           cp analises/README.md analises/MEMORIA-DE-CALCULO.md analises/RESULTADOS-FINAIS.md analises/MEMORIA-FINAL.md analises/analises_dissertacao.R _site/analises/
           cp analises/resultados-referencia/*.csv _site/analises/resultados-referencia/
+          mkdir -p _site/analises/conferencia/resultados
+          cp analises/conferencia/{README.md,conferir_tabelas.py,requirements.txt} _site/analises/conferencia/
+          cp analises/conferencia/resultados/*.{csv,json} _site/analises/conferencia/resultados/
           rm -rf _site/assets/scss
           # A página de erro é servida em qualquer endereço inexistente, em qualquer pasta: os
           # caminhos dela passam a partir da raiz do site (as âncoras da página continuam locais)

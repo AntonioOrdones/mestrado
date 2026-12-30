@@ -206,16 +206,24 @@
             >).
           </p>
           <p>
-            As análises inferenciais da dissertação — análise fatorial confirmatória, regressão linear múltipla com
-            erros-padrão robustos e intervalos <i lang="en">bootstrap</i>, modelos de equações estruturais, análises de
-            sensibilidade e de variância — não são calculadas pelo painel. Na versão de defesa, a análise externa
-            considerou 179 respostas válidas até 12/12/2026 às 17h00; o painel exibia 175 respostas em lotes completos,
-            com proteção de perfil. O poder do teste F global para f² = 0,10 foi 93,53%, inferior aos 95% pretendidos. O
-            mínimo de planejamento de 191 e a meta operacional de 200 permanecem. Consulte os
-            <a href="analises/RESULTADOS-FINAIS.md" data-doc="analises/RESULTADOS-FINAIS.md">resultados finais</a>, os
-            <a href="analises/MEMORIA-FINAL.md" data-doc="analises/MEMORIA-FINAL.md">componentes da memória final</a> e
-            o <a href="analises/README.md" data-doc="analises/README.md">guia de reprodução</a>. O roteiro e as tabelas
-            CSV históricos correspondem ao recorte público de 80 respostas; não reproduzem as análises finais.
+            <strong>Painel e dissertação.</strong> No corte de 23/12/2026 às 15h40, as 255 respostas válidas já estavam
+            no painel. As médias dos temas coincidiram com as da pesquisa. O painel atualiza as estatísticas descritivas
+            e as correlações para o recorte selecionado. A análise fatorial confirmatória, a regressão, os modelos de
+            equações estruturais e as comparações entre grupos foram realizados fora do painel.
+          </p>
+          <p>
+            O estudo identificou 14 casos atípicos multivariados entre os 238 questionários completos. Eles foram
+            mantidos nas estatísticas descritivas. A análise fatorial e os modelos estruturais usaram 241 participantes,
+            incluindo os que tinham itens ausentes. Na mesma amostra, uma pessoa ficou sem escore de avaliação de
+            desempenho, o que deixou 240 na regressão. Com quatro preditores e f² = 0,10, o poder do teste global foi de
+            98,5% para esses 240 casos. O poder exibido pelo painel depende da contagem corrente.
+          </p>
+          <p>
+            Consulte os
+            <a href="analises/RESULTADOS-FINAIS.md" data-doc="analises/RESULTADOS-FINAIS.md">resultados finais</a>, a
+            <a href="analises/MEMORIA-FINAL.md" data-doc="analises/MEMORIA-FINAL.md">memória de cálculo</a> e o
+            <a href="analises/README.md" data-doc="analises/README.md">guia de conferência</a>. O roteiro em R preserva
+            o recorte histórico de 80 respostas.
           </p>
           <nav class="painel-documento-sumario" aria-labelledby="sumario-titulo">
             <h2 class="painel-sobretitulo" id="sumario-titulo">Nesta página</h2>
@@ -226,7 +234,11 @@
               <li><a href="#sec-faixas-de-leitura">Faixas de leitura</a></li>
               <li><a href="#sec-confiabilidade-de-cronbach">Confiabilidade: α de Cronbach</a></li>
               <li><a href="#sec-relacoes-entre-temas">Relações entre temas</a></li>
-              <li><a href="#sec-matriz-de-prioridade-e-plano-de-acao">Matriz de prioridade e plano de ação</a></li>
+              <li>
+                <a href="#sec-matriz-de-prioridade-e-recomendacoes-de-gestao"
+                  >Matriz de prioridade e recomendações de gestão</a
+                >
+              </li>
               <li><a href="#sec-evolucao-da-coleta">Evolução da coleta</a></li>
               <li><a href="#sec-tamanho-da-amostra">Tamanho da amostra</a></li>
               <li><a href="#sec-protecao-do-anonimato">Proteção do anonimato</a></li>
@@ -298,17 +310,23 @@
                 </section>
               </div>
               <p>
-                A <i lang="en">public</i> HRMPS foi desenvolvida e validada para o serviço público brasileiro, com 19
-                itens em 4 fatores (Demo; Costa; Coura, 2024). A EIO, desenvolvida em pesquisa com policiais militares,
-                é unidimensional e mede a identificação da pessoa com a organização (Nascimento, 2014). Os textos
-                integrais estão em
-                <a href="docs/dicionario-de-dados.md" data-doc="docs/dicionario-de-dados.md"
-                  ><code>dicionario-de-dados.md</code></a
-                >
-                e em
-                <a href="assets/js/instrumento.js" data-doc="assets/js/instrumento.js"
-                  ><code>assets/js/instrumento.js</code></a
-                >.
+                O questionário aplicou itens adaptados a partir de duas escalas. A <i lang="en">public</i> HRMPS foi
+                desenvolvida para o serviço público brasileiro (Demo, Costa e Coura, 2024). No formulário, as práticas
+                têm 5, 5, 4 e 5 itens na ordem da tabela. Eles registram se os participantes percebem a presença e a
+                adequação das práticas. Uma nota alta não mede eficácia objetiva nem satisfação.
+              </p>
+              <p>
+                O bloco adaptado da Escala de Identidade Organizacional (EIO) reúne seis itens sobre o vínculo com a
+                organização. A escala de identidade profissional policial militar, de cinco fatores, trata do vínculo
+                com a profissão e não foi aplicada. Em EIO1, sentir como pessoal a crítica à organização expressa
+                identificação. Por isso, os 25 itens mantêm a direção original, sem inversão.
+              </p>
+              <p>
+                O termo de consentimento e o título da primeira seção situam as perguntas na PMDF. A adaptação não
+                passou por nova validação semântica, avaliação por juízes ou pré-teste. A Seção 4.2 da dissertação
+                apresenta as evidências de validade e confiabilidade na amostra. Consulte o
+                <a href="docs/dicionario-de-dados.md" data-doc="docs/dicionario-de-dados.md">dicionário de dados</a> e
+                os <a href="assets/js/instrumento.js" data-doc="assets/js/instrumento.js">itens implementados</a>.
               </p>
               <p>
                 <strong>Escala</strong>: 1 = discordo totalmente; 2 = discordo; 3 = nem concordo, nem discordo; 4 =
@@ -843,12 +861,16 @@
         <!-- 07 -->
         <section
           class="painel-secao"
-          id="sec-matriz-de-prioridade-e-plano-de-acao"
-          aria-labelledby="sec-matriz-de-prioridade-e-plano-de-acao-titulo"
+          id="sec-matriz-de-prioridade-e-recomendacoes-de-gestao"
+          aria-labelledby="sec-matriz-de-prioridade-e-recomendacoes-de-gestao-titulo"
         >
-          <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-matriz-de-prioridade-e-plano-de-acao-titulo">
+          <h2
+            class="painel-secao-faixa"
+            data-contrast="enabled"
+            id="sec-matriz-de-prioridade-e-recomendacoes-de-gestao-titulo"
+          >
             <span class="painel-secao-numeral" aria-hidden="true">07</span>
-            <span class="painel-secao-titulo">Matriz de prioridade e plano de ação</span>
+            <span class="painel-secao-titulo">Matriz de prioridade e recomendações de gestão</span>
           </h2>
           <div class="painel-secao-corpo">
             <div class="painel-cartao painel-texto-corrido painel-documento">
@@ -861,17 +883,17 @@
                   class="painel-rolagem-area"
                   data-rolagem-area
                   tabindex="0"
-                  aria-label="Quadrantes da matriz de prioridade e regras do plano de ação"
+                  aria-label="Quadrantes da matriz de prioridade e regras de acompanhamento"
                 >
                   <table class="painel-tabela">
                     <caption>
-                      Quadrantes da matriz de prioridade e regras do plano de ação
+                      Quadrantes da matriz de prioridade e regras de acompanhamento
                     </caption>
                     <thead>
                       <tr>
                         <th scope="col">Quadrante</th>
                         <th scope="col">Regra</th>
-                        <th scope="col">Prioridade no plano</th>
+                        <th scope="col">Prioridade</th>
                         <th scope="col">Janela sugerida</th>
                       </tr>
                     </thead>
@@ -905,9 +927,14 @@
                 </section>
               </div>
               <p>
-                O plano é uma <strong>regra de decisão</strong> aplicada à matriz, não um resultado medido; os meses
-                contam a partir da aprovação pelo Comando. Encerra sempre com o monitoramento contínuo pelo painel. A
-                regra está em <code>REGRAS_PLANO</code> (<code>assets/js/analise.js</code>) e é verificada nos testes.
+                As prioridades seguem uma <strong>regra de decisão</strong>. Os meses contam a partir de eventual
+                aprovação pelo Comando. A seção 14 mostra a média do tema e dos itens associados a cada recomendação da
+                <a href="docs/recomendacoes.md" data-doc="docs/recomendacoes.md">Tabela 25</a>. Para condições de
+                trabalho e avaliação de desempenho, a proporção em situação crítica usa como denominador as pessoas com
+                nota válida no tema. A tabela exige pelo menos cinco respostas válidas por média e dez para exibir a
+                proporção crítica, nos limites padrão. O eixo de monitoramento reúne médias e concordância geral. Para
+                comparar ondas, registre os valores em cada data. O painel não armazena históricos individuais. A regra
+                está em <code>REGRAS_PLANO</code> (<code>assets/js/analise.js</code>) e é verificada nos testes.
               </p>
             </div>
           </div>
@@ -1546,7 +1573,7 @@
             <p><strong>Universidade de Brasília (UnB)</strong></p>
             <p>Faculdade de Administração, Contabilidade, Economia e Gestão de Políticas Públicas (FACE)</p>
             <p>Departamento de Administração (ADM)</p>
-            <p>Programa de Pós-Graduação em Administração Pública (PGAP)</p>
+            <p>Programa de Pós-Graduação Profissional em Administração Pública (PGAP)</p>
             <p>Mestrado Profissional em Administração Pública (MPA)</p>
           </section>
           <section aria-labelledby="rodape-equipe">
@@ -1617,7 +1644,7 @@
               </p>
               <p>
                 Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
-                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.9.2</span>
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.10.0</span>
               </p>
               <p class="painel-rodape-aviso">
                 A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de

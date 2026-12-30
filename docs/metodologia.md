@@ -2,7 +2,11 @@
 
 Este documento descreve, com fórmulas e referências, tudo o que o painel calcula. Os números são recalculados no navegador a cada leitura da planilha; nada fica gravado no código. A implementação está em [`assets/js/estatistica.js`](../assets/js/estatistica.js) e [`assets/js/analise.js`](../assets/js/analise.js) e é conferida, nos testes automáticos, contra uma implementação independente em NumPy 2.5.3 e SciPy 1.18.1 ([`ferramentas/gerar_referencias.py`](../ferramentas/gerar_referencias.py)).
 
-As análises inferenciais da dissertação — análise fatorial confirmatória, regressão linear múltipla com erros-padrão robustos e intervalos *bootstrap*, modelos de equações estruturais, análises de sensibilidade e de variância — não são calculadas pelo painel. Na versão de defesa, a análise externa considerou 179 respostas válidas até 12/12/2026 às 17h00; o painel exibia 175 respostas em lotes completos, com proteção de perfil. O poder do teste F global para f² = 0,10 foi 93,53%, inferior aos 95% pretendidos. O mínimo de planejamento de 191 e a meta operacional de 200 permanecem. Consulte os [resultados finais](../analises/RESULTADOS-FINAIS.md), os [componentes da memória final](../analises/MEMORIA-FINAL.md) e o [guia de reprodução](../analises/README.md). O roteiro e as tabelas CSV históricos correspondem ao recorte público de 80 respostas; não reproduzem as análises finais.
+**Painel e dissertação.** No corte de 23/12/2026 às 15h40, as 255 respostas válidas já estavam no painel. As médias dos temas coincidiram com as da pesquisa. O painel atualiza as estatísticas descritivas e as correlações para o recorte selecionado. A análise fatorial confirmatória, a regressão, os modelos de equações estruturais e as comparações entre grupos foram realizados fora do painel.
+
+O estudo identificou 14 casos atípicos multivariados entre os 238 questionários completos. Eles foram mantidos nas estatísticas descritivas. A análise fatorial e os modelos estruturais usaram 241 participantes, incluindo os que tinham itens ausentes. Na mesma amostra, uma pessoa ficou sem escore de avaliação de desempenho, o que deixou 240 na regressão. Com quatro preditores e f² = 0,10, o poder do teste global foi de 98,5% para esses 240 casos. O poder exibido pelo painel depende da contagem corrente.
+
+Consulte os [resultados finais](../analises/RESULTADOS-FINAIS.md), a [memória de cálculo](../analises/MEMORIA-FINAL.md) e o [guia de conferência](../analises/README.md). O roteiro em R preserva o recorte histórico de 80 respostas.
 
 ## 1. Instrumentos
 
@@ -16,7 +20,11 @@ As análises inferenciais da dissertação — análise fatorial confirmatória,
 | Avaliação de Competências e Desempenho | ACD | 5 | *public* HRMPS |
 | Identidade Organizacional | EIO | 6 | Escala de Identidade Organizacional (Nascimento, 2014) |
 
-A *public* HRMPS foi desenvolvida e validada para o serviço público brasileiro, com 19 itens em 4 fatores (Demo; Costa; Coura, 2024). A EIO, desenvolvida em pesquisa com policiais militares, é unidimensional e mede a identificação da pessoa com a organização (Nascimento, 2014). Os textos integrais estão em [`dicionario-de-dados.md`](dicionario-de-dados.md) e em [`assets/js/instrumento.js`](../assets/js/instrumento.js).
+O questionário aplicou itens adaptados a partir de duas escalas. A *public* HRMPS foi desenvolvida para o serviço público brasileiro (Demo, Costa e Coura, 2024). No formulário, as práticas têm 5, 5, 4 e 5 itens na ordem da tabela. Eles registram se os participantes percebem a presença e a adequação das práticas. Uma nota alta não mede eficácia objetiva nem satisfação.
+
+O bloco adaptado da Escala de Identidade Organizacional (EIO) reúne seis itens sobre o vínculo com a organização. A escala de identidade profissional policial militar, de cinco fatores, trata do vínculo com a profissão e não foi aplicada. Em EIO1, sentir como pessoal a crítica à organização expressa identificação. Por isso, os 25 itens mantêm a direção original, sem inversão.
+
+O termo de consentimento e o título da primeira seção situam as perguntas na PMDF. A adaptação não passou por nova validação semântica, avaliação por juízes ou pré-teste. A Seção 4.2 da dissertação apresenta as evidências de validade e confiabilidade na amostra. Consulte o [dicionário de dados](dicionario-de-dados.md) e os [itens implementados](../assets/js/instrumento.js).
 
 **Escala**: 1 = discordo totalmente; 2 = discordo; 3 = nem concordo, nem discordo; 4 = concordo; 5 = concordo totalmente.
 
@@ -96,20 +104,20 @@ $$z = \operatorname{artanh}(r), \qquad \mathrm{IC} = \tanh\!\left(z \pm \frac{1{
 
 > Correlação indica associação, não causalidade.
 
-## 7. Matriz de prioridade e plano de ação
+## 7. Matriz de prioridade e recomendações de gestão
 
 A matriz adapta a análise importância-desempenho (Martilla; James, 1977): o desempenho é a nota média da prática; a importância é aproximada pela correlação da prática com a identidade organizacional.
 
-<!-- legenda: Quadrantes da matriz de prioridade e regras do plano de ação -->
+<!-- legenda: Quadrantes da matriz de prioridade e regras de acompanhamento -->
 
-| Quadrante | Regra | Prioridade no plano | Janela sugerida |
+| Quadrante | Regra | Prioridade | Janela sugerida |
 | --- | --- | --- | --- |
 | Agir agora | nota < 3,50 e r ≥ 0,50 | Prioridade máxima | meses 0 a 8 |
 | Observar | nota < 3,50 e r < 0,50 | Prioridade alta | meses 1 a 9 |
 | Manter | nota ≥ 3,50 e r < 0,50 | Prioridade média | meses 2 a 8 |
 | Ponto forte | nota ≥ 3,50 e r ≥ 0,50 | Consolidar | meses 0 a 12 |
 
-O plano é uma **regra de decisão** aplicada à matriz, não um resultado medido; os meses contam a partir da aprovação pelo Comando. Encerra sempre com o monitoramento contínuo pelo painel. A regra está em `REGRAS_PLANO` (`assets/js/analise.js`) e é verificada nos testes.
+As prioridades seguem uma **regra de decisão**. Os meses contam a partir de eventual aprovação pelo Comando. A seção 14 mostra a média do tema e dos itens associados a cada recomendação da [Tabela 25](recomendacoes.md). Para condições de trabalho e avaliação de desempenho, a proporção em situação crítica usa como denominador as pessoas com nota válida no tema. A tabela exige pelo menos cinco respostas válidas por média e dez para exibir a proporção crítica, nos limites padrão. O eixo de monitoramento reúne médias e concordância geral. Para comparar ondas, registre os valores em cada data. O painel não armazena históricos individuais. A regra está em `REGRAS_PLANO` (`assets/js/analise.js`) e é verificada nos testes.
 
 ## 8. Evolução da coleta
 

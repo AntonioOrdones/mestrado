@@ -2,11 +2,11 @@
 
 ## About
 
-**Descrição:** Produto Técnico-Tecnológico do Mestrado Profissional em Administração Pública (PGAP/UnB): painel People Analytics da PMDF sobre práticas de gestão de pessoas e identidade organizacional, com documentação científica, acessibilidade e proteção do anonimato.
+**Descrição** — Painel People Analytics PMDF sobre práticas de gestão de pessoas e identidade organizacional. Produto Técnico-Tecnológico do Mestrado Profissional em Administração Pública (PGAP/UnB), com resultados agregados, documentação e testes.
 
 **Website:** <https://antonioordones.github.io/mestrado/>
 
-**Tópicos:** `people-analytics`, `gestao-de-pessoas`, `identidade-organizacional`, `administracao-publica`, `mestrado-profissional`, `universidade-de-brasilia`, `pmdf`, `dashboard`, `data-visualization`, `reproducible-research`, `accessibility`, `k-anonymity`, `public-sector`, `design-science-research`, `r-statistics`, `javascript`, `govbr`, `produto-tecnico-tecnologico`.
+**Tópicos:** `people-analytics`, `gestao-de-pessoas`, `identidade-organizacional`, `administracao-publica`, `mestrado-profissional`, `universidade-de-brasilia`, `pmdf`, `dashboard`, `data-visualization`, `reproducible-research`, `accessibility`, `k-anonymity`, `public-sector`, `design-science-research`, `r-statistics`, `javascript`, `govbr`, `produto-tecnico-tecnologico`, `python`.
 
 ## Organização e recursos
 

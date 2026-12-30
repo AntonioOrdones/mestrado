@@ -1,5 +1,5 @@
 # Recorte historico de 02/12/2026 (80 respostas publicas).
-# Nao reproduz a analise final de 179 respostas; veja README.md.
+# Nao reproduz a analise pos-defesa de 255 respostas; veja README.md.
 # =============================================================================
 # Análises estatísticas da dissertação
 #
@@ -8,8 +8,8 @@
 # Federal" — Antonio Ordones Neto, Mestrado Profissional em Administração
 # Pública (PGAP/UnB), 2026.
 #
-# Reproduz os resultados estatísticos do Capítulo 4 e os valores do Apêndice F
-# (memória de cálculo) a partir das exportações CSV da planilha pública
+# Reproduz os cálculos do recorte inicial. As remissões ao antigo Apêndice F
+# são históricas. Utiliza exportações CSV da planilha pública
 # anonimizada do Painel People Analytics PMDF. Instruções em README.md.
 #
 # Entradas (nunca versionadas no repositório):

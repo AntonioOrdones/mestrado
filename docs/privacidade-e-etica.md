@@ -26,7 +26,9 @@ As escolhas da barra de acessibilidade (alto contraste e sem animações) ficam 
 
 ## Recorte da dissertação e monitoramento público
 
-A versão de defesa analisou 179 respostas válidas até 12/12/2026 às 17h00, entre 183 registros, enquanto a fonte pública liberava 175 respostas em 35 lotes. As quatro restantes aguardavam a formação de lote. A supressão de perfil aplicada à base pública não foi aplicada à caracterização agregada da amostra privada. Essa diferença explica por que os indicadores ao vivo e as tabelas fixas não são idênticos. A dissertação descreve o tratamento minimizado e a declaração de uso de IA nos Capítulos 3 e 7. As bases privadas, os registros individuais e os documentos restritos não integram o repositório; os resultados finais agregados são apresentados separadamente, sem republicar a tabela detalhada de categorias raras.
+Em 23/12/2026 às 15h40, a pesquisa registrava 266 formulários, 11 recusas e 255 respostas válidas. Todas as válidas já estavam na fonte pública, em 51 lotes de cinco. As médias das dimensões coincidiam com as da dissertação. A supressão de 538 dos 1.020 valores de perfil protegeu combinações raras e alterou as distribuições de perfil exibidas.
+
+Na análise externa, posto ou graduação e natureza da atividade foram usados em comparações agregadas. Esses campos não são filtros públicos. As combinações detalhadas de perfil da Tabela 8, a planilha de trabalho, os registros individuais e os documentos restritos permanecem fora do repositório. A seção 14 usa somente os indicadores do recorte já protegido e verifica também o número de respostas de cada indicador.
 
 ## 3. Fundamentos legais e éticos
 

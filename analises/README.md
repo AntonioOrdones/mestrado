@@ -1,23 +1,19 @@
 # Análises estatísticas da dissertação
 
-Esta pasta reúne os resultados finais da dissertação e, separadamente, o roteiro em R, a memória e as tabelas do recorte histórico associado ao painel — *Políticas e práticas de gestão de pessoas e sua influência na identidade organizacional: percepções dos servidores da Polícia Militar do Distrito Federal* (Ordones Neto, 2026) —, com rastreabilidade de ambos os recortes.
+## Versão pós-defesa
 
-O painel calcula no navegador as estatísticas descritivas, o α de Cronbach, as correlações e a matriz de prioridade, com as fórmulas de [`docs/metodologia.md`](../docs/metodologia.md). As análises inferenciais da versão de defesa foram realizadas fora do painel, com R e Python, sobre os dados privados minimizados da pesquisa.
+A pesquisa analisou 255 respostas válidas até 23/12/2026 às 15h40. Os resultados descritivos incluem os 14 casos atípicos multivariados. Para os modelos principais, a exclusão desses casos deixa 241 participantes na análise fatorial e estrutural e 240 na regressão, pela ausência de um escore. O painel continua a ler a fonte pública.
 
-## Versão de defesa — 179 respostas
-
-A data de corte é 12/12/2026 às 17h00. A planilha privada registrava 183 respostas, 179 válidas e quatro recusas. O painel exibia 175 válidas em 35 lotes; as quatro restantes aguardavam liberação. A análise final usa os 179 casos e os atributos de perfil originais minimizados, não a planilha pública com supressão de perfil.
-
-- [Resultados finais — Tabelas 7 e 9 a 19](RESULTADOS-FINAIS.md).
-- [Memória final — Tabelas F1 a F11](MEMORIA-FINAL.md).
-- [Plano de intervenção — Tabela 23](../docs/plano-de-intervencao.md).
-- [Dissertação e evidências](../docs/dissertacao.md).
-
-Os arquivos finais acima transcrevem resultados agregados da dissertação, sem reexecutar modelos. A Tabela 8 detalhada não foi republicada por proteção de categorias raras. As análises finais incluem Welch, Holm, Brown-Forsythe, Games-Howell, sensibilidade e poder por técnica. O roteiro original completo da execução final, a base de 179 registros e seus resumos criptográficos não foram fornecidos para esta consolidação; sua replicação exata depende do acesso autorizado aos arquivos de pesquisa, não de uma exportação posterior do painel.
+- [Resultados das Tabelas 7 e 9 a 21](RESULTADOS-FINAIS.md)
+- [Memória de cálculo e amostras por técnica](MEMORIA-FINAL.md)
+- [Conferência das Tabelas 9 a 19 com resultados agregados](conferencia/README.md)
+- [Cinco eixos de recomendações e indicadores da Tabela 25](../docs/recomendacoes.md)
 
 ## Recorte histórico
 
-Os arquivos a seguir correspondem exclusivamente à execução com 80 respostas públicas válidas, preservada como evidência de desenvolvimento e de conferência do painel. Não reproduzem a versão de defesa.
+A [versão 3.9.2](https://github.com/AntonioOrdones/mestrado/tree/v3.9.2/analises) preserva os resultados de 12/12/2026, com 179 respostas válidas, 175 já liberadas, e a antiga memória do Apêndice F. O texto pós-defesa tem apêndices A a E.
+
+Os arquivos a seguir correspondem exclusivamente à execução com 80 respostas públicas válidas de 02/12/2026. O roteiro em R e as 18 tabelas de referência preservam a conferência histórica das funções do painel.
 
 | Arquivo | Conteúdo |
 | --- | --- |
@@ -80,24 +76,24 @@ Com 80 participantes, a matriz de covariâncias robusta (sanduíche) do estimado
 
 ## Saídas
 
-| Tabela | Conteúdo | Correspondência temática na versão de defesa |
+| Tabela | Conteúdo | Correspondência temática no texto pós-defesa |
 | --- | --- | --- |
 | `perfil.csv` | Frequências das variáveis de perfil publicadas | Tabela 8 |
 | `itens_descritivas.csv` | n, média, desvio-padrão, mediana, assimetria, curtose e proporções de discordância, neutralidade e concordância por item | Tabela 9 |
 | `dimensoes_descritivas.csv` | Estatísticas das dimensões, situação de leitura, concordância, α com intervalo de Feldt e participantes em situação crítica | Tabela 10 |
-| `normalidade.csv` | Testes de Lilliefors e de Shapiro-Wilk dos escores | Seção 4.2.3 |
+| `normalidade.csv` | Testes de Lilliefors e de Shapiro-Wilk dos escores | Seção 3.5.3 |
 | `afc_ajuste.csv` | Índices de ajuste da análise fatorial confirmatória, inclusive as versões robustas | Tabela 11 |
 | `afc_cargas.csv` | Cargas fatoriais padronizadas | Tabela 12 |
-| `afc_confiabilidade.csv` | Confiabilidade composta, variância média extraída, sua raiz quadrada e ω de McDonald | Tabelas 12 e F2 |
+| `afc_confiabilidade.csv` | Confiabilidade composta, variância média extraída, sua raiz quadrada e ω de McDonald | Tabelas 10 e 12 |
 | `afc_correlacoes_latentes.csv` e `htmt.csv` | Correlações latentes e razão heterotraço-monotraço | Tabela 13 |
 | `correlacoes.csv` | Correlações de Pearson (com intervalo de 95 %) e de Spearman entre as dimensões | Tabela 14 |
 | `regressao.csv` e `regressao_diagnosticos.csv` | Coeficientes, erros-padrão HC3, intervalos BCa, VIF e diagnósticos da regressão | Tabela 15 |
 | `mee_modelo1.csv`, `mee_modelo2.csv` e `mee_comparacao.csv` | Coeficientes padronizados, ajuste, R², diferença escalonada de Satorra e Bentler, AIC e BIC | Tabelas 11 e 16 |
-| `prioridades.csv` | Quadrante, prioridade e janela do plano de ação de cada prática | Tabela 18 |
-| `poder.csv` | Tamanho mínimo da amostra e poder com o número de respostas analisado | Tabela 7 e F10 |
+| `prioridades.csv` | Quadrante, prioridade e janela de cada prática | Tabela 20 |
+| `poder.csv` | Tamanho mínimo da amostra e poder com o número de respostas analisado | Tabela 7 |
 | `estabilidade.csv` | Amplitude das médias acumuladas nos quatro últimos blocos e variação entre a metade e o total de respostas | Figura 14 |
 
-A numeração indica correspondência temática com a versão de defesa. Os valores CSV são históricos e não coincidem necessariamente com as tabelas finais.
+A numeração indica correspondência temática com a versão pós-defesa. Os valores CSV são históricos e não coincidem necessariamente com as tabelas finais.
 
 ## Resultados de referência
 

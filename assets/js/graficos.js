@@ -1731,7 +1731,7 @@
     const id = 'g-plano';
     const tarefas = ctx.plano;
     if (!tarefas || tarefas.length <= 1) {
-      vazio(id, { texto: 'O plano aparece quando a matriz de prioridade puder ser calculada.' });
+      vazio(id, { texto: 'Os prazos aparecem quando há dados para calcular a matriz de prioridade.' });
       const legenda = document.getElementById('legenda-plano');
       if (legenda) legenda.textContent = '';
       return;
@@ -1774,7 +1774,7 @@
                 return estreito ? String(v) : `Mês ${v}`;
               },
             },
-            title: { display: true, text: 'Meses após a aprovação do plano' },
+            title: { display: true, text: 'Meses após eventual aprovação' },
           },
           y: { grid: { display: false }, ticks: { autoSkip: false, color: cor.texto } },
         },
