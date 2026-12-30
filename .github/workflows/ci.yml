@@ -13,7 +13,7 @@ permissions:
 jobs:
   qualidade:
     name: Lint, compilação e testes
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     env:
       HUSKY: "0"
       PUPPETEER_SKIP_DOWNLOAD: "true"
@@ -43,7 +43,7 @@ jobs:
 
   acessibilidade:
     name: Acessibilidade (axe-core)
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     env:
       HUSKY: "0"
     steps:
