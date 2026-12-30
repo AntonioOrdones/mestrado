@@ -5,16 +5,16 @@
 | Campo | Informação |
 | --- | --- |
 | Produto | Painel *People Analytics* PMDF: práticas de gestão de pessoas e identidade organizacional |
-| Natureza | Produto Técnico-Tecnológico (software e painel interativo), Grupo 4 — software, aplicativo e/ou base de dados técnico-científica (Tabela 20 da dissertação) |
+| Natureza | Produto Técnico-Tecnológico (software e painel interativo), Grupo 4 — software, aplicativo e/ou base de dados técnico-científica (Tabela 22 da dissertação) |
 | Dissertação | Políticas e práticas de gestão de pessoas e sua influência na identidade organizacional: percepções dos servidores da Polícia Militar do Distrito Federal |
-| Defesa | 29 de dezembro de 2026 (data indicada na versão de defesa; sem declaração de aprovação) |
+| Defesa | 29 de dezembro de 2026, com aprovação pela banca |
 | Autor e responsável | Antonio Ordones Neto |
 | Orientação | Professor Doutor Thiago Gomes Leite de Albuquerque Montenegro Nascimento |
 | Universidade | Universidade de Brasília (UnB) |
 | Unidade acadêmica | Faculdade de Economia, Administração, Contabilidade e Gestão de Políticas Públicas (FACE) |
-| Programa | Programa de Pós-Graduação em Administração Pública (PGAP) — Mestrado Profissional em Administração Pública (MPA) |
+| Programa | Programa de Pós-Graduação Profissional em Administração Pública (PGAP) — Mestrado Profissional em Administração Pública (MPA) |
 | Organização pesquisada | Polícia Militar do Distrito Federal (PMDF) |
-| Versão de entrega | 3.9.2 — 14 de dezembro de 2026 (consolidação documental) |
+| Versão de entrega | [3.10.0 — 30 de dezembro de 2026](https://github.com/AntonioOrdones/mestrado/releases/tag/v3.10.0) |
 | Código e documentação | <https://github.com/AntonioOrdones/mestrado> |
 | Aplicação | <https://antonioordones.github.io/mestrado/> |
 | Demonstração com dados sintéticos | <https://antonioordones.github.io/mestrado/?demo=1> |
@@ -35,7 +35,7 @@ O software é produto acadêmico de autoria do pesquisador. A PMDF figura como o
 
 ## Instrumentos e rastreabilidade metodológica
 
-Os indicadores derivam de 19 itens de práticas de gestão de pessoas (*public* HRMPS; Demo, Costa e Coura, 2024) e de 6 itens de identidade organizacional (EIO; Nascimento, 2014), respondidos em escala Likert de 1 a 5. Os **25 textos integrais** em `assets/js/instrumento.js` correspondem aos títulos transcritos do formulário da PMDF em `tests/cabecalho-formulario-pmdf.mjs`; a igualdade é coberta pelo teste `tests/instrumento-formulario.test.mjs`.
+Os indicadores derivam da adaptação de 19 itens de práticas de gestão de pessoas (*public* HRMPS; Demo, Costa e Coura, 2024) e de 6 itens de identidade organizacional (EIO; Nascimento, 2014), respondidos em escala Likert de 1 a 5. Os **25 textos integrais** em `assets/js/instrumento.js` correspondem aos títulos transcritos do formulário da PMDF em `tests/cabecalho-formulario-pmdf.mjs`; a igualdade é coberta pelo teste `tests/instrumento-formulario.test.mjs`.
 
 As fórmulas, regras de agregação, limites de leitura, distribuição, correlação, confiabilidade, indicadores, filtros e limitações inferenciais estão documentadas em `docs/metodologia.md`, `docs/dicionario-de-dados.md` e `docs/privacidade-e-etica.md`.
 
@@ -45,16 +45,19 @@ A população de referência é de **11.075 policiais militares**, dos quais **1
 
 ## Análises estatísticas da dissertação
 
-A versão de defesa analisa **179 respostas válidas** da planilha privada até 12/12/2026, às 17h00 (183 registros, quatro recusas). O painel apresentava 175 respostas válidas, em 35 lotes; as médias por dimensão diferiam em até 0,02 ponto, conforme a Seção 5.2. A supressão de 381 dos 700 valores de perfil publicados explica diferenças nas distribuições. O poder do teste F global para o efeito planejado foi 93,53%, abaixo dos 95% pretendidos. As análises não demonstram causalidade nem representatividade probabilística.
+Em 23/12/2026 às 15h40, havia 266 registros, 11 recusas e **255 respostas válidas**. O painel exibia 51 lotes completos. Os valores suprimidos em 538 dos 1.020 campos de perfil explicam diferenças de distribuição em relação à pesquisa. As médias das dimensões coincidiram na data de corte. O painel preserva as estatísticas descritivas de todos os participantes elegíveis.
 
-- [Dissertação e rastreabilidade por capítulo](docs/dissertacao.md).
-- [Resultados finais agregados](analises/RESULTADOS-FINAIS.md) — Tabelas 7 e 9 a 19, com numeração definitiva.
-- [Componentes da memória de cálculo final](analises/MEMORIA-FINAL.md) — Tabelas F1 a F11.
-- [Plano de intervenção proposto](docs/plano-de-intervencao.md) — Seção 6.3 e Tabela 23.
-- [Seções analíticas](docs/secoes-analiticas.md) — Tabela 21.
-- [Roteiro e tabelas históricas](analises/README.md) — recorte público de 2/12/2026 (80 respostas), preservado para auditoria; não é a base final.
+A análise fatorial confirmatória e os modelos estruturais usaram 241 participantes após exclusão de 14 casos atípicos. A regressão principal usou 240 casos e atingiu poder de 98,5% para o efeito planejado. A amostragem foi não probabilística. O levantamento transversal não demonstra causalidade.
 
-A versão de defesa documenta AFC, regressão HC3/BCa, MEE, análise de sensibilidade, ANOVA de Welch, correção de Holm, Games-Howell e poder por técnica. O roteiro final integral e as exportações privadas não estão neste repositório; as tabelas finais foram transcritas da dissertação, sem nova estimação. A íntegra do questionário e do TCLE está no Apêndice D original.
+| Evidência | Localização |
+| --- | --- |
+| Identificação, capítulos e limites | [Dissertação e PTT](docs/dissertacao.md) |
+| Planejamento, resultados e hipóteses | [Tabelas 7 e 9 a 21](analises/RESULTADOS-FINAIS.md) |
+| Amostras e procedimentos | [Memória de cálculo](analises/MEMORIA-FINAL.md) |
+| Comparação de 676 valores com as saídas estatísticas agregadas | [Conferência das Tabelas 9 a 19](analises/conferencia/README.md) |
+| Identificação do produto, interface e evidências | Tabelas 22, [23](docs/secoes-analiticas.md) e 24 |
+| Acompanhamento para a PMDF | [Seção 6.3 e Tabela 25](docs/recomendacoes.md) |
+| Recortes anteriores de 80 e 179 respostas | [Registro histórico](analises/README.md) |
 
 ## Proteção de dados e registros de pesquisa
 
@@ -64,7 +67,9 @@ O código adota minimização dos campos, separação entre a planilha privada d
 
 ## Avaliação e evidências do PTT
 
-A dissertação registra o desenvolvimento pelas seis atividades de Design Science Research, a tipologia do Grupo 4 e os critérios de complexidade e aderência, potencial inovador, aplicabilidade e impacto potencial. O produto foi operado na coleta real e avaliado tecnicamente; não se realizou avaliação de usabilidade com usuários finais, nem se demonstrou adoção formal pela PMDF ou impacto social/econômico posterior à intervenção. A Tabela 20 identifica a versão 3.8.0 à época; as Figuras 17 e 18 registram a 3.9.1. Esta revisão documental preserva essas evidências históricas. Consulte a [rastreabilidade](docs/dissertacao.md) e os [registros de verificação](https://github.com/AntonioOrdones/mestrado/actions).
+O produto foi desenvolvido nas seis atividades da Design Science Research e avaliado tecnicamente. A Figura 17 explica o fluxo de dados. As Figuras 18 e 19 documentam o painel 3.9.2 no corte da coleta. A entrega 3.10.0 acrescenta à seção 14 recomendações de gestão e indicadores calculados para o recorte selecionado. As fórmulas estatísticas, as 16 seções, a fonte pública e os 17 registros de decisão de arquitetura foram preservados.
+
+O software conta com 134 testes automatizados em 11 arquivos e auditoria de acessibilidade das sete páginas. Consulte os [registros de verificação](https://github.com/AntonioOrdones/mestrado/actions). O uso durante a coleta e o diagnóstico obtido não demonstram adoção formal pela PMDF nem impacto de intervenções. A avaliação não incluiu teste de usabilidade com usuários finais.
 
 ## Acessibilidade, integridade e auditabilidade
 

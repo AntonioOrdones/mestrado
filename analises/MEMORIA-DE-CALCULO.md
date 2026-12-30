@@ -1,6 +1,6 @@
 # Memória de cálculo — recorte histórico de 80 respostas
 
-Este documento preserva as fórmulas e os valores intermediários do recorte público de 2/12/2026 (80 respostas). Não corresponde aos números finais do Apêndice F. A [memória final](MEMORIA-FINAL.md) transcreve as Tabelas F1 a F11 da dissertação de defesa (179 respostas). O roteiro histórico [`analises_dissertacao.R`](analises_dissertacao.R) e as tabelas em [`resultados-referencia/`](resultados-referencia/) permanecem disponíveis para conferência.
+Este documento preserva as fórmulas e os valores intermediários do recorte público de 2/12/2026 (80 respostas). A [memória de cálculo pós-defesa](MEMORIA-FINAL.md) explica a amostra de 255 respostas. As remissões ao Apêndice F abaixo pertencem à estrutura anterior da dissertação. O roteiro histórico [`analises_dissertacao.R`](analises_dissertacao.R) e as tabelas em [`resultados-referencia/`](resultados-referencia/) permanecem disponíveis para conferência.
 
 As análises usaram o R 4.5.3 e os pacotes lavaan 0.7-2, semTools 0.5-9, psych 2.6.9, car 3.1-5, boot 1.3-32 e nortest 1.0-4 (R Core Team, 2026; Rosseel, 2012). Os indicadores que o painel também calcula seguem as definições de [`docs/metodologia.md`](../docs/metodologia.md), implementadas em JavaScript e conferidas nos testes automáticos com uma implementação independente em Python. Os valores intermediários têm mais casas decimais que os resultados arredondados do recorte histórico, e as equações são numeradas de F1 a F34, como no apêndice.
 

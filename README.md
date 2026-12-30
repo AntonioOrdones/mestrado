@@ -5,16 +5,30 @@
 Painel interativo que lê as respostas de uma pesquisa e calcula, na hora, as notas de quatro práticas de gestão de pessoas e da identidade organizacional, com explicações para gestores não especialistas. É o Produto Técnico-Tecnológico da pesquisa de Mestrado Profissional em Administração Pública da Universidade de Brasília (PGAP/UnB).
 
 [![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
-![Versão 3.9.2](https://img.shields.io/badge/vers%C3%A3o-3.9.2-071d49.svg)
+![Versão 3.10.0](https://img.shields.io/badge/vers%C3%A3o-3.10.0-071d49.svg)
 [![WCAG 2.2 AA](https://img.shields.io/badge/acessibilidade-WCAG%202.2%20AA-009966.svg)](docs/acessibilidade.md)
 [![Verificações](https://github.com/AntonioOrdones/mestrado/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AntonioOrdones/mestrado/actions/workflows/ci.yml)
 [![Publicação](https://github.com/AntonioOrdones/mestrado/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/AntonioOrdones/mestrado/actions/workflows/pages.yml)
 
-**Entrega institucional e acadêmica:** versão documentada do Produto Técnico-Tecnológico para a PMDF e para a banca do Mestrado Profissional em Administração Pública da UnB. Consulte o [dossiê de entrega](ENTREGA-ACADEMICA.md), a [metodologia](docs/metodologia.md) e a [declaração de integridade e uso de IA](docs/uso-de-ia.md).
+[**Abrir o painel**](https://antonioordones.github.io/mestrado/) · [Demonstração com dados sintéticos](https://antonioordones.github.io/mestrado/?demo=1) · [Versão 3.10.0](https://github.com/AntonioOrdones/mestrado/releases/tag/v3.10.0)
 
-**Acesso direto:** [Painel ao vivo](https://antonioordones.github.io/mestrado/) · [Demonstração com dados sintéticos](https://antonioordones.github.io/mestrado/?demo=1) · [Dissertação e PTT](docs/dissertacao.md) · [Resultados finais](analises/RESULTADOS-FINAIS.md) · [Memória de cálculo final](analises/MEMORIA-FINAL.md) · [Plano de intervenção](docs/plano-de-intervencao.md) · [Versões publicadas](https://github.com/AntonioOrdones/mestrado/releases).
+## Resultados da dissertação
 
-**Resultados da dissertação:** corte de 12/12/2026 às 17h00: 179 respostas válidas analisadas, 175 liberadas no painel. Identidade organizacional (M = 4,01); TD&E (3,76); Relacionamento (3,19); Condições de Trabalho (3,00); Avaliação de Competências e Desempenho (2,84). A regressão explica 17,8% da variância da identidade. O poder para o efeito planejado foi 93,53%; a meta de 200 e o mínimo de planejamento de 191 permanecem inalterados. A amostragem é não probabilística. A coleta contínua não modifica os resultados fixos da dissertação.
+Em **23/12/2026 às 15h40**, 255 participantes haviam consentido e suas respostas já estavam no painel. O recorte da pesquisa é fixo. O painel ao vivo pode mudar à medida que novas respostas são liberadas.
+
+| Dimensão | Média de 1 a 5 | Participantes com escore |
+| --- | ---: | ---: |
+| Identidade Organizacional | 3,96 | 255 |
+| Treinamento, Desenvolvimento e Educação | 3,68 | 255 |
+| Relacionamento | 3,13 | 255 |
+| Condições de Trabalho | 2,99 | 255 |
+| Avaliação de Competências e Desempenho | 2,80 | 254 |
+
+A regressão com 240 participantes explicou **18,8%** da variância da identidade. Treinamento, Desenvolvimento e Educação foi a única prática com associação própria significativa tanto na regressão quanto no modelo estrutural de quatro práticas. Os modelos latentes usaram 241 participantes. A coleta transversal por conveniência permite estudar associações, sem estabelecer causalidade.
+
+**Para conhecer o produto**, consulte o [dossiê de entrega](ENTREGA-ACADEMICA.md), as [16 seções do painel](docs/secoes-analiticas.md) e as [recomendações de gestão](docs/recomendacoes.md). Na seção 14 do painel, abra a tabela para acompanhar os indicadores de cada ação.
+
+**Para examinar a pesquisa**, consulte o [guia da dissertação](docs/dissertacao.md), os [resultados por tabela](analises/RESULTADOS-FINAIS.md), a [memória de cálculo](analises/MEMORIA-FINAL.md), a [conferência numérica](analises/conferencia/README.md) e a [declaração de uso de IA](docs/uso-de-ia.md).
 
 ---
 
@@ -58,7 +72,7 @@ Dezesseis seções, cada uma com um quadro **“Como ler”** escrito para quem 
 | 11 | Relações entre os temas | Correlações e sua significância |
 | 12 | Incerteza e sobreposição | Intervalos de confiança (*forest plot*) e sobreposição de situações críticas (Venn) |
 | 13 | Prioridades | Matriz nota × ligação com a identidade |
-| 14 | Plano de ação sugerido | Ordem de ação por regra fixa (não é dado medido) |
+| 14 | Recomendações de gestão | Prazos sugeridos e indicadores de acompanhamento para cada eixo |
 | 15 | Próximas etapas | Ondas de coleta T1, T2 e T3 |
 | 16 | Método | Instrumentos, confiabilidade, amostra, ética e anonimato |
 
@@ -162,8 +176,8 @@ Passo a passo em [`docs/publicar-no-github.md`](docs/publicar-no-github.md). O f
 │   └── vendor/                 Chart.js 4.4.1, chartjs-chart-boxplot 4.4.5, tokens e Modo Contraste
 │                               do gov.br DS 4.0.0-next.39
 ├── dados/                      dados sintéticos de demonstração e modelo de colunas
-├── analises/                   roteiro em R, memória de cálculo e resultados de referência
-│                               das análises estatísticas da dissertação
+├── analises/                   resultados pós-defesa, memória de cálculo e conferência em Python
+│                               com resultados agregados, além do histórico em R
 ├── ferramentas/
 │   ├── apps-script/            publicação da planilha pública anonimizada (Google Apps Script)
 │   ├── gerar_dados_sinteticos.py
@@ -189,7 +203,7 @@ Passo a passo em [`docs/publicar-no-github.md`](docs/publicar-no-github.md). O f
 
 Detalhes, fórmulas e referências em [`docs/metodologia.md`](docs/metodologia.md).
 
-- **Instrumentos**: *public Human Resource Management Practices Scale* (*public* HRMPS; Demo, Costa e Coura, 2024), com 19 itens em 4 práticas, e Escala de Identidade Organizacional (EIO; Nascimento, 2014), com 6 itens. Escala de 1 (discordo totalmente) a 5 (concordo totalmente).
+- **Instrumentos**. O formulário adapta 19 itens de práticas de gestão de pessoas em quatro dimensões (*public* HRMPS, Demo, Costa e Coura, 2024) e seis de Identidade Organizacional (EIO, Nascimento, 2014). A escala de 1 a 5 tem a mesma direção para os 25 itens, inclusive EIO1. Os escores traduzem a presença e a adequação percebidas das práticas e o vínculo com a organização.
 - **Nota**: média dos itens respondidos por pessoa; nota do tema = média das pessoas.
 - **Faixas de leitura**: meta atingida a partir de 3,50; atenção de 2,50 a 3,49; crítico abaixo de 2,50 (configuráveis).
 - **Confiabilidade**: α de Cronbach (1951), exibido com 10 ou mais respostas completas; mínimo de referência 0,70 (Nunnally, 1978).
@@ -221,13 +235,13 @@ Ordem de precedência: (1) exigências legais e de acessibilidade; (2) Padrão D
 - **Testes**: `npm test` (equivale a `node --test tests/*.test.mjs`) confere estatística, leitura da planilha, análise completa, formatação, integridade do HTML, o *script* de publicação, as regras de boas práticas do gov.br DS que dá para verificar por programa, os fundamentos visuais (inclusive o contraste de 42 pares de cor, calculado a partir do tema) e os componentes (*tokens* de componente oficiais, valores da PMDF no tema e inventário). `npm run test:a11y` audita as sete páginas com axe-core, o painel em quatro estados (inclusive a leitura ao vivo com a atualização automática pausada) e as demais nos dois temas. `npm run paginas:verificar` confere se as páginas da documentação estão em dia com o Markdown.
 - **Referências independentes**: `python3 ferramentas/gerar_referencias.py` recalcula com NumPy e SciPy os valores esperados (`tests/referencias.json`). As médias, os desvios, os quartis, o α, as correlações, os valores-p e os intervalos coincidem com tolerância entre 10⁻¹² e 10⁻⁹.
 - **Dados sintéticos**: `python3 ferramentas/gerar_dados_sinteticos.py` regera `dados/` com semente fixa (2026).
-- **Análises da dissertação**: [Resultados finais](analises/RESULTADOS-FINAIS.md), [componentes do Apêndice F](analises/MEMORIA-FINAL.md) e [guia de reprodução](analises/README.md). Os resultados de 179 respostas são transcritos da versão de defesa; o roteiro em R e as 18 tabelas CSV existentes reproduzem o recorte histórico de 80 respostas liberadas em 2/12/2026, não a amostra final. Não são publicados microdados privados.
+- **Análises da dissertação**. A [conferência das Tabelas 9 a 19](analises/conferencia/README.md) compara 676 valores com as saídas agregadas. O [guia de análises](analises/README.md) distingue os 255 participantes do corte final dos recortes históricos de 80 e 179 respostas. Os microdados privados ficam fora do repositório.
 - **Versões fixas**: bibliotecas de terceiros copiadas para `assets/vendor/` com a versão no nome da pasta; nada é baixado de CDN.
 - **Ferramentas com versões travadas**: `npm ci` instala exatamente as versões de `package-lock.json`; `npm run lint` roda Prettier, Biome, stylelint, html-validate, markdownlint e cspell. A integração contínua repete tudo a cada envio e confere se o CSS compilado corresponde aos fontes Sass.
 
 ## Integridade e uso de IA
 
-O painel foi desenvolvido com apoio de inteligência artificial generativa. A declaração exigida pela Resolução PGAP nº 04/2026 — ferramentas, dados de treinamento, fases e principais instruções — está em [`docs/uso-de-ia.md`](docs/uso-de-ia.md). Até a versão 3.6.0, nenhum dado de participante foi submetido à ferramenta; na 3.7.0, a cópia da planilha de respostas anexada pelo autor para mostrar a estrutura do formulário foi carregada na sessão, e só a linha de cabeçalho foi usada (detalhes na declaração).
+A [declaração de integridade e uso de IA](docs/uso-de-ia.md) registra as ferramentas, o papel de cada uma, os cuidados com os dados e os limites da conferência. O Capítulo 7 da dissertação descreve o uso dessas ferramentas na pesquisa.
 
 ## Entrega acadêmica
 
@@ -239,11 +253,11 @@ Este repositório documenta o **Produto Técnico-Tecnológico** desenvolvido no 
 
 ### ABNT (NBR 6023:2018)
 
-> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.9.2. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: 14 dez. 2026.
+> ORDONES NETO, Antonio. **Painel People Analytics PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.10.0. Brasília: Universidade de Brasília, 2026. Produto técnico-tecnológico (Mestrado Profissional em Administração Pública). Disponível em: <https://github.com/AntonioOrdones/mestrado>. Acesso em: 30 dez. 2026.
 
 ### APA (7ª ed.)
 
-> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.9.2) [Software]. Universidade de Brasília. <https://github.com/AntonioOrdones/mestrado>
+> Ordones Neto, A. (2026). *Painel People Analytics PMDF: Práticas de gestão de pessoas e identidade organizacional* (Versão 3.10.0) [Software]. GitHub. <https://github.com/AntonioOrdones/mestrado>
 
 O GitHub também gera a citação a partir de [`CITATION.cff`](CITATION.cff) (botão “*Cite this repository*”).
 
@@ -264,7 +278,7 @@ O processo de publicação minimizada de dados e seus mecanismos de anonimato es
 
 - **Autor**: Antonio Ordones Neto — <neto.antonio@aluno.unb.br>
 - **Orientador**: Professor Doutor Thiago Gomes Leite de Albuquerque Montenegro Nascimento
-- **Instituições**: Universidade de Brasília (UnB) · Faculdade de Administração, Contabilidade, Economia e Gestão de Políticas Públicas (FACE) · Departamento de Administração (ADM) · Programa de Pós-Graduação em Administração Pública (PGAP) · Mestrado Profissional em Administração Pública (MPA)
+- **Instituições**: Universidade de Brasília (UnB) · Faculdade de Economia, Administração, Contabilidade e Gestão de Políticas Públicas (FACE) · Departamento de Administração (ADM) · Programa de Pós-Graduação Profissional em Administração Pública (PGAP) · Mestrado Profissional em Administração Pública (MPA)
 - **Organização pesquisada**: Polícia Militar do Distrito Federal (PMDF)
 
 Encontrou um erro ou tem uma sugestão? Veja [`CONTRIBUTING.md`](CONTRIBUTING.md). Questões de segurança ou privacidade: [`SECURITY.md`](SECURITY.md).

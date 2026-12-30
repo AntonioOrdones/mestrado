@@ -6,8 +6,8 @@
  * a partir da planilha pública. Integração documentada em docs/configurar-planilha.md.
  */
 window.PAINEL_CONFIG = {
-  versao: '3.9.2',
-  dataVersao: '2026-12-14',
+  versao: '3.10.0',
+  dataVersao: '2026-12-30',
 
   instituicao: {
     nome: 'Polícia Militar do Distrito Federal',

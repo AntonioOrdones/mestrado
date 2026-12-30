@@ -1,0 +1,24 @@
+# Recomendações de gestão para a PMDF
+
+A Seção 6.3 da dissertação combina o diagnóstico de 255 participantes, a matriz da [Tabela 20](../analises/RESULTADOS-FINAIS.md) e as associações estimadas no Capítulo 4. O Comando decide se, quando e como adotar as sugestões. Os prazos começam com eventual aprovação. A pesquisa não mediu o impacto de intervenções.
+
+## Tabela 25 — Recomendações de Gestão por Eixo
+
+| Eixo e prioridade | Evidências | Recomendações | Indicadores |
+| --- | --- | --- | --- |
+| 1. Avaliação de Competências e Desempenho — prioridade alta (meses 1 a 9) | Menor média (2,80); 39,0% em situação crítica; ACD2 com 47,6% de discordância; avaliação menos favorável entre os oficiais (2,44) e entre os policiais de 35 a 44 anos, com mais de três anos de serviço e com pós-graduação; sem efeito singular, indício de desacoplamento | Instituir ciclos regulares de retorno sobre o desempenho, com reunião entre avaliador e avaliado e calibração entre avaliadores; vincular os resultados das avaliações a planos individuais de desenvolvimento e à oferta de capacitação; divulgar critérios de competências fundados em medida validada para policiais; capacitar as chefias na condução do retorno e na justiça procedimental; ouvir oficiais e praças avaliadores no redesenho do instrumento | Média de ACD e proporção de participantes críticos; itens ACD2, ACD3 e ACD4 |
+| 2. Condições de Trabalho — prioridade alta (meses 1 a 9) | Média de 2,99; 28,2% em situação crítica; associação positiva com a identidade (r = 0,343), sem efeito singular; médias mais baixas entre as praças (2,92), na atividade especializada (2,70) e após os três primeiros anos de serviço | Diagnosticar, por unidade e com salvaguardas de anonimato, as deficiências de instalações e de recursos tecnológicos, a começar pelas unidades especializadas e operacionais, e orientar por esse diagnóstico as melhorias já previstas no Plano de Comando; fortalecer ações de saúde mental, de segurança psicológica e de qualidade de vida no trabalho | Média de CDT e proporção de participantes críticos; itens CDT3 e CDT4 |
+| 3. Relacionamento — prioridade alta (meses 1 a 9) | Média de 3,13; participação (REL1), comunicação (REL4) e autonomia (REL2) como itens mais frágeis; forte associação com a ACD; avaliação menos favorável após os três primeiros anos de serviço | Criar canais de participação compatíveis com a estrutura hierárquica, como consultas, grupos de trabalho e retorno institucional às sugestões; desenvolver lideranças em comunicação e em justiça procedimental | Média de REL; itens REL1, REL2 e REL4 |
+| 4. Treinamento, Desenvolvimento e Educação — prioridade média (meses 2 a 8) | Única prática na meta (3,68); único efeito singular significativo nos dois procedimentos; regularidade e alcance (TDE5) como ponto frágil | Consolidar as ações de capacitação bem avaliadas e ampliar sua regularidade e seu alcance a todos os integrantes, com trilhas alinhadas às competências profissionais e aos valores de ética e de respeito aos direitos humanos | Média de TD&E; item TDE5 |
+| 5. Monitoramento contínuo — permanente (meses 0 a 12) | Identidade elevada (3,96) em todos os grupos, mais intensa entre os oficiais (4,29) do que entre as praças (3,90) | Designar equipe responsável; manter a coleta aberta; repetir a medição em ondas T1, T2 e T3; divulgar os resultados agregados aos integrantes; preservar as salvaguardas de anonimato | Médias de todas as dimensões; clima geral; evolução entre ondas |
+
+Nota. TD&E = Treinamento, Desenvolvimento e Educação; REL = Relacionamento; CDT = Condições de Trabalho; ACD = Avaliação de Competências e Desempenho. Os horizontes reproduzem a regra de decisão do painel para os quadrantes “observar” (prioridade alta) e “manter” (prioridade média), com os eixos de prioridade alta ordenados segundo as evidências do Capítulo 4.
+
+## Como acompanhar as recomendações
+
+1. Na [demonstração](https://antonioordones.github.io/mestrado/?demo=1#sec-plano), abra a tabela da seção 14. Os indicadores dessa tela usam dados sintéticos.
+2. No painel com a fonte pública, anote a data da leitura, os filtros aplicados e o número de respostas. Leia as médias dos itens na seção 6 e confira o significado dos códigos no [dicionário](dicionario-de-dados.md).
+3. Compare as prioridades com as condições de trabalho nas atividades administrativas, operacionais e especializadas. Diagnósticos locais exigem ambiente institucional protegido. O painel público não identifica unidades, posto ou atividade.
+4. Defina responsáveis e datas para devolver os resultados à equipe. Acompanhe as médias e a concordância geral em novas ondas. Mudanças na composição da amostra podem alterar os indicadores.
+
+A tabela dinâmica aplica as regras de prioridade ao recorte selecionado. A ordem dos três eixos de prioridade alta da pesquisa considera também as evidências do Capítulo 4. Por isso, empates no painel podem aparecer em outra ordem.

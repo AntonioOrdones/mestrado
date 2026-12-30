@@ -1112,9 +1112,18 @@
 
   function tabelaPlano(ctx) {
     tabela('t-plano', {
-      legenda: 'Plano de ação sugerido (regra fixa sobre a matriz de prioridade)',
-      cabecalho: ['Tema', 'Prioridade', 'Início (mês)', 'Fim (mês)', 'Ação sugerida'],
-      linhas: ctx.plano.map((t) => [t.rotulo, t.prioridade, String(t.inicio), String(t.fim), t.acao]),
+      legenda: 'Recomendações de gestão e indicadores do recorte atual',
+      cabecalho: ['Tema', 'Prioridade', 'Início (mês)', 'Fim (mês)', 'Recomendação', 'Indicadores do recorte'],
+      linhas: ctx.plano.map((t) => [
+        t.rotulo,
+        t.prioridade,
+        String(t.inicio),
+        String(t.fim),
+        t.acao,
+        t.indicadores
+          .map((i) => `${i.nome}: ${i.percentual ? F.percentual(i.valor, 1) : F.nota(i.valor)}`)
+          .join(' · ') || F.AUSENTE,
+      ]),
       numericas: [2, 3],
       cabecalhoLinha: true,
     });
@@ -1231,8 +1240,8 @@
     const el = $('texto-t2');
     const nomes = ctx.prioritarias.map((x) => x.curto.toLowerCase());
     el.textContent = nomes.length
-      ? `Nova rodada de coleta após o início das ações prioritárias indicadas hoje pela matriz (${nomes.join(', ')}), para verificar os primeiros sinais de mudança.`
-      : 'Nova rodada de coleta após o início das ações do plano, para verificar os primeiros sinais de mudança.';
+      ? `Repita a coleta e compare as notas das práticas prioritárias do recorte atual (${nomes.join(', ')}) com as da primeira onda.`
+      : 'Repita a coleta e compare os indicadores com os da primeira onda.';
   }
 
   /**

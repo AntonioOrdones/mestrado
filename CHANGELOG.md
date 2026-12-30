@@ -2,6 +2,19 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [3.10.0] — 2026-12-30
+
+### Acrescentou
+
+- A seção 14 apresenta recomendações de gestão com prazos, médias por tema e item e indicadores de acompanhamento para os cinco eixos da Tabela 25. As recomendações acompanham os filtros e os limites de exibição.
+- A [conferência numérica](analises/conferencia/README.md) compara 676 valores das Tabelas 9 a 19 com resultados agregados. Quatro novos testes cobrem a seleção de indicadores, a proteção de recortes, a direção de EIO1 e a matriz de prioridades.
+
+### Atualizou
+
+- Texto pós-defesa, corte em 23/12/2026 às 15h40. Das 266 respostas, 255 foram válidas e liberadas em 51 lotes. Os modelos latentes principais usaram 241 casos e a regressão, 240. Os recortes de 80 e 179 permanecem identificados no histórico.
+- [Dossiê](ENTREGA-ACADEMICA.md), [resultados](analises/RESULTADOS-FINAIS.md), memória de cálculo, metodologia, privacidade, declaração de IA e citação do produto. As capturas das Figuras 18 e 19 correspondem à versão 3.9.2.
+- A atualização preserva o instrumento aplicado, a fonte, as fórmulas do painel e as proteções de anonimato.
+
 ## [3.9.2] — 2026-12-14
 
 ### Acrescentou

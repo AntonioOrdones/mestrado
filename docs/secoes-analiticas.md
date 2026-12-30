@@ -1,10 +1,8 @@
 # Seções analíticas do produto
 
-<!-- cspell:disable -->
+A seção 14 reúne prazos, recomendações e indicadores do recorte. Os cinco eixos e o contexto de uso na PMDF constam do [guia de acompanhamento](recomendacoes.md). A Figura 19 da dissertação documenta a interface anterior, na data de corte.
 
-Correspondência com a Tabela 21 da dissertação (Ordones Neto, 2026, Capítulo 5). Cada seção tem orientação de leitura e alternativa textual às visualizações, conforme o projeto.
-
-## Tabela 21 — Seções analíticas do painel
+## Tabela 23 — Seções Analíticas do Painel People Analytics PMDF
 
 | Nº | Seção | Questão gerencial respondida |
 | --- | --- | --- |
@@ -21,6 +19,8 @@ Correspondência com a Tabela 21 da dissertação (Ordones Neto, 2026, Capítulo
 | 11 | Relações entre os temas | Que correlações existem entre os temas e quais são significativas |
 | 12 | Incerteza e sobreposição | Qual a precisão das estimativas (forest plot) e a sobreposição de situações críticas (Venn) |
 | 13 | Prioridades | Que práticas combinam nota baixa e ligação com a identidade (matriz de prioridades) |
-| 14 | Plano de ação sugerido | Em que ordem agir, segundo regra fixa de decisão |
+| 14 | Recomendações de gestão | Em que ordem agir e quais indicadores acompanhar em cada eixo |
 | 15 | Próximas etapas | Como repetir a medição em ondas sucessivas (T1, T2 e T3) |
 | 16 | Método | Que instrumentos, cálculos, amostra, salvaguardas éticas e regras de anonimato foram adotados |
+
+Nota. Com base em Ordones Neto (2026). PMDF = Polícia Militar do Distrito Federal.

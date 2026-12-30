@@ -190,3 +190,49 @@ test('rótulos com a sigla da instituição', () => {
   const masculino = Inst.dimensoes('TCB', 'o').find((d) => d.codigo === 'EIO');
   assert.equal(masculino.itens[5].rotulo, 'Pertencer ao TCB é parte de quem sou');
 });
+
+test('recomendações: itens e indicadores da Tabela 25 acompanham os filtros', () => {
+  const esperados = {
+    TDE: ['TDE5'],
+    REL: ['REL1', 'REL2', 'REL4'],
+    CDT: ['CDT3', 'CDT4'],
+    ACD: ['ACD2', 'ACD3', 'ACD4'],
+  };
+  for (const recorte of [ctx, Analise.analisar(respostas.slice(0, 45), PARAMS)]) {
+    assert.equal(recorte.plano.length, 5);
+    for (const tarefa of recorte.plano.slice(0, -1)) {
+      const d = recorte.dimensoes[tarefa.codigo];
+      const indicadores = Object.fromEntries(tarefa.indicadores.map((i) => [i.nome, i.valor]));
+      assert.equal(indicadores.Média, d.media);
+      for (const codigo of esperados[tarefa.codigo]) {
+        assert.equal(indicadores[codigo], d.itens.find((item) => item.codigo === codigo).media);
+      }
+      if (['CDT', 'ACD'].includes(tarefa.codigo)) {
+        assert.equal(indicadores['Situação crítica'], (100 * d.criticos) / d.n);
+      }
+    }
+    const monitoramento = recorte.plano.at(-1).indicadores;
+    assert.equal(monitoramento.length, 6);
+    assert.equal(monitoramento.at(-1).valor, recorte.clima.concordancia);
+  }
+});
+
+test('recomendações: ocultar recortes pequenos, itens raros e contagens abaixo do limite', () => {
+  const fechado = Analise.analisar(respostas.slice(0, 4), PARAMS);
+  assert.ok(fechado.plano.every((t) => t.indicadores.length === 0));
+  const grupo = structuredClone(respostas.slice(0, 9));
+  for (const pessoa of grupo.slice(0, 5)) pessoa.itens.ACD2 = null;
+  const parcial = Analise.analisar(grupo, PARAMS);
+  const acd = parcial.plano.find((t) => t.codigo === 'ACD');
+  assert.ok(acd.indicadores.some((i) => i.nome === 'Média'));
+  assert.ok(!acd.indicadores.some((i) => i.nome === 'ACD2' || i.nome === 'Situação crítica'));
+});
+
+test('EIO1 mantém a direção dos outros cinco itens da escala adaptada', () => {
+  const grupo = structuredClone(respostas.slice(0, 10));
+  for (const pessoa of grupo) {
+    pessoa.itens.EIO1 = 5;
+    for (let i = 2; i <= 6; i++) pessoa.itens[`EIO${i}`] = 2;
+  }
+  assert.equal(Analise.analisar(grupo, PARAMS).dimensoes.EIO.media, 2.5);
+});

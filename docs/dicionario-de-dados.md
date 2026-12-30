@@ -40,6 +40,10 @@ Linhas de quem não consentiu saem com a coluna B preenchida e todas as demais v
 
 ## Itens (colunas C a AA)
 
+Os itens abaixo reproduzem o formulário aplicado. O autor adaptou a redação e a distribuição dos itens das escalas de origem. Todas as respostas conservam a codificação de 1 a 5. Em EIO1, a concordância com a frase sobre receber uma crítica à organização como pessoal indica maior identificação. A [metodologia](metodologia.md) explica o alcance da adaptação.
+
+Na seção 14, os indicadores de acompanhamento por tema usam TDE5, REL1, REL2, REL4, CDT3, CDT4, ACD2, ACD3 e ACD4. A média do tema continua incluindo todos os itens válidos.
+
 | Coluna | Código | Tema | Texto do item |
 | --- | --- | --- | --- |
 | C | TDE1 | TD&E | A organização oferece treinamentos adequados para o desenvolvimento das competências necessárias ao meu trabalho. |

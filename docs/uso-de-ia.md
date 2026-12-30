@@ -18,7 +18,7 @@ Declaração elaborada nos termos da **Resolução PGAP nº 04/2026** (Programa 
 | Ferramenta | Fornecedor | Uso |
 | --- | --- | --- |
 | Claude (modelo configurado na sessão: Claude Opus 5.5), em ambiente de trabalho com execução de código | Anthropic | Programação, testes, revisão visual e de acessibilidade, redação da documentação |
-| ChatGPT (GPT-6.2) | OpenAI | Integração das versões, revisão documental, testes e publicação no GitHub |
+| ChatGPT | OpenAI | Integração das versões, revisão documental, atualização da interface, conferência de tabelas, testes e publicação no GitHub |
 
 ## Dados de treinamento (art. 3º, II)
 
@@ -45,6 +45,7 @@ Os dados de treinamento do modelo não são conhecidos em detalhe pelo autor. A 
 | Análises históricas (3.9.0) | Análises estatísticas em R sobre a base pública anonimizada (recorte de 2/12/2026): execução, organização em roteiro único comentado e conferência com as tabelas da execução original; memória de cálculo com as fórmulas e os valores intermediários; README da pasta `analises/` e tabelas de referência; integração ao repositório, com ligação na metodologia e testes que conferem as tabelas com as funções do painel |
 | Correção do VLibras (3.9.1) | Apoio do ChatGPT no diagnóstico do bloqueio pela política de segurança, na atualização da integração oficial do VLibras 7, na documentação e nos testes de carregamento; nenhuma alteração nos dados ou nos cálculos da pesquisa |
 | Consolidação documental (3.9.2) | ChatGPT (OpenAI): comparação da versão de defesa com o repositório, transcrição de tabelas agregadas dos Capítulos 3 a 6 e do Apêndice F, atualização da documentação, metadados versionados e testes de consistência. Não foram fornecidas bases privadas ao ChatGPT nesta revisão; não houve nova estimação estatística. |
+| Revisão pós-defesa (3.10.0) | Com apoio do ChatGPT, confrontar a dissertação, a transcrição da defesa e os resultados agregados da conferência. Atualizar a seção de recomendações, explicar os itens adaptados, revisar a documentação e testar os indicadores e seus limites de exibição. |
 | Verificação | Comparação com NumPy/SciPy, auditoria com axe-core e html-validate, inspeção visual em computador e celular, comparação pixel a pixel antes e depois de cada etapa, cálculo do contraste dos pares de cor |
 | Privacidade | Identificação de riscos de reidentificação e desenho das proteções (k-anonimato, lotes, evolução em blocos) |
 
@@ -54,4 +55,6 @@ A identificação institucional e os dados documentais estão em `assets/js/conf
 
 ## Relação com a declaração da dissertação
 
-O Capítulo 7 da versão de defesa registra o uso do Claude nas análises finais (179 respostas válidas no corte de 12/12/2026 às 17h00), inclusive a submissão, pelo autor, de versões da planilha privada em 11 e 12 de dezembro e o descarte de e-mail, unidade, posto ou graduação e natureza da atividade na análise reportada. O carimbo temporal serviu à ordem e à descrição da coleta, e os quatro atributos de perfil, a resultados agregados e à reconstituição da base pública. A declaração original explicita que esses registros não equivalem a declaração de conformidade ética ou jurídica. Esta atualização do PTT utilizou somente a dissertação fornecida, não as planilhas privadas. A documentação do produto complementa, e não substitui, o Capítulo 7.
+O Capítulo 7 registra o uso de ferramentas de IA na análise, na revisão após a defesa de 29/12/2026 e na conferência estatística de 30/12/2026. O autor informa que forneceu versões da planilha privada de 11, 12 e 23 de dezembro e voltou a submetê-la na conferência. O correio eletrônico serviu para a verificação de duplicidades e a unidade de lotação foi descartada. A análise externa usou posto ou graduação e natureza da atividade em comparações de grupos. Esses dados individuais não integram o painel.
+
+A atualização do produto para a versão 3.10.0 utilizou a dissertação, os registros da defesa e arquivos de conferência com resultados agregados. A comparação das tabelas verifica a precisão publicada e não reestima os modelos. A escolha do estimador, as exclusões, os testes de sensibilidade e a interpretação dos resultados exigem verificação pelo pesquisador. Este registro não constitui declaração de conformidade ética ou jurídica dos compartilhamentos.

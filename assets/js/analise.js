@@ -16,13 +16,49 @@
 })(typeof self !== 'undefined' ? self : this, (Est, Instrumento) => {
   'use strict';
 
-  /** Ações sugeridas por dimensão (texto genérico, ligado ao conteúdo da escala). */
+  /** Recomendações e itens de acompanhamento da Tabela 25. */
   const ACOES = {
-    TDE: 'Revisar e ampliar as ações de capacitação e de educação continuada',
-    REL: 'Fortalecer canais de participação, diálogo e confiança entre chefias e equipes',
-    CDT: 'Melhorar ambiente físico, recursos tecnológicos, bem-estar e segurança no trabalho',
-    ACD: 'Revisar critérios, retorno e uso da avaliação de desempenho',
+    TDE: 'Ampliar o acesso regular à capacitação e vincular as trilhas às competências, à ética e aos direitos humanos.',
+    REL: 'Criar canais de escuta e comunicar às equipes o que foi feito com as sugestões recebidas.',
+    CDT: 'Rever instalações e recursos de trabalho e fortalecer o apoio à saúde mental e à segurança das equipes.',
+    ACD: 'Alinhar critérios entre avaliadores, dar retorno regular e combinar metas individuais de desenvolvimento.',
   };
+
+  const ITENS_ACOMPANHAMENTO = {
+    TDE: ['TDE5'],
+    REL: ['REL1', 'REL2', 'REL4'],
+    CDT: ['CDT3', 'CDT4'],
+    ACD: ['ACD2', 'ACD3', 'ACD4'],
+  };
+
+  function indicadoresDeMonitoramento(ctx, minimo) {
+    const medias = ctx.ordemDimensoes
+      .map((k) => ctx.dimensoes[k])
+      .filter((tema) => tema.n >= minimo)
+      .map((tema) => ({ nome: tema.sigla, valor: tema.media }));
+    if (medias.length && ctx.clima.concordancia != null) {
+      medias.push({ nome: 'Concordância geral', valor: ctx.clima.concordancia, percentual: true });
+    }
+    return medias;
+  }
+
+  /** Somente agregados com o número mínimo de respostas válidas no recorte. */
+  function indicadoresDeGestao(ctx, codigo, minimo) {
+    if (ctx.suprimido) return [];
+    if (codigo === 'PAINEL') return indicadoresDeMonitoramento(ctx, minimo);
+    const d = ctx.dimensoes[codigo];
+    if (d.n < minimo) return [];
+    const medidas = [{ nome: 'Média', valor: d.media }];
+    if (['ACD', 'CDT'].includes(codigo) && d.n >= ctx.minimoIndividual && ctx.individualPermitido) {
+      medidas.push({ nome: 'Situação crítica', valor: (100 * d.criticos) / d.n, percentual: true });
+    }
+    for (const item of d.itens) {
+      if (ITENS_ACOMPANHAMENTO[codigo].includes(item.codigo) && item.n >= minimo) {
+        medidas.push({ nome: item.codigo, valor: item.media });
+      }
+    }
+    return medidas;
+  }
 
   /** Regra de decisão do plano: quadrante da matriz → prioridade e janela (meses). */
   const REGRAS_PLANO = {
@@ -350,7 +386,7 @@
     tarefas.push({
       codigo: 'PAINEL',
       rotulo: 'Monitoramento contínuo',
-      acao: 'Manter a coleta aberta e acompanhar os indicadores neste painel',
+      acao: 'Designar uma equipe, comparar as médias e o clima geral entre as ondas e divulgar os resultados agregados.',
       quadrante: null,
       prioridade: 'Contínuo',
       ordem: 5,
@@ -471,7 +507,9 @@
 
     r.sobreposicao = sobreposicaoCriticos(r, respostas, notas, contexto);
     r.dispersao = dispersaoMaisLigada(r, respostas, notas, individual);
-    r.plano = planoDeAcao(r.comIdentidade);
+    r.plano = planoDeAcao(r.comIdentidade).map((tarefa) =>
+      Object.assign({}, tarefa, { indicadores: indicadoresDeGestao(r, tarefa.codigo, p.privacidade.minimoGrupo) }),
+    );
     r.prioritarias = r.comIdentidade.filter((x) => x.quadrante === 'agir' || x.quadrante === 'observar');
 
     /* Perfil de quem respondeu */

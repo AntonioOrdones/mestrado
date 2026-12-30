@@ -37,7 +37,7 @@ O painel segue padrões de estrutura e interação do gov.br DS, mas não usa a 
 
 Informe a versão usada, que aparece no rodapé de todas as páginas:
 
-ORDONES NETO, Antonio. **Painel <span lang="en">People Analytics</span> PMDF**: práticas de gestão de pessoas e identidade organizacional. Brasília: Universidade de Brasília, Programa de Pós-Graduação em Administração Pública, 2026. Produto técnico-tecnológico do Mestrado Profissional em Administração Pública.
+ORDONES NETO, Antonio. **Painel <span lang="en">People Analytics</span> PMDF**: práticas de gestão de pessoas e identidade organizacional. Versão 3.10.0. Brasília: Universidade de Brasília, Programa de Pós-Graduação Profissional em Administração Pública, 2026. Produto técnico-tecnológico do Mestrado Profissional em Administração Pública.
 
 O arquivo `CITATION.cff`, na raiz do repositório, traz os mesmos dados em formato legível por máquina; o GitHub o usa no botão *Cite this repository*.
 

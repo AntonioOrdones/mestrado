@@ -273,7 +273,7 @@
             <li><a href="#sec-relacoes">Relações</a></li>
             <li><a href="#sec-incerteza">Incerteza</a></li>
             <li><a href="#sec-prioridades">Prioridades</a></li>
-            <li><a href="#sec-plano">Plano</a></li>
+            <li><a href="#sec-plano">Recomendações</a></li>
             <li><a href="#sec-etapas">Etapas</a></li>
             <li><a href="#sec-metodo">Método</a></li>
           </ol>
@@ -336,23 +336,24 @@
             <p>
               O painel lê a planilha pública de respostas — uma cópia anonimizada, atualizada automaticamente a cada
               nova resposta do formulário, em lotes, para proteger o anonimato — ao abrir e a cada
-              <span data-numero="planilha.atualizarACadaMinutos">5</span> minutos. Nenhum número fica gravado no
-              arquivo: o que aparece aqui reflete sempre a versão mais recente dessa planilha.
+              <span data-numero="planilha.atualizarACadaMinutos">5</span> minutos. Os indicadores refletem a última
+              leitura bem-sucedida da fonte selecionada.
             </p>
             <ul class="painel-legenda situacao" id="legenda-situacao" aria-label="Faixas de leitura das notas"></ul>
           </section>
           <section class="painel-cartao" aria-labelledby="intro-mede">
             <h2 class="painel-titulo-bloco" id="intro-mede">O que este painel mede?</h2>
             <p>
-              A pesquisa avalia <strong>5 temas</strong>. Os 4 primeiros são práticas de gestão de pessoas, medidas pela
+              A pesquisa avalia <strong>5 temas</strong>. Os 4 primeiros mostram como os participantes percebem a
+              presença e a adequação das práticas de gestão de pessoas. As questões foram adaptadas da
               <i lang="en">public Human Resource Management Practices Scale</i> (<i lang="en">public</i> HRMPS, de Demo
               e colaboradores, 2024): <strong>Treinamento, Desenvolvimento e Educação</strong>;
               <strong>Relacionamento</strong>; <strong>Condições de Trabalho</strong>; e
               <strong>Avaliação de Competências e Desempenho</strong>.
             </p>
             <p>
-              O quinto tema é a <strong>Identidade Organizacional</strong>, medida pela Escala de Identidade
-              Organizacional (EIO, de Nascimento, 2014): o quanto cada participante se sente parte d<span
+              O quinto tema é a <strong>Identidade Organizacional</strong>, medida por itens adaptados da Escala de
+              Identidade Organizacional (EIO, de Nascimento, 2014): o quanto cada participante se sente parte d<span
                 data-texto="instituicao.artigo"
                 >a</span
               >
@@ -360,8 +361,8 @@
             </p>
             <p>
               A nota de cada tema vai de 1 a 5. A letra grega α (alfa) indica a confiabilidade da medida: valores a
-              partir de <span data-numero="limiares.alfaMinimo" data-casas="2">0,70</span> mostram que as perguntas
-              medem bem o mesmo tema.
+              partir de <span data-numero="limiares.alfaMinimo" data-casas="2">0,70</span> são uma referência de
+              consistência interna.
             </p>
           </section>
         </div>
@@ -1050,26 +1051,29 @@
         <section class="painel-secao" id="sec-plano" aria-labelledby="sec-plano-titulo">
           <h2 class="painel-secao-faixa" data-contrast="enabled" id="sec-plano-titulo">
             <span class="painel-secao-numeral" aria-hidden="true">14</span>
-            <span class="painel-secao-titulo">Plano de ação sugerido</span>
+            <span class="painel-secao-titulo">Recomendações de gestão</span>
           </h2>
           <div class="painel-secao-corpo">
             <div class="painel-mensagem informacao">
               <svg class="painel-icone painel-mensagem-icone" aria-hidden="true"><use href="#i-info" /></svg>
               <div class="painel-mensagem-conteudo">
-                <p class="painel-mensagem-titulo">Este quadro é diferente dos demais</p>
+                <p class="painel-mensagem-titulo">Como passar das prioridades às ações</p>
                 <p>
-                  Ele não mede nada: aplica uma regra fixa à matriz de prioridades para sugerir uma ordem de ação. Temas
-                  em “Agir agora” entram com prioridade máxima; em “Observar”, prioridade alta; em “Manter”, prioridade
-                  média; e “Pontos fortes” são consolidados ao longo de todo o período. Os meses contam a partir da
-                  aprovação do plano pelo Comando e são sugestões, não dados medidos. Como a matriz muda com as
-                  respostas, o plano também muda.
+                  A matriz sugere por onde começar. “Agir agora” indica prioridade máxima, “Observar” indica prioridade
+                  alta e “Manter”, média. Os pontos fortes pedem acompanhamento durante todo o período. O cronograma
+                  muda com o recorte selecionado. Os meses contam a partir de eventual aprovação pelo Comando.
+                </p>
+                <p>
+                  Abra a tabela abaixo do gráfico para consultar cada recomendação e os indicadores do grupo
+                  selecionado. Compare as notas com as das próximas coletas e discuta as diferenças com as equipes. As
+                  associações observadas, por si sós, não demonstram que uma ação terá efeito.
                 </p>
               </div>
             </div>
             <figure class="painel-cartao painel-grafico">
-              <figcaption class="painel-grafico-titulo">Cronograma sugerido (meses após a aprovação)</figcaption>
+              <figcaption class="painel-grafico-titulo">Prazos sugeridos em meses após eventual aprovação</figcaption>
               <div class="painel-grafico-area media">
-                <canvas id="g-plano" role="img" aria-label="Cronograma sugerido do plano de ação"></canvas>
+                <canvas id="g-plano" role="img" aria-label="Prazos sugeridos para as recomendações de gestão"></canvas>
               </div>
               <p class="painel-grafico-vazio" hidden></p>
               <ul class="painel-legenda realce" id="legenda-plano" aria-label="Legenda das cores do cronograma"></ul>
@@ -1091,8 +1095,8 @@
           </h2>
           <div class="painel-secao-corpo">
             <p class="painel-nota-explicativa">
-              Também não é dado da planilha: é a proposta de coleta em três ondas (T1, T2, T3), recomendada na agenda de
-              pesquisas futuras da dissertação, para verificar se o plano de ação muda as notas ao longo do tempo.
+              A proposta é comparar três ondas de coleta (T1, T2 e T3). Para acompanhar as percepções, mantenha as
+              mesmas perguntas, registre as ações realizadas e confira se o perfil dos participantes mudou.
             </p>
             <ol class="painel-linha-tempo">
               <li class="painel-linha-tempo-etapa atual">
@@ -1100,13 +1104,13 @@
                 <p class="painel-chip primario">Etapa atual</p>
                 <h3 class="painel-linha-tempo-titulo">Diagnóstico inicial</h3>
                 <p>
-                  Coleta em andamento. Este painel mostra os dados desta primeira onda — o marco zero para todas as
-                  comparações futuras.
+                  Registre a data de corte, as médias e o perfil agregado da primeira onda. A fonte ao vivo pode receber
+                  respostas depois desse registro.
                 </p>
               </li>
               <li class="painel-linha-tempo-etapa">
                 <span class="painel-linha-tempo-marco" aria-hidden="true">T2</span>
-                <p class="painel-chip neutro">Planejada · +6 meses</p>
+                <p class="painel-chip neutro">Proposta · +6 meses</p>
                 <h3 class="painel-linha-tempo-titulo">Reavaliação intermediária</h3>
                 <p id="texto-t2">
                   Nova rodada de coleta após o início das ações prioritárias indicadas na matriz, para verificar os
@@ -1115,11 +1119,11 @@
               </li>
               <li class="painel-linha-tempo-etapa">
                 <span class="painel-linha-tempo-marco" aria-hidden="true">T3</span>
-                <p class="painel-chip neutro">Planejada · +12 meses</p>
-                <h3 class="painel-linha-tempo-titulo">Avaliação de impacto</h3>
+                <p class="painel-chip neutro">Proposta · +12 meses</p>
+                <h3 class="painel-linha-tempo-titulo">Comparação entre as três ondas</h3>
                 <p>
-                  Comparação completa T1 → T2 → T3. Base para a decisão do Comando sobre continuidade e expansão do
-                  plano.
+                  Compare os indicadores de T1, T2 e T3. Considere mudanças nas equipes e nas condições de trabalho
+                  antes de decidir quais ações manter ou rever.
                 </p>
               </li>
             </ol>
@@ -1140,12 +1144,14 @@
                   <strong
                     ><i lang="en">public Human Resource Management Practices Scale</i> (<i lang="en">public</i>
                     HRMPS)</strong
-                  >, de Demo, Costa e Coura (2024): 19 perguntas em 4 temas. Escala criada e validada para o serviço
-                  público brasileiro.
+                  >, de Demo, Costa e Coura (2024). As 19 perguntas adaptadas avaliam como os participantes percebem
+                  quatro práticas. As notas não medem a eficácia da instituição.
                 </p>
                 <p>
-                  <strong>Escala de Identidade Organizacional (EIO)</strong>, de Nascimento (2014): 6 perguntas. Mede o
-                  quanto a pessoa se sente parte da organização; foi desenvolvida em pesquisa sobre o serviço policial.
+                  <strong>Escala de Identidade Organizacional (EIO)</strong>, de Nascimento (2014). As seis perguntas
+                  adaptadas tratam do vínculo com a organização, distinto do vínculo com a profissão policial. No
+                  primeiro item (EIO1), quem sente a crítica à organização como pessoal expressa identificação. Por
+                  isso, a pontuação segue a ordem original.
                 </p>
                 <p>
                   Todas as respostas vão de <strong>1 (Discordo totalmente)</strong> a
@@ -1156,16 +1162,22 @@
               <div class="painel-cartao painel-texto-corrido">
                 <h3 class="painel-sobretitulo">Qualidade das medidas</h3>
                 <p>
-                  <strong>α de Cronbach</strong> mostra se as perguntas de um tema medem a mesma coisa. Valor mínimo
-                  aceito: <span data-numero="limiares.alfaMinimo" data-casas="2">0,70</span>; acima de 0,90 é excelente.
-                  O painel calcula o α ao vivo, com quem respondeu todas as perguntas do tema, e só o exibe a partir de
-                  <span data-numero="privacidade.minimoIndividual">10</span> respostas completas.
+                  <strong>α de Cronbach</strong> resume a consistência interna das respostas de cada tema. Valor de
+                  referência: <span data-numero="limiares.alfaMinimo" data-casas="2">0,70</span>. O valor isolado não
+                  comprova a validade da medida. O painel calcula o α ao vivo, com quem respondeu todas as perguntas do
+                  tema, e só o exibe a partir de <span data-numero="privacidade.minimoIndividual">10</span> respostas
+                  completas.
                 </p>
                 <div class="painel-tabela-rolagem" id="t-alfa"></div>
               </div>
               <div class="painel-cartao painel-texto-corrido">
                 <h3 class="painel-sobretitulo">Amostra, ética e anonimato</h3>
                 <div id="texto-amostra"></div>
+                <p>
+                  O painel descreve as respostas liberadas no recorte atual. A dissertação fixou uma data de corte e
+                  aplicou critérios próprios aos modelos estatísticos. Consulte a
+                  <a href="metodologia.html">metodologia</a> para conhecer as amostras e os limites de comparação.
+                </p>
                 <p>
                   Pesquisa aprovada pelo
                   <span data-texto="pesquisa.comite"
@@ -1222,7 +1234,7 @@
             <p><strong>Universidade de Brasília (UnB)</strong></p>
             <p>Faculdade de Administração, Contabilidade, Economia e Gestão de Políticas Públicas (FACE)</p>
             <p>Departamento de Administração (ADM)</p>
-            <p>Programa de Pós-Graduação em Administração Pública (PGAP)</p>
+            <p>Programa de Pós-Graduação Profissional em Administração Pública (PGAP)</p>
             <p>Mestrado Profissional em Administração Pública (MPA)</p>
           </section>
           <section aria-labelledby="rodape-equipe">
@@ -1293,7 +1305,7 @@
               </p>
               <p>
                 Painel <i lang="en">People Analytics</i> <span data-texto="instituicao.sigla">PMDF</span> · Produto
-                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.9.2</span>
+                Técnico-Tecnológico · Brasília, 2026 · <span id="versao">Versão 3.10.0</span>
               </p>
               <p class="painel-rodape-aviso">
                 A marca da <span data-texto="instituicao.sigla">PMDF</span> é de uso regido pelo Regulamento de
